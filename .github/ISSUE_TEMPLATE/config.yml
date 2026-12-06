@@ -1,2 +1,12 @@
-# Issue forms: bug report, catalogue value, water test instruction. A blank issue stays possible for ideas and questions.
-blank_issues_enabled: true
+# Issue forms: bug report, catalogue value, water test instruction. Questions and ideas go to Discussions (no blank issues).
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    url: https://github.com/reefvista/reefvista/discussions/categories/q-a
+    about: Questions about installing or using ReefVista – in English, German or Italian.
+  - name: Idea
+    url: https://github.com/reefvista/reefvista/discussions/categories/ideas
+    about: A wish that is not yet ready for an issue.
+  - name: Private message (e.g. a test kit leaflet)
+    url: https://github.com/reefvista/reefvista/blob/main/CONTRIBUTING.md#a-water-test-instruction
+    about: Send photos of a leaflet that should not be public to contact@reefvista.com.

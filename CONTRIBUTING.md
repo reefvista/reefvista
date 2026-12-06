@@ -33,7 +33,8 @@ On Linux, build with `LANGUAGE=en LC_ALL=C.UTF-8` and the packages `libsqlite3-d
 
 Many useful contributions need little or no programming – they need reef knowledge and care with sources.
 You do not have to change files yourself: open an [issue](https://github.com/reefvista/reefvista/issues/new/choose) with the
-form for a bug, a catalogue value or a water test instruction, and the maintainer takes it from there.
+form for a bug, a catalogue value or a water test instruction, and the maintainer takes it from there. Questions, ideas and your own
+setup belong in [Discussions](https://github.com/reefvista/reefvista/discussions) – in English, German or Italian.
 
 ### A water test instruction
 
