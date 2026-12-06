@@ -124,8 +124,8 @@ libraries at all).
 - **Tests:** every fix or feature comes with focused tests of what the user sees (results, messages, limits), with invented values.
 - **Database:** a schema change is a new step at the end of the migrations in `Store.swift`; never change an existing step.
 - **Version:** leave the version numbers alone; the maintainer raises them for a release.
-- **License:** ReefVista is licensed under GPL-3.0-or-later. Before your first pull request is merged you will be asked to agree to a
-  contributor license agreement (CLA), because the maintainer may also distribute ReefVista through app stores.
+- **License:** ReefVista is licensed under GPL-3.0-or-later; your first pull request needs the
+  [contributor license agreement](#contributor-license-agreement-cla).
 
 ### Checklist
 
@@ -160,3 +160,18 @@ description, as described in [`CLAUDE.md`](CLAUDE.md#ai-attribution):
 ```
 
 "Nothing relevant: <why>" and "No calculation touched: <why>" are valid answers; an empty one is not.
+
+## Contributor license agreement (CLA)
+
+ReefVista is free software under GPL-3.0-or-later, and it stays that way. Before your first pull request is merged, you sign the
+contributor license agreement in [CLA.md](CLA.md) once: a bot asks for it in the pull request, and you answer with one comment
+(`I have read the CLA Document and I hereby sign the CLA`). If the check stays red afterwards, comment `recheck`.
+
+**Why a CLA?** Next to the free version, the maintainer plans a paid app for Mac, iPhone and iPad. Apple only accepts apps from a
+paid developer account, and the App Store terms do not fit the GPL, so such an app cannot be published under the GPL alone. The CLA
+allows the maintainer to use contributions in that app as well; its income covers the developer account and further work on
+ReefVista.
+
+**What stays free:** everything in this repository – server, web app, Mac app, Linux client, Docker image and Home Assistant add-on –
+stays free under GPL-3.0-or-later for good, including every contribution merged here (section 6 of the CLA). You keep the copyright
+of your contribution and may use it however you like.

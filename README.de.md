@@ -73,6 +73,8 @@ Tests: `cd ReefCore && swift test` und `cd Server && swift test`.
 ## Mitmachen
 
 Beiträge sind willkommen – von einer verbesserten Übersetzung oder einer neuen Testanleitung bis zu Code. Siehe [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch).
+Für den ersten Pull Request unterschreibst du eine kurze [Beitragsvereinbarung](CLA.md) (CLA, auf Englisch): Sie erlaubt eine bezahlte
+App für Apple-Geräte neben der freien Variante, die für immer frei unter der GPL bleibt.
 
 ## Unterstützen
 
