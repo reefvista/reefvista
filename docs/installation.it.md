@@ -562,12 +562,17 @@ sulla distribuzione più vecchia su cui deve funzionare (usa le librerie di quel
 ## 9. Docker (NAS, Raspberry Pi, qualsiasi server; Windows e Mac con Docker Desktop)
 
 Il server funziona anche come container (`linux/amd64` e `linux/arm64`). L'immagine contiene il programma, la web app e i cataloghi; il
-database e i backup stanno nel volume `/data`. Finché l'immagine non è pubblicata, la crei da questo repository (Docker o uno strumento
-compatibile, ad es. Docker Desktop, OrbStack, Podman):
+database e i backup stanno nel volume `/data`. L'immagine è pubblicata come `ghcr.io/reefvista/reefvista` (`:beta` durante la beta
+pubblica, `:latest` dal rilascio). Ti basta `compose.yaml` in una cartella vuota (Docker o uno strumento compatibile, ad es.
+Docker Desktop, OrbStack, Podman):
 
 ```bash
+mkdir reefvista && cd reefvista
+curl -O https://raw.githubusercontent.com/reefvista/reefvista/main/compose.yaml
 docker compose up -d
 ```
+
+Per creare l'immagine da te, usa `build: .` nel `compose.yaml` di una copia di questo repository.
 
 Poi apri `http://<questo computer>:8585` e crea l'utente (vedi 3.3). Su un server in affitto in Internet crealo invece nel
 container: `docker compose exec reefvista /opt/reefvista/reefserver user NOME`. `compose.yaml` nella cartella principale imposta porta, fuso orario
@@ -582,7 +587,7 @@ container: `docker compose exec reefvista /opt/reefvista/reefserver user NOME`. 
   mai la porta 8585 prima di aver creato l'utente (oppure crealo nel container con `reefserver user NOME`).
 - **Impostazioni:** le variabili d'ambiente del 3.5 (ad es. `REEFVISTA_BACKUP_KEEP`, `REEFVISTA_ALLOWED_HOSTS`). Cambia la porta a
   sinistra in `ports`, non `REEFVISTA_PORT` (il controllo di stato usa 8585 nel container).
-- **Aggiornare:** prima fai un backup (`docker compose exec reefvista /opt/reefvista/reefserver backup`, vedi sopra), poi `docker compose up -d --build` con un repository più recente (in futuro: `docker compose pull && docker compose up -d`).
+- **Aggiornare:** prima fai un backup (`docker compose exec reefvista /opt/reefvista/reefserver backup`, vedi sopra), poi `docker compose pull && docker compose up -d` (con un'immagine creata da te: `docker compose up -d --build` con una copia più recente).
 - **Dall'esterno con HTTPS:** `docker/compose.caddy.yaml` aggiunge Caddy con un certificato di Let's Encrypt (un dominio che punta a
   questo computer, porte 80 e 443 inoltrate): `cd docker && REEFVISTA_DOMAIN=reef.example.com docker compose -f compose.caddy.yaml up -d`.
   Lì la porta 8585 è aperta solo su questo computer (`127.0.0.1:8585:8585`), perché Docker mostra ogni visitatore come indirizzo
@@ -596,8 +601,10 @@ container: `docker compose exec reefvista /opt/reefvista/reefserver user NOME`. 
 ## 10. Add-on di Home Assistant
 
 Su Home Assistant OS (o Supervised) ReefVista funziona come add-on e si apre nella barra laterale di Home Assistant, senza un secondo
-accesso (ingress). I file dell'add-on sono in `homeassistant/` (`reefvista/DOCS.md` è la documentazione mostrata da Home Assistant). Finché
-le immagini non sono pubblicate, l'add-on non si installa da un indirizzo di repository.
+accesso (ingress). Si installa dal repository di add-on `https://github.com/reefvista/home-assistant-addon`: aggiungilo in
+**Impostazioni → Componenti aggiuntivi → Raccolta di componenti aggiuntivi → ⋮ → Repository** (oppure apri [questo link](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), che lo
+fa nel tuo Home Assistant), poi installa **ReefVista**. I file dell'add-on stanno qui in `homeassistant/` e vengono copiati là a ogni
+rilascio (`reefvista/DOCS.md` è la documentazione mostrata da Home Assistant).
 
 - **Accesso:** le richieste dal proxy ingress di Home Assistant (`REEFVISTA_INGRESS_PROXY`, sempre `172.30.32.2`) non richiedono l'accesso
   a ReefVista; il server si fida dell'indirizzo della connessione, non delle intestazioni. Tutto il resto richiede l'accesso,

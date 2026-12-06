@@ -33,7 +33,7 @@ Read this file first, then `README.md`, `CONTRIBUTING.md` (the way from an issue
 | `Server/Data/` | catalogs shipped with the server: test instructions, salts, dosing profiles, additives (each value with a manufacturer source, or confirmed by three users and marked) |
 | `ReefVista/` | Mac app (SwiftUI, Swift Charts, macOS 26): a client of the JSON API; `DataStore.swift` state, `LocalCalculator.swift` offline calculators with ReefCore, `Translation.swift` dictionary |
 | `Dockerfile`, `compose.yaml`, `docker/` | container image (build on `swift:<version>-jammy`, run on `ubuntu:24.04` as user 1000, data in `/data`), compose file, variant with Caddy for HTTPS |
-| `homeassistant/` | Home Assistant add-on (`repository.yaml`, `reefvista/config.yaml`, docs, translations); image from the `Dockerfile` target `addon`, trusted ingress proxy `--ingress-proxy` in `AuthMiddleware` |
+| `homeassistant/` | Home Assistant add-on (`repository.yaml`, `reefvista/config.yaml`, docs, translations), published to the repository `reefvista/home-assistant-addon` with `homeassistant/publish.sh`; image from the `Dockerfile` target `addon`, trusted ingress proxy `--ingress-proxy` in `AuthMiddleware` |
 | `macOS/` | `package-app.sh`: the Mac app as a release ZIP (neutral settings, Universal, signed ad hoc); `package-server.sh` + `install-server.sh`: the server as an archive with a LaunchAgent (no Xcode needed) |
 | `Linux/` | Linux desktop window around the web app (`client/reefvista.py`, GTK 4, WebKitGTK) and scripts for the server (`install-server.sh`, `package-server.sh`) |
 | `Ops/` | deployment of the maintainer's server (macOS LaunchAgents, backup, optional Apache); personal values in ignored `Ops/local.env` |
@@ -153,7 +153,9 @@ Large files: find the place with `grep -n` and read with an offset and limit, ne
 - One version for server, web app, Mac app, Linux client and Home Assistant add-on: `ReefCore/Sources/ReefCore/Version.swift`,
   `Config/ReefVista.xcconfig` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`), `VERSION` in `Linux/client/reefvista.py` and `version` in
   `homeassistant/reefvista/config.yaml` (with a `CHANGELOG.md` entry); the test `versionMatchesXcconfig` keeps Version.swift, the xcconfig and the
-  add-on equal. Raise `apiVersion` when an app needs a newer server.
+  add-on equal (a pre-release carries its stage there, e.g. `2026.12.0-beta.4`: the image tag). Raise `apiVersion` when an app needs a newer server.
+- After a release, once its images exist: `homeassistant/publish.sh --push` copies the add-on into https://github.com/reefvista/home-assistant-addon,
+  which Home Assistant reads; only then does it offer the update.
 
 ## AI attribution
 

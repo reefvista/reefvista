@@ -1,10 +1,11 @@
-# ReefVista server with Docker Compose:  docker compose up -d   then open http://<this machine>:8585 and create the user.
-# Update: docker compose pull && docker compose up -d   (or with a local build: docker compose up -d --build)
+# ReefVista server with Docker Compose. This file alone is enough: put it into an empty folder, then
+#   docker compose up -d   and open http://<this machine>:8585 to create the user.
+# Update: docker compose pull && docker compose up -d   (with a local build instead: docker compose up -d --build)
 # Access from the internet with HTTPS: docker/compose.caddy.yaml. More: docs/installation.md, section 9.
 services:
   reefvista:
-    build: .                         # builds the image from this repository
-    # image: ghcr.io/reefvista/reefvista:beta   # instead of „build“: the published image (public beta; „latest“ from the release)
+    image: ghcr.io/reefvista/reefvista:beta   # the published image (public beta; „latest“ from the release)
+    # build: .                       # or build the image from this repository instead
     container_name: reefvista
     restart: unless-stopped          # starts again after a reboot
     ports:

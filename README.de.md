@@ -11,7 +11,7 @@
 ReefVista ist ein Werkzeug für ein Meerwasser-Riffaquarium: Wasserwerte erfassen, ihren Verlauf mit Zielbereichen sehen und
 berechnen, wie viel Calcium-, Magnesium- und KH-Mittel oder Salz zu dosieren ist. Es besteht aus einem kleinen Server für einen Mac
 im Heimnetz, einer Web-App für jeden Browser (iPhone und iPad über „Zum Home-Bildschirm“) einer nativen Mac-App und einer Desktop-App für Linux;
-der Server läuft auch unter Linux und als Docker-Container (NAS, Raspberry Pi). Die Oberfläche gibt es auf Deutsch, Italienisch und Englisch.
+der Server läuft auch unter Linux, als Docker-Container (NAS, Raspberry Pi) und als [Home-Assistant-Add-on](https://github.com/reefvista/home-assistant-addon). Die Oberfläche gibt es auf Deutsch, Italienisch und Englisch.
 
 > **Öffentliche Beta:** ReefVista 2026.12.0 ist eine öffentliche Beta (Vorabversion). Es ist täglich im Einsatz, bis zum Release
 > Ende Dezember kann sich aber noch einiges ändern. Probleme oder Wünsche meldest du bitte als [Issue](https://github.com/reefvista/reefvista/issues).

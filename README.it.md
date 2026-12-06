@@ -11,7 +11,7 @@
 ReefVista è uno strumento per un acquario marino di barriera: registrare i valori dell'acqua, vederne l'andamento rispetto agli
 intervalli obiettivo e calcolare quanto prodotto per calcio, magnesio e KH o quanto sale dosare. È composto da un piccolo server per
 un Mac nella rete di casa, da una web app per qualsiasi browser (iPhone e iPad tramite «Aggiungi alla schermata Home») da un'app
-nativa per Mac e da un'app desktop per Linux; il server funziona anche su Linux e come container Docker (NAS, Raspberry Pi). L'interfaccia è disponibile in tedesco, italiano e inglese.
+nativa per Mac e da un'app desktop per Linux; il server funziona anche su Linux, come container Docker (NAS, Raspberry Pi) e come [add-on di Home Assistant](https://github.com/reefvista/home-assistant-addon). L'interfaccia è disponibile in tedesco, italiano e inglese.
 
 > **Beta pubblica:** ReefVista 2026.12.0 è una beta pubblica (versione preliminare). È in uso ogni giorno, ma fino al rilascio di
 > fine dicembre alcuni dettagli possono ancora cambiare. Segnala problemi o desideri come [issue](https://github.com/reefvista/reefvista/issues).

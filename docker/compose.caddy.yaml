@@ -1,13 +1,13 @@
 # ReefVista with Caddy as reverse proxy: HTTPS with a certificate from Let's Encrypt (sign-in is required everywhere).
-# Needs a domain that points to this machine and the ports 80 and 443 forwarded to it.
+# Needs a domain that points to this machine and the ports 80 and 443 forwarded to it, and the Caddyfile next to this file.
 #   cd docker && REEFVISTA_DOMAIN=reef.example.com docker compose -f compose.caddy.yaml up -d
 # First create the user: in a browser on this machine at http://localhost:8585, or with
 #   docker compose -f compose.caddy.yaml exec reefvista /opt/reefvista/reefserver user NAME
 # (the setup is refused through the proxy).
 services:
   reefvista:
-    build: ..
-    # image: ghcr.io/reefvista/reefvista:beta   # public beta; „latest“ from the release
+    image: ghcr.io/reefvista/reefvista:beta   # public beta; „latest“ from the release
+    # build: ..                      # or build the image from this repository instead
     container_name: reefvista
     restart: unless-stopped
     ports:

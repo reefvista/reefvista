@@ -553,12 +553,17 @@ on the oldest distribution it should run on (it links against that system's libr
 ## 9. Docker (NAS, Raspberry Pi, any server; Windows and Mac with Docker Desktop)
 
 The server also runs as a container (`linux/amd64` and `linux/arm64`). The image holds the program, the web app and the catalogs; the
-database and its backups live in the volume `/data`. Until the image is published, build it from this repository (Docker or any
-compatible tool, e.g. Docker Desktop, OrbStack, Podman):
+database and its backups live in the volume `/data`. The image is published as `ghcr.io/reefvista/reefvista` (`:beta` during the
+public beta, `:latest` from the release). All you need is `compose.yaml` in an empty folder (Docker or any compatible tool, e.g.
+Docker Desktop, OrbStack, Podman):
 
 ```bash
+mkdir reefvista && cd reefvista
+curl -O https://raw.githubusercontent.com/reefvista/reefvista/main/compose.yaml
 docker compose up -d
 ```
+
+To build the image yourself instead, use `build: .` in `compose.yaml` of a checkout of this repository.
 
 Then open `http://<this machine>:8585` and create the user (see 3.3). On a rented server on the internet, create it in the
 container instead: `docker compose exec reefvista /opt/reefvista/reefserver user NAME`. `compose.yaml` in the repository root sets the port, the time
@@ -572,7 +577,7 @@ zone (`TZ`, for dates and the daily backup at 03:00) and the volume; restart aft
   port 8585 before the user exists (or create it in the container with `reefserver user NAME`).
 - **Settings:** the environment variables of 3.5 (e.g. `REEFVISTA_BACKUP_KEEP`, `REEFVISTA_ALLOWED_HOSTS`). Change the port on the
   left side of `ports`, not `REEFVISTA_PORT` (the health check uses 8585 inside the container).
-- **Update:** back up first (`docker compose exec reefvista /opt/reefvista/reefserver backup`, see above), then `docker compose up -d --build` with a newer repository (later: `docker compose pull && docker compose up -d`).
+- **Update:** back up first (`docker compose exec reefvista /opt/reefvista/reefserver backup`, see above), then `docker compose pull && docker compose up -d` (with a build of your own: `docker compose up -d --build` with a newer checkout).
 - **From outside with HTTPS:** `docker/compose.caddy.yaml` adds Caddy with a certificate from Let's Encrypt (a domain pointing to this
   machine, ports 80 and 443 forwarded): `cd docker && REEFVISTA_DOMAIN=reef.example.com docker compose -f compose.caddy.yaml up -d`.
   Port 8585 is open only on this machine there (`127.0.0.1:8585:8585`): Docker shows every visitor as a private address, and the
@@ -586,8 +591,10 @@ zone (`TZ`, for dates and the daily backup at 03:00) and the volume; restart aft
 ## 10. Home Assistant add-on
 
 On Home Assistant OS (or Supervised) ReefVista runs as an add-on and opens in the Home Assistant sidebar, without a second login
-(ingress). The add-on files are in `homeassistant/` (`reefvista/DOCS.md` is the documentation shown in Home Assistant). Until the
-images are published, the add-on cannot be installed from a repository URL.
+(ingress). Install it from the add-on repository `https://github.com/reefvista/home-assistant-addon`: add it under **Settings →
+Add-ons → Add-on store → ⋮ → Repositories** (or open [this link](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), which does it in your Home Assistant), then install
+**ReefVista**. The add-on files are kept in `homeassistant/` here and copied there with each release (`reefvista/DOCS.md` is the
+documentation shown in Home Assistant).
 
 - **Sign-in:** requests from Home Assistant's ingress proxy (`REEFVISTA_INGRESS_PROXY`, always `172.30.32.2`) need no ReefVista login;
   the server trusts the address of the connection, not headers. Everything else needs the sign-in, as on every ReefVista
