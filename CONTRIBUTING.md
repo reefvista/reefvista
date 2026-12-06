@@ -124,6 +124,21 @@ libraries at all).
 3. **Link your pull request** with `Closes #123` (or `Refs #123` if it covers only part).
 4. **Let go if plans change:** say so on the issue, so someone else can pick it up.
 
+## Labels
+
+Labels say what an issue or pull request is about and, more importantly, what it waits for:
+
+| Label | Means |
+|---|---|
+| `needs decision` | Waits for a decision of the maintainer (scope, design, a catalogue rule). A comment says what has to be decided; it is not merged before, even with every check green. |
+| `waiting for author` | Waits for you: a source, a change asked for in the review, or the signed CLA. |
+| `needs confirmation` | A measured value waits for three different users to confirm it in the issue. |
+| `blocked` | Depends on something else, such as another pull request or a release. |
+| `security surface` | Touches a file of the security surface ([CLAUDE.md](CLAUDE.md)): reviewed before the maintainer decides. |
+
+Area labels (`calculation`, `web app`, `mac app`, `server`, `installation`, `translation`, `catalogue`, `test instruction`) only
+sort; the maintainer sets them.
+
 ## Pull requests
 
 - **Small and focused:** one concern per pull request, about 300 changed lines at most; split larger work into steps.
