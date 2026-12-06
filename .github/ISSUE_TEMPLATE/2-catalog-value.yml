@@ -1,0 +1,67 @@
+name: Catalogue value (salt, dosing system, additive)
+description: Propose a new product or correct a value – with the manufacturer's source.
+labels: [catalogue]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Catalogue values are **manufacturer statements** (label, website, leaflet, data sheet) with their source and date. Where the
+        manufacturer states nothing, for example the weight of a level measuring scoop, a value measured by **three different users**
+        in this issue can be used instead – see [CONTRIBUTING.md](https://github.com/reefvista/reefvista/blob/main/CONTRIBUTING.md#a-salt-dosing-system-or-additive).
+        English, German or Italian are all fine.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Salt
+        - Dosing system (calcium, KH, magnesium)
+        - Additive (nitrate, phosphate, trace elements, carbon source, adsorber …)
+    validations:
+      required: true
+  - type: dropdown
+    id: change
+    attributes:
+      label: New or correction?
+      options:
+        - New product
+        - Correction of a value
+        - Measured value (the manufacturer states nothing)
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Manufacturer and product
+      placeholder: e.g. Tropic Marin – Bio-Magnesium
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Values
+      description: The values with their units, as the manufacturer states them (e.g. „1 scoop per 100 l raises magnesium by 10 mg/l, at most 2 scoops per 100 l a day“).
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source and date
+      description: |
+        Link to the manufacturer's page or PDF and the date you looked at it – or, for a printed label or leaflet, its title and
+        version. No link? Attach a photo of the relevant part here, or send it to contact@reefvista.com if you prefer it not to be
+        public.
+    validations:
+      required: true
+  - type: textarea
+    id: measured
+    attributes:
+      label: Only for a measured value – how did you measure?
+      description: Scale and its resolution, how many scoops or samples, date.
+  - type: checkboxes
+    id: origin
+    attributes:
+      label: Origin of the values
+      options:
+        - label: The values come from the manufacturer or from my own measurement – not from another app's database, export or screen.
+          required: true

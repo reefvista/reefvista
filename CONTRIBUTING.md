@@ -32,6 +32,8 @@ On Linux, build with `LANGUAGE=en LC_ALL=C.UTF-8` and the packages `libsqlite3-d
 ## Good first contributions
 
 Many useful contributions need little or no programming – they need reef knowledge and care with sources.
+You do not have to change files yourself: open an [issue](https://github.com/reefvista/reefvista/issues/new/choose) with the
+form for a bug, a catalogue value or a water test instruction, and the maintainer takes it from there.
 
 ### A water test instruction
 
@@ -40,6 +42,9 @@ at start.
 
 1. Find the manufacturer's leaflet (PDF on the manufacturer's site, or the printed leaflet). Put its link in `source` – or, for a
    printed leaflet without a link, `Beipackzettel …` with its title; a test fails without a source.
+   Only have a printed leaflet? Attach a photo of the relevant part to an issue, or send photos of the whole leaflet to
+   contact@reefvista.com if you prefer them not to be public. The leaflet itself never goes into the repository – only the facts,
+   in our own words.
 2. Write the steps **in your own words** – never copy or closely translate the leaflet. One action per step (add a reagent, shake,
    wait, read). Put the German text in `steps`, Italian and English in `translations`.
 3. Convert the result to the app's unit with `inputUnit`/`inputFactor` (e.g. ppm → mg/l × 1.023, mg/l → µg/l × 1000) or a

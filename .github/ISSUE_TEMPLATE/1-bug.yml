@@ -1,0 +1,57 @@
+name: Bug report
+description: Something in ReefVista does not work or shows a wrong result.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting! English, German or Italian are all fine.
+        Please do not post passwords, MCP keys, your server's internet address or other personal values.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Where did you click, which values did you enter? Invented values are fine as long as the problem shows.
+      placeholder: |
+        1. Open the dosing calculator
+        2. Choose …
+        3. Enter …
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Web app in a browser
+        - Web app on the home screen (iPhone, iPad, Android)
+        - Mac app
+        - Linux desktop app
+        - Server (Docker)
+        - Server (Home Assistant add-on)
+        - Server (macOS or Linux archive)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown under Settings → Data (e.g. „2026.12.0 Beta 4“).
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: App language
+      options: [German, Italian, English]
+  - type: textarea
+    id: more
+    attributes:
+      label: Screenshots or log lines
+      description: Optional. Drag images in here; remove personal values first.

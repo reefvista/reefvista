@@ -1,0 +1,50 @@
+name: Water test instruction
+description: Propose a new test kit or correct the steps, reagents, colours or conversion of an instruction.
+labels: [test instruction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ReefVista writes every instruction in its own words from the manufacturer's leaflet, so the leaflet itself is what we need.
+        **Best:** a link to the leaflet as a PDF on the manufacturer's site. **No link?** Attach a photo of the relevant part here,
+        or send photos of the whole leaflet to **contact@reefvista.com** – that way they are not public. The leaflet itself never
+        goes into the repository; only the facts do.
+        English, German or Italian are all fine.
+  - type: input
+    id: test
+    attributes:
+      label: Manufacturer and test
+      placeholder: e.g. Salifert – KH/Alkalinity Profi-Test
+    validations:
+      required: true
+  - type: dropdown
+    id: change
+    attributes:
+      label: New or correction?
+      options:
+        - New test kit
+        - Correction of an existing instruction
+    validations:
+      required: true
+  - type: input
+    id: leaflet
+    attributes:
+      label: Leaflet version or date
+      description: As printed on the leaflet (e.g. „Version 01/2021“), or when you bought the kit.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the leaflet
+      description: Leave empty if there is none – then attach a photo below or send it by e-mail.
+  - type: textarea
+    id: what
+    attributes:
+      label: What is new or wrong?
+      description: For a correction, the step number and what the leaflet says (in your own words).
+    validations:
+      required: true
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo of the leaflet
+      description: Optional. Drag the photo of the relevant part in here.
