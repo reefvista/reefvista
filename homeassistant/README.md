@@ -1,4 +1,4 @@
-<p align="center"><img src="reefvista/icon.png" alt="ReefVista" width="96" height="96"></p>
+<p align="center"><img src="images/reefvista.png" alt="ReefVista" width="128" height="128"></p>
 
 <h1 align="center">ReefVista add-on for Home Assistant</h1>
 
