@@ -198,7 +198,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build the ZIP
-        run: macOS/package-app.sh --output dist
+        run: macOS/package-app.sh --output dist --version "$VERSION"
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
       - name: Build the server archive
         run: macOS/package-server.sh --output dist --version "$VERSION"
         env:

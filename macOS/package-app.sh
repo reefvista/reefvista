@@ -2,16 +2,19 @@
 # Builds the Mac app as a ZIP for a release: neutral settings (nothing from Config/Local.xcconfig), for Apple chips and Intel,
 # signed ad hoc (no Apple developer account, no notarization – macOS asks once per version, see docs/installation.md 5).
 #
-# Usage: macOS/package-app.sh [--output DIR]
-#   → DIR/ReefVista-<version>-macos.zip and .sha256 (default: dist/)
+# Usage: macOS/package-app.sh [--output DIR] [--version VERSION]
+#   → DIR/ReefVista-<version>-macos.zip and .sha256 (default: dist/). --version names the ZIP (e.g. 2026.12.0-beta.4 for a
+#   pre-release, so it differs from the later release); the app itself keeps MARKETING_VERSION. Default: MARKETING_VERSION.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)   # replaced in the file paths Swift keeps in the program (no home folder or user name in the app)
 
 OUT=dist
+NAME_VERSION=
 while [ $# -gt 0 ]; do
   case "$1" in
     --output) OUT="$2"; shift 2 ;;
+    --version) NAME_VERSION="$2"; shift 2 ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -45,7 +48,7 @@ codesign --verify --deep --strict "$APP" || fail "signature"
 ! LC_ALL=C grep -q -a -F "$ROOT" "$APP/Contents/MacOS/ReefVista" || fail "build folder path in the program"
 
 mkdir -p "$OUT"
-ZIP="$OUT/ReefVista-$VERSION-macos.zip"
+ZIP="$OUT/ReefVista-${NAME_VERSION:-$VERSION}-macos.zip"
 rm -f "$ZIP"
 ditto -c -k --keepParent "$APP" "$ZIP"
 (cd "$OUT" && shasum -a 256 "$(basename "$ZIP")" > "$(basename "$ZIP").sha256")
