@@ -1,0 +1,43 @@
+# ReefVista with Caddy as reverse proxy: HTTPS with a certificate from Let's Encrypt (sign-in is required everywhere).
+# Needs a domain that points to this machine and the ports 80 and 443 forwarded to it.
+#   cd docker && REEFVISTA_DOMAIN=reef.example.com docker compose -f compose.caddy.yaml up -d
+# First create the user: in a browser on this machine at http://localhost:8585, or with
+#   docker compose -f compose.caddy.yaml exec reefvista /opt/reefvista/reefserver user NAME
+# (the setup is refused through the proxy).
+services:
+  reefvista:
+    build: ..
+    # image: ghcr.io/reefvista/reefvista:beta   # public beta; „latest“ from the release
+    container_name: reefvista
+    restart: unless-stopped
+    ports:
+      # Only this machine (security report 2026-12-06): Docker shows every visitor to the server as a private address, so an open
+      # 8585 on a machine reachable from the internet lets anyone set up the first account. At home, after the user exists, you
+      # may write "8585:8585" for the other devices in the home network; on a rented server never.
+      - "127.0.0.1:8585:8585"
+    environment:
+      TZ: Europe/Berlin
+      REEFVISTA_ALLOWED_HOSTS: ${REEFVISTA_DOMAIN:?set REEFVISTA_DOMAIN to your domain}   # Caddy passes the domain on as Host
+    volumes:
+      - reefvista-data:/data
+
+  caddy:
+    image: caddy:2
+    container_name: reefvista-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      REEFVISTA_DOMAIN: ${REEFVISTA_DOMAIN:?set REEFVISTA_DOMAIN to your domain}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data             # certificates
+      - caddy-config:/config
+    depends_on:
+      - reefvista
+
+volumes:
+  reefvista-data:
+  caddy-data:
+  caddy-config:

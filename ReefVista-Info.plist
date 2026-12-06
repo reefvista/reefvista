@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Local network: reefserver speaks plain HTTP only (allowed by NSAllowsLocalNetworking).
+	     From outside the app goes through an HTTPS address with login, which ATS allows anyway. -->
+	<!-- Default server addresses from Config/ReefVista.xcconfig or Config/Local.xcconfig (empty = none). -->
+	<key>ReefVistaHomeServer</key>
+	<string>$(REEFVISTA_HOME_SERVER)</string>
+	<key>ReefVistaInternetServer</key>
+	<string>$(REEFVISTA_INTERNET_SERVER)</string>
+	<!-- App languages: macOS shows the system menus (File, Edit …) only in languages the bundle declares. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>de</string>
+		<string>it</string>
+		<string>en</string>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

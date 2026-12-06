@@ -1,0 +1,5 @@
+# Caddy passes X-Forwarded-For/-Host/-Proto on; ReefVista recognizes the proxy by them and asks for the sign-in.
+{$REEFVISTA_DOMAIN} {
+	encode gzip
+	reverse_proxy reefvista:8585
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/*.sqlite)",
+      "Read(**/*.sqlite-wal)",
+      "Read(**/*.sqlite-shm)",
+      "Read(**/.build/**)",
+      "Read(./build/**)",
+      "Read(./dist/**)"
+    ]
+  }
+}

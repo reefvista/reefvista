@@ -1,0 +1,5 @@
+// Personal build settings – copy to Config/Local.xcconfig (not in the repository) and fill in.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.ReefVista
+DEVELOPMENT_TEAM = ABCDE12345
+REEFVISTA_HOME_SERVER = 192.168.1.10:8585
+REEFVISTA_INTERNET_SERVER = reef.example.com

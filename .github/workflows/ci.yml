@@ -1,0 +1,34 @@
+# Tests on every push to main and every pull request; the release workflow runs them too before it builds anything.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ReefCore and server tests (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container: swift:6.4-jammy
+    env:
+      # SwiftPM cannot parse the translated version output of GNU ld
+      LANGUAGE: en
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build dependencies
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends libsqlite3-dev zlib1g-dev
+      - name: ReefCore tests
+        run: cd ReefCore && swift test
+      - name: Server tests
+        run: cd Server && swift test

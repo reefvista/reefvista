@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=ReefVista
+Comment=Water values, dosing and salt for your reef aquarium
+Comment[de]=Wasserwerte, Dosierung und Salz für dein Riffaquarium
+Comment[it]=Valori dell'acqua, dosaggio e sale per il tuo acquario di barriera
+Exec=@BIN@
+Icon=com.reefvista.linux
+Terminal=false
+Categories=Science;Utility;
+Keywords=aquarium;reef;salt;dosing;Aquarium;Riff;acquario;
+StartupNotify=true
+StartupWMClass=com.reefvista.linux

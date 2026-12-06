@@ -1,0 +1,17 @@
+// Build settings of the ReefVista Mac app that differ per installation.
+// Neutral defaults here; personal values (bundle ID, team, own server) in Config/Local.xcconfig,
+// which is not in the repository (template: Config/Local.xcconfig.example).
+// Server addresses without "http://" / "https://": "//" would start a comment in an xcconfig file.
+
+// Version of the app (same as ReefCore AppVersion.version, checked by a test) and build number (raise with every release)
+MARKETING_VERSION = 2026.12.0
+CURRENT_PROJECT_VERSION = 10
+
+PRODUCT_BUNDLE_IDENTIFIER = com.reefvista.app
+DEVELOPMENT_TEAM =
+// Server on the local network (host:port, plain HTTP) and on the internet (host, HTTPS with login); empty = none.
+// Both empty: the app asks for them on the first start (first-time setup).
+REEFVISTA_HOME_SERVER =
+REEFVISTA_INTERNET_SERVER =
+
+#include? "Local.xcconfig"

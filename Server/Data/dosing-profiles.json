@@ -1,0 +1,3659 @@
+[
+ {
+  "id": "tropic-marin-original-balling-liquid-set-refill-set-components",
+  "name": "Tropic Marin – Original Balling (Liquid Set, Refill Set, Components)",
+  "manufacturer": "Tropic Marin",
+  "solutions": [
+   {
+    "name": "Part A (Calcium)",
+    "unit": "ml",
+    "calcium": 20,
+    "maxPer100lPerDay": 150,
+    "statement": "Manufacturer: Part A 20,000 mg/l Ca. 50 ml of each component per 100 l raises Ca by 10 mg/l and KH by 1.4 °dH. Maximum 150 ml of each solution per 100 l per day. 20,000 mg/l = 20 mg/ml; check 50 ml × 20 mg / 100 l = 10 mg/l (matches statement)."
+   },
+   {
+    "name": "Part B (KH)",
+    "unit": "ml",
+    "kh": 2.8,
+    "maxPer100lPerDay": 150,
+    "statement": "Manufacturer: Part B 2,800 °dH/l; 50 ml per 100 l raises KH by 1.4 °dH. Max 150 ml/100 l/day. 2,800 °dKH·l per litre = 2.8 °dKH·l/ml; check 50 × 2.8 / 100 = 1.4 dKH."
+   },
+   {
+    "name": "Part C (Magnesium, NaCl-freies Salz)",
+    "unit": "ml",
+    "magnesium": 3.35,
+    "maxPer100lPerDay": 150,
+    "statement": "Manufacturer: Part C approx. 3,350 mg/l Mg and approx. 980 mg/l K. Max 150 ml/100 l/day. 3,350 mg/l = 3.35 mg Mg/ml (derived effect: 50 ml/100 l ≈ +1.7 mg/l Mg; not stated by manufacturer)."
+   }
+  ],
+  "source": "https://www.tropic-marin-smartinfo.com/original-balling https://www.tropic-marin-smartinfo.com/original-balling-liquid-set https://www.tropic-marin-smartinfo.com/original-balling-refill-set https://www.tropic-marin-smartinfo.com/original-balling-components https://static.wixstatic.com/media/136a84_e3edcea8525242c994a9bd0869d18ea0~mv2.jpg",
+  "sourceDate": "2026-11-20",
+  "product": "tropic-marin-original-balling",
+  "productName": "Tropic Marin – Original Balling",
+  "form": "solution",
+  "translations": {
+   "it": {
+    "solutionNames": [
+     "Part A (calcio)",
+     "Part B (KH)",
+     "Part C (magnesio, sale senza NaCl)"
+    ]
+   },
+   "en": {
+    "solutionNames": [
+     "Part A (Calcium)",
+     "Part B (KH)",
+     "Part C (Magnesium, NaCl-free salt)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-original-balling-refill-set-components-angesetzt",
+  "name": "Tropic Marin – Original Balling (Refill Set, Components – angesetzt)",
+  "manufacturer": "Tropic Marin",
+  "solutions": [
+   {
+    "name": "Part A (Calcium)",
+    "unit": "ml",
+    "calcium": 20,
+    "maxPer100lPerDay": 150,
+    "statement": "Manufacturer: Part A 20,000 mg/l Ca. 50 ml of each component per 100 l raises Ca by 10 mg/l and KH by 1.4 °dH. Maximum 150 ml of each solution per 100 l per day. 20,000 mg/l = 20 mg/ml; check 50 ml × 20 mg / 100 l = 10 mg/l (matches statement)."
+   },
+   {
+    "name": "Part B (KH)",
+    "unit": "ml",
+    "kh": 2.8,
+    "maxPer100lPerDay": 150,
+    "statement": "Manufacturer: Part B 2,800 °dH/l; 50 ml per 100 l raises KH by 1.4 °dH. Max 150 ml/100 l/day. 2,800 °dKH·l per litre = 2.8 °dKH·l/ml; check 50 × 2.8 / 100 = 1.4 dKH."
+   },
+   {
+    "name": "Part C (Magnesium, NaCl-freies Salz)",
+    "unit": "ml",
+    "magnesium": 3.35,
+    "maxPer100lPerDay": 150,
+    "statement": "Manufacturer: Part C approx. 3,350 mg/l Mg and approx. 980 mg/l K. Max 150 ml/100 l/day. 3,350 mg/l = 3.35 mg Mg/ml (derived effect: 50 ml/100 l ≈ +1.7 mg/l Mg; not stated by manufacturer)."
+   }
+  ],
+  "source": "https://www.tropic-marin-smartinfo.com/original-balling https://www.tropic-marin-smartinfo.com/original-balling-liquid-set https://www.tropic-marin-smartinfo.com/original-balling-refill-set https://www.tropic-marin-smartinfo.com/original-balling-components https://static.wixstatic.com/media/136a84_e3edcea8525242c994a9bd0869d18ea0~mv2.jpg",
+  "sourceDate": "2026-11-20",
+  "product": "tropic-marin-original-balling",
+  "productName": "Tropic Marin – Original Balling",
+  "form": "powderMixed",
+  "recipe": {
+   "de": "Ansetzen laut Tropic Marin, je 5 l Osmosewasser: Refill Set je Beutel ohne Abwiegen; Components Part A 380 g (16 Messlöffel), Part B 378 g (21 Messlöffel), Part C 120 g (5 Messlöffel). Gleiche Stärke wie das Liquid Set.",
+   "it": "Preparazione secondo Tropic Marin, per 5 l di acqua osmotica: Refill Set una busta senza pesare; Components Part A 380 g (16 misurini), Part B 378 g (21 misurini), Part C 120 g (5 misurini). Stessa concentrazione del Liquid Set.",
+   "en": "Mix according to Tropic Marin, per 5 l RO water: Refill Set one bag each, no weighing; Components Part A 380 g (16 measuring scoops), Part B 378 g (21 measuring scoops), Part C 120 g (5 measuring scoops). Same strength as the Liquid Set."
+  },
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": {
+      "de": "Part A (Calcium)",
+      "it": "Part A (calcio)",
+      "en": "Part A (Calcium)"
+     },
+     "liters": 5,
+     "basis": "water",
+     "items": [
+      {
+       "name": "Original Balling Part A",
+       "amount": 380,
+       "unit": "g",
+       "scoops": 16
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": "Part B (KH)",
+     "liters": 5,
+     "basis": "water",
+     "items": [
+      {
+       "name": "Original Balling Part B",
+       "amount": 378,
+       "unit": "g",
+       "scoops": 21
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": {
+      "de": "Part C (Magnesium)",
+      "it": "Part C (magnesio)",
+      "en": "Part C (Magnesium)"
+     },
+     "liters": 5,
+     "basis": "water",
+     "items": [
+      {
+       "name": "Original Balling Part C",
+       "amount": 120,
+       "unit": "g",
+       "scoops": 5
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "Ein Beutel des Refill Sets ist für genau 5 l gedacht und muss nicht abgewogen werden.",
+     "it": "Una busta del Refill Set è pensata per 5 l esatti e non va pesata.",
+     "en": "One bag of the Refill Set is meant for exactly 5 l and needs no weighing."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Tropic Marin – Original Balling (Refill Set, Components – preparati)",
+    "solutionNames": [
+     "Part A (calcio)",
+     "Part B (KH)",
+     "Part C (magnesio, sale senza NaCl)"
+    ]
+   },
+   "en": {
+    "name": "Tropic Marin – Original Balling (Refill Set, Components – mixed)",
+    "solutionNames": [
+     "Part A (Calcium)",
+     "Part B (KH)",
+     "Part C (Magnesium, NaCl-free salt)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-balling-light-pulver-direkt",
+  "name": "Fauna Marin – Balling Light (Pulver direkt)",
+  "manufacturer": "Fauna Marin",
+  "solutions": [
+   {
+    "name": "Calcium-Mix",
+    "unit": "g",
+    "calcium": 275.0,
+    "statement": "Derived from the manufacturer's recipe: 110 mg Ca per ml at 400 g per l → 275 mg Ca per g."
+   },
+   {
+    "name": "Carbonate-Mix",
+    "unit": "g",
+    "kh": 50.0,
+    "statement": "Derived from the manufacturer's recipe: 5 °dKH·l per ml at 100 g per l → 50 °dKH·l per g."
+   },
+   {
+    "name": "Magnesium-Mix",
+    "unit": "g",
+    "magnesium": 125.0,
+    "statement": "Derived from the manufacturer's recipe: 50 mg Mg per ml at 400 g per l → 125 mg Mg per g."
+   }
+  ],
+  "source": "https://www.faunamarin.de/wp-content/uploads/2021/04/FM_HTU_Balling_Light_System_DE_NEU_200421.pdf https://lab.faunamarin.de/en/calc-balling-light https://faunamarin.de/?p=8188",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Fauna Marin beschreibt nur das Ansetzen als Stammlösung; die Werte je Gramm sind aus dem Rezept abgeleitet. Vor dem Dosieren in etwas Osmosewasser lösen.",
+   "it": "Fauna Marin descrive solo la preparazione come soluzione madre; i valori per grammo sono ricavati dalla ricetta. Prima di dosare, sciogli in un po' di acqua osmotica.",
+   "en": "Fauna Marin only describes mixing it as a stock solution; the values per gram are derived from the recipe. Dissolve in a little RO water before dosing."
+  },
+  "remark": "Unsicher: Werte je Gramm abgeleitet; das Calcium-Rechenbeispiel der Anleitung passt nicht zu ihrer Dosiertabelle (Werte aus der Tabelle). Die Zusammensetzung des Carbonate-Mix nennt Fauna Marin nicht: KH-Wirkung mit einer Probedosis prüfen.",
+  "product": "fauna-marin-balling-light",
+  "productName": "Fauna Marin – Balling Light (Calcium-, Carbonate-, Magnesium-Mix)",
+  "form": "powderDirect",
+  "translations": {
+   "it": {
+    "name": "Fauna Marin – Balling Light (polvere diretta)",
+    "remark": "Incerto: valori per grammo derivati; l'esempio di calcolo del calcio nelle istruzioni non corrisponde alla loro tabella di dosaggio (valori dalla tabella). Fauna Marin non indica la composizione del Carbonate-Mix: verifica l'effetto sul KH con una dose di prova."
+   },
+   "en": {
+    "name": "Fauna Marin – Balling Light (powder directly)",
+    "productName": "Fauna Marin – Balling Light (Calcium-Mix, Carbonate-Mix, Magnesium-Mix)",
+    "remark": "Uncertain: values per gram derived; the calcium calculation example in the instructions does not match their dosing table (values from the table). Fauna Marin does not state the composition of the Carbonate-Mix: check the KH effect with a test dose."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-balling-light",
+  "name": "Fauna Marin – Balling Light",
+  "manufacturer": "Fauna Marin",
+  "solutions": [
+   {
+    "name": "Calcium-Mix",
+    "unit": "ml",
+    "calcium": 110,
+    "statement": "Manufacturer how-to (2021) and Balling Light calculator: basic mix per litre 400 g Calcium-Mix (+5 ml Trace 1, 5 ml Trace 2); 10 ml per 100 l raises Ca by approx. 11 mg/l. Canister: 2.0 kg in 3 l RO water, filled up to the brim of a 5 l canister. 11 mg/l × 100 l / 10 ml = 110 mg Ca/ml. Per gram (derived): 110/0.4 = 275 mg Ca/g."
+   },
+   {
+    "name": "Carbonate-Mix",
+    "unit": "ml",
+    "kh": 5.0,
+    "statement": "Manufacturer: 100 g Carbonate-Mix per litre (+5 ml Trace 3); 10 ml per 100 l raises KH by approx. 0.5 dKH. Canister: 500 g in 3 l, filled up to 5 l. 0.5 dKH × 100 l / 10 ml = 5.0 °dKH·l/ml. Per gram (derived): 5.0/0.1 = 50 °dKH·l/g."
+   },
+   {
+    "name": "Magnesium-Mix",
+    "unit": "ml",
+    "magnesium": 50,
+    "statement": "Manufacturer: 400 g Magnesium-Mix per litre; 10 ml per 100 l raises Mg by approx. 5 mg/l. Canister: 2.0 kg in 3 l, filled up to 5 l. 5 mg/l × 100 l / 10 ml = 50 mg Mg/ml. Per gram (derived): 50/0.4 = 125 mg Mg/g."
+   }
+  ],
+  "source": "https://www.faunamarin.de/wp-content/uploads/2021/04/FM_HTU_Balling_Light_System_DE_NEU_200421.pdf https://lab.faunamarin.de/en/calc-balling-light https://faunamarin.de/?p=8188",
+  "sourceDate": "2026-11-20",
+  "remark": "Unsicher: Das Calcium-Rechenbeispiel der Anleitung passt nicht zu ihrer Dosiertabelle (Werte aus der Tabelle). Die Zusammensetzung des Carbonate-Mix nennt Fauna Marin nicht: KH-Wirkung mit einer Probedosis prüfen.",
+  "product": "fauna-marin-balling-light",
+  "productName": "Fauna Marin – Balling Light (Calcium-, Carbonate-, Magnesium-Mix)",
+  "form": "powderMixed",
+  "recipe": {
+   "de": "Ansetzen je 1 l Osmosewasser: 400 g Calcium-Mix (dazu je 5 ml Trace 1 und Trace 2), 100 g Carbonate-Mix (dazu 5 ml Trace 3), 400 g Magnesium-Mix. Für den 5-l-Kanister: 2 kg Calcium- bzw. Magnesium-Mix oder 500 g Carbonate-Mix in 3 l lösen, dann bis 5 l auffüllen.",
+   "it": "Preparazione per 1 l di acqua osmotica: 400 g di Calcium-Mix (più 5 ml ciascuno di Trace 1 e Trace 2), 100 g di Carbonate-Mix (più 5 ml di Trace 3), 400 g di Magnesium-Mix. Per la tanica da 5 l: sciogli 2 kg di Calcium-Mix o Magnesium-Mix oppure 500 g di Carbonate-Mix in 3 l, poi porta a 5 l.",
+   "en": "Mix per 1 l RO water: 400 g Calcium-Mix (plus 5 ml each of Trace 1 and Trace 2), 100 g Carbonate-Mix (plus 5 ml Trace 3), 400 g Magnesium-Mix. For the 5 l canister: dissolve 2 kg Calcium-Mix or Magnesium-Mix, or 500 g Carbonate-Mix, in 3 l, then top up to 5 l."
+  },
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": "Calcium-Mix",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Balling Light Calcium-Mix",
+       "amount": 400,
+       "unit": "g"
+      },
+      {
+       "name": "Trace 1",
+       "amount": 5,
+       "unit": "ml"
+      },
+      {
+       "name": "Trace 2",
+       "amount": 5,
+       "unit": "ml"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": "Carbonate-Mix",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Balling Light Carbonate-Mix",
+       "amount": 100,
+       "unit": "g"
+      },
+      {
+       "name": "Trace 3",
+       "amount": 5,
+       "unit": "ml"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": "Magnesium-Mix",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Balling Light Magnesium-Mix",
+       "amount": 400,
+       "unit": "g"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "Für den 5-l-Kanister nennt Fauna Marin: das Pulver zuerst in 3 l Wasser lösen, dann auf 5 l auffüllen.",
+     "it": "Per la tanica da 5 l Fauna Marin indica: sciogliere prima la polvere in 3 l d'acqua, poi rabboccare a 5 l.",
+     "en": "For the 5 l canister Fauna Marin says: dissolve the powder in 3 l of water first, then top up to 5 l."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "remark": "Incerto: l'esempio di calcolo del calcio nelle istruzioni non corrisponde alla loro tabella di dosaggio (valori dalla tabella). Fauna Marin non indica la composizione del Carbonate-Mix: verifica l'effetto sul KH con una dose di prova."
+   },
+   "en": {
+    "productName": "Fauna Marin – Balling Light (Calcium-Mix, Carbonate-Mix, Magnesium-Mix)",
+    "remark": "Uncertain: The calcium calculation example in the instructions does not match their dosing table (values from the table). Fauna Marin does not state the composition of the Carbonate-Mix: check the KH effect with a test dose."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-ca-sr-mg-kh",
+  "name": "Fauna Marin – Elementals Ca/Sr, Mg, KH",
+  "manufacturer": "Fauna Marin",
+  "solutions": [
+   {
+    "name": "Elementals Ca/Sr",
+    "unit": "ml",
+    "calcium": 190,
+    "maxPer100lPerDay": 25,
+    "statement": "Manufacturer how-to: 50 ml per 100 l = 95 mg calcium (and 1.8 mg strontium); optimal 380–420 mg/l Ca; maximum daily dose + 25 ml/100 l. Read as +95 mg/l in 100 l: 9,500 mg / 50 ml = 190 mg Ca/ml. Retailer copy (shop-meeresaquaristik.de) states 25 ml/100 l = +48 mg/l, consistent."
+   },
+   {
+    "name": "Elementals Mg",
+    "unit": "ml",
+    "magnesium": 100,
+    "maxPer100lPerDay": 100,
+    "statement": "Manufacturer: 100 ml per 100 l increases Mg by approx. 100 mg/l; maximum daily dose + 100 ml/100 l; target 1300–1350 mg/l. 100 mg/l × 100 l / 100 ml = 100 mg Mg/ml. Calculator: 100/100/100 constant, max 100 ml/100 l."
+   },
+   {
+    "name": "Elementals KH",
+    "unit": "ml",
+    "kh": 5.0,
+    "maxPer100lPerDay": 40,
+    "statement": "Manufacturer: 20 ml per 100 l increases KH by 1 dKH; maximum daily dose + 2 dKH (0.7 meq/l). 1 dKH × 100 l / 20 ml = 5.0 °dKH·l/ml. Max 2 dKH/day → 40 ml/100 l (derived; the Elementals calculator also caps at 40 ml/100 l)."
+   }
+  ],
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_EN.pdf https://lab.faunamarin.de/en/calc-elementals-once https://www.shop-meeresaquaristik.de/Trace-elements/Fauna-Marin/Fauna-Marin-Elementals-Ca-Sr-Calcium-Strontium-1000-ml-14100V::21756.html",
+  "sourceDate": "2026-11-20",
+  "remark": "Ca/Sr: „50 ml/100 l = 95 mg Calcium“ als +95 mg/l gelesen (Händlerangabe bestätigt das).",
+  "translations": {
+   "it": {
+    "remark": "Ca/Sr: «50 ml/100 l = 95 mg di calcio» interpretato come +95 mg/l (lo conferma il dato del rivenditore)."
+   },
+   "en": {
+    "remark": "Ca/Sr: “50 ml/100 l = 95 mg calcium” read as +95 mg/l (the retailer's statement confirms this)."
+   }
+  }
+ },
+ {
+  "id": "red-sea-reef-foundation-a-b-c-fluessig",
+  "name": "Red Sea – Reef Foundation A, B, C (flüssig)",
+  "manufacturer": "Red Sea",
+  "solutions": [
+   {
+    "name": "Foundation A (Calcium+)",
+    "unit": "ml",
+    "calcium": 200,
+    "maxPer100lPerDay": 10,
+    "statement": "Manufacturer: 1 ml raises Ca of 100 l by 2 ppm. Manual (v21a): maximum daily increase Ca 20 ppm. 2 mg/l × 100 l = 200 mg Ca/ml. Max: 20 ppm / 2 ppm per ml = 10 ml/100 l/day (derived)."
+   },
+   {
+    "name": "Foundation B (KH/Alkalinity)",
+    "unit": "ml",
+    "kh": 10,
+    "maxPer100lPerDay": 14,
+    "statement": "Manufacturer: 1 ml raises alkalinity of 100 l by 0.036 meq/l (0.1 dKH). Manual: max daily increase 0.5 meq/l (1.4 dKH). 0.1 dKH × 100 l = 10 °dKH·l/ml (0.036 meq × 2.8 = 0.1008). Max: 1.4 / 0.1 = 14 ml/100 l/day (derived)."
+   },
+   {
+    "name": "Foundation C (Magnesium)",
+    "unit": "ml",
+    "magnesium": 100,
+    "maxPer100lPerDay": 10,
+    "statement": "Manufacturer: 1 ml raises Mg of 100 l by 1 ppm. Manual: max daily increase Mg 10 ppm. 1 mg/l × 100 l = 100 mg Mg/ml. Max: 10 ppm / 1 = 10 ml/100 l/day (derived)."
+   }
+  ],
+  "source": "https://redseafish.com/reef-care-program/foundation-elements/calcium-supplement/ https://redseafish.com/reef-care-program/foundation-elements/kh-alkalinity-supplement/ https://redseafish.com/reef-care-program/foundation-elements/magnesium-supplement/ https://g1.redseafish.com/wp-content/uploads/2020/11/24653_Manual-Foundation-Complete-GB-_v21a-WEB.pdf",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Tageshöchstmengen abgeleitet aus dem höchsten Tagesanstieg laut Foundation-Anleitung (Ca 20 mg/l, KH 1,4 °dKH, Mg 10 mg/l).",
+   "it": "Quantità massime giornaliere ricavate dal massimo aumento giornaliero secondo le istruzioni Foundation (Ca 20 mg/l, KH 1,4 °dKH, Mg 10 mg/l).",
+   "en": "Daily maximum amounts derived from the highest daily rise given in the Foundation instructions (Ca 20 mg/l, KH 1.4 °dKH, Mg 10 mg/l)."
+  },
+  "product": "red-sea-reef-foundation",
+  "productName": "Red Sea – Reef Foundation A, B, C",
+  "translations": {
+   "it": {
+    "name": "Red Sea – Reef Foundation A, B, C (liquido)"
+   },
+   "en": {
+    "name": "Red Sea – Reef Foundation A, B, C (liquid)"
+   }
+  }
+ },
+ {
+  "id": "red-sea-reef-foundation-a-b-c-pulver",
+  "name": "Red Sea – Reef Foundation A, B, C (Pulver)",
+  "manufacturer": "Red Sea",
+  "solutions": [
+   {
+    "name": "Foundation A (Calcium+) Pulver",
+    "unit": "g",
+    "calcium": 360,
+    "maxPer100lPerDay": 5.6,
+    "statement": "Manufacturer: 1 g raises Ca of 100 l by 3.6 ppm; 1 kg makes 1.8 l stock solution (manual: 550 g/l; stock 1 ml/100 l = 2 ppm Ca). 3.6 × 100 = 360 mg Ca/g. Max: 20 ppm / 3.6 = 5.6 g/100 l/day (derived)."
+   },
+   {
+    "name": "Foundation B (KH/Alkalinity) Pulver",
+    "unit": "g",
+    "kh": 33,
+    "maxPer100lPerDay": 4.2,
+    "statement": "Manufacturer: 1 g raises alkalinity of 100 l by 0.12 meq/l (0.33 dKH); 1 kg makes 10 l stock (manual: 100 g/l; stock 1 ml/100 l = 0.012 meq/l = 0.034 dKH). 0.33 × 100 = 33 °dKH·l/g; stock 3.3–3.4 °dKH·l/ml (about 3 × weaker than liquid B). Max: 1.4 / 0.33 = 4.2 g/100 l/day (derived)."
+   },
+   {
+    "name": "Foundation C (Magnesium) Pulver",
+    "unit": "g",
+    "magnesium": 134,
+    "maxPer100lPerDay": 7.5,
+    "statement": "Manufacturer: 1 g raises Mg of 100 l by 1.34 ppm; 1 kg makes 1.7 l stock (manual: 600 g/l; stock 1 ml/100 l = 1 ppm Mg). 1.34 × 100 = 134 mg Mg/g. Max: 10 ppm / 1.34 = 7.5 g/100 l/day (derived)."
+   }
+  ],
+  "source": "https://redseafish.com/reef-care-program/foundation-elements/calcium-supplement/ https://redseafish.com/reef-care-program/foundation-elements/kh-alkalinity-supplement/ https://redseafish.com/reef-care-program/foundation-elements/magnesium-supplement/ https://g1.redseafish.com/wp-content/uploads/2020/11/24653_Manual-Foundation-Complete-GB-_v21a-WEB.pdf",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Tageshöchstmengen abgeleitet aus dem höchsten Tagesanstieg laut Foundation-Anleitung (Ca 20 mg/l, KH 1,4 °dKH, Mg 10 mg/l).",
+   "it": "Quantità massime giornaliere ricavate dal massimo aumento giornaliero secondo le istruzioni Foundation (Ca 20 mg/l, KH 1,4 °dKH, Mg 10 mg/l).",
+   "en": "Daily maximum amounts derived from the highest daily rise given in the Foundation instructions (Ca 20 mg/l, KH 1.4 °dKH, Mg 10 mg/l)."
+  },
+  "remark": "Unsicher: Mg je g (134 mg) und angegebene Stammlösung (100 mg/ml) passen nicht ganz zusammen.",
+  "product": "red-sea-reef-foundation",
+  "productName": "Red Sea – Reef Foundation A, B, C",
+  "translations": {
+   "it": {
+    "name": "Red Sea – Reef Foundation A, B, C (polvere)",
+    "remark": "Incerto: Mg per g (134 mg) e la soluzione madre indicata (100 mg/ml) non coincidono del tutto.",
+    "solutionNames": [
+     "Foundation A (Calcium+) polvere",
+     "Foundation B (KH/Alkalinity) polvere",
+     "Foundation C (Magnesium) polvere"
+    ]
+   },
+   "en": {
+    "name": "Red Sea – Reef Foundation A, B, C (powder)",
+    "remark": "Uncertain: Mg per g (134 mg) and the stated stock solution (100 mg/ml) do not quite match.",
+    "solutionNames": [
+     "Foundation A (Calcium+) powder",
+     "Foundation B (KH/Alkalinity) powder",
+     "Foundation C (Magnesium) powder"
+    ]
+   }
+  }
+ },
+ {
+  "id": "red-sea-reef-foundation-a-b-c-stammloesung-aus-pulver",
+  "name": "Red Sea – Reef Foundation A, B, C (Stammlösung aus Pulver)",
+  "manufacturer": "Red Sea",
+  "solutions": [
+   {
+    "name": "Foundation A (Calcium+) Stammlösung",
+    "unit": "ml",
+    "calcium": 200.0,
+    "maxPer100lPerDay": 10.0,
+    "statement": "Manual: 550 g powder per litre (1 kg gives 1.8 l); 1 ml per 100 l raises Ca by 2 ppm → 200 mg Ca per ml. Max: 20 ppm per day / 2 = 10 ml per 100 l (derived)."
+   },
+   {
+    "name": "Foundation B (KH/Alkalinity) Stammlösung",
+    "unit": "ml",
+    "kh": 3.36,
+    "maxPer100lPerDay": 41.7,
+    "statement": "Manual: 100 g powder per litre (1 kg gives 10 l); 1 ml per 100 l raises alkalinity by 0.012 meq/l → 0.012 × 2.8 × 100 = 3.36 °dKH·l per ml. Max: 1.4 °dKH per day / 0.0336 = 41.7 ml per 100 l (derived)."
+   },
+   {
+    "name": "Foundation C (Magnesium) Stammlösung",
+    "unit": "ml",
+    "magnesium": 100.0,
+    "maxPer100lPerDay": 10.0,
+    "statement": "Manual: 600 g powder per litre (1 kg gives 1.7 l); 1 ml per 100 l raises Mg by 1 ppm → 100 mg Mg per ml. Max: 10 ppm per day / 1 = 10 ml per 100 l (derived)."
+   }
+  ],
+  "source": "https://redseafish.com/reef-care-program/foundation-elements/calcium-supplement/ https://redseafish.com/reef-care-program/foundation-elements/kh-alkalinity-supplement/ https://redseafish.com/reef-care-program/foundation-elements/magnesium-supplement/ https://g1.redseafish.com/wp-content/uploads/2020/11/24653_Manual-Foundation-Complete-GB-_v21a-WEB.pdf",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Tageshöchstmengen abgeleitet aus dem höchsten Tagesanstieg laut Foundation-Anleitung (Ca 20 mg/l, KH 1,4 °dKH, Mg 10 mg/l).",
+   "it": "Quantità massime giornaliere ricavate dal massimo aumento giornaliero secondo le istruzioni Foundation (Ca 20 mg/l, KH 1,4 °dKH, Mg 10 mg/l).",
+   "en": "Daily maximum amounts derived from the highest daily rise given in the Foundation instructions (Ca 20 mg/l, KH 1.4 °dKH, Mg 10 mg/l)."
+  },
+  "remark": "Unsicher: Mg je g (134 mg) und angegebene Stammlösung (100 mg/ml) passen nicht ganz zusammen; hier gilt die Angabe zur Stammlösung.",
+  "product": "red-sea-reef-foundation",
+  "productName": "Red Sea – Reef Foundation A, B, C",
+  "form": "powderMixed",
+  "recipe": {
+   "de": "Ansetzen laut Red Sea je 1 l Lösung: Foundation A 550 g, Foundation B 100 g, Foundation C 600 g Pulver (aus 1 kg werden 1,8 l, 10 l bzw. 1,7 l).",
+   "it": "Preparazione secondo Red Sea per 1 l di soluzione: Foundation A 550 g, Foundation B 100 g, Foundation C 600 g di polvere (da 1 kg si ottengono 1,8 l, 10 l o 1,7 l).",
+   "en": "Mix according to Red Sea, per 1 l of solution: Foundation A 550 g, Foundation B 100 g, Foundation C 600 g of powder (1 kg makes 1.8 l, 10 l or 1.7 l respectively)."
+  },
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": "Foundation A",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Foundation A",
+       "amount": 550,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": "Foundation B",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Foundation B",
+       "amount": 100,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": "Foundation C",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Foundation C",
+       "amount": 600,
+       "unit": "g"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "1 kg Pulver ergibt laut Red Sea etwa 1,8 l (A), 10 l (B) bzw. 1,7 l (C) Lösung.",
+     "it": "Secondo Red Sea 1 kg di polvere dà circa 1,8 l (A), 10 l (B) o 1,7 l (C) di soluzione.",
+     "en": "According to Red Sea 1 kg of powder makes about 1.8 l (A), 10 l (B) or 1.7 l (C) of solution."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Red Sea – Reef Foundation A, B, C (soluzione madre da polvere)",
+    "remark": "Incerto: Mg per g (134 mg) e la soluzione madre indicata (100 mg/ml) non coincidono del tutto; qui vale il dato della soluzione madre.",
+    "solutionNames": [
+     "Foundation A (Calcium+) soluzione madre",
+     "Foundation B (KH/Alkalinity) soluzione madre",
+     "Foundation C (Magnesium) soluzione madre"
+    ]
+   },
+   "en": {
+    "name": "Red Sea – Reef Foundation A, B, C (stock solution from powder)",
+    "remark": "Uncertain: Mg per g (134 mg) and the stated stock solution (100 mg/ml) do not quite match; the stock solution statement applies here.",
+    "solutionNames": [
+     "Foundation A (Calcium+) stock solution",
+     "Foundation B (KH/Alkalinity) stock solution",
+     "Foundation C (Magnesium) stock solution"
+    ]
+   }
+  }
+ },
+ {
+  "id": "aquaforest-component-1-plus-2-plus-3-plus",
+  "name": "Aquaforest – Component 1+2+3+",
+  "manufacturer": "Aquaforest",
+  "solutions": [
+   {
+    "name": "Component 1+ (Ca)",
+    "unit": "ml",
+    "calcium": 18,
+    "statement": "Manufacturer: 25 ml dissolved in 100 l raises Ca by 4.5 ppm; typical dose about 25 ml of each component per 100 l daily (average hard-coral stock). 4.5 × 100 / 25 = 18 mg Ca/ml."
+   },
+   {
+    "name": "Component 2+ (KH)",
+    "unit": "ml",
+    "kh": 2.6,
+    "statement": "Manufacturer: 25 ml in 100 l raises KH by 0.65 dKH (Alk 0.23 meq/l). 0.65 × 100 / 25 = 2.6 °dKH·l/ml."
+   },
+   {
+    "name": "Component 3+ (Mg)",
+    "unit": "ml",
+    "magnesium": 1.52,
+    "statement": "Manufacturer: 25 ml in 100 l raises Mg by 0.38 ppm. 0.38 × 100 / 25 = 1.52 mg Mg/ml."
+   }
+  ],
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/component-123/",
+  "sourceDate": "2026-11-20"
+ },
+ {
+  "id": "aquaforest-component-1-plus-2-plus-3-plus-concentrate",
+  "name": "Aquaforest – Component 1+2+3+ Concentrate",
+  "manufacturer": "Aquaforest",
+  "solutions": [
+   {
+    "name": "Concentrate 1+ (Ca)",
+    "unit": "ml",
+    "calcium": 90,
+    "statement": "Manufacturer: 5 ml per 100 l raises Ca by 4.5 ppm; five times more concentrated than Component 1+2+3+; each 1 l bottle makes 5 l of solution or can be dosed undiluted. 4.5 × 100 / 5 = 90 mg Ca/ml."
+   },
+   {
+    "name": "Concentrate 2+ (KH)",
+    "unit": "ml",
+    "kh": 13,
+    "statement": "Manufacturer: 5 ml per 100 l raises KH by 0.65 dKH. 0.65 × 100 / 5 = 13 °dKH·l/ml."
+   },
+   {
+    "name": "Concentrate 3+ (Mg)",
+    "unit": "ml",
+    "magnesium": 7.6,
+    "statement": "Manufacturer: 5 ml per 100 l raises Mg by 0.38 ppm. 0.38 × 100 / 5 = 7.6 mg Mg/ml."
+   }
+  ],
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/component-123-concentrate/",
+  "sourceDate": "2026-11-20"
+ },
+ {
+  "id": "aquaforest-components-pro",
+  "name": "Aquaforest – Components Pro",
+  "manufacturer": "Aquaforest",
+  "solutions": [
+   {
+    "name": "Component 1 Pro (Ca)",
+    "unit": "ml",
+    "calcium": 36,
+    "startPer100lPerDay": 12,
+    "statement": "Manufacturer: 25 ml / 100 l raises Ca by 9 ppm; recommended dose for average SPS stock 12 ml per 100 l daily, all fluids equal. 9 × 100 / 25 = 36 mg Ca/ml."
+   },
+   {
+    "name": "Component 2 Pro (KH)",
+    "unit": "ml",
+    "kh": 5.2,
+    "startPer100lPerDay": 12,
+    "statement": "Manufacturer: 25 ml / 100 l raises KH by 1.3 dKH (Alk 0.46 meq/l). 1.3 × 100 / 25 = 5.2 °dKH·l/ml."
+   },
+   {
+    "name": "Component 3 Pro (Mg)",
+    "unit": "ml",
+    "magnesium": 3.04,
+    "startPer100lPerDay": 12,
+    "statement": "Manufacturer: 25 ml / 100 l increases Mg by 0.76 ppm. 0.76 × 100 / 25 = 3.04 mg Mg/ml."
+   }
+  ],
+  "source": "https://aquaforest.eu/en/products/lab/macroelements/components-pro/",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Typische Menge laut Hersteller: 12 ml je 100 l und Tag (keine Höchstmenge angegeben).",
+   "it": "Quantità tipica secondo il produttore: 12 ml per 100 l al giorno (nessuna quantità massima indicata).",
+   "en": "Typical amount according to the manufacturer: 12 ml per 100 l per day (no maximum amount stated)."
+  }
+ },
+ {
+  "id": "aquaforest-component-3-in-1",
+  "name": "Aquaforest – Component 3 in 1",
+  "manufacturer": "Aquaforest",
+  "solutions": [
+   {
+    "name": "Component 3 in 1",
+    "unit": "ml",
+    "calcium": 40,
+    "kh": 5.8,
+    "magnesium": 1.9,
+    "maxPer100lPerDay": 25,
+    "startPer100lPerDay": 5,
+    "statement": "Manufacturer: 1 litre contains 40,000 mg Ca, 1,900 mg Mg, 5,800° KH and trace elements; 5 ml per 100 l per day, adjust by KH; maximum daily dose 25 ml per 100 l. Manufacturer FAQ: 5 ml/100 l ≈ +2 mg/l Ca and +0.095 mg/l Mg. 40,000/1000 = 40 mg Ca/ml; 5,800/1000 = 5.8 °dKH·l/ml; 1,900/1000 = 1.9 mg Mg/ml. FAQ check: 5 × 40 / 100 = 2 mg/l."
+   }
+  ],
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/component-3-in-1/",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Startdosis laut Hersteller: 5 ml je 100 l und Tag.",
+   "it": "Dose iniziale secondo il produttore: 5 ml per 100 l al giorno.",
+   "en": "Starting dose according to the manufacturer: 5 ml per 100 l per day."
+  }
+ },
+ {
+  "id": "aquaforest-ca-plus-kh-plus-mg-plus-neue-rezeptur",
+  "name": "Aquaforest – Ca Plus, KH Plus, Mg Plus (neue Rezeptur)",
+  "manufacturer": "Aquaforest",
+  "solutions": [
+   {
+    "name": "Ca Plus",
+    "unit": "ml",
+    "calcium": 200,
+    "maxPer100lPerDay": 10,
+    "statement": "Manufacturer: new formula: 10 ml raises Ca by 20 mg/l in 100 l. Old formula (no red badge): 10 ml → +15 mg/l, max 20 ml/100 l/day. Aquaforest Lab Ca Plus page: maximum safe daily dose 10 ml per 100 l. 20 × 100 / 10 = 200 mg Ca/ml (old formula: 150 mg/ml). Max 10 ml/100 l from the Lab page."
+   },
+   {
+    "name": "KH Plus",
+    "unit": "ml",
+    "kh": 5.0,
+    "maxPer100lPerDay": 10,
+    "statement": "Manufacturer: new formula: 10 ml raises KH by 0.5 dKH in 100 l; do not raise more than 0.5 dKH per 24 h. Old formula: 10 ml → +0.25 dKH. Lab KH Plus page: maximum daily dose 10 ml per 100 l. 0.5 × 100 / 10 = 5.0 °dKH·l/ml (old: 2.5). Max 10 ml/100 l (= 0.5 dKH)."
+   },
+   {
+    "name": "Mg Plus",
+    "unit": "ml",
+    "magnesium": 100,
+    "maxPer100lPerDay": 50,
+    "statement": "Manufacturer: new formula: 10 ml increases Mg by 10 mg/l in 100 l. Old formula: 10 ml → +7.5 mg/l; do not raise Mg by more than 50 ppm a day. 10 × 100 / 10 = 100 mg Mg/ml (old: 75). Max: 50 ppm / 10 ppm per 10 ml = 50 ml/100 l/day (derived; stated only in the old-formula text)."
+   }
+  ],
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/ca-plus-2/ https://aquaforest.eu/en/products/seawater/water-treatment/kh-plus-2/ https://aquaforest.eu/en/products/seawater/water-treatment/mg-plus-2/ https://aquaforest.eu/en/products/lab/macroelements/ca-plus/ https://aquaforest.eu/en/products/lab/macroelements/kh-plus/",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Neue Rezeptur: Flaschen mit rotem Siegel. Ältere Flaschen ohne Siegel sind schwächer (eigenes Profil „alte Rezeptur“).",
+   "it": "Nuova formula: flaconi con sigillo rosso. I flaconi più vecchi senza sigillo sono meno concentrati (profilo a parte «vecchia formula»).",
+   "en": "New formula: bottles with a red seal. Older bottles without a seal are weaker (separate profile “old formula”)."
+  },
+  "translations": {
+   "it": {
+    "name": "Aquaforest – Ca Plus, KH Plus, Mg Plus (nuova formula)"
+   },
+   "en": {
+    "name": "Aquaforest – Ca Plus, KH Plus, Mg Plus (new formula)"
+   }
+  }
+ },
+ {
+  "id": "aquaforest-ca-plus-kh-plus-mg-plus-alte-rezeptur",
+  "name": "Aquaforest – Ca Plus, KH Plus, Mg Plus (alte Rezeptur)",
+  "manufacturer": "Aquaforest",
+  "solutions": [
+   {
+    "name": "Ca Plus (alt)",
+    "unit": "ml",
+    "calcium": 150,
+    "maxPer100lPerDay": 10,
+    "statement": "Old formula (bottles without red badge): Ca 150 mg/ml (manufacturer, see source)."
+   },
+   {
+    "name": "KH Plus (alt)",
+    "unit": "ml",
+    "kh": 2.5,
+    "maxPer100lPerDay": 10,
+    "statement": "Old formula: 2.5 °dKH·l per ml."
+   },
+   {
+    "name": "Mg Plus (alt)",
+    "unit": "ml",
+    "magnesium": 75,
+    "maxPer100lPerDay": 50,
+    "statement": "Old formula: Mg 75 mg/ml."
+   }
+  ],
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/ca-plus-2/ https://aquaforest.eu/en/products/seawater/water-treatment/kh-plus-2/ https://aquaforest.eu/en/products/seawater/water-treatment/mg-plus-2/ https://aquaforest.eu/en/products/lab/macroelements/ca-plus/ https://aquaforest.eu/en/products/lab/macroelements/kh-plus/",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Alte Rezeptur: Flaschen ohne rotes Siegel.",
+   "it": "Vecchia formula: flaconi senza sigillo rosso.",
+   "en": "Old formula: bottles without a red seal."
+  },
+  "remark": "Tageshöchstmengen der neuen Rezeptur übernommen; für die alte nennt der Hersteller keine eigenen.",
+  "translations": {
+   "it": {
+    "name": "Aquaforest – Ca Plus, KH Plus, Mg Plus (vecchia formula)",
+    "remark": "Quantità massime giornaliere riprese dalla nuova formulazione; per quella vecchia il produttore non ne indica di proprie.",
+    "solutionNames": [
+     "Ca Plus (vecchio)",
+     "KH Plus (vecchio)",
+     "Mg Plus (vecchio)"
+    ]
+   },
+   "en": {
+    "name": "Aquaforest – Ca Plus, KH Plus, Mg Plus (old formula)",
+    "remark": "Maximum daily amounts taken from the new formulation; the manufacturer states none of its own for the old one.",
+    "solutionNames": [
+     "Ca Plus (old)",
+     "KH Plus (old)",
+     "Mg Plus (old)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "aquaforest-kh-pro",
+  "name": "Aquaforest – KH Pro",
+  "manufacturer": "Aquaforest",
+  "solutions": [
+   {
+    "name": "KH Pro",
+    "unit": "ml",
+    "kh": 10,
+    "maxPer100lPerDay": 5,
+    "statement": "Manufacturer: 5 ml per 100 l increases KH by 0.5 dKH; do not increase KH by more than 0.5 dKH within 24 h. Also 10 ml/100 l adds 1 mg/l potassium. 0.5 × 100 / 5 = 10 °dKH·l/ml. Max 0.5 dKH/day → 5 ml/100 l (derived)."
+   }
+  ],
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/kh-pro/",
+  "sourceDate": "2026-11-20"
+ },
+ {
+  "id": "aquaforest-calcium-kh-buffer-magnesium-pulver",
+  "name": "Aquaforest – Calcium, KH Buffer, Magnesium (Pulver)",
+  "manufacturer": "Aquaforest",
+  "solutions": [
+   {
+    "name": "Calcium",
+    "unit": "g",
+    "calcium": 360,
+    "maxPer100lPerDay": 5.6,
+    "statement": "Manufacturer: dissolve 50 g in 1000 ml RODI; 100 ml of solution raises Ca in 100 l by 18 mg/l; 10 g in 100 l raises Ca by about 36 mg/l; not more than 20 ppm per day. 36 × 100 / 10 = 360 mg Ca/g; solution 18 mg Ca/ml (check 50 g × 360 = 18,000 mg/l). Max 20/3.6 = 5.6 g/100 l/day (= 111 ml solution; derived)."
+   },
+   {
+    "name": "KH Buffer",
+    "unit": "g",
+    "kh": 33,
+    "maxPer100lPerDay": 1.5,
+    "statement": "Manufacturer: dissolve 80 g in 1000 ml RODI; 100 ml solution raises KH in 100 l by 2.6 dKH; 10 g in 100 l raises KH by about 3.3 dKH (Alk 1.18 meq/l); maximum daily increase 0.5 dKH. 3.3 × 100 / 10 = 33 °dKH·l/g; solution 2.6 °dKH·l/ml. Max 0.5/0.33 = 1.5 g/100 l/day (= 19 ml solution; derived)."
+   },
+   {
+    "name": "Magnesium",
+    "unit": "g",
+    "magnesium": 120,
+    "maxPer100lPerDay": 41.7,
+    "statement": "Manufacturer: dissolve 10 g in 1000 ml RODI; 100 ml of solution in 100 l raises Mg by 1.2 mg/l; not more than 50 ppm daily. 100 ml solution = 1 g powder → 1.2 mg/l × 100 l = 120 mg Mg/g (matches MgCl2·6H2O, 11.96 % Mg). Max 50/1.2 = 41.7 g/100 l/day (derived)."
+   }
+  ],
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/calcium/ https://aquaforest.eu/en/products/seawater/water-treatment/kh-buffer/ https://aquaforest.eu/en/products/seawater/water-treatment/magnesium/",
+  "sourceDate": "2026-11-20",
+  "product": "aquaforest-calcium-kh-buffer-magnesium",
+  "productName": "Aquaforest – Calcium, KH Buffer, Magnesium",
+  "translations": {
+   "it": {
+    "name": "Aquaforest – Calcium, KH Buffer, Magnesium (polvere)"
+   },
+   "en": {
+    "name": "Aquaforest – Calcium, KH Buffer, Magnesium (powder)"
+   }
+  }
+ },
+ {
+  "id": "aquaforest-calcium-kh-buffer-magnesium-loesung-aus-pulver",
+  "name": "Aquaforest – Calcium, KH Buffer, Magnesium (Lösung aus Pulver)",
+  "manufacturer": "Aquaforest",
+  "solutions": [
+   {
+    "name": "Calcium-Lösung",
+    "unit": "ml",
+    "calcium": 18.0,
+    "maxPer100lPerDay": 111.1,
+    "statement": "Manufacturer: 50 g in 1000 ml RODI; 100 ml of the solution raise Ca in 100 l by 18 mg/l → 18 mg Ca per ml. Max: 20 ppm per day / 0.18 = 111 ml per 100 l (derived)."
+   },
+   {
+    "name": "KH-Buffer-Lösung",
+    "unit": "ml",
+    "kh": 2.6,
+    "maxPer100lPerDay": 19.2,
+    "statement": "Manufacturer: 80 g in 1000 ml RODI; 100 ml raise KH in 100 l by 2.6 °dKH → 2.6 °dKH·l per ml. Max: 0.5 °dKH per day / 0.026 = 19.2 ml per 100 l (derived)."
+   },
+   {
+    "name": "Magnesium-Lösung",
+    "unit": "ml",
+    "magnesium": 1.2,
+    "statement": "Manufacturer: 10 g in 1000 ml RODI; 100 ml raise Mg in 100 l by 1.2 mg/l → 1.2 mg Mg per ml."
+   }
+  ],
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/calcium/ https://aquaforest.eu/en/products/seawater/water-treatment/kh-buffer/ https://aquaforest.eu/en/products/seawater/water-treatment/magnesium/",
+  "sourceDate": "2026-11-20",
+  "product": "aquaforest-calcium-kh-buffer-magnesium",
+  "productName": "Aquaforest – Calcium, KH Buffer, Magnesium",
+  "form": "powderMixed",
+  "recipe": {
+   "de": "Ansetzen laut Aquaforest je 1 l Osmosewasser: Calcium 50 g, KH Buffer 80 g, Magnesium 10 g.",
+   "it": "Preparazione secondo Aquaforest per 1 l di acqua osmotica: Calcium 50 g, KH Buffer 80 g, Magnesium 10 g.",
+   "en": "Mix according to Aquaforest, per 1 l RO water: Calcium 50 g, KH Buffer 80 g, Magnesium 10 g."
+  },
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": "Calcium",
+     "liters": 1,
+     "basis": "water",
+     "items": [
+      {
+       "name": "Aquaforest Calcium",
+       "amount": 50,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": "KH Buffer",
+     "liters": 1,
+     "basis": "water",
+     "items": [
+      {
+       "name": "Aquaforest KH Buffer",
+       "amount": 80,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": "Magnesium",
+     "liters": 1,
+     "basis": "water",
+     "items": [
+      {
+       "name": "Aquaforest Magnesium",
+       "amount": 10,
+       "unit": "g"
+      }
+     ]
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Aquaforest – Calcium, KH Buffer, Magnesium (soluzione da polvere)",
+    "solutionNames": [
+     "Soluzione di Calcium",
+     "Soluzione di KH Buffer",
+     "Soluzione di Magnesium"
+    ]
+   },
+   "en": {
+    "name": "Aquaforest – Calcium, KH Buffer, Magnesium (solution from powder)",
+    "solutionNames": [
+     "Calcium solution",
+     "KH Buffer solution",
+     "Magnesium solution"
+    ]
+   }
+  }
+ },
+ {
+  "id": "ati-essentials-mixed-reef",
+  "name": "ATI – Essentials Mixed Reef",
+  "manufacturer": "ATI",
+  "solutions": [
+   {
+    "name": "#1 KH Complex",
+    "unit": "ml",
+    "kh": 14.25,
+    "statement": "Manufacturer: #1 KH Complex 14,250 °dKH per litre (organic + inorganic KH sources); guideline 3–7 ml of each solution per 100 l per day, equal amounts of #1 and #2. 14,250 / 1000 = 14.25 °dKH·l/ml. Retailer table: 0.5 dKH/day ↔ 3.5 ml/100 l (= 14.3), consistent."
+   },
+   {
+    "name": "#2 Calcium Complex",
+    "unit": "ml",
+    "calcium": 100,
+    "statement": "Manufacturer: #2 Calcium Complex 100,000 mg Ca per litre; also contains Mg, Sr, K, B, Br (amounts not stated). 100,000 / 1000 = 100 mg Ca/ml. Mg: not stated."
+   }
+  ],
+  "source": "https://atiaquaristik.com/en/essentials/ https://www.shop-meeresaquaristik.de/Trace-elements/ATI-Aquaristik/Essentials/ATI-Essentials-Mixed-Reef-1-KH-2-700-ml-3500019::45477.html",
+  "sourceDate": "2026-11-20",
+  "remark": "Mg-Gehalt von #2 nicht angegeben. Früherer Name „Essentials Pro“ nur laut Händler.",
+  "translations": {
+   "it": {
+    "remark": "Contenuto di Mg di #2 non indicato. Nome precedente «Essentials Pro» solo secondo il rivenditore."
+   },
+   "en": {
+    "remark": "Mg content of #2 not stated. Former name “Essentials Pro” only according to the retailer."
+   }
+  }
+ },
+ {
+  "id": "ati-essentials-sps",
+  "name": "ATI – Essentials SPS",
+  "manufacturer": "ATI",
+  "solutions": [
+   {
+    "name": "#1 KH Complex",
+    "unit": "ml",
+    "kh": 10.0,
+    "statement": "Manufacturer: #1 KH Complex 10,000 °dKH per litre (only inorganic KH sources); start 5–10 ml of each solution per 100 l per day. 10,000 / 1000 = 10 °dKH·l/ml. Retailer table: 1 dKH ↔ 10 ml/100 l, consistent."
+   },
+   {
+    "name": "#2 Calcium Complex",
+    "unit": "ml",
+    "calcium": 74,
+    "statement": "Manufacturer: #2 Calcium Complex 74,000 mg Ca per litre; also Mg, Sr, K, B, Br (amounts not stated). 74,000 / 1000 = 74 mg Ca/ml. Retailer table: 1 mg/l ↔ 1.4 ml/100 l (= 71), consistent."
+   }
+  ],
+  "source": "https://atiaquaristik.com/en/essentials/ https://www.shop-meeresaquaristik.de/Trace-elements/ATI-Aquaristik/Essentials/ATI-Essentials-SPS-Set-2-x-10-Liter-3500024::46021.html",
+  "sourceDate": "2026-11-20",
+  "remark": "Mg-Gehalt von #2 nicht angegeben. Früherer Name „Essentials Plus“ nur laut Händler.",
+  "translations": {
+   "it": {
+    "remark": "Contenuto di Mg di #2 non indicato. Nome precedente «Essentials Plus» solo secondo il rivenditore."
+   },
+   "en": {
+    "remark": "Mg content of #2 not stated. Former name “Essentials Plus” only according to the retailer."
+   }
+  }
+ },
+ {
+  "id": "ati-icp-elements-calcium-kh-magnesium",
+  "name": "ATI – ICP Elements Calcium, KH, Magnesium",
+  "manufacturer": "ATI",
+  "solutions": [
+   {
+    "name": "ICP Element Calcium",
+    "unit": "ml",
+    "calcium": 200,
+    "statement": "Manufacturer: 1 ml per 100 l increases Ca by 2 mg/l; bottle contains 200,000 mg Ca. 2 × 100 = 200 mg Ca/ml (200,000/1000)."
+   },
+   {
+    "name": "ICP Element KH",
+    "unit": "ml",
+    "kh": 10,
+    "statement": "Manufacturer: 1 ml per 100 l increases KH by 0.1 °dKH; bottle contains 10,000 °dKH. 0.1 × 100 = 10 °dKH·l/ml."
+   },
+   {
+    "name": "ICP Element Magnesium",
+    "unit": "ml",
+    "magnesium": 100,
+    "statement": "Manufacturer: 1 ml per 100 l increases Mg by 1 mg/l; bottle contains 100,000 mg Mg. 1 × 100 = 100 mg Mg/ml."
+   }
+  ],
+  "source": "https://atiaquaristik.com/en/reefessentials/essentials/",
+  "sourceDate": "2026-11-20"
+ },
+ {
+  "id": "esv-b-ionic-calcium-buffer-system-mit-b-ionic-magnesium",
+  "name": "ESV – B-Ionic Calcium Buffer System mit B-Ionic Magnesium",
+  "manufacturer": "ESV",
+  "solutions": [
+   {
+    "name": "Component 2 (Calcium)",
+    "unit": "ml",
+    "calcium": 60.6,
+    "maxPer100lPerDay": 26.42,
+    "startPer100lPerDay": 6.61,
+    "statement": "Label (retailer copy): 1 ml per US gallon raises Ca by 16 ppm → 16 × 3.785 = 60.6 mg Ca per ml. The label's '54,000 ppm' is read as ppm by mass (× density ≈ 1.12 kg/l ≈ 60.5 mg/ml); checked 2026-11-20."
+   },
+   {
+    "name": "Component 1 (Alkalinity)",
+    "unit": "ml",
+    "kh": 7.84,
+    "maxPer100lPerDay": 26.42,
+    "startPer100lPerDay": 6.61,
+    "statement": "Component A: 2800 meq/l (7840 dKH); 1 ml per US gallon raises alkalinity by 0.74 meq/l (2.07 dKH). Start 1 ml of each component per 4 gallons per day (with kalkwasser 1 ml per 8 gal). Never more than 1 ml per gallon of each component in 24 h; pH not above 8.45. 7840 dKH per l = 7.84 dKH*l per ml; check 2.07 dKH x 3.785 l = 7.83. max 1 ml/gal = 100/3.785 = 26.42 ml/100 l/day; start 0.25 ml/gal = 6.61 ml/100 l/day"
+   },
+   {
+    "name": "B-Ionic Magnesium",
+    "unit": "ml",
+    "magnesium": 36.0,
+    "startPer100lPerDay": 39.63,
+    "statement": "Contains 36,000 ppm magnesium; 1 ml raises 1 gallon of aquarium water by 10 ppm. Add 1.5 ml per gallon per day until 1200–1350 ppm is reached. ESV site: as-needed additive, dose after testing. 36,000 mg/l = 36.0 mg per ml (10 ppm x 3.785 l = 37.9 mg would be the alternative). 1.5 ml/gal/day = 39.6 ml/100 l/day (this is a raising dose until target, not a maintenance or maximum dose)"
+   }
+  ],
+  "source": "https://www.esvaquarium.com/ https://aquariumdepot.ca/products/e-s-v-b-ionic-2-part-calcium-buffer-2-gal-concentrate-1gal-each-bottle https://www.bulkreefsupply.com/64-oz-package-esv-b-ionic-calcium-buffer-system.html https://www.bulkreefsupply.com/e-s-v-b-ionic-magnesium",
+  "sourceDate": "2026-11-20",
+  "remark": "Herstellerangabe nach Händlerseite (Herstellerseite ohne Werte oder nicht erreichbar). Ca 60,6 mg/ml aus der Dosierangabe (16 ppm je ml und Gallone); die Angabe „54.000 ppm“ ist wohl auf das Gewicht bezogen.",
+  "translations": {
+   "it": {
+    "name": "ESV – B-Ionic Calcium Buffer System con B-Ionic Magnesium",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore (pagina del produttore senza valori o non raggiungibile). Ca 60,6 mg/ml dall'indicazione di dosaggio (16 ppm per ml e gallone); il dato «54.000 ppm» si riferisce probabilmente al peso."
+   },
+   "en": {
+    "name": "ESV – B-Ionic Calcium Buffer System with B-Ionic Magnesium",
+    "remark": "Manufacturer statement according to a retailer's page (manufacturer's page without values or not reachable). Ca 60.6 mg/ml from the dosing statement (16 ppm per ml and gallon); the figure “54,000 ppm” probably refers to weight."
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-reef-code-a-reef-code-b-magnesion",
+  "name": "Brightwell Aquatics – Reef Code A, Reef Code B, Magnesion",
+  "manufacturer": "Brightwell Aquatics",
+  "solutions": [
+   {
+    "name": "Reef Code A (Calcium)",
+    "unit": "ml",
+    "calcium": 60.56,
+    "magnesium": 1.5,
+    "maxPer100lPerDay": 13.21,
+    "startPer100lPerDay": 2.64,
+    "statement": "Each ml raises calcium in 1 US gallon (3.785 l) by about 16 ppm. Label: calcium (min) 60,000 ppm, magnesium (min) 1,500 ppm, strontium 1,200 ppm. Maintenance 5 ml per 25 gal every other day (Ca 412–450 ppm). Below 412 ppm: maximum rate 5 ml per 10 gal daily. 16 x 3.785 = 60.56 mg Ca/ml (label minimum 60.0); Mg 1,500 ppm = 1.5 mg/ml. max 0.5 ml/gal/day = 13.21 ml/100 l/day; maintenance 0.2 ml/gal every 2nd day = 5.28 ml/100 l per 2 days = 2.64 ml/100 l/day (derived average)"
+   },
+   {
+    "name": "Reef Code B (Alkalinity)",
+    "unit": "ml",
+    "kh": 8.4,
+    "maxPer100lPerDay": 13.21,
+    "startPer100lPerDay": 2.64,
+    "statement": "Each ml raises alkalinity in 1 US gallon by about 2.22 dKH (0.79 meq/l). Label: alkalinity (min) 8,400 dKH (3,000 meq/l). Maintenance 5 ml per 25 gal every other day (7–12 dKH); below 7 dKH maximum rate 5 ml per 10 gal daily. 2.22 x 3.785 = 8.40 dKH*l per ml (label 8,400 dKH per l = 8.4). max 13.21 ml/100 l/day; maintenance 2.64 ml/100 l/day (derived average)"
+   },
+   {
+    "name": "Magnesion",
+    "unit": "ml",
+    "magnesium": 98.41,
+    "maxPer100lPerDay": 13.21,
+    "startPer100lPerDay": 3.3,
+    "statement": "Each ml raises magnesium in 1 US gallon by 26 ppm. Label: magnesium (min) 100,000 ppm. Maintenance 5 ml per 20 gal every other day (1,290–1,320 ppm); below 1,288 ppm maximum rate 10 ml per 20 gal daily. 26 x 3.785 = 98.41 mg Mg/ml (label minimum 100). max 0.5 ml/gal/day = 13.21 ml/100 l/day; maintenance 0.25 ml/gal per 2 days = 3.30 ml/100 l/day (derived average)"
+   }
+  ],
+  "source": "https://www.brightwellaquatics.com/products/reefcodeat.php https://www.brightwellaquatics.com/products/reefcodebt.php https://www.brightwellaquatics.com/products/magnesiont.php",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Startwerte: mittlere Erhaltungsdosis laut Hersteller.",
+   "it": "Valori iniziali: dose media di mantenimento secondo il produttore.",
+   "en": "Starting values: average maintenance dose according to the manufacturer."
+  },
+  "product": "brightwell-aquatics-reef-code",
+  "productName": "Brightwell Aquatics – Reef Code A, B, Magnesion"
+ },
+ {
+  "id": "brightwell-aquatics-reef-code-a-p-b-p-magnesion-p-pulver",
+  "name": "Brightwell Aquatics – Reef Code A-P, B-P, Magnesion-P (Pulver)",
+  "manufacturer": "Brightwell Aquatics",
+  "solutions": [
+   {
+    "name": "Reef Code A-P",
+    "unit": "g",
+    "calcium": 329.3,
+    "maxPer100lPerDay": 1.52,
+    "statement": "Each g raises calcium in 1 US gallon by about 87 ppm. Stock solution: 35 g in 8 fl oz purified water; each ml of it raises 1 gallon by ~10 ppm; stock maximum rate 10 ml per 20 gal daily. Basic use: 20 g per 8 fl oz, dose as required. 87 x 3.785 = 329.3 mg Ca/g. Stock 35 g / 236.6 ml = 147.9 g/l. max: 0.5 ml stock/gal/day x 10 ppm = 5 ppm/day -> 5/87 g per gal = 0.0575 g/gal = 1.52 g/100 l/day (derived)"
+   },
+   {
+    "name": "Reef Code B-P",
+    "unit": "g",
+    "kh": 31.42,
+    "maxPer100lPerDay": 1.59,
+    "statement": "Each g raises alkalinity in 1 US gallon by ~8.3 dKH (3 meq/l). Stock: 30 g in 8 fl oz; each ml raises 1 gallon by ~1.0 dKH; stock maximum 10 ml per 20 gal daily; stock must not exceed 58.3 g per 8 fl oz. 8.3 x 3.785 = 31.42 dKH*l per g. Stock 30 g / 236.6 ml = 126.8 g/l. max: 0.5 ml stock/gal/day x 1.0 dKH = 0.5 dKH/day -> 0.5/8.3 = 0.0602 g/gal = 1.59 g/100 l/day (derived)"
+   },
+   {
+    "name": "Magnesion-P",
+    "unit": "g",
+    "magnesium": 243,
+    "startPer100lPerDay": 1.65,
+    "statement": "Daily amount (g) = daily loss (ppm) x tank volume (l) / 243 (or x gallons / 64). Label: magnesium (min) 24 %. Basic: 2.5 g per 20 gal dissolved in 16 fl oz fresh water, every other day. 1 g raises 1 l by 243 mg/l -> 243 mg Mg/g (gallon formula: 64 x 3.785 = 242.2; label 24 % = 240). start 2.5 g/20 gal per 2 days = 1.65 g/100 l/day (derived average)"
+   }
+  ],
+  "source": "https://www.brightwellaquatics.com/products/reefcodeapt.php https://www.brightwellaquatics.com/products/reefcodebpt.php https://www.brightwellaquatics.com/products/magnesionpt.php",
+  "sourceDate": "2026-11-20",
+  "product": "brightwell-aquatics-reef-code",
+  "productName": "Brightwell Aquatics – Reef Code A, B, Magnesion",
+  "translations": {
+   "it": {
+    "name": "Brightwell Aquatics – Reef Code A-P, B-P, Magnesion-P (polvere)"
+   },
+   "en": {
+    "name": "Brightwell Aquatics – Reef Code A-P, B-P, Magnesion-P (powder)"
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-reef-code-a-p-b-p-stammloesung-aus-pulver",
+  "name": "Brightwell Aquatics – Reef Code A-P, B-P (Stammlösung aus Pulver)",
+  "manufacturer": "Brightwell Aquatics",
+  "solutions": [
+   {
+    "name": "Reef Code A-P Stammlösung",
+    "unit": "ml",
+    "calcium": 37.85,
+    "maxPer100lPerDay": 13.21,
+    "statement": "Manufacturer: stock solution 35 g A-P in 8 fl oz (236.6 ml) purified water (≈ 148 g/l); each ml raises 1 US gallon (3.785 l) by about 10 ppm Ca → 37.85 mg Ca per ml. Maximum 10 ml per 20 gal (75.7 l) daily → 13.21 ml per 100 l."
+   },
+   {
+    "name": "Reef Code B-P Stammlösung",
+    "unit": "ml",
+    "kh": 3.785,
+    "maxPer100lPerDay": 13.21,
+    "statement": "Manufacturer: stock solution 30 g B-P in 8 fl oz (236.6 ml) (≈ 127 g/l); each ml raises 1 US gallon by about 1.0 dKH → 3.785 °dKH·l per ml. Maximum 10 ml per 20 gal daily → 13.21 ml per 100 l."
+   }
+  ],
+  "source": "https://www.brightwellaquatics.com/products/reefcodeapt.php https://www.brightwellaquatics.com/products/reefcodebpt.php https://www.brightwellaquatics.com/products/magnesionpt.php",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Für Magnesion-P nennt Brightwell keine Stammlösung: Magnesium als Pulver direkt dosieren.",
+   "it": "Per Magnesion-P Brightwell non indica una soluzione madre: dosa il magnesio direttamente in polvere.",
+   "en": "Brightwell gives no stock solution for Magnesion-P: dose magnesium as powder directly."
+  },
+  "product": "brightwell-aquatics-reef-code",
+  "productName": "Brightwell Aquatics – Reef Code A, B, Magnesion",
+  "form": "powderMixed",
+  "recipe": {
+   "de": "Ansetzen laut Brightwell: 35 g Reef Code A-P bzw. 30 g Reef Code B-P in 8 fl oz (237 ml) gereinigtem Wasser lösen (≈ 148 g bzw. 127 g je l).",
+   "it": "Preparazione secondo Brightwell: sciogli 35 g di Reef Code A-P o 30 g di Reef Code B-P in 8 fl oz (237 ml) di acqua purificata (≈ 148 g o 127 g per l).",
+   "en": "Mix according to Brightwell: dissolve 35 g Reef Code A-P or 30 g Reef Code B-P in 8 fl oz (237 ml) of purified water (≈ 148 g or 127 g per l)."
+  },
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": "Reef Code A-P",
+     "liters": 0.237,
+     "basis": "water",
+     "items": [
+      {
+       "name": "Reef Code A-P",
+       "amount": 35,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": "Reef Code B-P",
+     "liters": 0.237,
+     "basis": "water",
+     "items": [
+      {
+       "name": "Reef Code B-P",
+       "amount": 30,
+       "unit": "g"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "Brightwell rechnet je 8 fl oz (237 ml) gereinigtes Wasser.",
+     "it": "Brightwell calcola per 8 fl oz (237 ml) di acqua depurata.",
+     "en": "Brightwell's figures are per 8 fl oz (237 ml) of purified water."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Brightwell Aquatics – Reef Code A-P, B-P (soluzione madre da polvere)",
+    "solutionNames": [
+     "Reef Code A-P soluzione madre",
+     "Reef Code B-P soluzione madre"
+    ]
+   },
+   "en": {
+    "name": "Brightwell Aquatics – Reef Code A-P, B-P (stock solution from powder)",
+    "solutionNames": [
+     "Reef Code A-P stock solution",
+     "Reef Code B-P stock solution"
+    ]
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-liquid-reef",
+  "name": "Brightwell Aquatics – Liquid Reef",
+  "manufacturer": "Brightwell Aquatics",
+  "solutions": [
+   {
+    "name": "Liquid Reef",
+    "unit": "ml",
+    "calcium": 140.05,
+    "kh": 9.78,
+    "magnesium": 0.39,
+    "maxPer100lPerDay": 8.81,
+    "startPer100lPerDay": 1.32,
+    "statement": "Each ml raises calcium in 1 US gallon by about 37 ppm. Label: calcium (min) 140,000 ppm, carbonate (min) 104,800 ppm, strontium 2,715 ppm, magnesium 386 ppm. Maintenance 5 ml per 50 gal every other day; below 412 ppm maximum rate 10 ml per 30 gal daily. Twice the calcium relative to carbonate of aragonite; may cloud water. Ca 37 x 3.785 = 140.0 mg/ml. KH derived: 104.8 mg carbonate/ml / 30.005 mg per meq (CO3 2-) = 3.49 meq -> x 2.8 = 9.78 dKH*l per ml (assumes 'carbonate' = CO3 2-, partly as suspended aragonite; not a stated alkalinity). Mg 386 ppm = 0.386 mg/ml. max 0.333 ml/gal/day = 8.81 ml/100 l/day; maintenance 0.1 ml/gal per 2 days = 1.32 ml/100 l/day (derived)"
+   }
+  ],
+  "source": "https://www.brightwellaquatics.com/products/liquidReeft.php",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Startdosis laut Hersteller: 1,32 ml je 100 l und Tag.",
+   "it": "Dose iniziale secondo il produttore: 1,32 ml per 100 l al giorno.",
+   "en": "Starting dose according to the manufacturer: 1.32 ml per 100 l per day."
+  },
+  "remark": "KH-Wert aus dem angegebenen Carbonatgehalt abgeleitet.",
+  "translations": {
+   "it": {
+    "remark": "Valore KH derivato dal contenuto di carbonato indicato."
+   },
+   "en": {
+    "remark": "KH value derived from the stated carbonate content."
+   }
+  }
+ },
+ {
+  "id": "seachem-reef-fusion-1-und-2",
+  "name": "Seachem – Reef Fusion 1 und 2",
+  "manufacturer": "Seachem",
+  "solutions": [
+   {
+    "name": "Reef Fusion 1 (Calcium)",
+    "unit": "ml",
+    "calcium": 100,
+    "maxPer100lPerDay": 16,
+    "startPer100lPerDay": 4,
+    "statement": "1 ml per 25 l (6.5 US gal) every 1–2 days contributes 4 mg/l calcium. Contains 100,000 mg/l ionic calcium plus 'biologically appropriate' Mg, Sr, B, Fe, Mn, Mo. Do not exceed 4 ml per 25 l per day. 4 mg/l x 25 l / 1 ml = 100 mg Ca/ml (= 100,000 mg/l). max 4 ml/25 l = 16 ml/100 l/day; start 1 ml/25 l = 4 ml/100 l per dose, every 1–2 days"
+   },
+   {
+    "name": "Reef Fusion 2 (Alkalinity)",
+    "unit": "ml",
+    "kh": 12.32,
+    "maxPer100lPerDay": 16,
+    "startPer100lPerDay": 4,
+    "statement": "1 ml per 25 l contributes 0.176 meq/l alkalinity; alkalinity of the product 4400 meq/l. Same dose and maximum as Fusion 1. 0.176 x 25 = 4.4 meq*l per ml x 2.8 = 12.32 dKH*l per ml (4400 meq/l x 2.8 = 12,320 dKH/l). max 16 ml/100 l/day; start 4 ml/100 l per dose"
+   }
+  ],
+  "source": "https://www.seachem.com/reef-fusion.php",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Startdosis laut Hersteller: 4 ml je 100 l und Tag.",
+   "it": "Dose iniziale secondo il produttore: 4 ml per 100 l al giorno.",
+   "en": "Starting dose according to the manufacturer: 4 ml per 100 l per day."
+  },
+  "remark": "Mg-Gehalt von Fusion 1 nicht angegeben.",
+  "translations": {
+   "it": {
+    "name": "Seachem – Reef Fusion 1 e 2",
+    "remark": "Contenuto di Mg di Fusion 1 non indicato."
+   },
+   "en": {
+    "name": "Seachem – Reef Fusion 1 and 2",
+    "remark": "Mg content of Fusion 1 not stated."
+   }
+  }
+ },
+ {
+  "id": "seachem-reef-advantage-calcium-reef-builder-reef-advantage-magnesium-pulver",
+  "name": "Seachem – Reef Advantage Calcium, Reef Builder, Reef Advantage Magnesium (Pulver)",
+  "manufacturer": "Seachem",
+  "solutions": [
+   {
+    "name": "Reef Advantage Calcium",
+    "unit": "g",
+    "calcium": 400,
+    "maxPer100lPerDay": 6.67,
+    "startPer100lPerDay": 0.95,
+    "statement": "Each 5 g per 150 l raises calcium by about 12 mg/l. Drip formula: grams = litres x desired rise (mg/l) / 400. Use 5 g (1 level tsp) per 150 l twice a week, dissolved in at least 250 ml fresh water. Do not exceed 10 g per 150 l per day. Contains Mg and Sr in ratio Ca:Mg:Sr 100:5:0.1. formula: 1 g raises 1 l by 400 mg/l -> 400 mg Ca/g (the rounded '12 mg/l per 5 g/150 l' gives 360). max 10 g/150 l = 6.67 g/100 l/day; start 3.33 g/100 l twice weekly = 0.95 g/100 l/day (derived average)"
+   },
+   {
+    "name": "Reef Builder",
+    "unit": "g",
+    "kh": 35.0,
+    "maxPer100lPerDay": 8.0,
+    "startPer100lPerDay": 0.57,
+    "statement": "Each 3 g per 150 l raises alkalinity by about 0.25 meq/l; drip formula m = 0.08 x litres x meq/l rise. 3 g per 150 l twice a week; do not exceed 12 g per 150 l per day. 0.25 meq/l x 150 l / 3 g = 12.5 meq*l per g (formula 1/0.08 = 12.5) x 2.8 = 35.0 dKH*l per g. max 12 g/150 l = 8.0 g/100 l/day; start 2 g/100 l twice weekly = 0.57 g/100 l/day (derived average)"
+   },
+   {
+    "name": "Reef Advantage Magnesium",
+    "unit": "g",
+    "magnesium": 80,
+    "maxPer100lPerDay": 31.25,
+    "startPer100lPerDay": 1.79,
+    "statement": "Each 5 g per 80 l raises magnesium by about 5 mg/l; formula grams = litres x rise (mg/l) / 80. 5 g per 80 l twice a week; do not exceed 25 g per 80 l per day. 5 mg/l x 80 l / 5 g = 80 mg Mg/g (formula identical). max 25 g/80 l = 31.25 g/100 l/day; start 6.25 g/100 l twice weekly = 1.79 g/100 l/day (derived average)"
+   }
+  ],
+  "source": "https://www.seachem.com/reef-adv-calcium.php https://www.seachem.com/reef-adv-magnesium.php https://www.seachem.com/reef-builder.php",
+  "sourceDate": "2026-11-20",
+  "remark": "Unsicher: Reef Advantage Calcium laut Formel 400 mg Ca/g, laut gerundetem Beispiel 360 mg/g; 400 verwendet.",
+  "translations": {
+   "it": {
+    "name": "Seachem – Reef Advantage Calcium, Reef Builder, Reef Advantage Magnesium (polvere)",
+    "remark": "Incerto: Reef Advantage Calcium secondo la formula 400 mg Ca/g, secondo l'esempio arrotondato 360 mg/g; usato 400."
+   },
+   "en": {
+    "name": "Seachem – Reef Advantage Calcium, Reef Builder, Reef Advantage Magnesium (powder)",
+    "remark": "Uncertain: Reef Advantage Calcium 400 mg Ca/g according to the formula, 360 mg/g according to the rounded example; 400 used."
+   }
+  }
+ },
+ {
+  "id": "seachem-reef-buffer",
+  "name": "Seachem – Reef Buffer",
+  "manufacturer": "Seachem",
+  "solutions": [
+   {
+    "name": "Reef Buffer",
+    "unit": "g",
+    "kh": 42.0,
+    "statement": "5 g (1 level tsp) per 150 l raises pH by about 0.1 and alkalinity by about 0.5 meq/l. Do not exceed the recommended dose without checking pH and alkalinity; alkalinity should not exceed 6 meq/l. 0.5 meq/l x 150 l / 5 g = 15 meq*l per g x 2.8 = 42.0 dKH*l per g"
+   }
+  ],
+  "source": "https://www.seachem.com/reef-buffer.php",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Vor allem pH-Puffer; der Hersteller nennt keine feste Menge.",
+   "it": "Soprattutto tampone del pH; il produttore non indica una quantità fissa.",
+   "en": "Mainly a pH buffer; the manufacturer gives no fixed amount."
+  }
+ },
+ {
+  "id": "bulk-reef-supply-pharma-2-part",
+  "name": "Bulk Reef Supply – Pharma 2-Part",
+  "manufacturer": "Bulk Reef Supply",
+  "solutions": [
+   {
+    "name": "Calcium Chloride (Lösung)",
+    "unit": "ml",
+    "calcium": 37.0,
+    "maxPer100lPerDay": 135.14,
+    "statement": "Mix: fill 1-gal jug 4/5 with RO/DI, add 2 1/2 household cups BRS Calcium Chloride (or one pouch), top up to 1 gallon. BRS staff (product Q&A): one package in 1 gallon = 37,000 ppm calcium. Worked example (100 gal): 10 ppm drop over 5 days = 102.3 ml. Raise calcium no more than 50 ppm per day. 37,000 mg/l = 37.0 mg/ml; check example 10 ppm x 378.5 l / 102.3 ml = 37.0. max derived: 50 mg/l x 100 l / 37.0 = 135 ml/100 l/day"
+   },
+   {
+    "name": "Soda Ash (Lösung)",
+    "unit": "ml",
+    "kh": 5.3,
+    "maxPer100lPerDay": 26.41,
+    "statement": "Mix: 1-gal jug 4/5 full of RO/DI, add BRS Pharma Soda Ash (2 1/3 cups on the instructions page, 1.5 cups on the newer article) or one pouch, top up. Worked example (100 gal): 9.0 -> 7.5 dKH over 5 days = 107.1 ml. Raise alkalinity no more than 1.4 dKH per day. derived: 1.5 dKH x 378.5 l / 107.1 ml = 5.30 dKH*l per ml. max derived: 1.4 dKH x 100 l / 5.30 = 26.4 ml/100 l/day"
+   },
+   {
+    "name": "Magnesium Mix (Lösung)",
+    "unit": "ml",
+    "magnesium": 46.94,
+    "maxPer100lPerDay": 213.03,
+    "statement": "Mix: 1-gal jug half full of RO/DI, add 5 1/4 cups Magnesium Chloride + 2 cups Magnesium Sulfate (general-adjustment mix: 7 1/4 cups MgCl2 + 1/2 cup MgSO4). Worked example (100 gal): 1300 -> 1270 ppm over 5 days = 241.9 ml (older page: 20 ppm = 161.2 ml). Raise magnesium no more than 100 ppm per day. derived: 30 ppm x 378.5 l / 241.9 ml = 46.9 mg Mg/ml (older example 20 x 378.5 / 161.2 = 47.0). max derived: 100 x 100 / 46.9 = 213 ml/100 l/day"
+   }
+  ],
+  "source": "https://www.bulkreefsupply.com/calcium-chloride-instructions https://www.bulkreefsupply.com/content/post/brs-pharma-calcium-chloride-mixing-and-dosing-instructions https://www.bulkreefsupply.com/soda-ash-instructions https://www.bulkreefsupply.com/content/post/brs-pharma-soda-ash-mixing-and-dosing-instructions https://www.bulkreefsupply.com/magnesium-mix-instructions https://www.bulkreefsupply.com/content/post/brs-pharma-magnesium-dosing-instructions https://www.bulkreefsupply.com/instructions/article/brs-total-package-mixing-instructions",
+  "sourceDate": "2026-11-20",
+  "remark": "KH und Mg aus den Rechenbeispielen des BRS-Rechners abgeleitet; Ansatz nur in Tassen (cups) angegeben.",
+  "translations": {
+   "it": {
+    "remark": "KH e Mg derivati dagli esempi di calcolo del calcolatore BRS; preparazione indicata solo in tazze (cups).",
+    "solutionNames": [
+     "Calcium Chloride (soluzione)",
+     "Soda Ash (soluzione)",
+     "Magnesium Mix (soluzione)"
+    ]
+   },
+   "en": {
+    "remark": "KH and Mg derived from the calculation examples of the BRS calculator; mix stated in cups only.",
+    "solutionNames": [
+     "Calcium Chloride (solution)",
+     "Soda Ash (solution)",
+     "Magnesium Mix (solution)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "coral-essentials-calcium-carbonate-magnesium-plus-trace-fluessig",
+  "name": "Coral Essentials – Calcium, Carbonate, Magnesium + Trace (flüssig)",
+  "manufacturer": "Coral Essentials",
+  "solutions": [
+   {
+    "name": "Calcium + Trace",
+    "unit": "ml",
+    "calcium": 100,
+    "startPer100lPerDay": 3,
+    "statement": "Liquid calcium 100,000 ppm (mg/l) with trace elements. 1 ml raises calcium by 1 ppm per 100 l. Without testing: soft-coral tank 3 ml/100 l daily, mixed reef 6, SPS-dominant 12. 1 mg/l x 100 l = 100 mg Ca/ml (= 100,000 ppm). start = 3 ml/100 l/day (softie tank row)"
+   },
+   {
+    "name": "Carbonate + Trace",
+    "unit": "ml",
+    "kh": 10.09,
+    "statement": "Liquid carbonate 180,000 ppm (mg/l) or 10,085 dKH with trace elements. 1 ml raises carbonate by 1.8 ppm (0.1 dKH) per 100 l. 10,085 dKH per l = 10.085 dKH*l per ml (rounded statement 0.1 dKH x 100 l = 10)"
+   },
+   {
+    "name": "Magnesium + Trace",
+    "unit": "ml",
+    "magnesium": 12.5,
+    "startPer100lPerDay": 3,
+    "statement": "Liquid magnesium 12,500 ppm (mg/l) with K and Mn. 1 ml raises magnesium by 0.125 ppm per 100 l. Without testing: 3 / 6 / 12 ml per 100 l daily (soft / mixed / SPS). 0.125 mg/l x 100 l = 12.5 mg Mg/ml. start 3 ml/100 l/day (softie row)"
+   }
+  ],
+  "source": "https://coralessentials.com.au/?product=calcium-trace https://coralessentials.com.au/?product=carbonate-trace https://coralessentials.com.au/?product=magnesium-trace https://coralessentials.com.au/?product=calcium-up https://coralessentials.com.au/?product=carbonate-up https://coralessentials.com.au/?product=magnesium-up https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Calcium-Trace.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Magnesium-Trace.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Calcium-Up.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Carbonate-Up-Iss2.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Magnesium-Up.pdf",
+  "sourceDate": "2026-11-20",
+  "product": "coral-essentials",
+  "productName": "Coral Essentials – Calcium, Carbonate, Magnesium",
+  "translations": {
+   "it": {
+    "name": "Coral Essentials – Calcium, Carbonate, Magnesium + Trace (liquido)"
+   },
+   "en": {
+    "name": "Coral Essentials – Calcium, Carbonate, Magnesium + Trace (liquid)"
+   }
+  }
+ },
+ {
+  "id": "coral-essentials-calcium-up-carbonate-up-magnesium-up-pulver",
+  "name": "Coral Essentials – Calcium Up, Carbonate Up, Magnesium Up (Pulver)",
+  "manufacturer": "Coral Essentials",
+  "solutions": [
+   {
+    "name": "Calcium Up (Lösung)",
+    "unit": "ml",
+    "calcium": 100,
+    "startPer100lPerDay": 3,
+    "statement": "Manufacturer recipe: 292 g Calcium Up per 1 l of solution gives Calcium + Trace strength (100,000 ppm); 1 ml raises Ca by 1 ppm per 100 l → 100 mg Ca per ml."
+   },
+   {
+    "name": "Carbonate Up (Lösung)",
+    "unit": "ml",
+    "kh": 10.09,
+    "statement": "Manufacturer recipe: 182 g Carbonate Up per 1 l gives 180,000 ppm (10,085 dKH); 1 ml raises KH by 0.1 dKH per 100 l → 10.085 °dKH·l per ml."
+   },
+   {
+    "name": "Magnesium Up (Lösung)",
+    "unit": "ml",
+    "magnesium": 12.5,
+    "startPer100lPerDay": 3,
+    "statement": "Manufacturer recipe: 70 g magnesium chloride + 43 g magnesium sulphate per 1 l gives 12,500 ppm; 1 ml raises Mg by 0.125 ppm per 100 l → 12.5 mg Mg per ml."
+   }
+  ],
+  "source": "https://coralessentials.com.au/?product=calcium-trace https://coralessentials.com.au/?product=carbonate-trace https://coralessentials.com.au/?product=magnesium-trace https://coralessentials.com.au/?product=calcium-up https://coralessentials.com.au/?product=carbonate-up https://coralessentials.com.au/?product=magnesium-up https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Calcium-Trace.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Magnesium-Trace.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Calcium-Up.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Carbonate-Up-Iss2.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Magnesium-Up.pdf",
+  "sourceDate": "2026-11-20",
+  "product": "coral-essentials",
+  "productName": "Coral Essentials – Calcium, Carbonate, Magnesium",
+  "form": "powderMixed",
+  "recipe": {
+   "de": "Ansetzen laut Coral Essentials je 1 l Lösung: Calcium Up 292 g (dazu je 1 ml Coral Power Trace A und B), Carbonate Up 182 g (dazu 1 ml Trace C), Magnesium Up 113 g (dazu 1 ml Coral Power Potassium). Gleiche Stärke wie die Flüssigprodukte.",
+   "it": "Preparazione secondo Coral Essentials per 1 l di soluzione: Calcium Up 292 g (più 1 ml ciascuno di Coral Power Trace A e B), Carbonate Up 182 g (più 1 ml di Trace C), Magnesium Up 113 g (più 1 ml di Coral Power Potassium). Stessa concentrazione dei prodotti liquidi.",
+   "en": "Mix according to Coral Essentials, per 1 l of solution: Calcium Up 292 g (plus 1 ml each of Coral Power Trace A and B), Carbonate Up 182 g (plus 1 ml Trace C), Magnesium Up 113 g (plus 1 ml Coral Power Potassium). Same strength as the liquid products."
+  },
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": "Calcium Up",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Calcium Up",
+       "amount": 292,
+       "unit": "g"
+      },
+      {
+       "name": "Coral Power Trace A",
+       "amount": 1,
+       "unit": "ml"
+      },
+      {
+       "name": "Coral Power Trace B",
+       "amount": 1,
+       "unit": "ml"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": "Carbonate Up",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Carbonate Up",
+       "amount": 182,
+       "unit": "g"
+      },
+      {
+       "name": "Coral Power Trace C",
+       "amount": 1,
+       "unit": "ml"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": "Magnesium Up",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Magnesium Up",
+       "amount": 113,
+       "unit": "g"
+      },
+      {
+       "name": "Coral Power Potassium",
+       "amount": 1,
+       "unit": "ml"
+      }
+     ]
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Coral Essentials – Calcium Up, Carbonate Up, Magnesium Up (polvere)",
+    "solutionNames": [
+     "Calcium Up (soluzione)",
+     "Carbonate Up (soluzione)",
+     "Magnesium Up (soluzione)"
+    ]
+   },
+   "en": {
+    "name": "Coral Essentials – Calcium Up, Carbonate Up, Magnesium Up (powder)",
+    "solutionNames": [
+     "Calcium Up (solution)",
+     "Carbonate Up (solution)",
+     "Magnesium Up (solution)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "coral-essentials-calcium-up-carbonate-up-magnesium-up-pulver-direkt",
+  "name": "Coral Essentials – Calcium Up, Carbonate Up, Magnesium Up (Pulver direkt)",
+  "manufacturer": "Coral Essentials",
+  "solutions": [
+   {
+    "name": "Calcium Up",
+    "unit": "g",
+    "calcium": 342.5,
+    "statement": "Derived from the manufacturer's recipe: 100 mg Ca per ml at 292 g per l → 342.5 mg Ca per g (check: CaCl2 94 % × 36.1 % Ca = 339 mg/g)."
+   },
+   {
+    "name": "Carbonate Up",
+    "unit": "g",
+    "kh": 55.41,
+    "statement": "Derived from the manufacturer's recipe: 10.085 °dKH·l per ml at 182 g per l → 55.41 °dKH·l per g (check: Na2CO3 anhydrous 18.87 meq/g × 2.8 = 52.8)."
+   },
+   {
+    "name": "Magnesium Up",
+    "unit": "g",
+    "magnesium": 110.6,
+    "statement": "Derived from the manufacturer's recipe: 12.5 mg Mg per ml at 113 g per l → 110.6 mg Mg per g (check: 70 g MgCl2·6H2O + 43 g MgSO4·7H2O = 12.6 g Mg per 113 g)."
+   }
+  ],
+  "source": "https://coralessentials.com.au/?product=calcium-trace https://coralessentials.com.au/?product=carbonate-trace https://coralessentials.com.au/?product=magnesium-trace https://coralessentials.com.au/?product=calcium-up https://coralessentials.com.au/?product=carbonate-up https://coralessentials.com.au/?product=magnesium-up https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Calcium-Trace.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Magnesium-Trace.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Calcium-Up.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Carbonate-Up-Iss2.pdf https://coralessentials.com.au/wp-content/uploads/2026/10/Product-Specification-Magnesium-Up.pdf",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Coral Essentials beschreibt nur das Ansetzen als Lösung; die Werte je Gramm sind aus dem Rezept abgeleitet. Vor dem Dosieren in etwas Osmosewasser lösen.",
+   "it": "Coral Essentials descrive solo la preparazione come soluzione; i valori per grammo sono ricavati dalla ricetta. Prima di dosare, sciogli in un po' di acqua osmotica.",
+   "en": "Coral Essentials only describes mixing it as a solution; the values per gram are derived from the recipe. Dissolve in a little RO water before dosing."
+  },
+  "remark": "Werte je Gramm aus den Ansatzrezepten des Herstellers abgeleitet.",
+  "product": "coral-essentials",
+  "productName": "Coral Essentials – Calcium, Carbonate, Magnesium",
+  "form": "powderDirect",
+  "translations": {
+   "it": {
+    "name": "Coral Essentials – Calcium Up, Carbonate Up, Magnesium Up (polvere diretta)",
+    "remark": "Valori per grammo derivati dalle ricette di preparazione del produttore."
+   },
+   "en": {
+    "name": "Coral Essentials – Calcium Up, Carbonate Up, Magnesium Up (powder directly)",
+    "remark": "Values per gram derived from the manufacturer's mixing recipes."
+   }
+  }
+ },
+ {
+  "id": "randy-holmes-farley-zwei-komponenten-rezept-1-natriumcarbonat",
+  "name": "Randy Holmes-Farley – Zwei-Komponenten-Rezept 1 (Natriumcarbonat)",
+  "manufacturer": "Randy Holmes-Farley",
+  "solutions": [
+   {
+    "name": "Part 1 (Calcium)",
+    "unit": "ml",
+    "calcium": 37.0,
+    "startPer100lPerDay": 5.28,
+    "statement": "500 g calcium chloride dihydrate dissolved to 1 US gallon -> about 37,000 ppm calcium. Starting doses (ml per gallon of tank per day, recipe #1): fish-only 0.1, new tank few corals 0.2, low demand 0.3, mixed 0.5, heavy SPS 1. Example (recipe #1): 41 ml/day of each part in 50 gal adds 8 ppm Ca and 0.4 meq/l alkalinity. 37,000 mg/l = 37.0 mg Ca/ml; powder 500 g / 3.785 l = 132.1 g/l. start = 'new tank, few corals' row 0.2 ml/gal = 5.28 ml/100 l/day"
+   },
+   {
+    "name": "Part 2 (Alkalinity, gebackenes Natron)",
+    "unit": "ml",
+    "kh": 5.32,
+    "startPer100lPerDay": 5.28,
+    "statement": "594 g baking soda baked at 300 °F for 1 h dissolved to 1 US gallon -> about 1,900 meq/l (5,320 dKH). Same starting doses as Part 1 (equal volumes). 1900 meq/l x 2.8 = 5320 dKH per l = 5.32 dKH*l per ml (article rounds to 5,300); powder 594 g baking soda (weight before baking) / 3.785 l = 156.9 g/l"
+   },
+   {
+    "name": "Part 3 (Magnesium)",
+    "unit": "ml",
+    "magnesium": 47.0,
+    "statement": "About 47,000 ppm magnesium (70,000 ppm sulfate, 86,000 ppm chloride). Add 610 ml of Part 3A per gallon of Part 1 and of Part 2 (i.e. into the part solutions), not dosed per tank volume. 47,000 mg/l = 47 mg Mg/ml; dose tied to volume of Parts 1/2, grams not stated (cups only)"
+   }
+  ],
+  "source": "http://reefkeeping.com/issues/2006-02/rhf/index.php",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Veröffentlichtes Rezept zum Selbstansetzen (Reefkeeping 2006).",
+   "it": "Ricetta pubblicata da preparare da sé (Reefkeeping 2006).",
+   "en": "Published DIY recipe (Reefkeeping 2006)."
+  },
+  "form": "powderMixed",
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": {
+      "de": "Part 1 (Calcium)",
+      "it": "Part 1 (calcio)",
+      "en": "Part 1 (Calcium)"
+     },
+     "liters": 3.785,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Calciumchlorid-Dihydrat (CaCl₂·2H₂O)",
+        "it": "Cloruro di calcio diidrato (CaCl₂·2H₂O)",
+        "en": "Calcium chloride dihydrate (CaCl₂·2H₂O)"
+       },
+       "amount": 500,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": {
+      "de": "Part 2 (Alkalinity)",
+      "it": "Part 2 (alcalinità)",
+      "en": "Part 2 (Alkalinity)"
+     },
+     "liters": 3.785,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Natron (NaHCO₃)",
+        "it": "bicarbonato di sodio (NaHCO₃)",
+        "en": "baking soda (NaHCO₃)"
+       },
+       "amount": 594,
+       "unit": "g"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "Das Natron vorher 1 Stunde bei 150 °C (300 °F) im Ofen backen, so wird es zu Natriumcarbonat; die Menge gilt vor dem Backen.",
+     "it": "Cuocere prima il bicarbonato in forno per 1 ora a 150 °C (300 °F), così diventa carbonato di sodio; la quantità vale prima della cottura.",
+     "en": "Bake the baking soda for 1 hour at 150 °C (300 °F) first, turning it into sodium carbonate; the amount is before baking."
+    },
+    {
+     "de": "Randy Holmes-Farley rechnet je US-Gallone (3,785 l).",
+     "it": "Randy Holmes-Farley calcola per gallone USA (3,785 l).",
+     "en": "Randy Holmes-Farley's figures are per US gallon (3.785 l)."
+    },
+    {
+     "de": "Part 3 (Magnesium) setzt Randy Holmes-Farley mit Tassenmaßen an, ohne Gramm – hier nicht berechnet.",
+     "it": "Randy Holmes-Farley prepara la Part 3 (magnesio) con misure a tazze, senza grammi – qui non calcolata.",
+     "en": "Randy Holmes-Farley gives Part 3 (magnesium) in cups, not grams – not calculated here."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Randy Holmes-Farley – ricetta a due componenti 1 (carbonato di sodio)",
+    "solutionNames": [
+     "Part 1 (calcio)",
+     "Part 2 (alcalinità, bicarbonato di sodio cotto al forno)",
+     "Part 3 (magnesio)"
+    ]
+   },
+   "en": {
+    "name": "Randy Holmes-Farley – two-part recipe 1 (sodium carbonate)",
+    "solutionNames": [
+     "Part 1 (Calcium)",
+     "Part 2 (Alkalinity, baked sodium bicarbonate)",
+     "Part 3 (Magnesium)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "randy-holmes-farley-zwei-komponenten-rezept-2-natron",
+  "name": "Randy Holmes-Farley – Zwei-Komponenten-Rezept 2 (Natron)",
+  "manufacturer": "Randy Holmes-Farley",
+  "solutions": [
+   {
+    "name": "Part 1 (Calcium)",
+    "unit": "ml",
+    "calcium": 18.5,
+    "startPer100lPerDay": 10.57,
+    "statement": "250 g calcium chloride dihydrate dissolved to 1 US gallon -> about 18,500 ppm calcium. Starting doses (ml per gallon of tank per day, recipe #2): fish-only 0.2, new tank few corals 0.4, low demand 0.6, mixed 1, heavy SPS 2. Example (recipe #1): 41 ml/day of each part in 50 gal adds 8 ppm Ca and 0.4 meq/l alkalinity. 18,500 mg/l = 18.5 mg Ca/ml; powder 250 g / 3.785 l = 66.1 g/l. start = 'new tank, few corals' row 0.4 ml/gal = 10.57 ml/100 l/day"
+   },
+   {
+    "name": "Part 2 (Alkalinity, Natron)",
+    "unit": "ml",
+    "kh": 2.66,
+    "startPer100lPerDay": 10.57,
+    "statement": "297 g baking soda dissolved to 1 US gallon -> about 950 meq/l (2,660 dKH). Same starting doses as Part 1 (equal volumes). 950 meq/l x 2.8 = 2660 dKH per l = 2.66 dKH*l per ml (article rounds to 2,660); powder 297 g baking soda (weight before baking) / 3.785 l = 78.5 g/l"
+   },
+   {
+    "name": "Part 3 (Magnesium)",
+    "unit": "ml",
+    "magnesium": 47.0,
+    "statement": "About 47,000 ppm magnesium (70,000 ppm sulfate, 86,000 ppm chloride). Add 305 ml of Part 3A per gallon of Part 1 and of Part 2 (i.e. into the part solutions), not dosed per tank volume. 47,000 mg/l = 47 mg Mg/ml; dose tied to volume of Parts 1/2, grams not stated (cups only)"
+   }
+  ],
+  "source": "http://reefkeeping.com/issues/2006-02/rhf/index.php",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Veröffentlichtes Rezept zum Selbstansetzen (Reefkeeping 2006).",
+   "it": "Ricetta pubblicata da preparare da sé (Reefkeeping 2006).",
+   "en": "Published DIY recipe (Reefkeeping 2006)."
+  },
+  "form": "powderMixed",
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": {
+      "de": "Part 1 (Calcium)",
+      "it": "Part 1 (calcio)",
+      "en": "Part 1 (Calcium)"
+     },
+     "liters": 3.785,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Calciumchlorid-Dihydrat (CaCl₂·2H₂O)",
+        "it": "Cloruro di calcio diidrato (CaCl₂·2H₂O)",
+        "en": "Calcium chloride dihydrate (CaCl₂·2H₂O)"
+       },
+       "amount": 250,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": {
+      "de": "Part 2 (Alkalinity)",
+      "it": "Part 2 (alcalinità)",
+      "en": "Part 2 (Alkalinity)"
+     },
+     "liters": 3.785,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Natron (NaHCO₃)",
+        "it": "bicarbonato di sodio (NaHCO₃)",
+        "en": "baking soda (NaHCO₃)"
+       },
+       "amount": 297,
+       "unit": "g"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "Randy Holmes-Farley rechnet je US-Gallone (3,785 l).",
+     "it": "Randy Holmes-Farley calcola per gallone USA (3,785 l).",
+     "en": "Randy Holmes-Farley's figures are per US gallon (3.785 l)."
+    },
+    {
+     "de": "Part 3 (Magnesium) setzt Randy Holmes-Farley mit Tassenmaßen an, ohne Gramm – hier nicht berechnet.",
+     "it": "Randy Holmes-Farley prepara la Part 3 (magnesio) con misure a tazze, senza grammi – qui non calcolata.",
+     "en": "Randy Holmes-Farley gives Part 3 (magnesium) in cups, not grams – not calculated here."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Randy Holmes-Farley – ricetta a due componenti 2 (bicarbonato di sodio)",
+    "solutionNames": [
+     "Part 1 (calcio)",
+     "Part 2 (alcalinità, bicarbonato di sodio)",
+     "Part 3 (magnesio)"
+    ]
+   },
+   "en": {
+    "name": "Randy Holmes-Farley – two-part recipe 2 (sodium bicarbonate)",
+    "solutionNames": [
+     "Part 1 (Calcium)",
+     "Part 2 (Alkalinity, sodium bicarbonate)",
+     "Part 3 (Magnesium)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "hans-werner-balling-original-balling",
+  "name": "Original Balling",
+  "manufacturer": "Hans-Werner Balling",
+  "solutions": [
+   {
+    "name": "Lösung 1 (Calciumchlorid)",
+    "unit": "ml",
+    "calcium": 20.04,
+    "startPer100lPerDay": 35,
+    "statement": "147 g calcium chloride dihydrate (= 1 mol, contains 40 g Ca) per 2 l; start e.g. 70 ml per day for a 200 l reef with several SPS, about 100 ml for 500 l; KH should not exceed 9 dKH. Optional 34 g MgCl2·6H2O per 2 l in this solution. 73.5 g/l × 27.26 % = 20.04 g Ca/l = 20.04 mg Ca per ml (1 mol Ca = 40.08 g per 2 l). Start 70 ml/200 l = 35 ml per 100 l per day (or 100 ml/500 l = 20 ml/100 l). With the optional MgCl2·6H2O: 17 g/l × 11.96 % = 2.03 mg Mg per ml (derived)."
+   },
+   {
+    "name": "Lösung 2 (Natriumhydrogencarbonat)",
+    "unit": "ml",
+    "kh": 2.8,
+    "startPer100lPerDay": 35,
+    "statement": "168 g sodium hydrogen carbonate (= 2 mol) per 2 l, same volume as solution 1; 45 g NaHCO3 raise KH of 500 l by about 3 dKH. 84 g/l = 1 mol/l = 1000 meq/l → 1 meq per ml × 2.8 = 2.80 °dKH·l per ml. Check with lecture: 45 g × 33.3 = 1500 °dKH·l / 500 l = 3 dKH (consistent)."
+   },
+   {
+    "name": "Lösung 3 (NaCl-freies Salz)",
+    "unit": "ml",
+    "startPer100lPerDay": 35,
+    "statement": "50 g NaCl-free salt per 2 l, dosed in equal volume to offset NaCl build-up. 25 g/l; Mg content depends on the salt used (not stated)."
+   },
+   {
+    "name": "Magnesium-Mischung (Pulver)",
+    "unit": "g",
+    "magnesium": 117.1,
+    "statement": "Raising Mg by 100 mg/l in 500 l takes about 427 g of the magnesium salt mix (approx. 10:1 molar MgCl2·6H2O to MgSO4·7H2O). 100 mg/l × 500 l = 50,000 mg Mg / 427 g = 117.1 mg Mg per g (stoichiometric check for 10:1 molar: 267.4 g Mg in 2279.5 g salt = 117.3 mg/g, consistent)."
+   }
+  ],
+  "source": "http://archiv.korallenriff.de/Sindelfingen2002/ref_balling.html http://archiv.korallenriff.de/ballingmethode1.htm",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Veröffentlichtes Rezept von Hans-Werner Balling (Vortrag Sindelfingen 2002). Lösung 3 (NaCl-freies Salz) dient nur dem Ionenausgleich. Startdosis etwa 35 ml je 100 l und Tag.",
+   "it": "Ricetta pubblicata da Hans-Werner Balling (conferenza di Sindelfingen 2002). La soluzione 3 (sale senza NaCl) serve solo al bilanciamento ionico. Dose iniziale circa 35 ml per 100 l al giorno.",
+   "en": "Published recipe by Hans-Werner Balling (Sindelfingen talk 2002). Solution 3 (NaCl-free salt) only serves to balance the ions. Starting dose about 35 ml per 100 l per day."
+  },
+  "category": "balling",
+  "product": "hans-werner-balling-original-balling",
+  "productName": "Original Balling",
+  "form": "powderMixed",
+  "formLabel": "Magnesium als Pulver",
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": {
+      "de": "Lösung 1",
+      "it": "Soluzione 1",
+      "en": "Solution 1"
+     },
+     "liters": 2,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Calciumchlorid-Dihydrat (CaCl₂·2H₂O)",
+        "it": "Cloruro di calcio diidrato (CaCl₂·2H₂O)",
+        "en": "Calcium chloride dihydrate (CaCl₂·2H₂O)"
+       },
+       "amount": 147,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": {
+      "de": "Lösung 2",
+      "it": "Soluzione 2",
+      "en": "Solution 2"
+     },
+     "liters": 2,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Natron (NaHCO₃)",
+        "it": "bicarbonato di sodio (NaHCO₃)",
+        "en": "baking soda (NaHCO₃)"
+       },
+       "amount": 168,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": {
+      "de": "Lösung 3",
+      "it": "Soluzione 3",
+      "en": "Solution 3"
+     },
+     "liters": 2,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "NaCl-freies Salz",
+        "it": "sale senza NaCl",
+        "en": "NaCl-free salt"
+       },
+       "amount": 50,
+       "unit": "g"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "Die Magnesium-Mischung wird als Pulver dosiert und nicht angesetzt.",
+     "it": "La miscela di magnesio si dosa in polvere e non si prepara.",
+     "en": "The magnesium mix is dosed as powder and not made into a solution."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "formLabel": "Magnesio in polvere",
+    "solutionNames": [
+     "Soluzione 1 (cloruro di calcio)",
+     "Soluzione 2 (idrogenocarbonato di sodio)",
+     "Soluzione 3 (sale senza NaCl)",
+     "Miscela di magnesio (polvere)"
+    ]
+   },
+   "en": {
+    "formLabel": "Magnesium as powder",
+    "solutionNames": [
+     "Solution 1 (calcium chloride)",
+     "Solution 2 (sodium hydrogen carbonate)",
+     "Solution 3 (NaCl-free salt)",
+     "Magnesium mix (powder)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "hans-werner-balling-original-balling-loesung-1-mit-magnesiumchlorid",
+  "name": "Original Balling (Lösung 1 mit Magnesiumchlorid)",
+  "manufacturer": "Hans-Werner Balling",
+  "solutions": [
+   {
+    "name": "Lösung 1 (Calciumchlorid und Magnesiumchlorid)",
+    "unit": "ml",
+    "calcium": 20.04,
+    "startPer100lPerDay": 35,
+    "statement": "147 g calcium chloride dihydrate and 34 g magnesium chloride hexahydrate per 2 l (Balling, Sindelfingen 2002). 73.5 g/l × 27.26 % = 20.04 mg Ca per ml; 17 g/l × 11.96 % = 2.03 mg Mg per ml (derived).",
+    "magnesium": 2.03
+   },
+   {
+    "name": "Lösung 2 (Natriumhydrogencarbonat)",
+    "unit": "ml",
+    "kh": 2.8,
+    "startPer100lPerDay": 35,
+    "statement": "168 g sodium hydrogen carbonate (= 2 mol) per 2 l, same volume as solution 1; 45 g NaHCO3 raise KH of 500 l by about 3 dKH. 84 g/l = 1 mol/l = 1000 meq/l → 1 meq per ml × 2.8 = 2.80 °dKH·l per ml. Check with lecture: 45 g × 33.3 = 1500 °dKH·l / 500 l = 3 dKH (consistent)."
+   },
+   {
+    "name": "Lösung 3 (NaCl-freies Salz)",
+    "unit": "ml",
+    "startPer100lPerDay": 35,
+    "statement": "50 g NaCl-free salt per 2 l, dosed in equal volume to offset NaCl build-up. 25 g/l; Mg content depends on the salt used (not stated)."
+   },
+   {
+    "name": "Magnesium-Mischung (Pulver)",
+    "unit": "g",
+    "magnesium": 117.1,
+    "statement": "Raising Mg by 100 mg/l in 500 l takes about 427 g of the magnesium salt mix (approx. 10:1 molar MgCl2·6H2O to MgSO4·7H2O). 100 mg/l × 500 l = 50,000 mg Mg / 427 g = 117.1 mg Mg per g (stoichiometric check for 10:1 molar: 267.4 g Mg in 2279.5 g salt = 117.3 mg/g, consistent)."
+   }
+  ],
+  "source": "http://archiv.korallenriff.de/Sindelfingen2002/ref_balling.html http://archiv.korallenriff.de/ballingmethode1.htm",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Veröffentlichtes Rezept von Hans-Werner Balling (Vortrag Sindelfingen 2002). Lösung 3 (NaCl-freies Salz) dient nur dem Ionenausgleich. Startdosis etwa 35 ml je 100 l und Tag.",
+   "it": "Ricetta pubblicata da Hans-Werner Balling (conferenza di Sindelfingen 2002). La soluzione 3 (sale senza NaCl) serve solo al bilanciamento ionico. Dose iniziale circa 35 ml per 100 l al giorno.",
+   "en": "Published recipe by Hans-Werner Balling (Sindelfingen talk 2002). Solution 3 (NaCl-free salt) only serves to balance the ions. Starting dose about 35 ml per 100 l per day."
+  },
+  "category": "balling",
+  "product": "hans-werner-balling-original-balling",
+  "productName": "Original Balling",
+  "form": "powderMixed",
+  "formLabel": "Lösung 1 mit Magnesiumchlorid",
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": {
+      "de": "Lösung 1",
+      "it": "Soluzione 1",
+      "en": "Solution 1"
+     },
+     "liters": 2,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Calciumchlorid-Dihydrat (CaCl₂·2H₂O)",
+        "it": "Cloruro di calcio diidrato (CaCl₂·2H₂O)",
+        "en": "Calcium chloride dihydrate (CaCl₂·2H₂O)"
+       },
+       "amount": 147,
+       "unit": "g"
+      },
+      {
+       "name": {
+        "de": "Magnesiumchlorid-Hexahydrat (MgCl₂·6H₂O)",
+        "it": "Cloruro di magnesio esaidrato (MgCl₂·6H₂O)",
+        "en": "Magnesium chloride hexahydrate (MgCl₂·6H₂O)"
+       },
+       "amount": 34,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": {
+      "de": "Lösung 2",
+      "it": "Soluzione 2",
+      "en": "Solution 2"
+     },
+     "liters": 2,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Natron (NaHCO₃)",
+        "it": "bicarbonato di sodio (NaHCO₃)",
+        "en": "baking soda (NaHCO₃)"
+       },
+       "amount": 168,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": {
+      "de": "Lösung 3",
+      "it": "Soluzione 3",
+      "en": "Solution 3"
+     },
+     "liters": 2,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "NaCl-freies Salz",
+        "it": "sale senza NaCl",
+        "en": "NaCl-free salt"
+       },
+       "amount": 50,
+       "unit": "g"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "Die Magnesium-Mischung zum Anheben wird als Pulver dosiert und nicht angesetzt.",
+     "it": "La miscela di magnesio per aumentarlo si dosa in polvere e non si prepara.",
+     "en": "The magnesium mix for raising magnesium is dosed as powder and not made into a solution."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Original Balling (soluzione 1 con cloruro di magnesio)",
+    "formLabel": "Soluzione 1 con cloruro di magnesio",
+    "solutionNames": [
+     "Soluzione 1 (cloruro di calcio e cloruro di magnesio)",
+     "Soluzione 2 (idrogenocarbonato di sodio)",
+     "Soluzione 3 (sale senza NaCl)",
+     "Miscela di magnesio (polvere)"
+    ]
+   },
+   "en": {
+    "name": "Original Balling (solution 1 with magnesium chloride)",
+    "formLabel": "Solution 1 with magnesium chloride",
+    "solutionNames": [
+     "Solution 1 (calcium chloride and magnesium chloride)",
+     "Solution 2 (sodium hydrogen carbonate)",
+     "Solution 3 (NaCl-free salt)",
+     "Magnesium mix (powder)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "nyos-ion-b",
+  "name": "NYOS – ION-B",
+  "manufacturer": "NYOS",
+  "solutions": [
+   {
+    "name": "ION-B Ca/Mg+",
+    "unit": "ml",
+    "calcium": 72,
+    "startPer100lPerDay": 5,
+    "statement": "One litre contains approx. 72,000 mg Ca (2000 ml canister = 144,000 mg Ca, 5000 ml = 360,000 mg Ca). Guideline 5-10 ml per day per 100 l, adjust so the daily Ca consumption is balanced. Also contains magnesium, strontium, potassium and boron for ion balance, Mg not quantified. 72,000 mg / 1000 ml = 72 mg Ca per ml. startPer100lPerDay = lower end of the stated 5-10 ml guideline range (not called a start dose by the manufacturer)."
+   },
+   {
+    "name": "ION-B Alk/pH+",
+    "unit": "ml",
+    "kh": 10,
+    "startPer100lPerDay": 5,
+    "statement": "Approx. 10,000 dKH per litre (2000 ml canister = 20,000 dKH, 5000 ml = 50,000 dKH). Guideline 5-10 ml per day per 100 l; corals use Alk and Ca in a ratio of about 1:7, so usually identical amounts of both solutions are dosed. 10,000 dKH·l / 1000 ml = 10 °dKH·l per ml (1 ml in 100 l = +0.1 dKH)."
+   }
+  ],
+  "source": "https://www.shop-meeresaquaristik.de/Balling-method/Nyos/Nyos-Ion-B-Ca-Mg-Liquid-2000-ml-WC-7066::44721.html https://www.shop-meeresaquaristik.de/Balling-method/Nyos/Nyos-Ion-B-Alk-pH-Liquid-2000-ml-WC-7042::44719.html https://www.shop-meeresaquaristik.de/Balling-method/Nyos/Nyos-Ion-B-Ca-Mg-Powder-2245-g-WC-6977::44718.html https://www.saltwateraquarium.com/ion-b-alk-ph-powder-1342g-makes-6-000-ml-nyos/ https://www.saltwateraquarium.com/ion-b-ca-mg-powder-2-245g-makes-6-000-ml-nyos/ https://www.olibetta.ch/en-CH/nyos/water-care-nutrients",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Flüssig oder aus dem Pulver angesetzt: gleiche Stärke. Startdosis laut Hersteller: 5 ml je 100 l und Tag.",
+   "it": "Liquido o preparato dalla polvere: stessa concentrazione. Dose iniziale secondo il produttore: 5 ml per 100 l al giorno.",
+   "en": "Liquid or mixed from the powder: same strength. Starting dose according to the manufacturer: 5 ml per 100 l per day."
+  },
+  "remark": "Herstellerangabe nach Händlerseite (Herstellerseite ohne Werte oder nicht erreichbar). Mg-Gehalt von Ca/Mg+ nicht angegeben.",
+  "translations": {
+   "it": {
+    "remark": "Dato del produttore secondo la pagina di un rivenditore (pagina del produttore senza valori o non raggiungibile). Contenuto di Mg di Ca/Mg+ non indicato."
+   },
+   "en": {
+    "remark": "Manufacturer statement according to a retailer's page (manufacturer's page without values or not reachable). Mg content of Ca/Mg+ not stated."
+   }
+  }
+ },
+ {
+  "id": "nyos-plus-salze-stammloesung",
+  "name": "NYOS – PLUS Salze (Stammlösung)",
+  "manufacturer": "NYOS",
+  "solutions": [
+   {
+    "name": "CALCIUM+ Stammlösung",
+    "unit": "ml",
+    "calcium": 135,
+    "statement": "Mix 1000 g CALCIUM+ with 2000 ml RODI water; this solution contains 135,000 mg/l Ca (reference value). Product is calcium chloride. 135,000 mg/l / 1000 = 135 mg Ca per ml. 1000 g × 27.26 % (CaCl2·2H2O) = 272.6 g Ca; 272.6 g / 135 g/l = 2.0 l, so the stated concentration corresponds to about 2 l of finished solution, i.e. about 500 g/l (derived)."
+   },
+   {
+    "name": "ALKALINITY+ Stammlösung",
+    "unit": "ml",
+    "kh": 2.63,
+    "statement": "Mix 160 g ALKALINITY+ (sodium bicarbonate) with 2000 ml RODI water; 38 ml of this solution raise KH in a 100 l aquarium by approx. 1 °dKH. 1 dKH × 100 l / 38 ml = 2.63 °dKH·l per ml. Cross-check: 80 g/l NaHCO3 × 33.3 = 2664 °dKH·l per l = 2.66 per ml."
+   },
+   {
+    "name": "MAGNESIUM+ Stammlösung",
+    "unit": "ml",
+    "magnesium": 60,
+    "statement": "Mix 1000 g MAGNESIUM+ (high-purity magnesium chloride) with 2000 ml RODI water; solution contains 60,000 mg/l Mg. 17 ml of this solution raise Mg in 100 l by about 10 mg/l. 60,000 mg/l = 60 mg Mg per ml; cross-check 10 mg/l × 100 l / 17 ml = 58.8 mg/ml. 1000 g × 11.96 % = 119.6 g Mg / 60 g/l ≈ 2 l finished solution → about 500 g/l (derived)."
+   }
+  ],
+  "source": "https://www.bulkreefsupply.com/calcium-nyos.html https://www.bulkreefsupply.com/alkalinity-nyos.html https://www.bulkreefsupply.com/magnesium-nyos.html https://www.recifart.com/en/nyos/13776-alkalinity-1kg-nyos-nyos.html https://www.coralsands.de/mediafiles/Sonstiges/Downloaddateien/nyos/C207900_PLUS_SALTS_FLYER.pdf",
+  "sourceDate": "2026-11-20",
+  "remark": "Herstellerangabe nach Händlerseite (Herstellerseite ohne Werte oder nicht erreichbar).",
+  "product": "nyos-plus-salze",
+  "productName": "NYOS – PLUS Salze",
+  "form": "powderMixed",
+  "formLabel": "Stammlösung",
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": "CALCIUM+",
+     "liters": 2,
+     "basis": "water",
+     "items": [
+      {
+       "name": "CALCIUM+",
+       "amount": 1000,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": "ALKALINITY+",
+     "liters": 2,
+     "basis": "water",
+     "items": [
+      {
+       "name": "ALKALINITY+",
+       "amount": 160,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": "MAGNESIUM+",
+     "liters": 2,
+     "basis": "water",
+     "items": [
+      {
+       "name": "MAGNESIUM+",
+       "amount": 1000,
+       "unit": "g"
+      }
+     ]
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "NYOS – sali PLUS (soluzione madre)",
+    "productName": "NYOS – sali PLUS",
+    "formLabel": "Soluzione madre",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore (pagina del produttore senza valori o non raggiungibile).",
+    "solutionNames": [
+     "CALCIUM+ soluzione madre",
+     "ALKALINITY+ soluzione madre",
+     "MAGNESIUM+ soluzione madre"
+    ]
+   },
+   "en": {
+    "name": "NYOS – PLUS salts (stock solution)",
+    "productName": "NYOS – PLUS salts",
+    "formLabel": "Stock solution",
+    "remark": "Manufacturer statement according to a retailer's page (manufacturer's page without values or not reachable).",
+    "solutionNames": [
+     "CALCIUM+ stock solution",
+     "ALKALINITY+ stock solution",
+     "MAGNESIUM+ stock solution"
+    ]
+   }
+  }
+ },
+ {
+  "id": "nyos-plus-salze-pulver-direkt",
+  "name": "NYOS – PLUS Salze (Pulver direkt)",
+  "manufacturer": "NYOS",
+  "solutions": [
+   {
+    "name": "CALCIUM+",
+    "unit": "g",
+    "calcium": 270,
+    "statement": "37 g CALCIUM+ raise calcium in a 1000 l aquarium by 10 mg/l. 10 mg/l × 1000 l = 10,000 mg / 37 g = 270 mg Ca per g (matches CaCl2·2H2O 27.26 %)."
+   },
+   {
+    "name": "ALKALINITY+",
+    "unit": "g",
+    "kh": 33.3,
+    "statement": "30 g ALKALINITY+ added to the sump raise KH of a 1000 l aquarium by approx. 1 °dKH. 1 dKH × 1000 l / 30 g = 33.3 °dKH·l per g (= NaHCO3)."
+   },
+   {
+    "name": "MAGNESIUM+",
+    "unit": "g",
+    "magnesium": 119,
+    "statement": "84 g added to the sump raise Mg by about 10 mg/l in a 1000 l aquarium. 10 mg/l × 1000 l / 84 g = 119 mg Mg per g (≈ MgCl2·6H2O 11.96 %)."
+   }
+  ],
+  "source": "https://www.bulkreefsupply.com/calcium-nyos.html https://www.bulkreefsupply.com/alkalinity-nyos.html https://www.bulkreefsupply.com/magnesium-nyos.html https://www.recifart.com/en/nyos/13776-alkalinity-1kg-nyos-nyos.html https://www.coralsands.de/mediafiles/Sonstiges/Downloaddateien/nyos/C207900_PLUS_SALTS_FLYER.pdf",
+  "sourceDate": "2026-11-20",
+  "remark": "Herstellerangabe nach Händlerseite (Herstellerseite ohne Werte oder nicht erreichbar).",
+  "product": "nyos-plus-salze",
+  "productName": "NYOS – PLUS Salze",
+  "translations": {
+   "it": {
+    "name": "NYOS – sali PLUS (polvere diretta)",
+    "productName": "NYOS – sali PLUS",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore (pagina del produttore senza valori o non raggiungibile)."
+   },
+   "en": {
+    "name": "NYOS – PLUS salts (powder directly)",
+    "productName": "NYOS – PLUS salts",
+    "remark": "Manufacturer statement according to a retailer's page (manufacturer's page without values or not reachable)."
+   }
+  }
+ },
+ {
+  "id": "grotech-balling-pro-instant-stammloesung",
+  "name": "GroTech – Balling pro instant (Stammlösung)",
+  "manufacturer": "GroTech",
+  "solutions": [
+   {
+    "name": "Calcium pro instant (54 g/l)",
+    "unit": "ml",
+    "calcium": 19.4,
+    "statement": "Balling base solution: 54 g Calcium pro instant made up to 1000 ml with osmosis water; dose Carbonat, Calcium (and Mineral) pro instant solutions separately in equal parts. Derived from the manufacturer's basic-solution figure (375 g/l = 135,000 mg/l Ca → 0.36 g Ca per g, i.e. anhydrous CaCl2 36.1 %): 54 g × 360 mg = 19,440 mg/l = 19.4 mg Ca per ml."
+   },
+   {
+    "name": "Carbonat pro instant (84 g/l)",
+    "unit": "ml",
+    "kh": 2.78,
+    "statement": "Balling base solution: 84 g made up to 1000 ml (basic solution 168 g to 2000 ml, same concentration); 36 ml raise KH by about 1 °dKH per 100 l (text says 'reduced', meant 'increased'). 1 dKH × 100 l / 36 ml = 2.78 °dKH·l per ml. Cross-check NaHCO3: 84 g × 33.3 = 2797 °dKH·l per l = 2.80 per ml."
+   },
+   {
+    "name": "Magnesium pro instant (55 g/l)",
+    "unit": "ml",
+    "magnesium": 6.4,
+    "statement": "Balling stock solution: 55 g per 1000 ml osmosis water; only dosed separately if a Mg deficit appears (Mineral pro instant normally covers Mg). Derived from the basic-solution figure 58,500 mg/l at 500 g/l = 117 mg Mg per g: 55 g × 117 mg = 6435 mg/l = 6.4 mg/ml (direct-dosing figure 111 mg/g would give 6.1 mg/ml)."
+   }
+  ],
+  "source": "https://reef-aquarium-store.com/grotech-calcium-per-instant https://reef-aquarium-store.com/grotech-carbonate-per-instant https://akvaariokeidas.fi/en/seawater/4117-grotech-magnesium-pro-instant-.html https://reef-aquarium-store.com/grotech-mineral-pro-instant https://reef-aquarium-store.com/grotech-basic-set-mineral https://www.shop-meeresaquaristik.de/Water-treatment-chemical/Calcification-Remineralization/Grotech-Carbonat-Pro-Instant-1000g-00171::5296.html",
+  "sourceDate": "2026-11-20",
+  "remark": "Herstellerangabe nach Händlerseite (Herstellerseite ohne Werte oder nicht erreichbar). GroTech selbst listet die Balling-Produkte nicht mehr; zwei Händler nennen für das KH-Pulver verschiedene Werte.",
+  "product": "grotech-balling-pro-instant",
+  "productName": "GroTech – Balling pro instant",
+  "form": "powderMixed",
+  "formLabel": "Stammlösung",
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": "Calcium pro instant",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Calcium pro instant",
+       "amount": 54,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": "Carbonat pro instant",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Carbonat pro instant",
+       "amount": 84,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": "Magnesium pro instant",
+     "liters": 1,
+     "basis": "water",
+     "items": [
+      {
+       "name": "Magnesium pro instant",
+       "amount": 55,
+       "unit": "g"
+      }
+     ]
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "GroTech – Balling pro instant (soluzione madre)",
+    "formLabel": "Soluzione madre",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore (pagina del produttore senza valori o non raggiungibile). GroTech stessa non elenca più i prodotti Balling; due rivenditori indicano valori diversi per la polvere KH."
+   },
+   "en": {
+    "name": "GroTech – Balling pro instant (stock solution)",
+    "formLabel": "Stock solution",
+    "remark": "Manufacturer statement according to a retailer's page (manufacturer's page without values or not reachable). GroTech itself no longer lists the Balling products; two retailers give different values for the KH powder."
+   }
+  }
+ },
+ {
+  "id": "grotech-balling-pro-instant-basisloesung",
+  "name": "GroTech – Balling pro instant (Basislösung)",
+  "manufacturer": "GroTech",
+  "solutions": [
+   {
+    "name": "Calcium pro instant (750 g auf 2 l)",
+    "unit": "ml",
+    "calcium": 135,
+    "statement": "750 g made up to 2000 ml with osmosis water gives 135,000 mg/l Ca; 7.4 ml of this solution change Ca by about 10 mg/l per 100 l (text says 'decrease', obviously meant 'increase'). Solution gets very hot while dissolving. 135,000 mg/l = 135 mg/ml; cross-check 10 mg/l × 100 l / 7.4 ml = 135 mg/ml. 750 g / 2 l = 375 g/l."
+   },
+   {
+    "name": "Carbonat pro instant (84 g/l)",
+    "unit": "ml",
+    "kh": 2.78,
+    "statement": "Balling base solution: 84 g made up to 1000 ml (basic solution 168 g to 2000 ml, same concentration); 36 ml raise KH by about 1 °dKH per 100 l (text says 'reduced', meant 'increased'). 1 dKH × 100 l / 36 ml = 2.78 °dKH·l per ml. Cross-check NaHCO3: 84 g × 33.3 = 2797 °dKH·l per l = 2.80 per ml."
+   },
+   {
+    "name": "Magnesium pro instant (1000 g auf 2 l)",
+    "unit": "ml",
+    "magnesium": 58.5,
+    "statement": "1000 g in 2000 ml osmosis water gives 58,500 mg/l Mg; 17 ml raise Mg by about 10 mg/l per 100 l. 58,500 mg/l = 58.5 mg/ml; cross-check 10 × 100 / 17 = 58.8 mg/ml."
+   }
+  ],
+  "source": "https://reef-aquarium-store.com/grotech-calcium-per-instant https://reef-aquarium-store.com/grotech-carbonate-per-instant https://akvaariokeidas.fi/en/seawater/4117-grotech-magnesium-pro-instant-.html https://reef-aquarium-store.com/grotech-mineral-pro-instant https://reef-aquarium-store.com/grotech-basic-set-mineral https://www.shop-meeresaquaristik.de/Water-treatment-chemical/Calcification-Remineralization/Grotech-Carbonat-Pro-Instant-1000g-00171::5296.html",
+  "sourceDate": "2026-11-20",
+  "remark": "Herstellerangabe nach Händlerseite (Herstellerseite ohne Werte oder nicht erreichbar). GroTech selbst listet die Balling-Produkte nicht mehr; zwei Händler nennen für das KH-Pulver verschiedene Werte.",
+  "product": "grotech-balling-pro-instant",
+  "productName": "GroTech – Balling pro instant",
+  "form": "powderMixed",
+  "formLabel": "Basislösung",
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": "Calcium pro instant",
+     "liters": 2,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Calcium pro instant",
+       "amount": 750,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": "Carbonat pro instant",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": "Carbonat pro instant",
+       "amount": 84,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": "Magnesium pro instant",
+     "liters": 2,
+     "basis": "water",
+     "items": [
+      {
+       "name": "Magnesium pro instant",
+       "amount": 1000,
+       "unit": "g"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "Die Calcium-Lösung wird beim Lösen sehr heiß: hitzefesten Behälter nehmen und vorsichtig rühren.",
+     "it": "La soluzione di calcio si scalda molto durante lo scioglimento: usare un contenitore resistente al calore e mescolare con cautela.",
+     "en": "The calcium solution gets very hot while dissolving: use a heat-proof container and stir carefully."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "GroTech – Balling pro instant (soluzione base)",
+    "formLabel": "Soluzione base",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore (pagina del produttore senza valori o non raggiungibile). GroTech stessa non elenca più i prodotti Balling; due rivenditori indicano valori diversi per la polvere KH.",
+    "solutionNames": [
+     "Calcium pro instant (750 g su 2 l)",
+     "Carbonat pro instant (84 g/l)",
+     "Magnesium pro instant (1000 g su 2 l)"
+    ]
+   },
+   "en": {
+    "name": "GroTech – Balling pro instant (base solution)",
+    "formLabel": "Base solution",
+    "remark": "Manufacturer statement according to a retailer's page (manufacturer's page without values or not reachable). GroTech itself no longer lists the Balling products; two retailers give different values for the KH powder.",
+    "solutionNames": [
+     "Calcium pro instant (750 g in 2 l)",
+     "Carbonat pro instant (84 g/l)",
+     "Magnesium pro instant (1000 g in 2 l)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "grotech-balling-pro-instant-pulver-direkt",
+  "name": "GroTech – Balling pro instant (Pulver direkt)",
+  "manufacturer": "GroTech",
+  "solutions": [
+   {
+    "name": "Calcium pro instant",
+    "unit": "g",
+    "calcium": 369,
+    "statement": "One scoop (approx. 6.5 g) raises Ca by about 24 mg/l per 100 l; larger deviations spread over several days. 24 mg/l × 100 l / 6.5 g = 369 mg Ca per g (consistent with anhydrous CaCl2)."
+   },
+   {
+    "name": "Carbonat pro instant",
+    "unit": "g",
+    "kh": 33.3,
+    "statement": "One measuring spoon (approx. 9 g) raises KH by about 3 °dKH per 100 l. 3 dKH × 100 l / 9 g = 33.3 °dKH·l per g. CONFLICT: shop-meeresaquaristik's copy says 1 scoop (approx. 8 g) raises KH by approx. 1 °dKH per 100 l (= 12.5 °dKH·l per g)."
+   },
+   {
+    "name": "Magnesium pro instant",
+    "unit": "g",
+    "magnesium": 111,
+    "statement": "One measuring spoon (approx. 9 g) raises Mg by about 10 mg/l per 100 l. 10 mg/l × 100 l / 9 g = 111 mg Mg per g."
+   }
+  ],
+  "source": "https://reef-aquarium-store.com/grotech-calcium-per-instant https://reef-aquarium-store.com/grotech-carbonate-per-instant https://akvaariokeidas.fi/en/seawater/4117-grotech-magnesium-pro-instant-.html https://reef-aquarium-store.com/grotech-mineral-pro-instant https://reef-aquarium-store.com/grotech-basic-set-mineral https://www.shop-meeresaquaristik.de/Water-treatment-chemical/Calcification-Remineralization/Grotech-Carbonat-Pro-Instant-1000g-00171::5296.html",
+  "sourceDate": "2026-11-20",
+  "remark": "Herstellerangabe nach Händlerseite (Herstellerseite ohne Werte oder nicht erreichbar). GroTech selbst listet die Balling-Produkte nicht mehr; zwei Händler nennen für das KH-Pulver verschiedene Werte.",
+  "product": "grotech-balling-pro-instant",
+  "productName": "GroTech – Balling pro instant",
+  "translations": {
+   "it": {
+    "name": "GroTech – Balling pro instant (polvere diretta)",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore (pagina del produttore senza valori o non raggiungibile). GroTech stessa non elenca più i prodotti Balling; due rivenditori indicano valori diversi per la polvere KH."
+   },
+   "en": {
+    "name": "GroTech – Balling pro instant (powder directly)",
+    "remark": "Manufacturer statement according to a retailer's page (manufacturer's page without values or not reachable). GroTech itself no longer lists the Balling products; two retailers give different values for the KH powder."
+   }
+  }
+ },
+ {
+  "id": "preis-aquaristik-salze-nach-h-w-balling-magnesium-classic",
+  "name": "Preis Aquaristik – Salze nach H.-W. Balling, Magnesium Classic",
+  "manufacturer": "Preis Aquaristik",
+  "solutions": [
+   {
+    "name": "Calciumchlorid (144 g in 2 l)",
+    "unit": "ml",
+    "calcium": 19.6,
+    "startPer100lPerDay": 50,
+    "statement": "Dissolve 144 g Preis-Calciumchlorid-Dihydrat in 2 l osmosis water. Starting dose 50 ml of each solution per 100 l aquarium water daily, at different places with good flow. Measure Ca and KH daily; daily increase not more than 10 % of the starting value. Derived: 144 g / 2 l = 72 g/l × 27.26 % = 19.6 mg Ca per ml (slightly high, because 2 l is the water amount, not the final volume)."
+   },
+   {
+    "name": "Natriumhydrogencarbonat (164 g in 2 l)",
+    "unit": "ml",
+    "kh": 2.73,
+    "startPer100lPerDay": 50,
+    "statement": "Dissolve 164 g Preis-Natriumhydrogencarbonat in 2 l osmosis water; start 50 ml per 100 l daily; daily increase max. 10 % of the starting value. Derived: 164 g / 2 l = 82 g/l × 33.3 °dKH·l/g = 2731 °dKH·l per l = 2.73 per ml."
+   },
+   {
+    "name": "Mineral-Salz (49 g in 2 l)",
+    "unit": "ml",
+    "startPer100lPerDay": 50,
+    "statement": "Third component: 49 g Preis-Mineral-Salz in 2 l osmosis water, dosed like the other two (50 ml/100 l/day at start). Composition not stated. not stated"
+   },
+   {
+    "name": "Magnesium Classic 5 %",
+    "unit": "ml",
+    "magnesium": 50.2,
+    "statement": "380 g MgCl2 (hexahydrate) + 48 g MgSO4 (heptahydrate) dissolved in 700 ml water, made up to 1000 ml ('5 % stock solution'). Dry: 7.58 g MgCl2·6H2O + 0.95 g MgSO4·7H2O = 1 g Mg. Example: add 75 ml 5 % solution daily for 10 days, from day 5 test every 2 days. Derived: 380 g × 11.96 % = 45.4 g + 48 g × 9.86 % = 4.7 g → 50.2 g Mg per l = 50.2 mg/ml (matches '5 %')."
+   }
+  ],
+  "source": "https://www.preis-aquaristik.de/images/download/balling-magnesium_beipackzettel.pdf https://www.preis-aquaristik.de/de/produkte/wasseraufbereitung-salze/preis-salze-nach-h-w-balling.html",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Das Mineral-Salz (NaCl-frei) dient nur dem Ionenausgleich. Startdosis laut Hersteller: 50 ml je 100 l und Tag (Ca und KH).",
+   "it": "Il sale minerale (senza NaCl) serve solo al bilanciamento ionico. Dose iniziale secondo il produttore: 50 ml per 100 l al giorno (Ca e KH).",
+   "en": "The mineral salt (NaCl-free) only serves to balance the ions. Starting dose according to the manufacturer: 50 ml per 100 l per day (Ca and KH)."
+  },
+  "product": "preis-aquaristik-salze-nach-h-w-balling",
+  "productName": "Preis Aquaristik – Salze nach H.-W. Balling",
+  "form": "powderMixed",
+  "formLabel": "Magnesium Classic 5 %",
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": {
+      "de": "Calciumchlorid",
+      "it": "Cloruro di calcio",
+      "en": "Calcium chloride"
+     },
+     "liters": 2,
+     "basis": "water",
+     "items": [
+      {
+       "name": {
+        "de": "Calciumchlorid-Dihydrat (CaCl₂·2H₂O)",
+        "it": "Cloruro di calcio diidrato (CaCl₂·2H₂O)",
+        "en": "Calcium chloride dihydrate (CaCl₂·2H₂O)"
+       },
+       "amount": 144,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": {
+      "de": "Natriumhydrogencarbonat",
+      "it": "Idrogenocarbonato di sodio",
+      "en": "Sodium hydrogen carbonate"
+     },
+     "liters": 2,
+     "basis": "water",
+     "items": [
+      {
+       "name": {
+        "de": "Natron (NaHCO₃)",
+        "it": "bicarbonato di sodio (NaHCO₃)",
+        "en": "baking soda (NaHCO₃)"
+       },
+       "amount": 164,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": {
+      "de": "Mineral-Salz",
+      "it": "Sale minerale",
+      "en": "Mineral salt"
+     },
+     "liters": 2,
+     "basis": "water",
+     "items": [
+      {
+       "name": {
+        "de": "Preis-Mineral-Salz",
+        "it": "Sale minerale Preis",
+        "en": "Preis mineral salt"
+       },
+       "amount": 49,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "4",
+     "name": "Magnesium Classic",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Magnesiumchlorid-Hexahydrat (MgCl₂·6H₂O)",
+        "it": "Cloruro di magnesio esaidrato (MgCl₂·6H₂O)",
+        "en": "Magnesium chloride hexahydrate (MgCl₂·6H₂O)"
+       },
+       "amount": 380,
+       "unit": "g"
+      },
+      {
+       "name": {
+        "de": "Magnesiumsulfat-Heptahydrat (MgSO₄·7H₂O)",
+        "it": "Solfato di magnesio eptaidrato (MgSO₄·7H₂O)",
+        "en": "Magnesium sulfate heptahydrate (MgSO₄·7H₂O)"
+       },
+       "amount": 48,
+       "unit": "g"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "Für die Magnesium-Lösung nennt Preis: in 700 ml Wasser lösen, dann auf 1 l auffüllen.",
+     "it": "Per la soluzione di magnesio Preis indica: sciogliere in 700 ml d'acqua, poi rabboccare a 1 l.",
+     "en": "For the magnesium solution Preis says: dissolve in 700 ml of water, then top up to 1 l."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Preis Aquaristik – sali secondo H.-W. Balling, Magnesium Classic",
+    "productName": "Preis Aquaristik – sali secondo H.-W. Balling",
+    "solutionNames": [
+     "Cloruro di calcio (144 g in 2 l)",
+     "Idrogenocarbonato di sodio (164 g in 2 l)",
+     "Sale minerale (49 g in 2 l)",
+     "Magnesium Classic 5 %"
+    ]
+   },
+   "en": {
+    "name": "Preis Aquaristik – salts after H.-W. Balling, Magnesium Classic",
+    "productName": "Preis Aquaristik – salts after H.-W. Balling",
+    "solutionNames": [
+     "Calcium chloride (144 g in 2 l)",
+     "Sodium hydrogen carbonate (164 g in 2 l)",
+     "Mineral salt (49 g in 2 l)",
+     "Magnesium Classic 5 %"
+    ]
+   }
+  }
+ },
+ {
+  "id": "preis-aquaristik-salze-nach-h-w-balling-magnesium-light",
+  "name": "Preis Aquaristik – Salze nach H.-W. Balling, Magnesium Light",
+  "manufacturer": "Preis Aquaristik",
+  "solutions": [
+   {
+    "name": "Calciumchlorid (144 g in 2 l)",
+    "unit": "ml",
+    "calcium": 19.6,
+    "startPer100lPerDay": 50,
+    "statement": "Dissolve 144 g Preis-Calciumchlorid-Dihydrat in 2 l osmosis water. Starting dose 50 ml of each solution per 100 l aquarium water daily, at different places with good flow. Measure Ca and KH daily; daily increase not more than 10 % of the starting value. Derived: 144 g / 2 l = 72 g/l × 27.26 % = 19.6 mg Ca per ml (slightly high, because 2 l is the water amount, not the final volume)."
+   },
+   {
+    "name": "Natriumhydrogencarbonat (164 g in 2 l)",
+    "unit": "ml",
+    "kh": 2.73,
+    "startPer100lPerDay": 50,
+    "statement": "Dissolve 164 g Preis-Natriumhydrogencarbonat in 2 l osmosis water; start 50 ml per 100 l daily; daily increase max. 10 % of the starting value. Derived: 164 g / 2 l = 82 g/l × 33.3 °dKH·l/g = 2731 °dKH·l per l = 2.73 per ml."
+   },
+   {
+    "name": "Mineral-Salz (49 g in 2 l)",
+    "unit": "ml",
+    "startPer100lPerDay": 50,
+    "statement": "Third component: 49 g Preis-Mineral-Salz in 2 l osmosis water, dosed like the other two (50 ml/100 l/day at start). Composition not stated. not stated"
+   },
+   {
+    "name": "Magnesium Light 2 %",
+    "unit": "ml",
+    "magnesium": 19.9,
+    "statement": "150 g MgCl2 (hexahydrate) + 20 g MgSO4 (heptahydrate) dissolved in 700 ml water, made up to 1000 ml ('2 % solution'). Derived: 150 × 11.96 % = 17.9 g + 20 × 9.86 % = 2.0 g → 19.9 mg Mg per ml."
+   }
+  ],
+  "source": "https://www.preis-aquaristik.de/images/download/balling-magnesium_beipackzettel.pdf https://www.preis-aquaristik.de/de/produkte/wasseraufbereitung-salze/preis-salze-nach-h-w-balling.html",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Das Mineral-Salz (NaCl-frei) dient nur dem Ionenausgleich. Startdosis laut Hersteller: 50 ml je 100 l und Tag (Ca und KH).",
+   "it": "Il sale minerale (senza NaCl) serve solo al bilanciamento ionico. Dose iniziale secondo il produttore: 50 ml per 100 l al giorno (Ca e KH).",
+   "en": "The mineral salt (NaCl-free) only serves to balance the ions. Starting dose according to the manufacturer: 50 ml per 100 l per day (Ca and KH)."
+  },
+  "product": "preis-aquaristik-salze-nach-h-w-balling",
+  "productName": "Preis Aquaristik – Salze nach H.-W. Balling",
+  "form": "powderMixed",
+  "formLabel": "Magnesium Light 2 %",
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": {
+      "de": "Calciumchlorid",
+      "it": "Cloruro di calcio",
+      "en": "Calcium chloride"
+     },
+     "liters": 2,
+     "basis": "water",
+     "items": [
+      {
+       "name": {
+        "de": "Calciumchlorid-Dihydrat (CaCl₂·2H₂O)",
+        "it": "Cloruro di calcio diidrato (CaCl₂·2H₂O)",
+        "en": "Calcium chloride dihydrate (CaCl₂·2H₂O)"
+       },
+       "amount": 144,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "2",
+     "name": {
+      "de": "Natriumhydrogencarbonat",
+      "it": "Idrogenocarbonato di sodio",
+      "en": "Sodium hydrogen carbonate"
+     },
+     "liters": 2,
+     "basis": "water",
+     "items": [
+      {
+       "name": {
+        "de": "Natron (NaHCO₃)",
+        "it": "bicarbonato di sodio (NaHCO₃)",
+        "en": "baking soda (NaHCO₃)"
+       },
+       "amount": 164,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "3",
+     "name": {
+      "de": "Mineral-Salz",
+      "it": "Sale minerale",
+      "en": "Mineral salt"
+     },
+     "liters": 2,
+     "basis": "water",
+     "items": [
+      {
+       "name": {
+        "de": "Preis-Mineral-Salz",
+        "it": "Sale minerale Preis",
+        "en": "Preis mineral salt"
+       },
+       "amount": 49,
+       "unit": "g"
+      }
+     ]
+    },
+    {
+     "component": "4",
+     "name": "Magnesium Light",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Magnesiumchlorid-Hexahydrat (MgCl₂·6H₂O)",
+        "it": "Cloruro di magnesio esaidrato (MgCl₂·6H₂O)",
+        "en": "Magnesium chloride hexahydrate (MgCl₂·6H₂O)"
+       },
+       "amount": 150,
+       "unit": "g"
+      },
+      {
+       "name": {
+        "de": "Magnesiumsulfat-Heptahydrat (MgSO₄·7H₂O)",
+        "it": "Solfato di magnesio eptaidrato (MgSO₄·7H₂O)",
+        "en": "Magnesium sulfate heptahydrate (MgSO₄·7H₂O)"
+       },
+       "amount": 20,
+       "unit": "g"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "de": "Für die Magnesium-Lösung nennt Preis: in 700 ml Wasser lösen, dann auf 1 l auffüllen.",
+     "it": "Per la soluzione di magnesio Preis indica: sciogliere in 700 ml d'acqua, poi rabboccare a 1 l.",
+     "en": "For the magnesium solution Preis says: dissolve in 700 ml of water, then top up to 1 l."
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Preis Aquaristik – sali secondo H.-W. Balling, Magnesium Light",
+    "productName": "Preis Aquaristik – sali secondo H.-W. Balling",
+    "solutionNames": [
+     "Cloruro di calcio (144 g in 2 l)",
+     "Idrogenocarbonato di sodio (164 g in 2 l)",
+     "Sale minerale (49 g in 2 l)",
+     "Magnesium Light 2 %"
+    ]
+   },
+   "en": {
+    "name": "Preis Aquaristik – salts after H.-W. Balling, Magnesium Light",
+    "productName": "Preis Aquaristik – salts after H.-W. Balling",
+    "solutionNames": [
+     "Calcium chloride (144 g in 2 l)",
+     "Sodium hydrogen carbonate (164 g in 2 l)",
+     "Mineral salt (49 g in 2 l)",
+     "Magnesium Light 2 %"
+    ]
+   }
+  }
+ },
+ {
+  "id": "preis-aquaristik-calcium-kh-und-magnesium-fluid",
+  "name": "Preis Aquaristik – Calcium-, KH- und Magnesium-Fluid",
+  "manufacturer": "Preis Aquaristik",
+  "solutions": [
+   {
+    "name": "Calcium-Fluid",
+    "unit": "ml",
+    "calcium": 20,
+    "maxPer100lPerDay": 100,
+    "statement": "50 ml per 100 l give a 10 mg increase. A rise of more than 20 mg per day should be avoided. 10 mg/l × 100 l / 50 ml = 20 mg Ca per ml. Max derived: 20 mg/l/day ÷ (10 mg/l per 50 ml) = 100 ml per 100 l per day."
+   },
+   {
+    "name": "KH-Fluid",
+    "unit": "ml",
+    "kh": 2,
+    "statement": "50 ml per 100 l give 1 KH (also usable in freshwater). 1 dKH × 100 l / 50 ml = 2.0 °dKH·l per ml."
+   },
+   {
+    "name": "Magnesium-Fluid",
+    "unit": "ml",
+    "magnesium": 20,
+    "statement": "Magnesium Fluid corresponds to the 2 % stock solution. No effect per 100 l stated. Derived: '2 %' = 20 g Mg per l; Preis' own 2 % 'Light' recipe gives 19.9 mg Mg/ml → 20 mg Mg per ml (≈ +0.2 mg/l per ml in 100 l)."
+   }
+  ],
+  "source": "https://www.preis-aquaristik.de/de/produkte/wasseraufbereitung-salze/calcium-kh-magnesium-fluid.html https://aquaristikshop.com/aquaristic/PREIS-KH-Fluid/337039 https://aquaristikshop.com/aquaristic/PREIS-Calcium-Fluid/337038 https://www.preis-aquaristik.de/images/download/balling-magnesium_beipackzettel.pdf",
+  "sourceDate": "2026-11-20",
+  "remark": "Mg-Wert abgeleitet aus der Angabe „2 %“.",
+  "translations": {
+   "it": {
+    "name": "Preis Aquaristik – Calcium-, KH- e Magnesium-Fluid",
+    "remark": "Valore di Mg derivato dal dato «2 %»."
+   },
+   "en": {
+    "name": "Preis Aquaristik – Calcium, KH and Magnesium Fluid",
+    "remark": "Mg value derived from the statement “2 %”.",
+    "solutionNames": [
+     "Calcium Fluid",
+     "KH Fluid",
+     "Magnesium Fluid"
+    ]
+   }
+  }
+ },
+ {
+  "id": "hs-aqua-marin-pro-premix",
+  "name": "HS Aqua – Marin Pro Premix",
+  "manufacturer": "HS Aqua",
+  "solutions": [
+   {
+    "name": "Calcium Premix",
+    "unit": "ml",
+    "calcium": 20,
+    "statement": "Contains approx. 20 mg calcium per 1 ml; ml to dose = (target − measured) × litres ÷ 20. Stated directly: 20 mg Ca per ml."
+   },
+   {
+    "name": "KH-Plus Premix",
+    "unit": "ml",
+    "kh": 2.5,
+    "statement": "1 ml raises KH by approx. 2.5 °KH in 1 l water; ml = (target − measured) × litres ÷ 2.5; dose at a different time than the other solutions. 2.5 °dKH in 1 l per ml = 2.5 °dKH·l per ml."
+   },
+   {
+    "name": "Magnesium Premix",
+    "unit": "ml",
+    "magnesium": 8.0,
+    "statement": "HS Aqua states about 80 mg Mg per ml (dose = rise × litres ÷ 80). Set to 8 mg Mg per ml: HS's own stock recipe (315 g Marin Pro Magnesium in 5 l, 1 scoop of 30 g raises 100 l by 30 mg/l → 100 mg Mg per g → 6.3 mg/ml, plus Mg from the added Marin Pro Salt) points to about 8 mg/ml; 80 is taken as a factor-10 error (derived)."
+   }
+  ],
+  "source": "https://hsaqua.eu/zeewateraquaria/ https://hsaqua.eu/product/hs-aqua-marin-pro-premix-valuepack-ca-kh-mg/ https://hsaqua.eu/product/hs-aqua-marin-pro-calcium-premix/ https://hsaqua.eu/product/hs-aqua-marin-pro-calcium/ https://hsaqua.eu/product/hs-aqua-marin-pro-kh/ https://hsaqua.eu/product/hs-aqua-marin-pro-magnesium/",
+  "sourceDate": "2026-11-20",
+  "remark": "Unsicher: HS Aqua nennt für den Magnesium-Premix 80 mg Mg je ml; der eigene HS-Ansatz derselben Lösung ergibt nur etwa 6–8 mg/ml. Hier mit 8 mg/ml gerechnet (Zehnerfehler angenommen). Nach der ersten Dosis Magnesium nachmessen.",
+  "product": "hs-aqua-marin-pro",
+  "productName": "HS Aqua – Marin Pro",
+  "formLabel": "Premix (flüssig)",
+  "translations": {
+   "it": {
+    "formLabel": "Premix (liquido)",
+    "remark": "Incerto: HS Aqua indica per il Magnesium-Premix 80 mg di Mg per ml; la preparazione di HS stessa per la stessa soluzione dà solo circa 6–8 mg/ml. Qui si calcola con 8 mg/ml (ipotizzato un errore di un fattore dieci). Dopo la prima dose rimisura il magnesio."
+   },
+   "en": {
+    "formLabel": "Premix (liquid)",
+    "remark": "Uncertain: HS Aqua states 80 mg Mg per ml for the Magnesium-Premix; HS's own mix of the same solution yields only about 6–8 mg/ml. Calculated here with 8 mg/ml (a factor-of-ten error assumed). Measure magnesium again after the first dose."
+   }
+  }
+ },
+ {
+  "id": "zoanthus-zoa-balling",
+  "name": "Zoanthus – Zoa Balling",
+  "manufacturer": "Zoanthus",
+  "solutions": [
+   {
+    "name": "Zoa Calcium (Balling 1)",
+    "unit": "ml",
+    "calcium": 19.5,
+    "statement": "Dilute 357.5 g Balling 1 calcium chloride dihydrate in 5 l osmosis water. No effect per 100 l stated; dose according to measured KH consumption. Derived: 357.5 g / 5 l = 71.5 g/l × 27.26 % = 19.5 mg Ca per ml."
+   },
+   {
+    "name": "Zoa Bicarbo (Balling 2)",
+    "unit": "ml",
+    "kh": 2.78,
+    "statement": "Dilute 420 g sodium hydrogen carbonate in 5 l RO water; 36 ml of this solution in 100 l increase KH by 1. 100 / 36 = 2.78 °dKH·l per ml (stoichiometric 84 g/l × 33.3 = 2.80)."
+   },
+   {
+    "name": "Zoa Magnesium",
+    "unit": "ml",
+    "magnesium": 50,
+    "maxPer100lPerDay": 40,
+    "statement": "For 1 litre dissolve 420 g in 700 ml osmosis water (2100 g in 3500 ml for 5 l); 10 ml raise Mg by 5 mg/l in 100 l; raise at most 20 mg/l per day. 5 × 100 / 10 = 50 mg Mg per ml. Max derived: 20 mg/l ÷ 0.5 mg/l per ml = 40 ml per 100 l per day."
+   }
+  ],
+  "source": "https://www.zoanthus.fr/produits-balling/430--zoanthusfr-zoa-calcium-1kg-chlorure-de-calcium-dihydrate-3770019913000.html https://zoanthus.fr/en/balling-products/423--zoanthusfr-zoa-bicarbo-1kg-3770019913024.html https://zoanthus.fr/en/balling-products/725--zoanthusfr-zoa-carbo-2-kilos-for-balling-base-carbonate-3770019913161.html https://zoanthus.fr/en/magnesium/6233--zoanthusfr-zoa-magnesium-3-kg-3770019913130.html https://zoanthus.fr/en/3-balling-products",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Statt Zoa Bicarbo geht auch Zoa Carbo (Natriumcarbonat) mit praktisch gleicher Stärke (2,8 °dKH·l je ml).",
+   "it": "Al posto di Zoa Bicarbo va bene anche Zoa Carbo (carbonato di sodio), con concentrazione praticamente uguale (2,8 °dKH·l per ml).",
+   "en": "Instead of Zoa Bicarbo you can also use Zoa Carbo (sodium carbonate) at practically the same strength (2.8 °dKH·l per ml)."
+  }
+ },
+ {
+  "id": "colombo-marine-calcium-plus-kh-plus-magnesium-plus-fluessig",
+  "name": "Colombo – Marine Calcium Plus, KH Plus, Magnesium Plus (flüssig)",
+  "manufacturer": "Colombo",
+  "solutions": [
+   {
+    "name": "Calcium Plus",
+    "unit": "ml",
+    "calcium": 175,
+    "statement": "1 ml per 5 litres of seawater increases calcium by 35 mg/l; repeat next day if needed. Optimal 410-440 mg/l. 35 mg/l × 5 l / 1 ml = 175 mg Ca per ml."
+   },
+   {
+    "name": "KH Plus",
+    "unit": "ml",
+    "kh": 10,
+    "statement": "1 ml per 5 litres increases KH by 2 °DH; repeat next day if needed. Optimal KH 8-12 °DH. 2 dKH × 5 l / 1 ml = 10 °dKH·l per ml."
+   },
+   {
+    "name": "Magnesium Plus",
+    "unit": "ml",
+    "magnesium": 50,
+    "statement": "1 ml per 5 litres increases magnesium by 10 mg/l (chloride/sulfate balanced); repeat next day if needed. Optimal 1250-1300 mg/l. 10 mg/l × 5 l / 1 ml = 50 mg Mg per ml."
+   }
+  ],
+  "source": "https://colombo.nl/wp-content/uploads/sites/6/2024/03/Manual-Colombo-Marine-Calcium-Plus.pdf https://colombo.nl/wp-content/uploads/sites/6/2024/03/Manual-Colombo-Marine-KH-Plus.pdf https://colombo.nl/wp-content/uploads/sites/6/2024/03/Manual-Colombo-Marine-Magnesium-Plus.pdf https://colombo.nl/our-products/marine/maintenance-2/water-maintenance/ https://recifathome.com/en/colombo/22890-colombo-marine-calcium-powder-bar-strontium-1000-ml.html",
+  "sourceDate": "2026-11-20",
+  "remark": "Unsicher: 175 mg Ca/ml ist sehr konzentriert, aber so angegeben.",
+  "translations": {
+   "it": {
+    "name": "Colombo – Marine Calcium Plus, KH Plus, Magnesium Plus (liquido)",
+    "remark": "Incerto: 175 mg Ca/ml è molto concentrato, ma è indicato così."
+   },
+   "en": {
+    "name": "Colombo – Marine Calcium Plus, KH Plus, Magnesium Plus (liquid)",
+    "remark": "Uncertain: 175 mg Ca/ml is very concentrated, but that is what is stated."
+   }
+  }
+ },
+ {
+  "id": "reef-factory-smart-components",
+  "name": "Reef Factory – Smart Components",
+  "manufacturer": "Reef Factory",
+  "solutions": [
+   {
+    "name": "Ca Smart Component",
+    "unit": "ml",
+    "calcium": 40,
+    "statement": "10 ml raise calcium by 4 mg/l in 100 l (table: 25 ml → +10 mg/l). Contains Ca, Sr and trace elements. 4 × 100 / 10 = 40 mg Ca per ml (25 ml → 10 mg/l also gives 40)."
+   },
+   {
+    "name": "KH Smart Component",
+    "unit": "ml",
+    "kh": 5.7,
+    "statement": "10 ml raise KH by 0.57 dKH in 100 l (table: 17.6 ml → +1 dKH). Contains HCO3, F, I. 0.57 × 100 / 10 = 5.7 °dKH·l per ml (100 / 17.6 = 5.68)."
+   },
+   {
+    "name": "Mg Smart Component",
+    "unit": "ml",
+    "magnesium": 3.4,
+    "statement": "10 ml raise magnesium by 0.34 mg/l in 100 l (table: 29.5 ml → +1 mg/l). Contains Mg, S, K, Sr, B, Li. 0.34 × 100 / 10 = 3.4 mg Mg per ml (100 / 29.5 = 3.39)."
+   }
+  ],
+  "source": "https://reeffactory.com/smart-components/",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Die Mg-Komponente ist schwach (Ionenausgleich zu Ca und KH), kein Mg-Korrekturmittel.",
+   "it": "Il componente Mg è debole (bilanciamento ionico rispetto a Ca e KH), non è un correttore di Mg.",
+   "en": "The Mg component is weak (ion balance for Ca and KH), not a Mg correction product."
+  }
+ },
+ {
+  "id": "reef-zlements-h2p-part-1-complete-oder-phplus-part-2-universal",
+  "name": "Reef Zlements – H2P (Part 1 Complete oder pHplus, Part 2 Universal)",
+  "manufacturer": "Reef Zlements",
+  "solutions": [
+   {
+    "name": "Part 2 Universal (Calcium)",
+    "unit": "ml",
+    "calcium": 72,
+    "statement": "Contains approximately 72,000 mg/l calcium plus balanced other elements; 10 ml raise calcium by 7.2 mg/l in 100 l. If Ca consumption unknown and KH 6.5-7.5 / Ca < 420: dose equal parts with Part 1. Part 1 and 2 at least 15 min apart. 7.2 × 100 / 10 = 72 mg Ca per ml. Mg content not stated."
+   },
+   {
+    "name": "Part 1 Complete oder pHplus (KH)",
+    "unit": "ml",
+    "kh": 10,
+    "statement": "Each litre contains 10,000 dKH units; 10 ml raise alkalinity of 100 l by 1 dKH. Complete raises pH gently. 1 × 100 / 10 = 10 °dKH·l per ml."
+   }
+  ],
+  "source": "https://www.zlements.com/_files/ugd/ce1c97_276785caf6d94692b21ec653745baf98.pdf https://www.zlements.com/_files/ugd/ce1c97_38924353bce74869ac93d61f0831e242.pdf https://www.zlements.com",
+  "sourceDate": "2026-11-20",
+  "translations": {
+   "it": {
+    "name": "Reef Zlements – H2P (Part 1 Complete o pHplus, Part 2 Universal)",
+    "solutionNames": [
+     "Part 2 Universal (calcio)",
+     "Part 1 Complete o pHplus (KH)"
+    ]
+   },
+   "en": {
+    "name": "Reef Zlements – H2P (Part 1 Complete or pHplus, Part 2 Universal)",
+    "solutionNames": [
+     "Part 2 Universal (Calcium)",
+     "Part 1 Complete or pHplus (KH)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "fritz-aquatics-rpm-elements-mit-liquid-magnesium",
+  "name": "Fritz Aquatics – RPM Elements mit Liquid Magnesium",
+  "manufacturer": "Fritz Aquatics",
+  "solutions": [
+   {
+    "name": "RPM Part 2 Calcium",
+    "unit": "ml",
+    "calcium": 56.8,
+    "startPer100lPerDay": 6.6,
+    "statement": "Each ml raises calcium in 1 US gallon by about 15 ppm; guaranteed analysis calcium min. 55,000 ppm. Routine 5 ml per 20 gallons per day (with Part 1). 15 mg/l × 3.785 l = 56.8 mg Ca per ml (guaranteed 55,000 ppm ≈ 55 mg/ml). Start 6.6 ml/100 l/day as for Part 1."
+   },
+   {
+    "name": "RPM Part 1 Alkalinity",
+    "unit": "ml",
+    "kh": 7.95,
+    "maxPer100lPerDay": 13.2,
+    "startPer100lPerDay": 6.6,
+    "statement": "Each ml raises alkalinity in 1 US gallon (3.78 l) by 2.1 dKH (0.75 meq); 5 ml raise 10 US gal by 1.06 dKH. Do not exceed 5 ml per 10 gallons daily; avoid immediate ±0.2 pH change. Routine: 5 ml each of Part 1 and Part 2 per 20 gallons per day. 2.1 dKH × 3.785 l = 7.95 °dKH·l per ml. Max: 5 ml / 37.85 l = 13.2 ml per 100 l/day. Start: 5 ml / 75.7 l = 6.6 ml per 100 l/day."
+   },
+   {
+    "name": "RPM Liquid Magnesium",
+    "unit": "ml",
+    "magnesium": 68.1,
+    "maxPer100lPerDay": 132,
+    "statement": "Each ml increases magnesium in 1 US gallon (3.78 l) by 18 ppm; 5 ml raise 10 US gal by 9 ppm; do not dose more than 5 ml per 1 gallon per day. Adjust Mg before Ca and Alk. 18 mg/l × 3.785 l = 68.1 mg Mg per ml. Max: 5 ml / 3.785 l = 132 ml per 100 l per day."
+   }
+  ],
+  "source": "https://www.thatpetplace.com/fritz-rpm-alk-buffer-pt-1-16oz https://www.thatpetplace.com/fritz-rpm-calcium-buffer-pt-2-16oz https://topshelfaquatics.com/products/rpm-part-3-mag-fritz-aquatics https://hurstvilleaquarium.com.au/products/fritz-rpm-liq-magnesium-946ml-32oz https://www.saltwateraquarium.com/fritz-rpm-liquid-calcium-elements-1-gallon-part-2-fritz/",
+  "sourceDate": "2026-11-20",
+  "remark": "Herstellerangabe nach Händlerseite (Herstellerseite ohne Werte oder nicht erreichbar).",
+  "translations": {
+   "it": {
+    "name": "Fritz Aquatics – RPM Elements con Liquid Magnesium",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore (pagina del produttore senza valori o non raggiungibile)."
+   },
+   "en": {
+    "name": "Fritz Aquatics – RPM Elements with Liquid Magnesium",
+    "remark": "Manufacturer statement according to a retailer's page (manufacturer's page without values or not reachable)."
+   }
+  }
+ },
+ {
+  "id": "bartelt-ballingsalze-pulver-direkt",
+  "name": "Bartelt – Ballingsalze (Pulver direkt)",
+  "manufacturer": "Bartelt",
+  "solutions": [
+   {
+    "name": "Calciumchlorid-Dihydrat",
+    "unit": "g",
+    "calcium": 270.3,
+    "statement": "About 3.7 g raise calcium in 100 l of water by 10 mg (/l). 10 mg/l × 100 l = 1000 mg Ca / 3.7 g = 270.3 mg Ca per g (stoichiometric 27.26 % = 272.6 mg/g, consistent). No stock-solution concentration stated; the shop links a dosing spreadsheet (Bartelt-Dosierung.xlsx) that was not readable."
+   },
+   {
+    "name": "Natriumhydrogencarbonat",
+    "unit": "g",
+    "kh": 33.3,
+    "statement": "About 3.0 g raise the carbonate hardness of 100 l of water by 1 dKH. 1 dKH × 100 l / 3.0 g = 33.3 °dKH·l per g (stoichiometric 33.3, consistent)."
+   },
+   {
+    "name": "Magnesiumchlorid-Hexahydrat",
+    "unit": "g",
+    "magnesium": 119.0,
+    "statement": "About 8.4 g raise magnesium in 100 l of water by 10 mg (/l). 10 mg/l × 100 l = 1000 mg Mg / 8.4 g = 119.0 mg Mg per g (stoichiometric 11.96 % = 119.6 mg/g, consistent)."
+   }
+  ],
+  "source": "https://www.meerwasser-bartelt.de/?k=471&lang=eng https://www.meerwasser-bartelt.de/?a=3389&lang=eng https://www.meerwasser-bartelt.de/Bartelt-Ballingsalz-Natriumhydrogencarbonat-fuer-die-Ballingmethode-zur-anhebung-der-Karbonathaerte-im-Meerwasseraquarium https://www.meerwasser-bartelt.de/?a=3392&lang=eng",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Reine Salze; für eine Stammlösung lieber die eingebauten Chemikalien mit eigener Konzentration nehmen.",
+   "it": "Sali puri; per una soluzione madre usa piuttosto le sostanze chimiche integrate con concentrazione propria.",
+   "en": "Pure salts; for a stock solution, better use the built-in chemicals with your own concentration."
+  },
+  "translations": {
+   "it": {
+    "name": "Bartelt – sali Balling (polvere diretta)",
+    "solutionNames": [
+     "Cloruro di calcio diidrato",
+     "Idrogenocarbonato di sodio",
+     "Cloruro di magnesio esaidrato"
+    ]
+   },
+   "en": {
+    "name": "Bartelt – Balling salts (powder directly)",
+    "solutionNames": [
+     "Calcium chloride dihydrate",
+     "Sodium hydrogen carbonate",
+     "Magnesium chloride hexahydrate"
+    ]
+   }
+  }
+ },
+ {
+  "id": "dupla-marin-calcium-kh-plus-magnesium-fluessig",
+  "name": "Dupla Marin – Calcium, KH+, Magnesium (flüssig)",
+  "manufacturer": "Dupla Marin",
+  "solutions": [
+   {
+    "name": "Calcium",
+    "unit": "ml",
+    "calcium": 100,
+    "statement": "10 ml increase calcium by 10 mg (/l) for every 100 l; contains 100,000 mg Ca (per 1000 ml); old manual: 2 × weekly 10 ml per 100 l; target 380–420 mg/l. 10 mg/l × 100 l / 10 ml = 100 mg Ca per ml (matches 100,000 mg per litre)."
+   },
+   {
+    "name": "KH+",
+    "unit": "ml",
+    "kh": 5,
+    "statement": "20 ml increase KH by 1 °dKH for every 100 l; contains 5,000 °dKH and 1,000 mg K (per 1000 ml); target 6–8 dKH; a growing tank can consume 1 dKH per day. 1 dKH × 100 l / 20 ml = 5 °dKH·l per ml (matches 5,000 °dKH per litre). NOTE: the older printed manual (2007 layout, on shop-meeresaquaristik.de) says 30 ml per 100 l = +1 dKH (3.33 °dKH·l/ml) and 2 × weekly 10 ml/100 l – superseded by the current site."
+   },
+   {
+    "name": "Magnesium",
+    "unit": "ml",
+    "magnesium": 100,
+    "statement": "10 ml increase magnesium by 10 mg (/l) for every 100 l; contains 100,000 mg Mg (per 1000 ml); target 1,300–1,350 mg/l; 1,500–1,600 mg/l harmful long-term. 10 mg/l × 100 l / 10 ml = 100 mg Mg per ml (matches content). The Power Magnesium page states '10 ml increases Mg by 5 mg/100 l' for the liquid – contradicts the liquid's own page and content; not used."
+   }
+  ],
+  "source": "https://dupla-marin.com/EN/trace-elements https://dupla-marin.com/EN/81347/calcium-liquid-1000-ml https://dupla-marin.com/EN/81352/kh-liquid-1000-ml https://dupla-marin.com/EN/81342/magnesium-liquid-1000-ml https://dupla-marin.com/EN/81372/power-calcium-800-g https://dupla-marin.com/EN/81378/power-kh-1000-g https://dupla-marin.com/EN/81367/power-magnesium-800-g https://www.shop-meeresaquaristik.de/downloads/15389_1_anleitung-kh+_liquid-manual.pdf",
+  "sourceDate": "2026-11-20",
+  "translations": {
+   "it": {
+    "name": "Dupla Marin – Calcium, KH+, Magnesium (liquido)"
+   },
+   "en": {
+    "name": "Dupla Marin – Calcium, KH+, Magnesium (liquid)"
+   }
+  }
+ },
+ {
+  "id": "aqua-medic-icp-xtra-a-b-d-pulver-direkt",
+  "name": "Aqua Medic – ICP Xtra A, B, D (Pulver direkt)",
+  "manufacturer": "Aqua Medic",
+  "solutions": [
+   {
+    "name": "ICP Xtra A (Natriumhydrogencarbonat)",
+    "unit": "g",
+    "kh": 33.3,
+    "statement": "3 g per 100 l aquarium water raise KH by approx. 1 dKH; as Balling component it must be dissolved in RO water, max. solubility approx. 93 g per 1 l at 20 °C. 1 dKH × 100 l / 3 g = 33.3 °dKH·l per g. No recommended stock concentration (93 g/l is the solubility limit; at 93 g/l: 3.10 °dKH·l per ml, derived)."
+   },
+   {
+    "name": "ICP Xtra B (Calciumchlorid)",
+    "unit": "g",
+    "calcium": 272.6,
+    "statement": "10 g per 100 l raise calcium by approx. 2.7 mg/l; as Balling component dissolve in RO water, max. solubility approx. 1,280 g per 1 l. Manufacturer figure literally: 2.7 mg/l × 100 l / 10 g = 27 mg Ca per g. Stoichiometry: 10 g × 27.26 % = 2726 mg Ca / 100 l = +27.3 mg/l, i.e. 272.6 mg Ca per g. The manual is 10× too low (likely misprint of 27 mg/l). Value given = stoichiometric 272.6 mg/g (derived)."
+   },
+   {
+    "name": "ICP Xtra C (NaCl-freies Salz)",
+    "unit": "g",
+    "statement": "Not recommended as single component. Per 100 g NaHCO3 dosed, 37 g NaCl-free salt are needed; or per 100 g CaCl2·2H2O dosed, 80 g. Composition percentages not stated. Ratio only; no Ca/Mg/KH figures."
+   },
+   {
+    "name": "ICP Xtra D (Magnesiumchlorid)",
+    "unit": "g",
+    "magnesium": 119.6,
+    "statement": "10 g per 100 l raise magnesium by approx. 1.2 mg/l; max. solubility approx. 1,200 g per 1 l RO water. Manufacturer figure literally: 1.2 mg/l × 100 l / 10 g = 12 mg Mg per g. Stoichiometry: 10 g × 11.96 % = 1196 mg / 100 l = +12.0 mg/l, i.e. 119.6 mg Mg per g. The manual is 10× too low (likely misprint of 12 mg/l). Value given = stoichiometric 119.6 mg/g (derived)."
+   }
+  ],
+  "source": "https://www.riffgrotte.de/media/52/36/7b/1704799593/ICP Xtra A-B-C-D manual_16995439020.pdf https://www.aqua-medic.de/en/Products/ICP-Xtra-A-B-C-D~p5306 https://www.shop-meeresaquaristik.de/Balling-method/Aqua-Medic/Aqua-Medic-ICP-Xtra-C-354-220::43078.html",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "ICP Xtra C (NaCl-freies Salz) dient nur dem Ionenausgleich.",
+   "it": "ICP Xtra C (sale senza NaCl) serve solo al bilanciamento ionico.",
+   "en": "ICP Xtra C (NaCl-free salt) only serves to balance the ions."
+  },
+  "remark": "Unsicher: Ca und Mg aus der Chemie der reinen Salze berechnet; die Anleitung (11/2023) nennt ein Zehntel davon, vermutlich ein Druckfehler.",
+  "productName": "Aqua Medic – ICP Xtra",
+  "translations": {
+   "it": {
+    "name": "Aqua Medic – ICP Xtra A, B, D (polvere diretta)",
+    "remark": "Incerto: Ca e Mg calcolati dalla chimica dei sali puri; le istruzioni (11/2023) ne indicano un decimo, probabilmente un errore di stampa.",
+    "solutionNames": [
+     "ICP Xtra A (idrogenocarbonato di sodio)",
+     "ICP Xtra B (cloruro di calcio)",
+     "ICP Xtra C (sale senza NaCl)",
+     "ICP Xtra D (cloruro di magnesio)"
+    ]
+   },
+   "en": {
+    "name": "Aqua Medic – ICP Xtra A, B, D (powder directly)",
+    "remark": "Uncertain: Ca and Mg calculated from the chemistry of the pure salts; the instructions (11/2023) state one tenth of that, probably a misprint.",
+    "solutionNames": [
+     "ICP Xtra A (sodium hydrogen carbonate)",
+     "ICP Xtra B (calcium chloride)",
+     "ICP Xtra C (NaCl-free salt)",
+     "ICP Xtra D (magnesium chloride)"
+    ]
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-bio-calcium-pulver-messloeffel",
+  "name": "Tropic Marin – Bio-Calcium (Pulver, Messlöffel)",
+  "manufacturer": "Tropic Marin",
+  "solutions": [
+   {
+    "name": "Bio-Calcium",
+    "unit": "measuringScoop",
+    "statement": "Manufacturer: 1 level measuring spoon (10 ml spoon included) per 100 l raises KH by 1.5 °dH and Ca by 10 mg/l. Recommended maximum 2 spoons per 100 l per day; do not exceed KH 9 °dH. Sprinkled dry onto the water surface, no dissolving. Per spoon: 10 mg/l × 100 l = 1,000 mg Ca; 1.5 × 100 = 150 °dKH·l. Spoon weight in grams not stated, so per-gram values cannot be given.",
+    "calcium": 1000,
+    "kh": 150,
+    "maxPer100lPerDay": 2
+   }
+  ],
+  "source": "https://www.tropic-marin-smartinfo.com/bio-calcium",
+  "sourceDate": "2026-11-20",
+  "hint": {
+   "de": "Trocken auf die Wasseroberfläche streuen. KH 9 °dKH nicht überschreiten.",
+   "it": "Spargi a secco sulla superficie dell'acqua. Non superare KH 9 °dKH.",
+   "en": "Sprinkle dry onto the water surface. Do not exceed KH 9 °dKH."
+  },
+  "translations": {
+   "it": {
+    "name": "Tropic Marin – Bio-Calcium (polvere, misurino)"
+   },
+   "en": {
+    "name": "Tropic Marin – Bio-Calcium (powder, measuring scoop)"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-triple-buffer-pulver-messloeffel",
+  "name": "Tropic Marin – Triple Buffer (Pulver, Messlöffel)",
+  "manufacturer": "Tropic Marin",
+  "solutions": [
+   {
+    "name": "Triple Buffer",
+    "unit": "measuringScoop",
+    "kh": 105,
+    "maxPer100lPerDay": 1.333,
+    "statement": "Manufacturer: 1 level measuring spoon per 75 l raises carbonate hardness by 1.4 °dH; dose weekly (daily if needed) until the desired pH/alkalinity is reached. Do not exceed KH 9 °dH. Recommended KH 6–9 °dH, pH 8.1–8.4. Sprinkle onto the water surface while stirring. Do not add at the same time as calcium additives (precipitation). Contains carbonates, hydrogen carbonates and trace elements; no Ca or Mg effect stated. Per spoon: 1.4 °dKH × 75 l = 105 °dKH·l. Maximum derived: daily at most 1 spoon per 75 l = 1.333 spoons per 100 l per day. Spoon size not stated, so per-gram values cannot be given. Weight of a level scoop 3.8 g measured by the maintainer (2026-12-06), not a manufacturer statement.",
+    "powderGramsPerUnit": 3.8,
+    "userMeasured": [
+     "powderGramsPerUnit"
+    ]
+   }
+  ],
+  "source": "https://www.tropic-marin-smartinfo.com/triple-buffer https://www.shop-meeresaquaristik.de/Balling-method/Tropic-Marin/Tropic-Marin-Triple-Buffer-250-g-27002::998.html",
+  "sourceDate": "2026-11-21",
+  "hint": {
+   "de": "Unter Rühren auf die Wasseroberfläche streuen, nicht gleichzeitig mit Calcium-Zusätzen. KH 9 °dKH nicht überschreiten.",
+   "it": "Spargi sulla superficie dell'acqua mescolando, non insieme agli integratori di calcio. Non superare KH 9 °dKH.",
+   "en": "Sprinkle onto the water surface while stirring, not at the same time as calcium supplements. Do not exceed KH 9 °dKH."
+  },
+  "remark": "Tageshöchstmenge abgeleitet: Der Hersteller nennt 1 Messlöffel je 75 l wöchentlich, bei Bedarf täglich.",
+  "translations": {
+   "it": {
+    "name": "Tropic Marin – Triple Buffer (polvere, misurino)",
+    "remark": "Quantità massima giornaliera derivata: il produttore indica 1 misurino ogni 75 l a settimana, se necessario ogni giorno."
+   },
+   "en": {
+    "name": "Tropic Marin – Triple Buffer (powder, measuring scoop)",
+    "remark": "Maximum daily amount derived: the manufacturer states 1 measuring scoop per 75 l weekly, daily if needed."
+   }
+  }
+ },
+ {
+  "id": "dupla-marin-power-calcium-power-kh-plus-power-magnesium-pulver-messloeffel",
+  "name": "Dupla Marin – Power Calcium, Power KH+, Power Magnesium (Pulver, Messlöffel)",
+  "manufacturer": "Dupla Marin",
+  "solutions": [
+   {
+    "name": "Power Calcium",
+    "unit": "measuringScoop",
+    "statement": "One dosing spoon increases calcium by approx. 10 mg/l per 100 l. Spoon weight not stated. per spoon: 1000 mg Ca; per gram not derivable (spoon weight not stated).",
+    "calcium": 1000
+   },
+   {
+    "name": "Power KH+",
+    "unit": "measuringScoop",
+    "statement": "One dosage spoon increases KH of 100 l seawater by 4 °dH. Spoon weight not stated. per spoon: 400 °dKH·l; per gram not derivable.",
+    "kh": 400
+   },
+   {
+    "name": "Power Magnesium",
+    "unit": "measuringScoop",
+    "statement": "One dosage spoon increases magnesium by 10 mg/100 l. Spoon weight not stated. per spoon: 1000 mg Mg (reading '10 mg/100 l' as +10 mg/l in 100 l); per gram not derivable.",
+    "magnesium": 1000
+   }
+  ],
+  "source": "https://dupla-marin.com/EN/trace-elements https://dupla-marin.com/EN/81347/calcium-liquid-1000-ml https://dupla-marin.com/EN/81352/kh-liquid-1000-ml https://dupla-marin.com/EN/81342/magnesium-liquid-1000-ml https://dupla-marin.com/EN/81372/power-calcium-800-g https://dupla-marin.com/EN/81378/power-kh-1000-g https://dupla-marin.com/EN/81367/power-magnesium-800-g https://www.shop-meeresaquaristik.de/downloads/15389_1_anleitung-kh+_liquid-manual.pdf",
+  "sourceDate": "2026-11-20",
+  "remark": "Power Magnesium: „10 mg/100 l“ als +10 mg/l in 100 l gelesen.",
+  "translations": {
+   "it": {
+    "name": "Dupla Marin – Power Calcium, Power KH+, Power Magnesium (polvere, misurino)",
+    "remark": "Power Magnesium: «10 mg/100 l» interpretato come +10 mg/l in 100 l."
+   },
+   "en": {
+    "name": "Dupla Marin – Power Calcium, Power KH+, Power Magnesium (powder, measuring scoop)",
+    "remark": "Power Magnesium: “10 mg/100 l” read as +10 mg/l in 100 l."
+   }
+  }
+ },
+ {
+  "id": "hs-aqua-marin-pro-pulver-direkt",
+  "name": "HS Aqua – Marin Pro (Pulver direkt)",
+  "manufacturer": "HS Aqua",
+  "solutions": [
+   {
+    "name": "Marin Pro Calcium",
+    "unit": "g",
+    "calcium": 260,
+    "statement": "One level scoop (25 g) raises Ca by approx. 65 mg/l in 100 l of water. 6500 mg / 25 g = 260 mg Ca per g."
+   },
+   {
+    "name": "Marin Pro KH+ (Messbecher 25 ml)",
+    "unit": "measuringScoop",
+    "statement": "One measuring cup (25 ml) of Marin Pro KH+ raises KH by approx. 3 °KH in 300 l → 3 × 300 = 900 °dKH·l per cup.",
+    "kh": 900
+   },
+   {
+    "name": "Marin Pro Magnesium",
+    "unit": "g",
+    "magnesium": 100,
+    "statement": "One level scoop (approx. 30 g) raises Mg by approx. 30 mg/l in 100 l. 3000 mg / 30 g = 100 mg Mg per g."
+   }
+  ],
+  "source": "https://hsaqua.eu/zeewateraquaria/ https://hsaqua.eu/product/hs-aqua-marin-pro-premix-valuepack-ca-kh-mg/ https://hsaqua.eu/product/hs-aqua-marin-pro-calcium-premix/ https://hsaqua.eu/product/hs-aqua-marin-pro-calcium/ https://hsaqua.eu/product/hs-aqua-marin-pro-kh/ https://hsaqua.eu/product/hs-aqua-marin-pro-magnesium/",
+  "sourceDate": "2026-11-20",
+  "product": "hs-aqua-marin-pro",
+  "productName": "HS Aqua – Marin Pro",
+  "translations": {
+   "it": {
+    "name": "HS Aqua – Marin Pro (polvere diretta)",
+    "solutionNames": [
+     "Marin Pro Calcium",
+     "Marin Pro KH+ (misurino da 25 ml)",
+     "Marin Pro Magnesium"
+    ]
+   },
+   "en": {
+    "name": "HS Aqua – Marin Pro (powder directly)",
+    "solutionNames": [
+     "Marin Pro Calcium",
+     "Marin Pro KH+ (25 ml measuring cup)",
+     "Marin Pro Magnesium"
+    ]
+   }
+  }
+ },
+ {
+  "id": "afrSolution",
+  "name": "Tropic Marin – All-For-Reef Lösung",
+  "manufacturer": "Tropic Marin",
+  "product": "tropic-marin-all-for-reef",
+  "productName": "Tropic Marin – All-For-Reef",
+  "leadParameters": [
+   "calcium",
+   "kh"
+  ],
+  "sourceDate": "2026-11-12",
+  "form": "solution",
+  "source": "https://www.tropic-marin-smartinfo.com/all-for-reef",
+  "hint": {
+   "de": "Hält Werte besser, als es sie anhebt; größere Korrekturen mit Balling Part A/B.",
+   "it": "Mantiene i valori meglio di quanto li alzi; per correzioni maggiori usare Balling Part A/B.",
+   "en": "Better at holding values than raising them; use Balling Part A/B for larger corrections."
+  },
+  "solutions": [
+   {
+    "name": "All-For-Reef",
+    "unit": "ml",
+    "calcium": 40,
+    "kh": 5.6,
+    "magnesium": 1.9,
+    "maxPer100lPerDay": 25,
+    "startPer100lPerDay": 5,
+    "weeklyStepPer100l": 2.5,
+    "statement": "Label per 500 ml: 20,000 mg Ca, 2,800 °dKH, 950 mg Mg → per ml 40 mg Ca, 5.6 °dKH·l, 1.9 mg Mg. Start 5 ml per 100 l daily, weekly +2.5 ml per 100 l, at most 25 ml per 100 l per day."
+   }
+  ],
+  "translations": {
+   "it": {
+    "name": "Tropic Marin – All-For-Reef soluzione"
+   },
+   "en": {
+    "name": "Tropic Marin – All-For-Reef solution"
+   }
+  }
+ },
+ {
+  "id": "afrPowder",
+  "name": "Tropic Marin – All-For-Reef aus Pulver",
+  "manufacturer": "Tropic Marin",
+  "product": "tropic-marin-all-for-reef",
+  "productName": "Tropic Marin – All-For-Reef",
+  "leadParameters": [
+   "calcium",
+   "kh"
+  ],
+  "sourceDate": "2026-11-12",
+  "form": "powderMixed",
+  "source": "https://www.tropic-marin-smartinfo.com/all-for-reef https://www.bulkreefsupply.com/all-for-reef-powder-mix-tropic-marin.html",
+  "hint": {
+   "de": "160 g Pulver in ca. 900 ml Osmosewasser lösen, auf 1 l auffüllen. Tropic Marin beschreibt nur die Dosierung als Lösung.",
+   "it": "Sciogliere 160 g di polvere in circa 900 ml di acqua osmotica e portare a 1 l. Tropic Marin descrive solo il dosaggio come soluzione.",
+   "en": "Dissolve 160 g of powder in about 900 ml of RO water and top up to 1 l. Tropic Marin only describes dosing it as a solution."
+  },
+  "recipe": {
+   "de": "Ansetzen: 160 g Pulver (6 gestrichene Messlöffel) auf 1 l Lösung.",
+   "it": "Preparazione: 160 g di polvere (6 misurini rasi) per 1 l di soluzione.",
+   "en": "Preparation: 160 g of powder (6 level scoops) for 1 l of solution."
+  },
+  "solutions": [
+   {
+    "name": "All-For-Reef",
+    "unit": "ml",
+    "calcium": 43,
+    "kh": 6,
+    "magnesium": 1.9,
+    "maxPer100lPerDay": 25,
+    "startPer100lPerDay": 5,
+    "weeklyStepPer100l": 2.5,
+    "powderGramsPerUnit": 0.16,
+    "statement": "160 g (6 level measuring spoons) per 1 l of solution gives per liter about 43,000 mg Ca, 6,000 °dKH·l, 1,900 mg Mg (retailer statement); dosing as for the finished solution."
+   }
+  ],
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": "All-For-Reef",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "All-For-Reef-Pulver",
+        "it": "All-For-Reef in polvere",
+        "en": "All-For-Reef powder"
+       },
+       "amount": 160,
+       "unit": "g",
+       "scoops": 6
+      }
+     ]
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Tropic Marin – All-For-Reef da polvere"
+   },
+   "en": {
+    "name": "Tropic Marin – All-For-Reef from powder"
+   }
+  }
+ },
+ {
+  "id": "bioMgPowder",
+  "name": "Tropic Marin – Bio-Magnesium Pulver",
+  "manufacturer": "Tropic Marin",
+  "product": "tropic-marin-bio-magnesium",
+  "productName": "Tropic Marin – Bio-Magnesium",
+  "source": "https://www.tropic-marin-smartinfo.com/bio-magnesium",
+  "sourceDate": "2026-11-12",
+  "form": "powderDirect",
+  "hint": {
+   "de": "Unter Rühren auf die Wasseroberfläche streuen, nicht auf Korallen; nächsten Löffel erst, wenn der vorige gelöst ist.",
+   "it": "Spargere sulla superficie dell'acqua in una zona di buona corrente, non sui coralli; il misurino successivo solo quando il precedente si è sciolto.",
+   "en": "Sprinkle onto the water surface where there is good flow, not onto corals; add the next scoop only once the previous one has dissolved."
+  },
+  "solutions": [
+   {
+    "name": "Bio-Magnesium",
+    "unit": "measuringScoop",
+    "magnesium": 1000,
+    "maxPer100lPerDay": 2,
+    "powderGramsPerUnit": 9,
+    "statement": "1 level measuring spoon per 100 l raises magnesium by about 10 mg/l → 1,000 mg Mg per spoon; at most 2 spoons per 100 l per day. Spoon weight about 9 g (derived from the solution)."
+   }
+  ],
+  "translations": {
+   "it": {
+    "name": "Tropic Marin – Bio-Magnesium polvere"
+   },
+   "en": {
+    "name": "Tropic Marin – Bio-Magnesium powder"
+   }
+  }
+ },
+ {
+  "id": "bioMgSolution",
+  "name": "Tropic Marin – Bio-Magnesium Lösung",
+  "manufacturer": "Tropic Marin",
+  "product": "tropic-marin-bio-magnesium",
+  "productName": "Tropic Marin – Bio-Magnesium",
+  "source": "https://www.tropic-marin-smartinfo.com/bio-magnesium",
+  "sourceDate": "2026-11-12",
+  "form": "powderMixed",
+  "hint": {
+   "de": "Selbst ansetzen: 450 g Pulver mit Osmosewasser auf 1 l auffüllen.",
+   "it": "Preparazione: portare 450 g di polvere a 1 l con acqua osmotica.",
+   "en": "Make it yourself: top up 450 g of powder to 1 l with RO water."
+  },
+  "recipe": {
+   "de": "Ansetzen: 450 g Pulver auf 1 l Lösung.",
+   "it": "Preparazione: 450 g di polvere per 1 l di soluzione.",
+   "en": "Preparation: 450 g of powder for 1 l of solution."
+  },
+  "solutions": [
+   {
+    "name": "Bio-Magnesium",
+    "unit": "ml",
+    "magnesium": 50,
+    "maxPer100lPerDay": 50,
+    "powderGramsPerUnit": 0.45,
+    "statement": "450 g powder per 1 l of solution; 50 ml per 100 l raise magnesium by 25 mg/l → 50 mg Mg per ml; at most 50 ml per 100 l per day."
+   }
+  ],
+  "mix": {
+   "parts": [
+    {
+     "component": "1",
+     "name": "Bio-Magnesium",
+     "liters": 1,
+     "basis": "solution",
+     "items": [
+      {
+       "name": {
+        "de": "Bio-Magnesium-Pulver",
+        "it": "Bio-Magnesium in polvere",
+        "en": "Bio-Magnesium powder"
+       },
+       "amount": 450,
+       "unit": "g"
+      }
+     ]
+    }
+   ]
+  },
+  "translations": {
+   "it": {
+    "name": "Tropic Marin – Bio-Magnesium soluzione"
+   },
+   "en": {
+    "name": "Tropic Marin – Bio-Magnesium solution"
+   }
+  }
+ }
+]

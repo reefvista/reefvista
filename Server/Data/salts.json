@@ -1,0 +1,1020 @@
+[
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.instantocean.com/products/sea-salt-mixes/sea-salt",
+  "id": "aq-systems-instant-ocean",
+  "manufacturer": {
+   "calcium": 400,
+   "date": "2026-11-20",
+   "kh": 11,
+   "magnesium": 1320,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig/unsicher: KH 11 °dKH nur aus einer Händler-Vergleichstabelle (thatpetplace.com), nicht vom Hersteller. Dosierung nicht übernommen: 360 g auf 10 l (EU-Packung) bzw. US-Etikett für SG 1,022 – andere Salinität als die Werte (SG 1,026 = 35 ‰).",
+   "source": "https://www.instantocean.com/instant-answers/faqs/sea-salt"
+  },
+  "name": "AQ-Systems - Instant Ocean",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.instantocean.com/products/sea-salt-mixes/sea-salt",
+    "remark": "Incompleto/incerto: KH 11 °dKH solo da una tabella comparativa di un rivenditore (thatpetplace.com), non dal produttore. Dosaggio non ripreso: 360 g su 10 l (confezione UE) o etichetta USA per SG 1,022 – salinità diversa da quella dei valori (SG 1,026 = 35 ‰)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.instantocean.com/products/sea-salt-mixes/sea-salt",
+    "remark": "Incomplete/uncertain: KH 11 °dKH only from a retailer's comparison table (thatpetplace.com), not from the manufacturer. Dosage not adopted: 360 g in 10 l (EU pack) or US label for SG 1.022 – a different salinity from the values (SG 1.026 = 35 ‰)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.instantocean.com/products/sea-salt-mixes/reef-crystals",
+  "id": "aq-systems-reef-crystals",
+  "manufacturer": {
+   "calcium": 450,
+   "date": "2026-11-20",
+   "gramsPerLiter": 38,
+   "kh": 9.8,
+   "magnesium": 1255,
+   "referenceSalinity": 31.87,
+   "remark": "Etikett: Ca 440–460, Mg 1.230–1.280 mg/l, KH 9,3–10,3 °dKH bei Dichte 1,024 (≈ 31,87 ‰ bei 25 °C); Dosierung 38 g/l. Mittelwerte eingetragen.",
+   "source": "Etikett (Packung)"
+  },
+  "name": "AQ-Systems - Reef Crystals",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.instantocean.com/products/sea-salt-mixes/reef-crystals",
+    "remark": "Etichetta: Ca 440–460, Mg 1230–1280 mg/l, KH 9,3–10,3 °dKH a densità 1,024 (≈ 31,87 ‰ a 25 °C); dosaggio 38 g/l. Inseriti i valori medi.",
+    "source": "Etichetta (confezione)"
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.instantocean.com/products/sea-salt-mixes/reef-crystals",
+    "remark": "Label: Ca 440–460, Mg 1,230–1,280 mg/l, KH 9.3–10.3 °dKH at density 1.024 (≈ 31.87 ‰ at 25 °C); dosage 38 g/l. Mean values entered.",
+    "source": "Label (pack)"
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://aquacraft.net/product/marine-environment-dual-phase-formula-for-50-gallon-tank/",
+  "id": "aqua-craft-marine-environm-2-part-reef-formula",
+  "manufacturer": {
+   "date": "2026-11-20",
+   "gramsPerLiter": 36,
+   "referenceSalinity": 28.56,
+   "remark": "Unvollständig: Ca, Mg, KH nennt der Hersteller nicht (nur „über NSW“). 15 lbs für 50 US-Gallonen (≈ 35,9 g/l, abgeleitet) bei SG 1,020–1,023; Bezug Mitte 1,0215 bei 25 °C ≈ 28,6 ‰ (abgeleitet). Dazu Teil 2 („Little Bottle“).",
+   "source": "https://aquacraft.net/product/marine-environment-dual-phase-formula-for-50-gallon-tank/"
+  },
+  "name": "Aqua Craft - Marine Environm.2 part reef formula",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://aquacraft.net/product/marine-environment-dual-phase-formula-for-50-gallon-tank/",
+    "remark": "Incompleto: Ca, Mg, KH non indicati dal produttore (solo «sopra NSW»). 15 lbs per 50 galloni USA (≈ 35,9 g/l, ricavato) a SG 1,020–1,023; riferimento al centro 1,0215 a 25 °C ≈ 28,6 ‰ (ricavato). In più parte 2 («Little Bottle»)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://aquacraft.net/product/marine-environment-dual-phase-formula-for-50-gallon-tank/",
+    "remark": "Incomplete: the manufacturer does not give Ca, Mg, KH (only “above NSW”). 15 lbs for 50 US gallons (≈ 35.9 g/l, derived) at SG 1.020–1.023; reference midpoint 1.0215 at 25 °C ≈ 28.6 ‰ (derived). Plus part 2 (“Little Bottle”)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.aqua-medic.de/en/Products/Reef-Salt~p3777",
+  "id": "aqua-medic-reef-salt",
+  "manufacturer": {
+   "calcium": 420,
+   "date": "2019-06-01",
+   "gramsPerLiter": 38,
+   "kh": 8.3,
+   "magnesium": 1200,
+   "referenceSalinity": 35,
+   "remark": "Datenblatt 06/19, typische Werte bei 35 ‰: Ca ~420, Mg ~1.200 mg/l; etwa 38 g je Liter für 35 ‰. KH abgeleitet aus ~180 mg/l Hydrogencarbonat (180 / 61,02 = 2,95 meq/l × 2,8).",
+   "source": "https://www.aqua-medic.de/en/download/Reef-Salt-Data-sheet-ENG~d4734"
+  },
+  "name": "Aqua Medic - Reef Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.aqua-medic.de/en/Products/Reef-Salt~p3777",
+    "remark": "Scheda tecnica 06/19, valori tipici a 35 ‰: Ca ~420, Mg ~1200 mg/l; circa 38 g per litro per 35 ‰. KH ricavato da ~180 mg/l di idrogenocarbonato (180 / 61,02 = 2,95 meq/l × 2,8)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.aqua-medic.de/en/Products/Reef-Salt~p3777",
+    "remark": "Data sheet 06/19, typical values at 35 ‰: Ca ~420, Mg ~1,200 mg/l; about 38 g per litre for 35 ‰. KH derived from ~180 mg/l hydrogen carbonate (180 / 61.02 = 2.95 meq/l × 2.8)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.aqua-medic.de/en/Products/Reef-Salt-coral~p3934",
+  "id": "aqua-medic-reef-salt-coral",
+  "manufacturer": {
+   "calcium": 500,
+   "date": "2026-11-20",
+   "kh": 9.6,
+   "magnesium": 1450,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig: KH nicht angegeben, abgeleitet aus HCO₃⁻ ≈ 210 mg/l (3,44 mmol/l × 2,8 ≈ 9,6 °dKH). Dosierung nicht übernommen: „20 kg für 600 l“ ohne Salinität.",
+   "source": "https://www.aqua-medic.de/en/Products/Reef-Salt-coral~p3934"
+  },
+  "name": "Aqua Medic - Reef Salt coral",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.aqua-medic.de/en/Products/Reef-Salt-coral~p3934",
+    "remark": "Incompleto: KH non indicato, ricavato da HCO₃⁻ ≈ 210 mg/l (3,44 mmol/l × 2,8 ≈ 9,6 °dKH). Dosaggio non ripreso: «20 kg per 600 l» senza salinità."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.aqua-medic.de/en/Products/Reef-Salt-coral~p3934",
+    "remark": "Incomplete: KH not stated, derived from HCO₃⁻ ≈ 210 mg/l (3.44 mmol/l × 2.8 ≈ 9.6 °dKH). Dosage not adopted: “20 kg for 600 l” without salinity."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.aqua-medic.de/en/Products/Aqua-Medic-Meersalz~p3778",
+  "id": "aqua-medic-sea-salt",
+  "manufacturer": {
+   "calcium": 340,
+   "date": "2026-11-20",
+   "kh": 8.3,
+   "magnesium": 1000,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig: „typische Werte, keine Spezifikation“ bei 35 ‰ und 25 °C. KH nicht angegeben, abgeleitet aus Carbonat ≈ 180 mg/l als HCO₃⁻ (2,95 mmol/l × 2,8 ≈ 8,3 °dKH). Keine Dosierung.",
+   "source": "https://www.aqua-medic.de/de/download/Aqua-Medic-seasalt-Data-sheet-ENG~d4787"
+  },
+  "name": "Aqua Medic - Sea Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.aqua-medic.de/en/Products/Aqua-Medic-Meersalz~p3778",
+    "remark": "Incompleto: «valori tipici, nessuna specifica» a 35 ‰ e 25 °C. KH non indicato, ricavato dal carbonato ≈ 180 mg/l come HCO₃⁻ (2,95 mmol/l × 2,8 ≈ 8,3 °dKH). Nessun dosaggio."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.aqua-medic.de/en/Products/Aqua-Medic-Meersalz~p3778",
+    "remark": "Incomplete: “typical values, not a specification” at 35 ‰ and 25 °C. KH not stated, derived from carbonate ≈ 180 mg/l as HCO₃⁻ (2.95 mmol/l × 2.8 ≈ 8.3 °dKH). No dosage."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/hybrid-pro-salt/",
+  "id": "aquaforest-hybrid-pro-salt",
+  "manufacturer": {
+   "calcium": 427.5,
+   "date": "2026-11-20",
+   "gramsPerLiter": 41.5,
+   "kh": 8.05,
+   "magnesium": 1345,
+   "referenceSalinity": 35,
+   "remark": "Tabelle 35 ppt (S.G. 1,026): Ca 415–440, Mg 1.310–1.380 mg/l, KH 7,7–8,4 °dKH; 415 g/10 l für 35 ppt. Mittelwerte eingetragen.",
+   "source": "https://aquaforest.eu/en/products/seawater/marine-salts/hybrid-pro-salt/"
+  },
+  "name": "Aquaforest - Hybrid Pro Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/hybrid-pro-salt/",
+    "remark": "Tabella 35 ppt (S.G. 1,026): Ca 415–440, Mg 1310–1380 mg/l, KH 7,7–8,4 °dKH; 415 g/10 l per 35 ppt. Inseriti i valori medi."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/hybrid-pro-salt/",
+    "remark": "Table 35 ppt (S.G. 1.026): Ca 415–440, Mg 1,310–1,380 mg/l, KH 7.7–8.4 °dKH; 415 g/10 l for 35 ppt. Mean values entered."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/reef-salt/",
+  "id": "aquaforest-reef-salt",
+  "manufacturer": {
+   "calcium": 450,
+   "date": "2026-11-20",
+   "gramsPerLiter": 41.5,
+   "kh": 8,
+   "magnesium": 1390,
+   "referenceSalinity": 35,
+   "remark": "Tabelle 35 ppt (S.G. 1,0264): Ca 440–460, Mg 1.360–1.420 mg/l, KH 7,7–8,3 °dKH; 415 g/10 l für 35 ppt. Mittelwerte eingetragen.",
+   "source": "https://aquaforest.eu/en/products/seawater/marine-salts/reef-salt/"
+  },
+  "name": "Aquaforest - Reef Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/reef-salt/",
+    "remark": "Tabella 35 ppt (S.G. 1,0264): Ca 440–460, Mg 1360–1420 mg/l, KH 7,7–8,3 °dKH; 415 g/10 l per 35 ppt. Inseriti i valori medi."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/reef-salt/",
+    "remark": "Table 35 ppt (S.G. 1.0264): Ca 440–460, Mg 1,360–1,420 mg/l, KH 7.7–8.3 °dKH; 415 g/10 l for 35 ppt. Mean values entered."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/reef-salt-plus/",
+  "id": "aquaforest-reef-salt-plus",
+  "manufacturer": {
+   "calcium": 460,
+   "date": "2026-11-20",
+   "gramsPerLiter": 41.5,
+   "kh": 11.8,
+   "magnesium": 1402.5,
+   "referenceSalinity": 35,
+   "remark": "Tabelle 35 ppt (S.G. 1,026): Ca 450–470, Mg 1.365–1.440 mg/l, KH 11,5–12,1 °dKH; 415 g/10 l für 35 ppt. Mittelwerte eingetragen.",
+   "source": "https://aquaforest.eu/en/products/seawater/marine-salts/reef-salt-plus/"
+  },
+  "name": "Aquaforest - Reef Salt+",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/reef-salt-plus/",
+    "remark": "Tabella 35 ppt (S.G. 1,026): Ca 450–470, Mg 1365–1440 mg/l, KH 11,5–12,1 °dKH; 415 g/10 l per 35 ppt. Inseriti i valori medi."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/reef-salt-plus/",
+    "remark": "Table 35 ppt (S.G. 1.026): Ca 450–470, Mg 1,365–1,440 mg/l, KH 11.5–12.1 °dKH; 415 g/10 l for 35 ppt. Mean values entered."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/sea-salt/",
+  "id": "aquaforest-sea-salt",
+  "manufacturer": {
+   "calcium": 390,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40.5,
+   "kh": 8.6,
+   "magnesium": 1280,
+   "referenceSalinity": 35,
+   "remark": "Tabelle 35 ppt (S.G. 1,0264): Ca 380–400, Mg 1.260–1.300 mg/l, KH 8,3–8,9 °dKH; 405 g/10 l für 35 ppt. Mittelwerte eingetragen.",
+   "source": "https://aquaforest.eu/en/products/seawater/marine-salts/sea-salt/"
+  },
+  "name": "Aquaforest - Sea Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/sea-salt/",
+    "remark": "Tabella 35 ppt (S.G. 1,0264): Ca 380–400, Mg 1260–1300 mg/l, KH 8,3–8,9 °dKH; 405 g/10 l per 35 ppt. Inseriti i valori medi."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://aquaforest.eu/en/products/seawater/marine-salts/sea-salt/",
+    "remark": "Table 35 ppt (S.G. 1.0264): Ca 380–400, Mg 1,260–1,300 mg/l, KH 8.3–8.9 °dKH; 405 g/10 l for 35 ppt. Mean values entered."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://shop.atiaquaristik.com/reefessentials/meerwasser/",
+  "id": "ati-absolute-ocean",
+  "manufacturer": {
+   "calcium": 421,
+   "date": "2026-11-20",
+   "kh": 7.5,
+   "magnesium": 1313,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig: keine Salzmenge – Flüssigkonzentrat (1 l = 880 ml Osmosewasser + je 60 ml Absolute Ocean #1 und #2). Spannen: Ca 415–427, Mg 1.293–1.333, KH 7,3–7,7 bei 35 PSU.",
+   "source": "https://shop.atiaquaristik.com/absolute-ocean-2-x-2.700ml/4600002/"
+  },
+  "name": "ATI - Absolute Ocean",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://shop.atiaquaristik.com/reefessentials/meerwasser/",
+    "remark": "Incompleto: nessuna quantità di sale – concentrato liquido (1 l = 880 ml di acqua osmotica + 60 ml ciascuno di Absolute Ocean #1 e #2). Intervalli: Ca 415–427, Mg 1293–1333, KH 7,3–7,7 a 35 PSU."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://shop.atiaquaristik.com/reefessentials/meerwasser/",
+    "remark": "Incomplete: no salt amount – liquid concentrate (1 l = 880 ml RO water + 60 ml each of Absolute Ocean #1 and #2). Ranges: Ca 415–427, Mg 1,293–1,333, KH 7.3–7.7 at 35 PSU."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://brightwellaquatics.com/products/neo-marine.php",
+  "id": "brightwel-aquatics-neomarine",
+  "manufacturer": {
+   "calcium": 413,
+   "date": "2026-11-20",
+   "gramsPerLiter": 35.4,
+   "kh": 7.5,
+   "magnesium": 1290,
+   "referenceSalinity": 33.13,
+   "remark": "Unsicher: Ca ~413 und Mg ~1.290 nur vom Händler Top Shelf Aquatics (Packungstabelle), nicht auf der Herstellerseite. KH ~7,5 und 134 g je US-Gallone (35,4 g/l) vom Hersteller, SG ~1,025 bei 75 °F ≈ 33,1 ‰ (abgeleitet).",
+   "source": "https://www.brightwellaquatics.com/products/neo-marine.php"
+  },
+  "name": "Brightwel Aquatics - NeoMarine",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://brightwellaquatics.com/products/neo-marine.php",
+    "remark": "Incerto: Ca ~413 e Mg ~1290 solo dal rivenditore Top Shelf Aquatics (tabella della confezione), non sul sito del produttore. KH ~7,5 e 134 g per gallone USA (35,4 g/l) dal produttore, SG ~1,025 a 75 °F ≈ 33,1 ‰ (ricavato)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://brightwellaquatics.com/products/neo-marine.php",
+    "remark": "Uncertain: Ca ~413 and Mg ~1,290 only from the retailer Top Shelf Aquatics (pack table), not on the manufacturer's page. KH ~7.5 and 134 g per US gallon (35.4 g/l) from the manufacturer, SG ~1.025 at 75 °F ≈ 33.1 ‰ (derived)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://colombo.nl/our-products/marine/salt-substrate/",
+  "id": "colombo-pro-reef-salt",
+  "manufacturer": {
+   "calcium": 420,
+   "date": "2026-11-20",
+   "gramsPerLiter": 33.3,
+   "referenceSalinity": 29.88,
+   "remark": "Unvollständig: Mg und KH nicht angegeben. 1 kg auf 30 l Osmosewasser (33,3 g/l) bei SG 1,022–1,023; Bezug Mitte 1,0225 bei 25 °C ≈ 29,9 ‰ (abgeleitet).",
+   "source": "https://colombo.nl/wp-content/uploads/sites/6/2023/01/Manual-Colombo-Marine-Pro-Reef-Salt-UK.pdf"
+  },
+  "name": "Colombo - Pro Reef Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://colombo.nl/our-products/marine/salt-substrate/",
+    "remark": "Incompleto: Mg e KH non indicati. 1 kg su 30 l di acqua osmotica (33,3 g/l) a SG 1,022–1,023; riferimento al centro 1,0225 a 25 °C ≈ 29,9 ‰ (ricavato)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://colombo.nl/our-products/marine/salt-substrate/",
+    "remark": "Incomplete: Mg and KH not stated. 1 kg in 30 l RO water (33.3 g/l) at SG 1.022–1.023; reference midpoint 1.0225 at 25 °C ≈ 29.9 ‰ (derived)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://korallenableger.com/products/coral-reef-premium-salz-20kg-beutel",
+  "id": "coral-reef-premium",
+  "manufacturer": {
+   "date": "2026-11-20",
+   "gramsPerLiter": 35,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig/unsicher: nur Dosierung, und die nur vom Händler („allgemeiner Richtwert“: etwa 35 g/l für ≈ 35 ‰). Ca, Mg, KH nicht angegeben.",
+   "source": "https://korallenableger.com/products/coral-reef-premium-salz-20kg-beutel"
+  },
+  "name": "Coral-Reef - Premium",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://korallenableger.com/products/coral-reef-premium-salz-20kg-beutel",
+    "remark": "Incompleto/incerto: solo dosaggio, e solo dal rivenditore («valore indicativo generale»: circa 35 g/l per ≈ 35 ‰). Ca, Mg, KH non indicati."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://korallenableger.com/products/coral-reef-premium-salz-20kg-beutel",
+    "remark": "Incomplete/uncertain: only dosage, and that only from the retailer (“general guideline”: about 35 g/l for ≈ 35 ‰). Ca, Mg, KH not stated."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://daddyspetsupply.com/products/marine-saltwater",
+  "id": "coralife-salt",
+  "manufacturer": {
+   "calcium": 400,
+   "date": "2026-11-20",
+   "magnesium": 1180,
+   "referenceSalinity": 29.22,
+   "remark": "Unvollständig: KH nicht angegeben; Dosierung nur als Volumen (½ Tasse je US-Gallone), nicht übernommen. Packungstext beim Händler: Ca 390–410, Mg 1.110–1.250 ppm bei SG 1,021–1,023; Bezug Mitte 1,022 bei angenommenen 25 °C ≈ 29,2 ‰ (abgeleitet).",
+   "source": "https://daddyspetsupply.com/products/marine-saltwater"
+  },
+  "name": "Coralife - Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://daddyspetsupply.com/products/marine-saltwater",
+    "remark": "Incompleto: KH non indicato; dosaggio solo come volume (½ tazza per gallone USA), non ripreso. Testo della confezione presso il rivenditore: Ca 390–410, Mg 1110–1250 ppm a SG 1,021–1,023; riferimento al centro 1,022 a 25 °C ipotizzati ≈ 29,2 ‰ (ricavato)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://daddyspetsupply.com/products/marine-saltwater",
+    "remark": "Incomplete: KH not stated; dosage only as a volume (½ cup per US gallon), not adopted. Pack text at the retailer: Ca 390–410, Mg 1,110–1,250 ppm at SG 1.021–1.023; reference midpoint 1.022 at an assumed 25 °C ≈ 29.2 ‰ (derived)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://meisalt.com/products/",
+  "id": "crystal-sea-marinemix",
+  "manufacturer": {
+   "date": "2026-11-20",
+   "gramsPerLiter": 33.3,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig: nur Dosierung aus den Packungsgrößen (20 kg für 600 l = 33,3 g/l, abgeleitet); Salinität nicht angegeben, 35 ‰ angenommen. Ca, Mg, KH nicht angegeben.",
+   "source": "https://web.archive.org/web/2015/http://meisalt.com:80/products/prod_csmm.html"
+  },
+  "name": "Crystal sea - Marinemix",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://meisalt.com/products/",
+    "remark": "Incompleto: solo dosaggio dalle dimensioni delle confezioni (20 kg per 600 l = 33,3 g/l, ricavato); salinità non indicata, ipotizzati 35 ‰. Ca, Mg, KH non indicati."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://meisalt.com/products/",
+    "remark": "Incomplete: only dosage from the pack sizes (20 kg for 600 l = 33.3 g/l, derived); salinity not stated, 35 ‰ assumed. Ca, Mg, KH not stated."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://krakencorals.co.uk/products/h2ocean-salt-6-6kg-tub",
+  "id": "d-d-aquarium-solutions-h2ocean",
+  "manufacturer": {
+   "calcium": 440,
+   "date": "2026-11-20",
+   "gramsPerLiter": 41.3,
+   "kh": 9.3,
+   "magnesium": 1340,
+   "referenceSalinity": 35.5,
+   "remark": "D-D H2Ocean Pro+ Reef Salt: Ca 440 (430–460), Mg 1.340 (1.300–1.380) mg/l, KH 9,3 (8,7–9,8) °dKH bei SG 1,025 / 25 °C = 35,5 ppt; 1 kg auf 24,2 l Wasser (41,3 g/l).",
+   "source": "D-D-Beipackzettel, wiedergegeben bei https://www.marine-aquatics.inshop.cz/en/h2ocean-pro-reef-salt-professional-reef-salt-bag-25kg"
+  },
+  "name": "D&D Aquarium solutions - H2Ocean",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://krakencorals.co.uk/products/h2ocean-salt-6-6kg-tub",
+    "remark": "D-D H2Ocean Pro+ Reef Salt: Ca 440 (430–460), Mg 1340 (1300–1380) mg/l, KH 9,3 (8,7–9,8) °dKH a SG 1,025 / 25 °C = 35,5 ppt; 1 kg su 24,2 l di acqua (41,3 g/l).",
+    "source": "Foglietto illustrativo D-D, riportato su https://www.marine-aquatics.inshop.cz/en/h2ocean-pro-reef-salt-professional-reef-salt-bag-25kg"
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://krakencorals.co.uk/products/h2ocean-salt-6-6kg-tub",
+    "remark": "D-D H2Ocean Pro+ Reef Salt: Ca 440 (430–460), Mg 1,340 (1,300–1,380) mg/l, KH 9.3 (8.7–9.8) °dKH at SG 1.025 / 25 °C = 35.5 ppt; 1 kg in 24.2 l of water (41.3 g/l).",
+    "source": "D-D package leaflet, reproduced at https://www.marine-aquatics.inshop.cz/en/h2ocean-pro-reef-salt-professional-reef-salt-bag-25kg"
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://dupla-marin.com/DE/81424/premium-coral-salt-amino-active",
+  "id": "dupla-marin-amino-active",
+  "manufacturer": {
+   "calcium": 460,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40.17,
+   "kh": 9,
+   "magnesium": 1340,
+   "referenceSalinity": 35,
+   "remark": "Premium Coral Salt Amino Active. Etiketttabelle 35 ppt: Ca 460, Mg 1.340, KH 9,0 (33 ppt: 436/1.265/8,5; 36 ppt: 472/1.378/9,3). Dosierung abgeleitet: Herstellerseite 37 g/l → 32,3 psu, umgerechnet auf 35 ‰.",
+   "source": "https://dupla-marin.com/DE/81424/premium-coral-salt-amino-active"
+  },
+  "name": "Dupla Marin - Amino Active",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://dupla-marin.com/DE/81424/premium-coral-salt-amino-active",
+    "remark": "Premium Coral Salt Amino Active. Tabella dell'etichetta 35 ppt: Ca 460, Mg 1340, KH 9,0 (33 ppt: 436/1265/8,5; 36 ppt: 472/1378/9,3). Dosaggio ricavato: sito del produttore 37 g/l → 32,3 psu, convertito a 35 ‰."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://dupla-marin.com/DE/81424/premium-coral-salt-amino-active",
+    "remark": "Premium Coral Salt Amino Active. Label table 35 ppt: Ca 460, Mg 1,340, KH 9.0 (33 ppt: 436/1,265/8.5; 36 ppt: 472/1,378/9.3). Dosage derived: manufacturer's page 37 g/l → 32.3 psu, converted to 35 ‰."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://dupla-marin.com/DE/81422/basic-ocean-sea-salt",
+  "id": "dupla-marin-basic-ocean-sea-salt",
+  "manufacturer": {
+   "calcium": 430,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40,
+   "kh": 7.9,
+   "magnesium": 1350,
+   "referenceSalinity": 35,
+   "remark": "Herstellerseite: 40 g/l → 35 psu, Ca 430, Mg 1.350, KH 7,9. Etiketttabelle 35 ppt etwas niedriger: Ca 420, Mg 1.320, KH 7,5.",
+   "source": "https://dupla-marin.com/DE/81422/basic-ocean-sea-salt"
+  },
+  "name": "Dupla Marin - Basic Ocean Sea Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://dupla-marin.com/DE/81422/basic-ocean-sea-salt",
+    "remark": "Sito del produttore: 40 g/l → 35 psu, Ca 430, Mg 1350, KH 7,9. Tabella dell'etichetta 35 ppt un po' più bassa: Ca 420, Mg 1320, KH 7,5."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://dupla-marin.com/DE/81422/basic-ocean-sea-salt",
+    "remark": "Manufacturer's page: 40 g/l → 35 psu, Ca 430, Mg 1,350, KH 7.9. Label table 35 ppt slightly lower: Ca 420, Mg 1,320, KH 7.5."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://dupla-marin.com/DE/81426/premium-reef-salt-natural-balance",
+  "id": "dupla-marin-premium-reef-salt",
+  "manufacturer": {
+   "calcium": 420,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40.36,
+   "kh": 8,
+   "magnesium": 1300,
+   "referenceSalinity": 35,
+   "remark": "Annahme: heute „Premium Reef Salt Natural Balance“. Etiketttabelle 35 ppt: Ca 420, Mg 1.300, KH 8,0. Dosierung abgeleitet: 38 g/l → 33 psu, umgerechnet auf 35 ‰.",
+   "source": "https://dupla-marin.com/DE/81426/premium-reef-salt-natural-balance"
+  },
+  "name": "Dupla Marin - Premium reef salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://dupla-marin.com/DE/81426/premium-reef-salt-natural-balance",
+    "remark": "Ipotesi: oggi «Premium Reef Salt Natural Balance». Tabella dell'etichetta 35 ppt: Ca 420, Mg 1300, KH 8,0. Dosaggio ricavato: 38 g/l → 33 psu, convertito a 35 ‰."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://dupla-marin.com/DE/81426/premium-reef-salt-natural-balance",
+    "remark": "Assumption: today “Premium Reef Salt Natural Balance”. Label table 35 ppt: Ca 420, Mg 1,300, KH 8.0. Dosage derived: 38 g/l → 33 psu, converted to 35 ‰."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.elos.eu/en/sale.html",
+  "id": "elos",
+  "manufacturer": {
+   "date": "2026-11-20",
+   "gramsPerLiter": 34.1,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig/unsicher: nur Dosierung, und die nur aus Händlerangaben („20,45 kg für 600 Liter“ = 34,1 g/l, abgeleitet; Elos Reef Special Formula); Salinität nicht angegeben, 35 ‰ angenommen. Ca, Mg, KH nennt Elos nicht.",
+   "source": "https://www.aquariumline.com/catalog/elos-reef-special-formula-sale-marino-acquari-barriera-2045kg-utili-litri-p-8941.html?language=en"
+  },
+  "name": "Elos",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.elos.eu/en/sale.html",
+    "remark": "Incompleto/incerto: solo dosaggio, e solo da dati di rivenditori («20,45 kg per 600 litri» = 34,1 g/l, ricavato; Elos Reef Special Formula); salinità non indicata, ipotizzati 35 ‰. Elos non indica Ca, Mg, KH."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.elos.eu/en/sale.html",
+    "remark": "Incomplete/uncertain: only dosage, and that only from retailer data (“20.45 kg for 600 litres” = 34.1 g/l, derived; Elos Reef Special Formula); salinity not stated, 35 ‰ assumed. Elos does not give Ca, Mg, KH."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.faunamarin.de/professional-sea-salt/",
+  "id": "fauna-marin-professional-sea-salt",
+  "manufacturer": {
+   "calcium": 425,
+   "date": "2026-11-20",
+   "gramsPerLiter": 39,
+   "kh": 8.25,
+   "magnesium": 1295,
+   "referenceSalinity": 35,
+   "remark": "Ca 410–440, Mg 1.250–1.340 mg/l, KH 8,0–8,5 °dKH; 38,5–39,5 g/l. Die Seite nennt keine Salinität; 35 PSU wie auf dem früheren Etikett angenommen. Mittelwerte eingetragen.",
+   "source": "https://www.faunamarin.de/professional-sea-salt/"
+  },
+  "name": "Fauna Marin - Professional sea salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.faunamarin.de/professional-sea-salt/",
+    "remark": "Ca 410–440, Mg 1250–1340 mg/l, KH 8,0–8,5 °dKH; 38,5–39,5 g/l. La pagina non indica la salinità; ipotizzati 35 PSU come sulla vecchia etichetta. Inseriti i valori medi."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.faunamarin.de/professional-sea-salt/",
+    "remark": "Ca 410–440, Mg 1,250–1,340 mg/l, KH 8.0–8.5 °dKH; 38.5–39.5 g/l. The page gives no salinity; 35 PSU assumed as on the earlier label. Mean values entered."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.petsmart.com/fish/food-and-care/salt-water-aquarium-care/fritz-proaquatics-reef-pro-mix-marine-salt-for-reef-aquarium-water-care-5272861.html",
+  "id": "fritz-proaquatics-reef-pro-mix-rpm",
+  "manufacturer": {
+   "calcium": 425,
+   "date": "2026-11-20",
+   "kh": 8.5,
+   "magnesium": 1350,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig: Dosierung nur als Packungsergiebigkeit (55 lb für 200 Gallonen, 14 lb für 50) ohne Salinität, nicht übernommen. Herstellertext beim Händler: Spannen Ca 400–450, Mg 1.300–1.400, KH 8–9 bei 35 ppt (Mitte angestrebt).",
+   "source": "https://aqualabaquaria.com/products/rpm-reef-pro-mix-salt-fritz-aquatics"
+  },
+  "name": "Fritz ProAquatics - Reef Pro Mix (RPM)",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.petsmart.com/fish/food-and-care/salt-water-aquarium-care/fritz-proaquatics-reef-pro-mix-marine-salt-for-reef-aquarium-water-care-5272861.html",
+    "remark": "Incompleto: dosaggio solo come resa della confezione (55 lb per 200 galloni, 14 lb per 50) senza salinità, non ripreso. Testo del produttore presso il rivenditore: intervalli Ca 400–450, Mg 1300–1400, KH 8–9 a 35 ppt (obiettivo il centro)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.petsmart.com/fish/food-and-care/salt-water-aquarium-care/fritz-proaquatics-reef-pro-mix-marine-salt-for-reef-aquarium-water-care-5272861.html",
+    "remark": "Incomplete: dosage only as pack yield (55 lb for 200 gallons, 14 lb for 50) without salinity, not adopted. Manufacturer's text at the retailer: ranges Ca 400–450, Mg 1,300–1,400, KH 8–9 at 35 ppt (aim for the middle)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://grotech-shop.de/CoralMarine-ReefSalt-21kg-fuer-600-Liter",
+  "id": "grotech-coral-marine",
+  "manufacturer": {
+   "calcium": 450,
+   "date": "2026-11-20",
+   "gramsPerLiter": 35,
+   "magnesium": 1420,
+   "referenceSalinity": 33.5,
+   "remark": "Unvollständig: KH nicht angegeben. 21 kg für 600 l (35 g/l); Bezug empfohlene Salinität 33–34 ‰ (Mitte 33,5 ‰ angenommen).",
+   "source": "https://grotech-shop.de/CoralMarine-ReefSalt-21kg-fuer-600-Liter"
+  },
+  "name": "Grotech - Coral Marine",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://grotech-shop.de/CoralMarine-ReefSalt-21kg-fuer-600-Liter",
+    "remark": "Incompleto: KH non indicato. 21 kg per 600 l (35 g/l); riferimento salinità consigliata 33–34 ‰ (ipotizzato il centro 33,5 ‰)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://grotech-shop.de/CoralMarine-ReefSalt-21kg-fuer-600-Liter",
+    "remark": "Incomplete: KH not stated. 21 kg for 600 l (35 g/l); reference recommended salinity 33–34 ‰ (midpoint 33.5 ‰ assumed)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://grotech-shop.de/CoralMarine-EasyMix-25kg-fuer-750-Liter-Eimer",
+  "id": "grotech-coral-marine-easymix",
+  "manufacturer": {
+   "calcium": 400,
+   "date": "2026-11-20",
+   "gramsPerLiter": 33.3,
+   "magnesium": 1250,
+   "referenceSalinity": 33.5,
+   "remark": "Unvollständig: KH nicht angegeben. 25 kg für 750 l (33,3 g/l); Bezug empfohlene Salinität 33–34 ‰ (Mitte 33,5 ‰ angenommen).",
+   "source": "https://grotech-shop.de/CoralMarine-EasyMix-25kg-fuer-750-Liter-Eimer"
+  },
+  "name": "Grotech - Coral Marine EasyMix",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://grotech-shop.de/CoralMarine-EasyMix-25kg-fuer-750-Liter-Eimer",
+    "remark": "Incompleto: KH non indicato. 25 kg per 750 l (33,3 g/l); riferimento salinità consigliata 33–34 ‰ (ipotizzato il centro 33,5 ‰)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://grotech-shop.de/CoralMarine-EasyMix-25kg-fuer-750-Liter-Eimer",
+    "remark": "Incomplete: KH not stated. 25 kg for 750 l (33.3 g/l); reference recommended salinity 33–34 ‰ (midpoint 33.5 ‰ assumed)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://hw-wiegandt.de/produkt/hw-marinemix-professional/",
+  "id": "hw-marine-mix-professional",
+  "manufacturer": {
+   "date": "2026-11-20",
+   "gramsPerLiter": 33.3,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig: nur Dosierung (10 kg für ca. 300 l); Salinität nicht angegeben, 35 ‰ angenommen. Ca, Mg, KH nennt Wiegandt nicht (Händlerwerte von Bulk Reef Supply ohne Herkunft, nicht übernommen).",
+   "source": "https://hw-wiegandt.de/wp-content/uploads/2020/05/wiegandt-katalog-german-v8.1.pdf"
+  },
+  "name": "HW - Marine Mix Professional",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://hw-wiegandt.de/produkt/hw-marinemix-professional/",
+    "remark": "Incompleto: solo dosaggio (10 kg per circa 300 l); salinità non indicata, ipotizzati 35 ‰. Wiegandt non indica Ca, Mg, KH (valori di rivenditori da Bulk Reef Supply senza fonte, non ripresi)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://hw-wiegandt.de/produkt/hw-marinemix-professional/",
+    "remark": "Incomplete: only dosage (10 kg for approx. 300 l); salinity not stated, 35 ‰ assumed. Wiegandt does not give Ca, Mg, KH (retailer values from Bulk Reef Supply without source, not adopted)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://hw-wiegandt.de/produkt/hw-marinemix-reefer/",
+  "id": "hw-marine-mix-reefer",
+  "manufacturer": {
+   "date": "2026-11-20",
+   "gramsPerLiter": 33.3,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig: nur Dosierung (10 kg für ca. 300 l); Salinität nicht angegeben, 35 ‰ angenommen. Ca, Mg, KH nennt Wiegandt nicht (Werte bei US-Händlern sind Messungen von Bulk Reef Supply).",
+   "source": "https://hw-wiegandt.de/wp-content/uploads/2020/05/wiegandt-katalog-german-v8.1.pdf"
+  },
+  "name": "HW - Marine Mix Reefer",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://hw-wiegandt.de/produkt/hw-marinemix-reefer/",
+    "remark": "Incompleto: solo dosaggio (10 kg per circa 300 l); salinità non indicata, ipotizzati 35 ‰. Wiegandt non indica Ca, Mg, KH (i valori presso i rivenditori USA sono misurazioni di Bulk Reef Supply)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://hw-wiegandt.de/produkt/hw-marinemix-reefer/",
+    "remark": "Incomplete: only dosage (10 kg for approx. 300 l); salinity not stated, 35 ‰ assumed. Wiegandt does not give Ca, Mg, KH (values at US retailers are measurements by Bulk Reef Supply)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.korallen-zucht.de/Meerwasseraquarium-Pflege/Meersalz/Reefer-s-Bio-Reef-Salt-Premium-Quality.html",
+  "id": "kz-pohl-reefers-best-premium",
+  "manufacturer": {
+   "date": "2026-11-20",
+   "gramsPerLiter": 38,
+   "referenceSalinity": 35,
+   "remark": "Unvollständig/unsicher: Angabe für „Reefer´s Bio Reef Salt Premium Quality“, vermutlich Nachfolger. Nur Dosierung 38 g/l; Salinität nicht angegeben, 35 ‰ angenommen.",
+   "source": "https://www.korallen-zucht.de/Meerwasseraquarium-Pflege/Meersalz/Reefer-s-Bio-Reef-Salt-Premium-Quality.html"
+  },
+  "name": "KZ Pohl - Reefers Best Premium",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.korallen-zucht.de/Meerwasseraquarium-Pflege/Meersalz/Reefer-s-Bio-Reef-Salt-Premium-Quality.html",
+    "remark": "Incompleto/incerto: dato per «Reefer´s Bio Reef Salt Premium Quality», probabilmente il successore. Solo dosaggio 38 g/l; salinità non indicata, ipotizzati 35 ‰."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.korallen-zucht.de/Meerwasseraquarium-Pflege/Meersalz/Reefer-s-Bio-Reef-Salt-Premium-Quality.html",
+    "remark": "Incomplete/uncertain: data for “Reefer´s Bio Reef Salt Premium Quality”, probably the successor. Only dosage 38 g/l; salinity not stated, 35 ‰ assumed."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.arka-biotech.de/produkte/organic-active-salt",
+  "id": "microbe-lift-organic-active-salt",
+  "manufacturer": {
+   "calcium": 450,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40,
+   "kh": 8.5,
+   "magnesium": 1380,
+   "referenceSalinity": 35,
+   "remark": "Heute ARKA Organic Active Salt (ARKA Biotech, Microbe-Lift Europa). Ca ca. 450, Mg ca. 1.380 mg/l, KH 8–9 °dKH; ~40 g je Liter für 35 PSU / Dichte 1,023 bei 25 °C.",
+   "source": "https://www.arka-biotech.de/produkte/organic-active-salt"
+  },
+  "name": "Microbe-Lift - Organic Active Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.arka-biotech.de/produkte/organic-active-salt",
+    "remark": "Oggi ARKA Organic Active Salt (ARKA Biotech, Microbe-Lift Europa). Ca circa 450, Mg circa 1380 mg/l, KH 8–9 °dKH; ~40 g per litro per 35 PSU / densità 1,023 a 25 °C."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.arka-biotech.de/produkte/organic-active-salt",
+    "remark": "Today ARKA Organic Active Salt (ARKA Biotech, Microbe-Lift Europe). Ca approx. 450, Mg approx. 1,380 mg/l, KH 8–9 °dKH; ~40 g per litre for 35 PSU / density 1.023 at 25 °C."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.arka-biotech.de/produkte/premium-reef-salt",
+  "id": "microbe-lift-premium-reef-salt",
+  "manufacturer": {
+   "calcium": 420,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40,
+   "kh": 8.5,
+   "magnesium": 1300,
+   "referenceSalinity": 35,
+   "remark": "Heute ARKA Premium Reef Salt. Ca ca. 420, Mg ca. 1.300 mg/l, KH 8–9 °dKH; ~40 g je Liter für 35 PSU / Dichte 1,023 bei 25 °C.",
+   "source": "https://www.arka-biotech.de/produkte/premium-reef-salt"
+  },
+  "name": "Microbe-Lift - Premium Reef Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.arka-biotech.de/produkte/premium-reef-salt",
+    "remark": "Oggi ARKA Premium Reef Salt. Ca circa 420, Mg circa 1300 mg/l, KH 8–9 °dKH; ~40 g per litro per 35 PSU / densità 1,023 a 25 °C."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.arka-biotech.de/produkte/premium-reef-salt",
+    "remark": "Today ARKA Premium Reef Salt. Ca approx. 420, Mg approx. 1,300 mg/l, KH 8–9 °dKH; ~40 g per litre for 35 PSU / density 1.023 at 25 °C."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://premiumaquatics.com/products/pure-salt-mix-10kg-box",
+  "id": "nyos-pure-salt-mix",
+  "manufacturer": {
+   "calcium": 435,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40,
+   "kh": 8.5,
+   "magnesium": 1350,
+   "referenceSalinity": 35,
+   "remark": "NYOS PURE Salt Mix: Ca 435, Mg 1.350 mg/l, KH 8,5 °dKH (Spannen laut Bulk Reef Supply: Ca 415–450, Mg 1.320–1.400, KH 7,5–8,9); 40 g/l für 35 ‰ (39 g/l für 34 ‰). nyos.com nicht erreichbar.",
+   "source": "NYOS-Angaben, zitiert bei https://premiumaquatics.com/products/pure-salt-mix-10kg-box"
+  },
+  "name": "Nyos - Pure Salt Mix",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://premiumaquatics.com/products/pure-salt-mix-10kg-box",
+    "remark": "NYOS PURE Salt Mix: Ca 435, Mg 1350 mg/l, KH 8,5 °dKH (intervalli secondo Bulk Reef Supply: Ca 415–450, Mg 1320–1400, KH 7,5–8,9); 40 g/l per 35 ‰ (39 g/l per 34 ‰). nyos.com non raggiungibile.",
+    "source": "Dati NYOS, citati su https://premiumaquatics.com/products/pure-salt-mix-10kg-box"
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://premiumaquatics.com/products/pure-salt-mix-10kg-box",
+    "remark": "NYOS PURE Salt Mix: Ca 435, Mg 1,350 mg/l, KH 8.5 °dKH (ranges according to Bulk Reef Supply: Ca 415–450, Mg 1,320–1,400, KH 7.5–8.9); 40 g/l for 35 ‰ (39 g/l for 34 ‰). nyos.com not reachable.",
+    "source": "NYOS data, quoted at https://premiumaquatics.com/products/pure-salt-mix-10kg-box"
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.planktonplus.de/planktonplus-produkte/planktonplus-pflege-naehrstoffe/meersalz/",
+  "id": "plankton-plus-reef-salt-classic",
+  "manufacturer": {
+   "calcium": 450,
+   "date": "2026-11-20",
+   "gramsPerLiter": 37.5,
+   "kh": 8,
+   "magnesium": 1350,
+   "referenceSalinity": 35,
+   "remark": "Ca ca. 450, Mg ca. 1.350 mg/l, KH ca. 8 °dKH; 37–38 g je Liter, Dichte 1,023 bei 25 °C (20 kg ergeben ca. 600 l mit 35 ppt).",
+   "source": "https://www.planktonplus.de/planktonplus-reef-salt-classic-20-kg-premium-riffsalz-fuer-meerwasser-aquarien-meersalz/1813"
+  },
+  "name": "Plankton Plus - Reef Salt Classic",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.planktonplus.de/planktonplus-produkte/planktonplus-pflege-naehrstoffe/meersalz/",
+    "remark": "Ca circa 450, Mg circa 1350 mg/l, KH circa 8 °dKH; 37–38 g per litro, densità 1,023 a 25 °C (20 kg danno circa 600 l a 35 ppt)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.planktonplus.de/planktonplus-produkte/planktonplus-pflege-naehrstoffe/meersalz/",
+    "remark": "Ca approx. 450, Mg approx. 1,350 mg/l, KH approx. 8 °dKH; 37–38 g per litre, density 1.023 at 25 °C (20 kg make approx. 600 l at 35 ppt)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.preis-aquaristik.de/de/produkte/wasseraufbereitung-salze/preis-meersalz.html",
+  "id": "preis-meersalz",
+  "manufacturer": {
+   "date": "2026-11-20",
+   "gramsPerLiter": 31,
+   "referenceSalinity": 30.54,
+   "remark": "Unvollständig/unsicher: nur Dosierung vom Händler („bei einer Dichte von 1.023 auf 10l=310g“ = 31 g/l); Bezug Dichte 1,023 bei angenommenen 25 °C ≈ 30,5 ‰ (abgeleitet). Ca, Mg, KH nennt Preis nicht (Katalog 2016 nur „hoher verwertbarer Calcium-Anteil“).",
+   "source": "https://mksshop.de/en/Preis-Meersalz-25-kg/3283"
+  },
+  "name": "Preis - Meersalz",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.preis-aquaristik.de/de/produkte/wasseraufbereitung-salze/preis-meersalz.html",
+    "remark": "Incompleto/incerto: solo dosaggio dal rivenditore («a una densità di 1.023 su 10l=310g» = 31 g/l); riferimento densità 1,023 a 25 °C ipotizzati ≈ 30,5 ‰ (ricavato). Preis non indica Ca, Mg, KH (catalogo 2016 solo «elevata quota di calcio utilizzabile»)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.preis-aquaristik.de/de/produkte/wasseraufbereitung-salze/preis-meersalz.html",
+    "remark": "Incomplete/uncertain: only dosage from the retailer (“at a density of 1.023, 10l=310g” = 31 g/l); reference density 1.023 at an assumed 25 °C ≈ 30.5 ‰ (derived). Preis does not give Ca, Mg, KH (2016 catalogue only “high usable calcium content”)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.redseafish.com/salts/coral-pro-salt/",
+  "id": "red-sea-coral-pro",
+  "manufacturer": {
+   "calcium": 465,
+   "date": "2026-11-20",
+   "gramsPerLiter": 38.2,
+   "kh": 12,
+   "magnesium": 1390,
+   "referenceSalinity": 35,
+   "remark": "Anleitung v17a, Spalte 35 ppt: Ca 450–480, Mg 1.350–1.430 mg/l, KH 11,5–12,5 °dKH; 38,2 g/l. Website heute: Ca 465, Mg 1.390, 12 dKH. Bei 34 ppt: 37,1 g/l, Ca 435–465, Mg 1.310–1.390, KH 11–12.",
+   "source": "https://g1.redseafish.com/wp-content/uploads/2013/12/Coral-Pro-Salt__Multilanguage-Manual_GB_FR_DE_IT_ES_PT_JP_CH_v17a.pdf"
+  },
+  "name": "Red Sea - Coral Pro",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.redseafish.com/salts/coral-pro-salt/",
+    "remark": "Istruzioni v17a, colonna 35 ppt: Ca 450–480, Mg 1350–1430 mg/l, KH 11,5–12,5 °dKH; 38,2 g/l. Sito oggi: Ca 465, Mg 1390, 12 dKH. A 34 ppt: 37,1 g/l, Ca 435–465, Mg 1310–1390, KH 11–12."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.redseafish.com/salts/coral-pro-salt/",
+    "remark": "Instructions v17a, column 35 ppt: Ca 450–480, Mg 1,350–1,430 mg/l, KH 11.5–12.5 °dKH; 38.2 g/l. Website today: Ca 465, Mg 1,390, 12 dKH. At 34 ppt: 37.1 g/l, Ca 435–465, Mg 1,310–1,390, KH 11–12."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.redseafish.com/salts/red-sea-salt/",
+  "id": "red-sea-sea-salt",
+  "manufacturer": {
+   "calcium": 430,
+   "date": "2026-11-20",
+   "gramsPerLiter": 38.2,
+   "kh": 8,
+   "magnesium": 1280,
+   "referenceSalinity": 35.5,
+   "remark": "Anleitung #10031A bei 35,5 ppt (S.G. 1,0255 bei 25 °C): Ca 420–440, Mg 1.250–1.310 mg/l, KH 7,8–8,2 °dKH; 38,2 g/l. Website heute bei 35 ppt: Ca 430, Mg 1.310, 8 dKH.",
+   "source": "https://g1.redseafish.com/wp-content/uploads/2013/12/10031-Red-Sea-Salt-manual.pdf"
+  },
+  "name": "Red Sea - Sea salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.redseafish.com/salts/red-sea-salt/",
+    "remark": "Istruzioni #10031A a 35,5 ppt (S.G. 1,0255 a 25 °C): Ca 420–440, Mg 1250–1310 mg/l, KH 7,8–8,2 °dKH; 38,2 g/l. Sito oggi a 35 ppt: Ca 430, Mg 1310, 8 dKH."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.redseafish.com/salts/red-sea-salt/",
+    "remark": "Instructions #10031A at 35.5 ppt (S.G. 1.0255 at 25 °C): Ca 420–440, Mg 1,250–1,310 mg/l, KH 7.8–8.2 °dKH; 38.2 g/l. Website today at 35 ppt: Ca 430, Mg 1,310, 8 dKH."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.royalnature-reef.com/product-page/advanced-pro-formula-salt",
+  "id": "royal-nature-adv-pro-formula-salt",
+  "manufacturer": {
+   "calcium": 425,
+   "date": "2026-11-20",
+   "gramsPerLiter": 34.41,
+   "kh": 9,
+   "magnesium": 1350,
+   "referenceSalinity": 35,
+   "remark": "Zusammengeführt aus zwei Einträgen (früher auch „AMA – Royal Nature trop. sea salt“; laut Hersteller ist Advanced Pro Formula Salt das „Premium Tropical Sea Salt“). Ca, Mg, KH von AMA GmbH (Vertrieb), Tabelle neben natürlichem Seewasser ohne Salinitätsangabe – 35 ‰ angenommen; K 397, Sr 9, B 3 mg/l. Dosierung vom Hersteller: 1 kg auf 30 l Osmosewasser (33,3 g/l) für SG 1,024 = 33,9 ‰, auf 35 ‰ umgerechnet 34,41 g/l (abgeleitet).",
+   "source": "https://www.royalnature-reef.com/product-page/advanced-pro-formula-salt (Dosierung); http://amagmbh.eu/product_info.php?language=de&products_id=27 (Ca, Mg, KH)"
+  },
+  "name": "Royal Nature - Adv. Pro Formula Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.royalnature-reef.com/product-page/advanced-pro-formula-salt",
+    "remark": "Unito da due voci (in passato anche «AMA – Royal Nature trop. sea salt»; secondo il produttore Advanced Pro Formula Salt è il «Premium Tropical Sea Salt»). Ca, Mg, KH da AMA GmbH (distributore), tabella accanto all'acqua di mare naturale senza indicazione della salinità – ipotizzati 35 ‰; K 397, Sr 9, B 3 mg/l. Dosaggio dal produttore: 1 kg su 30 l di acqua osmotica (33,3 g/l) per SG 1,024 = 33,9 ‰, convertito a 35 ‰ 34,41 g/l (ricavato).",
+    "source": "https://www.royalnature-reef.com/product-page/advanced-pro-formula-salt (dosaggio); http://amagmbh.eu/product_info.php?language=de&products_id=27 (Ca, Mg, KH)"
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.royalnature-reef.com/product-page/advanced-pro-formula-salt",
+    "remark": "Merged from two entries (formerly also “AMA – Royal Nature trop. sea salt”; according to the manufacturer, Advanced Pro Formula Salt is the “Premium Tropical Sea Salt”). Ca, Mg, KH from AMA GmbH (distributor), table next to natural seawater without a salinity – 35 ‰ assumed; K 397, Sr 9, B 3 mg/l. Dosage from the manufacturer: 1 kg in 30 l RO water (33.3 g/l) for SG 1.024 = 33.9 ‰, 34.41 g/l when converted to 35 ‰ (derived).",
+    "source": "https://www.royalnature-reef.com/product-page/advanced-pro-formula-salt (dosage); http://amagmbh.eu/product_info.php?language=de&products_id=27 (Ca, Mg, KH)"
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.royalnature-reef.com/evaporated-red-sea-s-salts",
+  "id": "royal-nature-ion-balanced-pro-reef-salt",
+  "manufacturer": {
+   "date": "2026-11-20",
+   "gramsPerLiter": 38.5,
+   "referenceSalinity": 35.5,
+   "remark": "Unvollständig: nur Ansetzanleitung (1 kg auf 26 l = 38,5 g/l bei SG 1,0264 = 35,5 ppt). Ca, Mg, KH nicht angegeben.",
+   "source": "https://www.freshnmarine.com/products/royal-nature-ion-balanced-pro-salt"
+  },
+  "name": "Royal Nature - ION BALANCED PRO Reef Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.royalnature-reef.com/evaporated-red-sea-s-salts",
+    "remark": "Incompleto: solo istruzioni di preparazione (1 kg su 26 l = 38,5 g/l a SG 1,0264 = 35,5 ppt). Ca, Mg, KH non indicati."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.royalnature-reef.com/evaporated-red-sea-s-salts",
+    "remark": "Incomplete: only mixing instructions (1 kg in 26 l = 38.5 g/l at SG 1.0264 = 35.5 ppt). Ca, Mg, KH not stated."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.sera.de/us/product/marine-aquarium/sera-marine-reef-salt/",
+  "id": "sera-marin-reef-salt",
+  "manufacturer": {
+   "date": "2026-11-20",
+   "gramsPerLiter": 33,
+   "kh": 10,
+   "referenceSalinity": 30.54,
+   "remark": "Unvollständig: Ca und Mg nicht angegeben. KH 10°, 33 g/l bei Dichte 1,022–1,024; Bezug Mitte 1,023 bei 25 °C ≈ 30,5 ‰ (abgeleitet).",
+   "source": "https://www.sera.de/fileadmin/user_upload/manuals/sourcefiles/05466_05467_05465_marin_reef_salt_2012-02_INT.pdf"
+  },
+  "name": "Sera Marin - Reef salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.sera.de/us/product/marine-aquarium/sera-marine-reef-salt/",
+    "remark": "Incompleto: Ca e Mg non indicati. KH 10°, 33 g/l a densità 1,022–1,024; riferimento al centro 1,023 a 25 °C ≈ 30,5 ‰ (ricavato)."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.sera.de/us/product/marine-aquarium/sera-marine-reef-salt/",
+    "remark": "Incomplete: Ca and Mg not stated. KH 10°, 33 g/l at density 1.022–1.024; reference midpoint 1.023 at 25 °C ≈ 30.5 ‰ (derived)."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.tropic-marin.com/meersalz?lang=en",
+  "id": "tropic-marin-bio-actif-sea-salt",
+  "manufacturer": {
+   "calcium": 440,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40,
+   "kh": 8.5,
+   "magnesium": 1350,
+   "referenceSalinity": 35,
+   "remark": "Tropic Marin Bio-Actif. Tabelle: Ca 420–460, Mg 1.300–1.400 mg/l, KH 8–9 °dH (ohne Salinitätsangabe, 35 ‰ angenommen). Dosierung 37–40 g/l für 32–35 ‰: 40 g/l für 35 ‰ eingetragen.",
+   "source": "https://www.tropic-marin.com/meersalze-im-vergleich"
+  },
+  "name": "Tropic Marin - Bio-Actif Sea Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.tropic-marin.com/meersalz?lang=en",
+    "remark": "Tropic Marin Bio-Actif. Tabella: Ca 420–460, Mg 1300–1400 mg/l, KH 8–9 °dH (senza indicazione della salinità, ipotizzati 35 ‰). Dosaggio 37–40 g/l per 32–35 ‰: inseriti 40 g/l per 35 ‰."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.tropic-marin.com/meersalz?lang=en",
+    "remark": "Tropic Marin Bio-Actif. Table: Ca 420–460, Mg 1,300–1,400 mg/l, KH 8–9 °dH (no salinity stated, 35 ‰ assumed). Dosage 37–40 g/l for 32–35 ‰: 40 g/l for 35 ‰ entered."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.tropic-marin.com/meersalz?lang=en",
+  "id": "tropic-marin-pro-reef",
+  "manufacturer": {
+   "calcium": 440,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40,
+   "kh": 7.5,
+   "magnesium": 1350,
+   "referenceSalinity": 35,
+   "remark": "Tropic Marin Pro-Reef (heutige Rezeptur; für eine ältere gibt es keine Herstellerangaben). Tabelle: Ca 420–460, Mg 1.300–1.400 mg/l, KH 7–8 °dH (ohne Salinitätsangabe, 35 ‰ angenommen). Dosierung 37–40 g/l für 32–35 ‰: 40 g/l für 35 ‰ eingetragen.",
+   "source": "https://www.tropic-marin.com/meersalze-im-vergleich"
+  },
+  "name": "Tropic Marin - Pro Reef",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.tropic-marin.com/meersalz?lang=en",
+    "remark": "Tropic Marin Pro-Reef (formula attuale; per una più vecchia non esistono dati del produttore). Tabella: Ca 420–460, Mg 1300–1400 mg/l, KH 7–8 °dH (senza indicazione della salinità, ipotizzati 35 ‰). Dosaggio 37–40 g/l per 32–35 ‰: inseriti 40 g/l per 35 ‰."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.tropic-marin.com/meersalz?lang=en",
+    "remark": "Tropic Marin Pro-Reef (current formula; there is no manufacturer data for an older one). Table: Ca 420–460, Mg 1,300–1,400 mg/l, KH 7–8 °dH (no salinity stated, 35 ‰ assumed). Dosage 37–40 g/l for 32–35 ‰: 40 g/l for 35 ‰ entered."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.olibetta.com/tropic-marin/classic-sea-salt",
+  "id": "tropic-marin-salt",
+  "manufacturer": {
+   "calcium": 400,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40,
+   "kh": 9.5,
+   "magnesium": 1260,
+   "referenceSalinity": 35,
+   "remark": "Tropic Marin Classic. Tabelle: Ca 380–420, Mg 1.210–1.310 mg/l, KH 9–10 °dH (ohne Salinitätsangabe, 35 ‰ angenommen). Dosierung 37–40 g/l für 32–35 ‰ (https://www.tropic-marin.com/classic): 40 g/l für 35 ‰ eingetragen.",
+   "source": "https://www.tropic-marin.com/meersalze-im-vergleich"
+  },
+  "name": "Tropic Marin - Salt",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.olibetta.com/tropic-marin/classic-sea-salt",
+    "remark": "Tropic Marin Classic. Tabella: Ca 380–420, Mg 1210–1310 mg/l, KH 9–10 °dH (senza indicazione della salinità, ipotizzati 35 ‰). Dosaggio 37–40 g/l per 32–35 ‰ (https://www.tropic-marin.com/classic): inseriti 40 g/l per 35 ‰."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.olibetta.com/tropic-marin/classic-sea-salt",
+    "remark": "Tropic Marin Classic. Table: Ca 380–420, Mg 1,210–1,310 mg/l, KH 9–10 °dH (no salinity stated, 35 ‰ assumed). Dosage 37–40 g/l for 32–35 ‰ (https://www.tropic-marin.com/classic): 40 g/l for 35 ‰ entered."
+   }
+  }
+ },
+ {
+  "comment": "Im Handel geprüft am 2026-11-20: https://www.tropic-marin.com/meersalz?lang=en",
+  "id": "tropic-marin-syn-biotic",
+  "manufacturer": {
+   "calcium": 440,
+   "date": "2026-11-20",
+   "gramsPerLiter": 40,
+   "kh": 8.5,
+   "magnesium": 1350,
+   "referenceSalinity": 35,
+   "remark": "Tropic Marin Syn-Biotic. Tabelle: Ca 420–460, Mg 1.300–1.400 mg/l, KH 8–9 °dH (ohne Salinitätsangabe, 35 ‰ angenommen). Dosierung 37–40 g/l für 32–35 ‰: 40 g/l für 35 ‰ eingetragen.",
+   "source": "https://www.tropic-marin.com/meersalze-im-vergleich"
+  },
+  "name": "Tropic Marin - Syn Biotic",
+  "translations": {
+   "it": {
+    "comment": "Verificato in commercio il 2026-11-20: https://www.tropic-marin.com/meersalz?lang=en",
+    "remark": "Tropic Marin Syn-Biotic. Tabella: Ca 420–460, Mg 1300–1400 mg/l, KH 8–9 °dH (senza indicazione della salinità, ipotizzati 35 ‰). Dosaggio 37–40 g/l per 32–35 ‰: inseriti 40 g/l per 35 ‰."
+   },
+   "en": {
+    "comment": "Checked as on sale on 2026-11-20: https://www.tropic-marin.com/meersalz?lang=en",
+    "remark": "Tropic Marin Syn-Biotic. Table: Ca 420–460, Mg 1,300–1,400 mg/l, KH 8–9 °dH (no salinity stated, 35 ‰ assumed). Dosage 37–40 g/l for 32–35 ‰: 40 g/l for 35 ‰ entered."
+   }
+  }
+ }
+]

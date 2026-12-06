@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>__LABEL__-backup-manual</string>
+
+    <!-- Backup by hand, e.g. before a deployment: launchctl kickstart gui/$(id -u)/__LABEL__-backup-manual
+         No schedule. Own file names (reefvista-manual-…) and its own 20 snapshots, so it never pushes out the daily backups. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>-c</string>
+        <string>umask 077; mkdir -p "$HOME/Library/Logs/ReefVista" &amp;&amp; exec "$HOME/.local/opt/reefvista/reefserver" backup --to "__BACKUP_DIR__" --prefix reefvista-manual- --keep 20 &gt;&gt;"$HOME/Library/Logs/ReefVista/backup.log" 2&gt;&amp;1</string>
+    </array>
+
+</dict>
+</plist>

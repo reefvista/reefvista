@@ -1,0 +1,4 @@
+# Home Assistant add-on repository of ReefVista (to be published as its own public repository with the first release).
+name: ReefVista add-ons
+url: https://github.com/reefvista/reefvista
+maintainer: ReefVista

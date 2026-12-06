@@ -1,0 +1,3187 @@
+[
+ {
+  "id": "brightwell-aquatics-neonitro",
+  "manufacturer": "Brightwell Aquatics",
+  "name": "Brightwell Aquatics – NeoNitro",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "nitrate": 18.9
+  },
+  "hint": "Nur für sehr nährstoffarme Becken mit Stickstoffmangel, zusammen mit Bakterien und Kohlenstoffquelle desselben Herstellers. Zuerst auf etwa 3 mg/l Nitrat bringen, dann 3–5 mg/l halten, bis Phosphat bei 0,01–0,02 mg/l liegt. Vor Gebrauch schütteln, nicht überdosieren. Steigt Nitrat weiter, statt langsam zu fallen, fehlt wahrscheinlich Kohlenstoff.",
+  "remark": "Unsicher: Der Hersteller nennt online keine Zahlen; der Wert stammt aus der Etikettabschrift eines Händlers, und es gibt Berichte über Flaschen mit abweichender Konzentration – Etikett der eigenen Flasche prüfen. Herstellerangabe nach Händlerseite.",
+  "composition": "Gereinigtes Wasser, Stickstoffsalze (nicht genannt)",
+  "source": "https://aquacave.com/brightwell-aquatics-neonitro-500-ml-17-oz.html https://www.brightwellaquatics.com/products/neonitro https://www.bulkreefsupply.com/neonitro-balanced-nitrogen-supplement-brightwell-aquatics.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Solo per vasche molto povere di nutrienti con carenza di azoto, insieme a batteri e fonte di carbonio dello stesso produttore. Porta prima il nitrato a circa 3 mg/l, poi mantieni 3–5 mg/l finché il fosfato non si trova a 0,01–0,02 mg/l. Agita prima dell'uso, non sovradosare. Se il nitrato continua a salire invece di scendere lentamente, probabilmente manca carbonio.",
+    "remark": "Incerto: il produttore non indica cifre online; il valore proviene dalla trascrizione dell'etichetta fatta da un rivenditore, e ci sono segnalazioni di flaconi con concentrazione diversa – controlla l'etichetta del tuo flacone. Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Acqua purificata, sali di azoto (non specificati)"
+   },
+   "en": {
+    "hint": "Only for very nutrient-poor tanks with a nitrogen deficiency, together with bacteria and a carbon source from the same manufacturer. First bring nitrate to about 3 mg/l, then hold 3–5 mg/l until phosphate is at 0.01–0.02 mg/l. Shake before use, do not overdose. If nitrate keeps rising instead of slowly falling, carbon is probably lacking.",
+    "remark": "Uncertain: The manufacturer gives no figures online; the value comes from a retailer's transcript of the label, and there are reports of bottles with a different concentration – check the label of your own bottle. Manufacturer statement from a retailer page.",
+    "composition": "Purified water, nitrogen salts (not specified)"
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-neophos",
+  "manufacturer": "Brightwell Aquatics",
+  "name": "Brightwell Aquatics – NeoPhos",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "phosphate": 4.54
+  },
+  "hint": "Nur für sehr nährstoffarme Becken mit Phosphormangel, zusammen mit Bakterien und Kohlenstoffquelle desselben Herstellers. Auf etwa 0,02 mg/l Phosphat bringen und 0,01–0,02 mg/l halten, bis Nitrat im gewünschten Bereich (3–5 mg/l) liegt. Vor Gebrauch schütteln, nicht überdosieren.",
+  "remark": "Unsicher: Der Hersteller nennt online keine Zahlen und verweist auf die Flasche; es gibt Flaschen mit unterschiedlicher Konzentration. 4,54 mg Phosphat je ml ist nicht bestätigt. Herstellerangabe nach Händlerseite.",
+  "composition": "Gereinigtes Wasser, Phosphorsalze (nicht genannt)",
+  "source": "https://aquacave.com/brightwell-aquatics-neophos-500-ml-17-oz.html https://www.brightwellaquatics.com/products/neophos https://www.bulkreefsupply.com/neophos-balanced-phosphorus-supplement-brightwell-aquatics.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Solo per vasche molto povere di nutrienti con carenza di fosforo, insieme a batteri e fonte di carbonio dello stesso produttore. Porta il fosfato a circa 0,02 mg/l e mantieni 0,01–0,02 mg/l finché il nitrato non rientra nell'intervallo desiderato (3–5 mg/l). Agita prima dell'uso, non sovradosare.",
+    "remark": "Incerto: il produttore non indica cifre online e rimanda al flacone; esistono flaconi con concentrazioni diverse. Il valore di 4,54 mg di fosfato per ml non è confermato. Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Acqua purificata, sali di fosforo (non specificati)"
+   },
+   "en": {
+    "hint": "Only for very nutrient-poor tanks with a phosphorus deficiency, together with bacteria and a carbon source from the same manufacturer. Bring phosphate to about 0.02 mg/l and hold 0.01–0.02 mg/l until nitrate is in the desired range (3–5 mg/l). Shake before use, do not overdose.",
+    "remark": "Uncertain: The manufacturer gives no figures online and refers to the bottle; there are bottles with different concentrations. 4.54 mg phosphate per ml is not confirmed. Manufacturer statement from a retailer page.",
+    "composition": "Purified water, phosphorus salts (not specified)"
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-n",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals N",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "nitrate": 100
+  },
+  "maxPer100lPerDay": 2,
+  "dose": {
+   "max": 2,
+   "interval": "day"
+  },
+  "hint": "Gleicht Stickstoffmangel aus. 1 ml je 100 l hebt Nitrat um etwa 1 mg/l; Nitrat um höchstens 2 mg/l am Tag anheben und regelmäßig messen. Nach einer ICP-Analyse von Fauna Marin am besten nach deren Empfehlung dosieren.",
+  "remark": "Unsicher: Fauna Marin nennt +1 mg/l Nitrat je ml und 100 l; ein deutscher Händler schreibt +1 mg Stickstoff je Liter, das wären etwa 4,4 mg/l Nitrat. Übernommen ist die Herstellerangabe (100 mg Nitrat je ml).",
+  "composition": "Anorganische und organische Stickstoffquellen, Mikronährstoffe",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_EN.pdf https://www.faunamarin.de/en/elementals-n/ https://www.shop-meeresaquaristik.de/Trace-elements/Fauna-Marin/Fauna-Marin-Elementals-N-1000-ml-15115::25530.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Compensa la carenza di azoto. 1 ml per 100 l alza il nitrato di circa 1 mg/l; alza il nitrato al massimo di 2 mg/l al giorno e misura regolarmente. Dopo un'analisi ICP di Fauna Marin, meglio dosare secondo la loro raccomandazione.",
+    "remark": "Incerto: Fauna Marin indica +1 mg/l di nitrato per ml e 100 l; un rivenditore tedesco scrive +1 mg di azoto per litro, che corrisponderebbe a circa 4,4 mg/l di nitrato. È stato adottato il dato del produttore (100 mg di nitrato per ml).",
+    "composition": "Fonti di azoto inorganiche e organiche, micronutrienti"
+   },
+   "en": {
+    "hint": "Corrects a nitrogen deficiency. 1 ml per 100 l raises nitrate by about 1 mg/l; raise nitrate by no more than 2 mg/l a day and test regularly. After an ICP analysis from Fauna Marin, ideally dose according to their recommendation.",
+    "remark": "Uncertain: Fauna Marin states +1 mg/l nitrate per ml and 100 l; a German retailer writes +1 mg nitrogen per litre, which would be about 4.4 mg/l nitrate. The manufacturer statement (100 mg nitrate per ml) is used.",
+    "composition": "Inorganic and organic nitrogen sources, micronutrients"
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-p2",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals P²",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "phosphate": 1
+  },
+  "maxPer100lPerDay": 2,
+  "dose": {
+   "max": 2,
+   "interval": "day"
+  },
+  "hint": "Phosphat in gelöster und fester Form gegen Phosphatmangel. 1 ml je 100 l hebt Phosphat um etwa 0,01 mg/l, höchstens um 0,02 mg/l am Tag. Flasche vorher gut schütteln; am besten nach einer ICP-Analyse dosieren.",
+  "composition": "Wasser, Phosphate, Kalium, Bor, Stabilisatoren",
+  "source": "https://www.faunamarin.de/en/elementals-p²/ https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Fosfato in forma disciolta e solida contro la carenza di fosfato. 1 ml per 100 l alza il fosfato di circa 0,01 mg/l, al massimo di 0,02 mg/l al giorno. Agita bene il flacone prima; meglio dosare dopo un'analisi ICP.",
+    "composition": "Acqua, fosfati, potassio, boro, stabilizzanti"
+   },
+   "en": {
+    "hint": "Phosphate in dissolved and solid form against phosphate deficiency. 1 ml per 100 l raises phosphate by about 0.01 mg/l, by no more than 0.02 mg/l a day. Shake the bottle well first; ideally dose after an ICP analysis.",
+    "composition": "Water, phosphates, potassium, boron, stabilisers"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-nitrogen",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Nitrogen",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "nitrate": 100
+  },
+  "maxPer100lPerDay": 2,
+  "dose": {
+   "max": 2,
+   "interval": "day"
+  },
+  "hint": "Stickstoffkonzentrat, im Handel auch als „Components Nitrogen“. 1 ml je 100 l hebt Nitrat um etwa 1 mg/l; höchstens 2 ml je 100 l am Tag. Kühl und dunkel lagern; die Wirkung am besten mit einer ICP-Analyse prüfen.",
+  "composition": "Wasser, Stickstoffverbindungen (auch organische), Kalium, Mikronährstoffe, Stabilisatoren",
+  "source": "https://www.tropic-marin-smartinfo.com/nitrogen?lang=en https://www.shop-meeresaquaristik.de/ICP-analyses/Tropic-Marin-ICP-analyses-and-trace-elements/Tropic-Marin-Components-Nitrogen-500-ml-300028872::45109.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Concentrato di azoto, in commercio anche come «Components Nitrogen». 1 ml per 100 l alza il nitrato di circa 1 mg/l; al massimo 2 ml per 100 l al giorno. Conserva in luogo fresco e al buio; meglio verificare l'effetto con un'analisi ICP.",
+    "composition": "Acqua, composti azotati (anche organici), potassio, micronutrienti, stabilizzanti"
+   },
+   "en": {
+    "hint": "Nitrogen concentrate, also sold as “Components Nitrogen”. 1 ml per 100 l raises nitrate by about 1 mg/l; no more than 2 ml per 100 l a day. Store cool and dark; ideally check the effect with an ICP analysis.",
+    "composition": "Water, nitrogen compounds (including organic ones), potassium, micronutrients, stabilisers"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-phosphate",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Phosphate",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "phosphate": 1
+  },
+  "maxPer100lPerDay": 4,
+  "dose": {
+   "start": 2,
+   "max": 4,
+   "interval": "day"
+  },
+  "hint": "Phosphatkonzentrat, im Handel auch als „Components Phosphate“. 2 ml je 100 l heben Phosphat um etwa 0,02 mg/l; höchstens 4 ml je 100 l am Tag. Vor Gebrauch schütteln, kühl und dunkel lagern.",
+  "composition": "Wasser, Phosphat, Kalium, Bor, Stabilisatoren",
+  "source": "https://www.tropic-marin-smartinfo.com/phosphate?lang=en https://www.shop-meeresaquaristik.de/ICP-analyses/Tropic-Marin-ICP-analyses-and-trace-elements/Tropic-Marin-Components-Phosphate-500-ml-300028874::45110.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Concentrato di fosfato, in commercio anche come «Components Phosphate». 2 ml per 100 l alzano il fosfato di circa 0,02 mg/l; al massimo 4 ml per 100 l al giorno. Agita prima dell'uso, conserva in luogo fresco e al buio.",
+    "composition": "Acqua, fosfato, potassio, boro, stabilizzanti"
+   },
+   "en": {
+    "hint": "Phosphate concentrate, also sold as “Components Phosphate”. 2 ml per 100 l raise phosphate by about 0.02 mg/l; no more than 4 ml per 100 l a day. Shake before use, store cool and dark.",
+    "composition": "Water, phosphate, potassium, boron, stabilisers"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-plus-np",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Plus-NP",
+  "category": "raise",
+  "unit": "ml",
+  "maxPer100lPerDay": 1,
+  "dose": {
+   "start": 1,
+   "max": 1,
+   "interval": "day"
+  },
+  "portion": 1,
+  "portionName": {
+   "de": "Pumpenhub",
+   "it": "pompata",
+   "en": "pump stroke"
+  },
+  "hint": "Für sehr nährstoffarme Becken, in denen Nitrat und Phosphat nicht mehr messbar sind. Täglich 1 ml (ein Pumpenhub) je 100 l, bis die Korallen wieder normal wachsen und Farbe zeigen; mehr als 1 ml je 100 l am Tag nicht. Ein Teil ist organisch gebunden und erscheint im Test nicht. Verschlossen, kühl und dunkel lagern.",
+  "remark": "Nur Richtwert: Gehalt an Nitrat und Phosphat je ml nicht angegeben.",
+  "composition": "Phosphate, organische und anorganische Stickstoffverbindungen, organische Kohlenstoffquelle (Mengen nicht angegeben)",
+  "source": "https://www.tropic-marin-smartinfo.com/plus-np https://www.tropic-marin.com/control/plus-np/?lang=en",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Per vasche molto povere di nutrienti, in cui nitrato e fosfato non sono più misurabili. Ogni giorno 1 ml (una pompata) per 100 l, finché i coralli non tornano a crescere normalmente e a mostrare colore; non più di 1 ml per 100 l al giorno. Una parte è legata in forma organica e non compare nel test. Conserva chiuso, in luogo fresco e al buio.",
+    "remark": "Solo valore indicativo: contenuto di nitrato e fosfato per ml non indicato.",
+    "composition": "Fosfati, composti azotati organici e inorganici, fonte di carbonio organico (quantità non indicate)"
+   },
+   "en": {
+    "hint": "For very nutrient-poor tanks in which nitrate and phosphate are no longer measurable. 1 ml (one pump stroke) per 100 l daily until the corals grow normally and show colour again; no more than 1 ml per 100 l a day. Part of it is organically bound and does not show in the test. Store closed, cool and dark.",
+    "remark": "Guideline only: nitrate and phosphate content per ml not stated.",
+    "composition": "Phosphates, organic and inorganic nitrogen compounds, organic carbon source (amounts not stated)"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-phos-feed",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Phos-Feed",
+  "category": "raise",
+  "unit": "ml",
+  "maxPer100lPerDay": 2,
+  "dose": {
+   "start": 0.5,
+   "max": 2,
+   "interval": "day",
+   "step": {
+    "percent": 100,
+    "everyDays": 28
+   }
+  },
+  "portion": 1,
+  "portionName": {
+   "de": "kleiner Löffel",
+   "it": "misurino piccolo",
+   "en": "small scoop"
+  },
+  "hint": "Phosphat als Pulver in Partikelform, abgemessen mit den Löffeln (klein 1 ml, groß 2 ml). Anfangs täglich 1 ml je 200 l; ist nach vier Wochen 0,05–0,15 mg/l Phosphat nicht erreicht, verdoppeln, nie über 4 ml je 200 l. In etwa 200 ml Osmosewasser anrühren und in die Strömung geben, am besten bei Lichtende; kurze Trübung ist normal.",
+  "remark": "Nur Richtwert: Phosphatanstieg je ml nicht angegeben (Partikel, im Test kaum sichtbar). Menge als Pulvervolumen in ml.",
+  "composition": "Phosphathaltiges Mineralpulver, Iodid, Fluorid, Bromid, Meersalz als Träger",
+  "source": "https://www.tropic-marin-smartinfo.com/phos-feed",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Fosfato in polvere in forma particolata, dosato con i misurini (piccolo 1 ml, grande 2 ml). All'inizio ogni giorno 1 ml per 200 l; se dopo quattro settimane non si raggiungono 0,05–0,15 mg/l di fosfato, raddoppia, mai oltre 4 ml per 200 l. Stempera in circa 200 ml di acqua osmotica e versa nella corrente, meglio a fine fotoperiodo; un breve intorbidimento è normale.",
+    "remark": "Solo valore indicativo: aumento del fosfato per ml non indicato (particelle, quasi invisibili nel test). Quantità come volume di polvere in ml.",
+    "composition": "Polvere minerale contenente fosfato, ioduro, fluoruro, bromuro, sale marino come supporto"
+   },
+   "en": {
+    "hint": "Phosphate as a particulate powder, measured with the scoops (small 1 ml, large 2 ml). Start with 1 ml per 200 l daily; if 0.05–0.15 mg/l phosphate is not reached after four weeks, double it, never above 4 ml per 200 l. Stir into about 200 ml RO water and add to the flow, ideally at the end of the light period; brief cloudiness is normal.",
+    "remark": "Guideline only: phosphate rise per ml not stated (particles, hardly visible in the test). Amount as powder volume in ml.",
+    "composition": "Phosphate-containing mineral powder, iodide, fluoride, bromide, sea salt as carrier"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-phos-start",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Phos-Start",
+  "category": "raise",
+  "unit": "ml",
+  "maxPer100lPerDay": 1,
+  "dose": {
+   "start": 0.25,
+   "max": 1,
+   "interval": "day",
+   "step": {
+    "percent": 100,
+    "everyDays": 28
+   }
+  },
+  "portion": 1,
+  "portionName": {
+   "de": "kleiner Löffel",
+   "it": "misurino piccolo",
+   "en": "small scoop"
+  },
+  "hint": "Phosphat in Partikelform für die ersten 2–3 Monate eines neuen Beckens, danach Phos-Feed. Anfangs täglich 1 ml (kleiner Löffel) je 400 l; ohne 0,05–0,15 mg/l nach vier Wochen verdoppeln, höchstens 4 ml je 400 l. In Beckenwasser (nicht Osmosewasser) anrühren, bei Lichtende geben. Trübung, kurzzeitig Algen und bräunliche Korallen am Anfang sind normal.",
+  "remark": "Nur Richtwert: Phosphatanstieg je ml nicht angegeben. Menge als Pulvervolumen in ml.",
+  "composition": "Calciumcarbonat-Mikropartikel, phosphathaltiges Mineralpulver, natürliche Biopolymere, Iodid, Fluorid, Bromid",
+  "source": "https://www.tropic-marin-smartinfo.com/phos-start?lang=en",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Fosfato in forma particolata per i primi 2–3 mesi di una vasca nuova, poi Phos-Feed. All'inizio ogni giorno 1 ml (misurino piccolo) per 400 l; se dopo quattro settimane non si raggiungono 0,05–0,15 mg/l, raddoppia, al massimo 4 ml per 400 l. Stempera in acqua della vasca (non acqua osmotica), aggiungi a fine fotoperiodo. Intorbidimento, alghe temporanee e coralli brunastri all'inizio sono normali.",
+    "remark": "Solo valore indicativo: aumento del fosfato per ml non indicato. Quantità come volume di polvere in ml.",
+    "composition": "Microparticelle di carbonato di calcio, polvere minerale contenente fosfato, biopolimeri naturali, ioduro, fluoruro, bromuro"
+   },
+   "en": {
+    "hint": "Phosphate in particulate form for the first 2–3 months of a new tank, then Phos-Feed. Start with 1 ml (small scoop) per 400 l daily; without 0.05–0.15 mg/l after four weeks, double it, no more than 4 ml per 400 l. Stir into tank water (not RO water), add at the end of the light period. Cloudiness, brief algae and brownish corals at the start are normal.",
+    "remark": "Guideline only: phosphate rise per ml not stated. Amount as powder volume in ml.",
+    "composition": "Calcium carbonate microparticles, phosphate-containing mineral powder, natural biopolymers, iodide, fluoride, bromide"
+   }
+  }
+ },
+ {
+  "id": "nyos-nitrate-plus",
+  "manufacturer": "NYOS",
+  "name": "NYOS – Nitrate+",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "nitrate": 100
+  },
+  "hint": "Reine Nitratlösung ohne Zusätze, um den täglichen Verbrauch auszugleichen, von Hand oder per Dosierpumpe. 1 ml je 100 l hebt Nitrat um etwa 1 mg/l. Empfohlen sind 10–20 mg/l Nitrat bei 0,025–0,05 mg/l Phosphat; beide mindestens zweimal pro Woche messen und im Gleichgewicht halten, sonst drohen Algen.",
+  "remark": "Herstellerangabe nach Händlerseite.",
+  "composition": "Nitratlösung, 100 mg NO₃ je ml",
+  "source": "https://www.bulkreefsupply.com/nitrate-1000ml-nyos.html https://www.shop-meeresaquaristik.de/Trace-elements/Nyos/Nyos-Nitrate-1-000-ml-WC-1910::44408.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Soluzione pura di nitrato senza additivi, per compensare il consumo giornaliero, a mano o con pompa dosometrica. 1 ml per 100 l alza il nitrato di circa 1 mg/l. Si consigliano 10–20 mg/l di nitrato con 0,025–0,05 mg/l di fosfato; misura entrambi almeno due volte a settimana e tienili in equilibrio, altrimenti arrivano le alghe.",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Soluzione di nitrato, 100 mg NO₃ per ml"
+   },
+   "en": {
+    "hint": "Pure nitrate solution without additives to make up daily consumption, by hand or with a dosing pump. 1 ml per 100 l raises nitrate by about 1 mg/l. Recommended are 10–20 mg/l nitrate with 0.025–0.05 mg/l phosphate; test both at least twice a week and keep them in balance, otherwise algae threaten.",
+    "remark": "Manufacturer statement from a retailer page.",
+    "composition": "Nitrate solution, 100 mg NO₃ per ml"
+   }
+  }
+ },
+ {
+  "id": "nyos-phosphate-plus",
+  "manufacturer": "NYOS",
+  "name": "NYOS – Phosphate+",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "phosphate": 1
+  },
+  "hint": "Reine Phosphatlösung ohne Zusätze, um den täglichen Verbrauch auszugleichen. 1 ml je 100 l hebt Phosphat um etwa 0,01 mg/l. Empfohlen sind 0,025–0,05 mg/l Phosphat bei 10–20 mg/l Nitrat; mindestens zweimal pro Woche messen.",
+  "remark": "Herstellerangabe nach Händlerseite.",
+  "composition": "Phosphatlösung, 1 mg PO₄ je ml",
+  "source": "https://www.bulkreefsupply.com/phosphate-1000ml-nyos.html https://www.shop-meeresaquaristik.de/Trace-elements/Nyos/Nyos-Phosphate-1-000-ml-WC-1903::44407.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Soluzione pura di fosfato senza additivi, per compensare il consumo giornaliero. 1 ml per 100 l alza il fosfato di circa 0,01 mg/l. Si consigliano 0,025–0,05 mg/l di fosfato con 10–20 mg/l di nitrato; misura almeno due volte a settimana.",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Soluzione di fosfato, 1 mg PO₄ per ml"
+   },
+   "en": {
+    "hint": "Pure phosphate solution without additives to make up daily consumption. 1 ml per 100 l raises phosphate by about 0.01 mg/l. Recommended are 0.025–0.05 mg/l phosphate with 10–20 mg/l nitrate; test at least twice a week.",
+    "remark": "Manufacturer statement from a retailer page.",
+    "composition": "Phosphate solution, 1 mg PO₄ per ml"
+   }
+  }
+ },
+ {
+  "id": "aquaforest-no3-plus",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – NO3+",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "nitrate": 50
+  },
+  "maxPer100lPerDay": 1,
+  "dose": {
+   "max": 1,
+   "interval": "day"
+  },
+  "hint": "Nur bei zu niedrigem Nitrat. 1 ml je 100 l hebt Nitrat um etwa 0,5 mg/l; höchstens 1 ml je 100 l am Tag, größere Korrekturen auf mehrere Tage verteilen. Vorher Nitrat und Phosphat messen und langsam anheben; Ziel im Riffbecken 1–4 mg/l, Verhältnis N : P etwa 16 : 1.",
+  "remark": "Unsicher: Manche Händler nennen 1 mg/l je ml und 100 l; übernommen ist die Herstellerangabe 0,5 mg/l.",
+  "composition": "Nitratsalze (nicht genannt)",
+  "source": "https://aquaforest.eu/en/products/lab/microelements/no3/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Solo con nitrato troppo basso. 1 ml per 100 l alza il nitrato di circa 0,5 mg/l; al massimo 1 ml per 100 l al giorno, distribuisci le correzioni più grandi su più giorni. Misura prima nitrato e fosfato e alza lentamente; obiettivo in vasca reef 1–4 mg/l, rapporto N : P circa 16 : 1.",
+    "remark": "Incerto: alcuni rivenditori indicano 1 mg/l per ml e 100 l; è stato adottato il dato del produttore di 0,5 mg/l.",
+    "composition": "Sali di nitrato (non specificati)"
+   },
+   "en": {
+    "hint": "Only when nitrate is too low. 1 ml per 100 l raises nitrate by about 0.5 mg/l; no more than 1 ml per 100 l a day, spread larger corrections over several days. Test nitrate and phosphate first and raise slowly; target in a reef tank 1–4 mg/l, N : P ratio about 16 : 1.",
+    "remark": "Uncertain: Some retailers state 1 mg/l per ml and 100 l; the manufacturer statement of 0.5 mg/l is used.",
+    "composition": "Nitrate salts (not specified)"
+   }
+  }
+ },
+ {
+  "id": "aquaforest-po4-plus",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – PO4+",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "phosphate": 1
+  },
+  "maxPer100lPerDay": 1,
+  "dose": {
+   "max": 1,
+   "interval": "day"
+  },
+  "hint": "Nur bei sehr niedrigem Phosphat. 1 ml je 100 l hebt Phosphat um etwa 0,01 mg/l; höchstens 1 ml je 100 l am Tag. Vorher Nitrat und Phosphat messen und langsam anheben; Ziel im Riffbecken 0,03–0,05 mg/l.",
+  "composition": "Phosphatsalze (nicht genannt)",
+  "source": "https://aquaforest.eu/en/products/lab/microelements/po4/ https://www.bulkreefsupply.com/aquaforest-lab-po4-plus-200-ml.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Solo con fosfato molto basso. 1 ml per 100 l alza il fosfato di circa 0,01 mg/l; al massimo 1 ml per 100 l al giorno. Misura prima nitrato e fosfato e alza lentamente; obiettivo in vasca reef 0,03–0,05 mg/l.",
+    "composition": "Sali di fosfato (non specificati)"
+   },
+   "en": {
+    "hint": "Only when phosphate is very low. 1 ml per 100 l raises phosphate by about 0.01 mg/l; no more than 1 ml per 100 l a day. Test nitrate and phosphate first and raise slowly; target in a reef tank 0.03–0.05 mg/l.",
+    "composition": "Phosphate salts (not specified)"
+   }
+  }
+ },
+ {
+  "id": "reef-factory-no3-up",
+  "manufacturer": "Reef Factory",
+  "name": "Reef Factory – NO3 Up",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "nitrate": 50
+  },
+  "maxPer100lPerDay": 1,
+  "dose": {
+   "max": 1,
+   "interval": "day"
+  },
+  "hint": "Gebrauchsfertige Nitratlösung. 10 ml je 100 l heben Nitrat um 5 mg/l, sicher sind aber höchstens 1 ml je 100 l am Tag; in kleinen Schritten nach regelmäßigen Messungen dosieren. Vor Gebrauch schütteln, nach dem Öffnen binnen 3 Monaten verbrauchen.",
+  "remark": "Unsicher: Die Herstellerseite nennt als empfohlenen Wert 0,06–0,15 mg/l – offenbar von PO4 Up übernommen, für Nitrat nicht verwendet.",
+  "source": "https://reeffactory.com/en/no3-up",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Soluzione di nitrato pronta all'uso. 10 ml per 100 l alzano il nitrato di 5 mg/l, ma è sicuro al massimo 1 ml per 100 l al giorno; dosa a piccoli passi dopo misurazioni regolari. Agita prima dell'uso, dopo l'apertura consuma entro 3 mesi.",
+    "remark": "Incerto: la pagina del produttore indica come valore consigliato 0,06–0,15 mg/l – evidentemente ripreso da PO4 Up, non usato per il nitrato."
+   },
+   "en": {
+    "hint": "Ready-to-use nitrate solution. 10 ml per 100 l raise nitrate by 5 mg/l, but no more than 1 ml per 100 l a day is safe; dose in small steps following regular tests. Shake before use, use within 3 months of opening.",
+    "remark": "Uncertain: The manufacturer's page gives 0.06–0.15 mg/l as the recommended value – apparently copied from PO4 Up, not applicable to nitrate."
+   }
+  }
+ },
+ {
+  "id": "reef-factory-po4-up",
+  "manufacturer": "Reef Factory",
+  "name": "Reef Factory – PO4 Up",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "phosphate": 10
+  },
+  "maxPer100lPerDay": 1,
+  "dose": {
+   "max": 1,
+   "interval": "day"
+  },
+  "hint": "Gebrauchsfertige Phosphatlösung. 10 ml je 100 l heben Phosphat um 1 mg/l; sicher sind höchstens 1 ml je 100 l am Tag (+0,1 mg/l), in kleinen Schritten dosieren. Empfohlen 0,06–0,15 mg/l, bei SPS weniger. Vor Gebrauch schütteln, nach dem Öffnen binnen 3 Monaten verbrauchen.",
+  "source": "https://reeffactory.com/en/po4-up",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Soluzione di fosfato pronta all'uso. 10 ml per 100 l alzano il fosfato di 1 mg/l; è sicuro al massimo 1 ml per 100 l al giorno (+0,1 mg/l), dosa a piccoli passi. Consigliati 0,06–0,15 mg/l, meno con SPS. Agita prima dell'uso, dopo l'apertura consuma entro 3 mesi."
+   },
+   "en": {
+    "hint": "Ready-to-use phosphate solution. 10 ml per 100 l raise phosphate by 1 mg/l; no more than 1 ml per 100 l a day (+0.1 mg/l) is safe, dose in small steps. Recommended 0.06–0.15 mg/l, less for SPS. Shake before use, use within 3 months of opening."
+   }
+  }
+ },
+ {
+  "id": "seachem-reef-nitrogen",
+  "manufacturer": "Seachem",
+  "name": "Seachem – Reef Nitrogen",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "nitrate": 110.8
+  },
+  "dose": {
+   "start": 6.25,
+   "interval": "week"
+  },
+  "hint": "Für den Einstieg 5 ml (1 Kappe) je 160 l zweimal pro Woche oder nach Bedarf (je Gabe etwa +3,5 mg/l Nitrat); neue oder schwach besetzte Becken mit ¼–½ davon beginnen. Eigene Menge: ml = 0,009 × Liter × gewünschter Anstieg. Über mehrere Tage langsam anheben, Ziel 4,4–8,9 mg/l Nitrat.",
+  "composition": "2,5 % Gesamtstickstoff aus Calcium-, Magnesium- und Ammoniumnitrat",
+  "source": "https://seachem.com/reef-nitrogen.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Per iniziare 5 ml (1 tappo) per 160 l due volte a settimana o secondo necessità (circa +3,5 mg/l di nitrato a dose); nelle vasche nuove o poco popolate inizia con ¼–½ di questa quantità. Quantità personale: ml = 0,009 × litri × aumento desiderato. Alza lentamente nell'arco di più giorni, obiettivo 4,4–8,9 mg/l di nitrato.",
+    "composition": "2,5 % di azoto totale da nitrato di calcio, magnesio e ammonio"
+   },
+   "en": {
+    "hint": "To start, 5 ml (1 cap) per 160 l twice a week or as needed (about +3.5 mg/l nitrate per dose); start new or lightly stocked tanks with ¼–½ of that. Own amount: ml = 0.009 × litres × desired rise. Raise slowly over several days, target 4.4–8.9 mg/l nitrate.",
+    "composition": "2.5 % total nitrogen from calcium, magnesium and ammonium nitrate"
+   }
+  }
+ },
+ {
+  "id": "seachem-reef-phosphorus",
+  "manufacturer": "Seachem",
+  "name": "Seachem – Reef Phosphorus",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "phosphate": 3.5
+  },
+  "dose": {
+   "start": 1.562,
+   "interval": "week"
+  },
+  "hint": "Für den Einstieg 2,5 ml (½ Kappe) je 160 l einmal pro Woche oder nach Bedarf (etwa +0,05 mg/l). Eigene Menge: ml = 0,31 × Liter × gewünschter Anstieg. Über mehrere Tage langsam anheben, Ziel 0,02–0,05 mg/l Phosphat.",
+  "remark": "Unsicher: Angegebene Konzentration (3,5 mg/ml) und Dosierformel des Herstellers (etwa 3,2 mg/ml) weichen um rund 8 % voneinander ab.",
+  "composition": "Natriumphosphat, 0,117 % P",
+  "source": "https://seachem.com/reef-phoshorus.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Per iniziare 2,5 ml (½ tappo) per 160 l una volta a settimana o secondo necessità (circa +0,05 mg/l). Quantità personale: ml = 0,31 × litri × aumento desiderato. Alza lentamente nell'arco di più giorni, obiettivo 0,02–0,05 mg/l di fosfato.",
+    "remark": "Incerto: la concentrazione indicata (3,5 mg/ml) e la formula di dosaggio del produttore (circa 3,2 mg/ml) differiscono di circa l'8 %.",
+    "composition": "Fosfato di sodio, 0,117 % P"
+   },
+   "en": {
+    "hint": "To start, 2.5 ml (½ cap) per 160 l once a week or as needed (about +0.05 mg/l). Own amount: ml = 0.31 × litres × desired rise. Raise slowly over several days, target 0.02–0.05 mg/l phosphate.",
+    "remark": "Uncertain: The stated concentration (3.5 mg/ml) and the manufacturer's dosing formula (about 3.2 mg/ml) differ by around 8 %.",
+    "composition": "Sodium phosphate, 0.117 % P"
+   }
+  }
+ },
+ {
+  "id": "microbe-lift-basic-n",
+  "manufacturer": "Microbe-Lift",
+  "name": "Microbe-Lift – Basic N",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "nitrate": 100
+  },
+  "hint": "Nitratlösung für Meer- und Süßwasser. 1 ml je 100 l hebt Nitrat um etwa 1 mg/l. Langsam anheben, Nitrat nie auf null fallen lassen und Phosphat mit im Blick behalten.",
+  "remark": "Herstellerangabe nach Händlerseite.",
+  "source": "https://www.zoanthus.fr/en/phosphate/8286-microbe-lift-basic-n-473ml-nitrate-for-aquarium-710270146802.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Soluzione di nitrato per acqua marina e dolce. 1 ml per 100 l alza il nitrato di circa 1 mg/l. Alza lentamente, non lasciare mai scendere il nitrato a zero e tieni d'occhio anche il fosfato.",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore."
+   },
+   "en": {
+    "hint": "Nitrate solution for marine and fresh water. 1 ml per 100 l raises nitrate by about 1 mg/l. Raise slowly, never let nitrate fall to zero and keep an eye on phosphate too.",
+    "remark": "Manufacturer statement from a retailer page."
+   }
+  }
+ },
+ {
+  "id": "microbe-lift-basic-p",
+  "manufacturer": "Microbe-Lift",
+  "name": "Microbe-Lift – Basic P",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "phosphate": 1
+  },
+  "hint": "Phosphatlösung für Meerwasser. 10 ml je 100 l heben Phosphat um etwa 0,1 mg/l; nach einer Messung täglich wiederholbar. Ideal sind 0,03–0,05 mg/l.",
+  "remark": "Herstellerangabe nach Händlerseite.",
+  "source": "https://www.zoanthus.fr/en/phosphate/8284-microbe-lift-basic-p-473ml-phosphate-for-aquarium-710270146659.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Soluzione di fosfato per acqua marina. 10 ml per 100 l alzano il fosfato di circa 0,1 mg/l; ripetibile ogni giorno dopo una misurazione. L'ideale è 0,03–0,05 mg/l.",
+    "remark": "Dato del produttore secondo la pagina di un rivenditore."
+   },
+   "en": {
+    "hint": "Phosphate solution for marine water. 10 ml per 100 l raise phosphate by about 0.1 mg/l; can be repeated daily after a test. Ideal is 0.03–0.05 mg/l.",
+    "remark": "Manufacturer statement from a retailer page."
+   }
+  }
+ },
+ {
+  "id": "reef-zlements-z-phosplus",
+  "manufacturer": "Reef Zlements",
+  "name": "Reef Zlements – Z-PhosPlus",
+  "category": "raise",
+  "unit": "ml",
+  "effects": {
+   "phosphate": 1
+  },
+  "hint": "1 ml je 100 l hebt Phosphat um etwa 0,01 mg/l. Vorher messen, nur um 0,01–0,02 mg/l am Tag anheben und nach 24 Stunden erneut messen.",
+  "remark": "Unsicher: Nur aus Suchauszügen von Händlerseiten, nicht beim Hersteller geprüft. Herstellerangabe nach Händlerseite.",
+  "source": "https://warehouse-aquatics.co.uk/products/reef-zlements-z-phosplus-500ml",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "1 ml per 100 l alza il fosfato di circa 0,01 mg/l. Misura prima, alza solo di 0,01–0,02 mg/l al giorno e misura di nuovo dopo 24 ore.",
+    "remark": "Incerto: solo da estratti di ricerca di pagine di rivenditori, non verificato presso il produttore. Dato del produttore secondo la pagina di un rivenditore."
+   },
+   "en": {
+    "hint": "1 ml per 100 l raises phosphate by about 0.01 mg/l. Test first, raise by only 0.01–0.02 mg/l a day and test again after 24 hours.",
+    "remark": "Uncertain: Only from search snippets of retailer pages, not checked with the manufacturer. Manufacturer statement from a retailer page."
+   }
+  }
+ },
+ {
+  "id": "chemikalie-natriumnitrat-nano3",
+  "manufacturer": "Chemikalie",
+  "name": "Natriumnitrat (NaNO₃)",
+  "category": "raise",
+  "unit": "g",
+  "effects": {
+   "nitrate": 729.5
+  },
+  "hint": "Reinchemikalie. In Osmosewasser lösen und langsam dosieren; Nitrat nur um wenige mg/l am Tag anheben und zwischendurch messen (übliche Praxis, keine Herstellergrenze). Die Werte gelten für 100 % Reinheit – mit der Reinheit malnehmen. Bringt auch etwas Natrium ein, im Meerwasser unbedeutend.",
+  "remark": "Abgeleitet: stöchiometrisch aus den Molmassen, bei 100 % Reinheit.",
+  "composition": "NaNO₃",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Sostanza chimica pura. Sciogli in acqua osmotica e dosa lentamente; alza il nitrato solo di pochi mg/l al giorno e misura nel frattempo (pratica comune, nessun limite del produttore). I valori valgono per una purezza del 100 % – moltiplica per la purezza. Apporta anche un po' di sodio, irrilevante in acqua marina.",
+    "remark": "Derivato: stechiometricamente dalle masse molari, con purezza del 100 %.",
+    "name": "Nitrato di sodio (NaNO₃)"
+   },
+   "en": {
+    "hint": "Pure chemical. Dissolve in RO water and dose slowly; raise nitrate by only a few mg/l a day and test in between (common practice, no manufacturer limit). The values apply to 100 % purity – multiply by the purity. Also adds a little sodium, insignificant in seawater.",
+    "remark": "Derived: stoichiometrically from the molar masses, at 100 % purity.",
+    "name": "Sodium nitrate (NaNO₃)"
+   }
+  }
+ },
+ {
+  "id": "chemikalie-kaliumnitrat-kno3",
+  "manufacturer": "Chemikalie",
+  "name": "Kaliumnitrat (KNO₃)",
+  "category": "raise",
+  "unit": "g",
+  "effects": {
+   "nitrate": 613.3,
+   "potassium": 386.7
+  },
+  "leadParameters": [
+   "nitrate"
+  ],
+  "hint": "Reinchemikalie. In Osmosewasser lösen und langsam dosieren; Nitrat nur um wenige mg/l am Tag anheben und zwischendurch messen (übliche Praxis, keine Herstellergrenze). Die Werte gelten für 100 % Reinheit – mit der Reinheit malnehmen. Hebt zugleich Kalium.",
+  "remark": "Abgeleitet: stöchiometrisch aus den Molmassen, bei 100 % Reinheit.",
+  "composition": "KNO₃",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Sostanza chimica pura. Sciogli in acqua osmotica e dosa lentamente; alza il nitrato solo di pochi mg/l al giorno e misura nel frattempo (pratica comune, nessun limite del produttore). I valori valgono per una purezza del 100 % – moltiplica per la purezza. Alza contemporaneamente il potassio.",
+    "remark": "Derivato: stechiometricamente dalle masse molari, con purezza del 100 %.",
+    "name": "Nitrato di potassio (KNO₃)"
+   },
+   "en": {
+    "hint": "Pure chemical. Dissolve in RO water and dose slowly; raise nitrate by only a few mg/l a day and test in between (common practice, no manufacturer limit). The values apply to 100 % purity – multiply by the purity. Also raises potassium.",
+    "remark": "Derived: stoichiometrically from the molar masses, at 100 % purity.",
+    "name": "Potassium nitrate (KNO₃)"
+   }
+  }
+ },
+ {
+  "id": "chemikalie-kaliumdihydrogenphosphat-kh2po4",
+  "manufacturer": "Chemikalie",
+  "name": "Kaliumdihydrogenphosphat (KH₂PO₄)",
+  "category": "raise",
+  "unit": "g",
+  "effects": {
+   "phosphate": 697.9,
+   "potassium": 287.3
+  },
+  "leadParameters": [
+   "phosphate"
+  ],
+  "hint": "Reinchemikalie. In Osmosewasser lösen und langsam dosieren; Phosphat nur um etwa 0,02–0,05 mg/l am Tag anheben und zwischendurch messen (übliche Praxis, keine Herstellergrenze). Gerechnet als Orthophosphat, wie es der Test anzeigt; die Werte gelten für 100 % Reinheit – mit der Reinheit malnehmen. Hebt zugleich Kalium.",
+  "remark": "Abgeleitet: stöchiometrisch aus den Molmassen, bei 100 % Reinheit.",
+  "composition": "KH₂PO₄",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Sostanza chimica pura. Sciogli in acqua osmotica e dosa lentamente; alza il fosfato solo di circa 0,02–0,05 mg/l al giorno e misura nel frattempo (pratica comune, nessun limite del produttore). Calcolato come ortofosfato, come lo indica il test; i valori valgono per una purezza del 100 % – moltiplica per la purezza. Alza contemporaneamente il potassio.",
+    "remark": "Derivato: stechiometricamente dalle masse molari, con purezza del 100 %.",
+    "name": "Diidrogenofosfato di potassio (KH₂PO₄)"
+   },
+   "en": {
+    "hint": "Pure chemical. Dissolve in RO water and dose slowly; raise phosphate by only about 0.02–0.05 mg/l a day and test in between (common practice, no manufacturer limit). Calculated as orthophosphate, as shown by the test; the values apply to 100 % purity – multiply by the purity. Also raises potassium.",
+    "remark": "Derived: stoichiometrically from the molar masses, at 100 % purity.",
+    "name": "Potassium dihydrogen phosphate (KH₂PO₄)"
+   }
+  }
+ },
+ {
+  "id": "chemikalie-natriumdihydrogenphosphat-wasserfrei-nah2po4",
+  "manufacturer": "Chemikalie",
+  "name": "Natriumdihydrogenphosphat, wasserfrei (NaH₂PO₄)",
+  "category": "raise",
+  "unit": "g",
+  "effects": {
+   "phosphate": 791.6
+  },
+  "hint": "Reinchemikalie. In Osmosewasser lösen und langsam dosieren; Phosphat nur um etwa 0,02–0,05 mg/l am Tag anheben und zwischendurch messen (übliche Praxis, keine Herstellergrenze). Gerechnet als Orthophosphat, wie es der Test anzeigt; die Werte gelten für 100 % Reinheit – mit der Reinheit malnehmen.",
+  "remark": "Abgeleitet: stöchiometrisch aus den Molmassen, bei 100 % Reinheit.",
+  "composition": "NaH₂PO₄",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Sostanza chimica pura. Sciogli in acqua osmotica e dosa lentamente; alza il fosfato solo di circa 0,02–0,05 mg/l al giorno e misura nel frattempo (pratica comune, nessun limite del produttore). Calcolato come ortofosfato, come lo indica il test; i valori valgono per una purezza del 100 % – moltiplica per la purezza.",
+    "remark": "Derivato: stechiometricamente dalle masse molari, con purezza del 100 %.",
+    "name": "Diidrogenofosfato di sodio, anidro (NaH₂PO₄)"
+   },
+   "en": {
+    "hint": "Pure chemical. Dissolve in RO water and dose slowly; raise phosphate by only about 0.02–0.05 mg/l a day and test in between (common practice, no manufacturer limit). Calculated as orthophosphate, as shown by the test; the values apply to 100 % purity – multiply by the purity.",
+    "remark": "Derived: stoichiometrically from the molar masses, at 100 % purity.",
+    "name": "Sodium dihydrogen phosphate, anhydrous (NaH₂PO₄)"
+   }
+  }
+ },
+ {
+  "id": "chemikalie-natriumdihydrogenphosphat-dihydrat-nah2po4-2h2o",
+  "manufacturer": "Chemikalie",
+  "name": "Natriumdihydrogenphosphat-Dihydrat (NaH₂PO₄·2H₂O)",
+  "category": "raise",
+  "unit": "g",
+  "effects": {
+   "phosphate": 608.8
+  },
+  "hint": "Reinchemikalie. In Osmosewasser lösen und langsam dosieren; Phosphat nur um etwa 0,02–0,05 mg/l am Tag anheben und zwischendurch messen (übliche Praxis, keine Herstellergrenze). Gerechnet als Orthophosphat, wie es der Test anzeigt; die Werte gelten für 100 % Reinheit – mit der Reinheit malnehmen.",
+  "remark": "Abgeleitet: stöchiometrisch aus den Molmassen, bei 100 % Reinheit.",
+  "composition": "NaH₂PO₄·2H₂O",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Sostanza chimica pura. Sciogli in acqua osmotica e dosa lentamente; alza il fosfato solo di circa 0,02–0,05 mg/l al giorno e misura nel frattempo (pratica comune, nessun limite del produttore). Calcolato come ortofosfato, come lo indica il test; i valori valgono per una purezza del 100 % – moltiplica per la purezza.",
+    "remark": "Derivato: stechiometricamente dalle masse molari, con purezza del 100 %.",
+    "name": "Diidrogenofosfato di sodio diidrato (NaH₂PO₄·2H₂O)"
+   },
+   "en": {
+    "hint": "Pure chemical. Dissolve in RO water and dose slowly; raise phosphate by only about 0.02–0.05 mg/l a day and test in between (common practice, no manufacturer limit). Calculated as orthophosphate, as shown by the test; the values apply to 100 % purity – multiply by the purity.",
+    "remark": "Derived: stoichiometrically from the molar masses, at 100 % purity.",
+    "name": "Sodium dihydrogen phosphate dihydrate (NaH₂PO₄·2H₂O)"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-elimi-phos-rapid",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Elimi-Phos Rapid",
+  "category": "lower",
+  "unit": "ml",
+  "effects": {
+   "phosphate": -10
+  },
+  "maxPer100lPerDay": 1,
+  "dose": {
+   "start": 1,
+   "max": 1,
+   "interval": "day"
+  },
+  "hint": "Langsam in starke Strömung geben, am besten tropfenweise per Dosierpumpe; Abschäumer oder Filter entfernt die Flocken. Höchstens 1 ml je 100 l am Tag. Bei 0,2–0,4 mg/l aufhören und mit Elimi-Phos Longlife weiter, nie 0 mg/l anstreben. Bei Stress der Tiere 1–2 Tage Pause, dann halbe Menge. KH kann leicht sinken; kann Plattwürmer töten – vorher absaugen.",
+  "remark": "Unsicher: Die Wirkung ist eine Obergrenze („bis zu“).",
+  "composition": "Auf Lanthanbasis",
+  "source": "https://www.tropic-marin-smartinfo.com/elimi-phos-rapid?lang=en https://calulator.tropic-marin.com/en/control/elimi-phos-rapid.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Aggiungi lentamente in una corrente forte, meglio goccia a goccia con pompa dosometrica; schiumatoio o filtro rimuovono i fiocchi. Al massimo 1 ml per 100 l al giorno. Fermati a 0,2–0,4 mg/l e prosegui con Elimi-Phos Longlife, non puntare mai a 0 mg/l. Se gli animali mostrano stress, 1–2 giorni di pausa, poi metà quantità. Il KH può scendere leggermente; può uccidere i platelminti – aspirali prima.",
+    "remark": "Incerto: l'effetto è un limite massimo («fino a»).",
+    "composition": "A base di lantanio"
+   },
+   "en": {
+    "hint": "Add slowly into strong flow, ideally drop by drop with a dosing pump; the skimmer or filter removes the flocs. No more than 1 ml per 100 l a day. Stop at 0.2–0.4 mg/l and continue with Elimi-Phos Longlife, never aim for 0 mg/l. If the animals show stress, pause for 1–2 days, then use half the amount. KH may drop slightly; can kill flatworms – siphon them off first.",
+    "remark": "Uncertain: The effect is an upper limit (“up to”).",
+    "composition": "Lanthanum-based"
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-phosphat-e",
+  "manufacturer": "Brightwell Aquatics",
+  "name": "Brightwell Aquatics – Phosphat-E",
+  "category": "lower",
+  "unit": "ml",
+  "effects": {
+   "phosphate": -15.14
+  },
+  "maxPer100lPerDay": 3.3,
+  "dose": {
+   "start": 3.3,
+   "max": 3.3,
+   "interval": "day"
+  },
+  "hint": "Vorher Phosphat messen. Täglich 2,5 ml je 76 l (etwa −0,5 mg/l am Tag), bis Phosphat nicht mehr messbar ist, danach wöchentlich halten. Senkt es zu schnell, reagieren Korallen – dann Menge halbieren. In die Nähe des Filter- oder Abschäumereinlaufs geben; kurze Trübung, Tests direkt danach zeigen zu hoch an. Ziel höchstens 0,05 mg/l.",
+  "remark": "Unsicher: Wirkstoff nicht genannt (vermutlich Lanthanchlorid). Manche Händler nennen 1 ml je 15 l als Tagesgrenze, die technische Seite des Herstellers 0,5 ml je 15 l (übernommen). Abgeleitet: Mengen je 100 l aus US-Gallonen umgerechnet.",
+  "composition": "Gereinigtes Wasser, Phosphatbinder (nicht genannt)",
+  "source": "https://www.brightwellaquatics.com/products/phosphat-et.php https://www.brightwellaquatics.com/products/phosphat-e",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Misura prima il fosfato. Ogni giorno 2,5 ml per 76 l (circa −0,5 mg/l al giorno), finché il fosfato non è più misurabile, poi mantieni con dosi settimanali. Se scende troppo in fretta, i coralli reagiscono – allora dimezza la quantità. Aggiungi vicino all'ingresso del filtro o dello schiumatoio; breve intorbidimento, i test subito dopo danno valori troppo alti. Obiettivo al massimo 0,05 mg/l.",
+    "remark": "Incerto: principio attivo non indicato (probabilmente cloruro di lantanio). Alcuni rivenditori indicano 1 ml per 15 l come limite giornaliero, la pagina tecnica del produttore 0,5 ml per 15 l (adottato). Derivato: quantità per 100 l convertite da galloni USA.",
+    "composition": "Acqua purificata, legante dei fosfati (non specificato)"
+   },
+   "en": {
+    "hint": "Test phosphate first. 2.5 ml per 76 l daily (about −0.5 mg/l a day) until phosphate is no longer measurable, then weekly to maintain. If it drops too fast, corals react – then halve the amount. Add near the filter or skimmer intake; brief cloudiness, tests straight afterwards read too high. Target no more than 0.05 mg/l.",
+    "remark": "Uncertain: Active ingredient not stated (probably lanthanum chloride). Some retailers give 1 ml per 15 l as the daily limit, the manufacturer's technical page 0.5 ml per 15 l (used). Derived: amounts per 100 l converted from US gallons.",
+    "composition": "Purified water, phosphate binder (not specified)"
+   }
+  }
+ },
+ {
+  "id": "red-sea-no3-po4-x",
+  "manufacturer": "Red Sea",
+  "name": "Red Sea – NO3:PO4-X",
+  "category": "carbon",
+  "unit": "ml",
+  "dose": {
+   "start": 2,
+   "max": 3,
+   "interval": "day"
+  },
+  "table": [
+   {
+    "when": {
+     "de": "Mischbecken: NO₃ ab 10 mg/l",
+     "it": "Vasca mista: NO₃ da 10 mg/l",
+     "en": "Mixed reef: NO₃ 10 mg/l or more"
+    },
+    "per100l": 3,
+    "min": {
+     "nitrate": 10
+    },
+    "tank": [
+     "mixed"
+    ]
+   },
+   {
+    "when": {
+     "de": "Mischbecken: NO₃ 2,5–10 mg/l",
+     "it": "Vasca mista: NO₃ 2,5–10 mg/l",
+     "en": "Mixed reef: NO₃ 2.5–10 mg/l"
+    },
+    "per100l": 2,
+    "min": {
+     "nitrate": 2.5
+    },
+    "max": {
+     "nitrate": 10
+    },
+    "tank": [
+     "mixed"
+    ]
+   },
+   {
+    "when": {
+     "de": "Mischbecken: NO₃ 1–2,5 mg/l",
+     "it": "Vasca mista: NO₃ 1–2,5 mg/l",
+     "en": "Mixed reef: NO₃ 1–2.5 mg/l"
+    },
+    "per100l": 1,
+    "min": {
+     "nitrate": 1
+    },
+    "max": {
+     "nitrate": 2.5
+    },
+    "tank": [
+     "mixed"
+    ]
+   },
+   {
+    "when": {
+     "de": "Mischbecken: NO₃ unter 1 mg/l: laufende Menge halbieren",
+     "it": "Vasca mista: NO₃ sotto 1 mg/l: dimezzare la dose attuale",
+     "en": "Mixed reef: NO₃ below 1 mg/l: halve the current dose"
+    },
+    "factor": 0.5,
+    "max": {
+     "nitrate": 1
+    },
+    "tank": [
+     "mixed"
+    ]
+   },
+   {
+    "when": {
+     "de": "SPS/ULNS: NO₃ ab 10 mg/l",
+     "it": "SPS/ULNS: NO₃ da 10 mg/l",
+     "en": "SPS/ULNS: NO₃ 10 mg/l or more"
+    },
+    "per100l": 3,
+    "min": {
+     "nitrate": 10
+    },
+    "tank": [
+     "sps",
+     "ulns",
+     "frag"
+    ]
+   },
+   {
+    "when": {
+     "de": "SPS/ULNS: NO₃ 1–10 mg/l",
+     "it": "SPS/ULNS: NO₃ 1–10 mg/l",
+     "en": "SPS/ULNS: NO₃ 1–10 mg/l"
+    },
+    "per100l": 2,
+    "min": {
+     "nitrate": 1
+    },
+    "max": {
+     "nitrate": 10
+    },
+    "tank": [
+     "sps",
+     "ulns",
+     "frag"
+    ]
+   },
+   {
+    "when": {
+     "de": "SPS/ULNS: NO₃ 0,25–1 mg/l und PO₄ über 0,04 mg/l",
+     "it": "SPS/ULNS: NO₃ 0,25–1 mg/l e PO₄ oltre 0,04 mg/l",
+     "en": "SPS/ULNS: NO₃ 0.25–1 mg/l and PO₄ above 0.04 mg/l"
+    },
+    "per100l": 2,
+    "min": {
+     "nitrate": 0.25,
+     "phosphate": 0.04
+    },
+    "max": {
+     "nitrate": 1
+    },
+    "tank": [
+     "sps",
+     "ulns",
+     "frag"
+    ]
+   },
+   {
+    "when": {
+     "de": "SPS/ULNS: NO₃ 0,25–1 mg/l und PO₄ 0,02–0,04 mg/l",
+     "it": "SPS/ULNS: NO₃ 0,25–1 mg/l e PO₄ 0,02–0,04 mg/l",
+     "en": "SPS/ULNS: NO₃ 0.25–1 mg/l and PO₄ 0.02–0.04 mg/l"
+    },
+    "per100l": 1,
+    "min": {
+     "nitrate": 0.25,
+     "phosphate": 0.02
+    },
+    "max": {
+     "nitrate": 1,
+     "phosphate": 0.04
+    },
+    "tank": [
+     "sps",
+     "ulns",
+     "frag"
+    ]
+   },
+   {
+    "when": {
+     "de": "SPS/ULNS: NO₃ unter 0,25 mg/l: sofort halbieren",
+     "it": "SPS/ULNS: NO₃ sotto 0,25 mg/l: dimezzare subito",
+     "en": "SPS/ULNS: NO₃ below 0.25 mg/l: halve at once"
+    },
+    "factor": 0.5,
+    "max": {
+     "nitrate": 0.25
+    },
+    "tank": [
+     "sps",
+     "ulns",
+     "frag"
+    ]
+   },
+   {
+    "when": {
+     "de": "SPS/ULNS: PO₄ unter 0,02 mg/l: sofort halbieren",
+     "it": "SPS/ULNS: PO₄ sotto 0,02 mg/l: dimezzare subito",
+     "en": "SPS/ULNS: PO₄ below 0.02 mg/l: halve at once"
+    },
+    "factor": 0.5,
+    "max": {
+     "phosphate": 0.02
+    },
+    "tank": [
+     "sps",
+     "ulns",
+     "frag"
+    ]
+   }
+  ],
+  "hint": "Menge nach gemessenem Nitrat aus der Tabelle, bezogen auf das Nettowasser (Becken und Technik ohne Gestein). Täglich in die Technik oder starke Strömung geben, ausgelassene Tage nicht nachholen. Ein guter Abschäumer ist nötig. Nicht mit Schwefel-Denitratoren oder anderen Nitrat-/Phosphatentfernern kombinieren; nicht in Acrylbehältern aufbewahren.",
+  "remark": "Unsicher: Den Startwert 2 ml je 100 l nennt die Produktseite; die Anleitung richtet den Start nach dem Tabellenwert. „Halbieren“ bezieht sich auf die laufende Menge. Die Sicherheitsdatenblätter 2018 und 2022 nennen unterschiedliche Ethanolanteile.",
+  "composition": "Ethanol 24–26 %, Essigsäure 3–5 %, Methanol 2–3 % (Sicherheitsdatenblatt 2018; 2022: Ethanol 10–25 %, Essigsäure 1–5 %, Methanol unter 2 %), entzündbar",
+  "source": "https://www.redseafish.com/wp-content/uploads/2020/11/24714-NEW-Manual-Algae-Complete-GB-_2019a-1.pdf https://g1.redseafish.com/wp-content/uploads/2013/12/Algae-management-Program_Multilanguage-Manual_GB_DE_FR_SE_NL_SP_PT_JP_CH_17A.pdf https://g1.redseafish.com/reef-care-program/algae-management-program/no3po4x/ https://g1.redseafish.com/wp-content/uploads/2016/04/NO3PO4X-Algae-Management-MSDS-.pdf https://ecommerce.koelle-zoo.de/media/db/4f/8d/1779459207/7290100772942_SDB.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Quantità in base al nitrato misurato secondo la tabella, riferita all'acqua netta (vasca e sump senza rocce). Aggiungi ogni giorno nella sump o in una corrente forte, non recuperare i giorni saltati. Serve un buon schiumatoio. Non combinare con denitratori a zolfo o altri rimuovi-nitrati/fosfati; non conservare in contenitori di acrilico.",
+    "remark": "Incerto: il valore iniziale di 2 ml per 100 l è indicato nella pagina del prodotto; le istruzioni basano l'avvio sul valore della tabella. «Dimezzare» si riferisce alla quantità in corso. Le schede di sicurezza del 2018 e del 2022 indicano percentuali di etanolo diverse.",
+    "composition": "Etanolo 24–26 %, acido acetico 3–5 %, metanolo 2–3 % (scheda di sicurezza 2018; 2022: etanolo 10–25 %, acido acetico 1–5 %, metanolo sotto il 2 %), infiammabile"
+   },
+   "en": {
+    "hint": "Amount according to measured nitrate from the table, based on the net water volume (tank and sump without rock). Add daily to the sump or into strong flow, do not make up missed days. A good skimmer is required. Do not combine with sulphur denitrators or other nitrate/phosphate removers; do not store in acrylic containers.",
+    "remark": "Uncertain: The starting value of 2 ml per 100 l is given on the product page; the instructions base the start on the table value. “Halve” refers to the current amount. The 2018 and 2022 safety data sheets state different ethanol contents.",
+    "composition": "Ethanol 24–26 %, acetic acid 3–5 %, methanol 2–3 % (safety data sheet 2018; 2022: ethanol 10–25 %, acetic acid 1–5 %, methanol below 2 %), flammable"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-elimi-np",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Elimi-NP",
+  "category": "carbon",
+  "unit": "ml",
+  "maxPer100lPerDay": 0.5,
+  "dose": {
+   "start": 0.1,
+   "max": 0.5,
+   "interval": "day",
+   "step": {
+    "per100l": 0.1,
+    "everyDays": 14
+   }
+  },
+  "table": [
+   {
+    "when": {
+     "de": "PO₄ über 0,1 mg/l, NO₃ : PO₄ höchstens 10 : 1; alle 2 Wochen +0,1, höchstens 0,5",
+     "it": "PO₄ oltre 0,1 mg/l, NO₃ : PO₄ al massimo 10 : 1; ogni 2 settimane +0,1, al massimo 0,5",
+     "en": "PO₄ above 0.1 mg/l, NO₃ : PO₄ at most 10 : 1; +0.1 every 2 weeks, at most 0.5"
+    },
+    "per100l": 0.1,
+    "min": {
+     "phosphate": 0.1
+    }
+   }
+  ],
+  "hint": "Einmal täglich in den Pumpenausgang. Mit 0,1 ml je 100 l Systemwasser beginnen, alle zwei Wochen um 0,1 ml erhöhen und dabei Tiere, Nitrat und Phosphat beobachten; nie mehr als 0,5 ml je 100 l am Tag. Gedacht für Phosphat über 0,1 mg/l bei Nitrat : Phosphat bis 10 : 1 (sonst NP-Bacto-Balance). Phosphat langsam senken.",
+  "composition": "Polyalkohole",
+  "source": "https://www.tropic-marin-smartinfo.com/elimi-np?lang=en",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Una volta al giorno nell'uscita della pompa. Inizia con 0,1 ml per 100 l di acqua del sistema, aumenta di 0,1 ml ogni due settimane osservando animali, nitrato e fosfato; mai più di 0,5 ml per 100 l al giorno. Pensato per fosfato sopra 0,1 mg/l con nitrato : fosfato fino a 10 : 1 (altrimenti NP-Bacto-Balance). Abbassa il fosfato lentamente.",
+    "composition": "Polialcoli"
+   },
+   "en": {
+    "hint": "Once daily into the pump outlet. Start with 0.1 ml per 100 l of system water, increase by 0.1 ml every two weeks while watching the animals, nitrate and phosphate; never more than 0.5 ml per 100 l a day. Intended for phosphate above 0.1 mg/l with nitrate : phosphate up to 10 : 1 (otherwise NP-Bacto-Balance). Lower phosphate slowly.",
+    "composition": "Polyalcohols"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-np-bacto-balance",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – NP-Bacto-Balance",
+  "category": "carbon",
+  "unit": "ml",
+  "maxPer100lPerDay": 1,
+  "dose": {
+   "start": 0.25,
+   "max": 1,
+   "interval": "day"
+  },
+  "table": [
+   {
+    "when": {
+     "de": "Becken bis 1 Jahr alt",
+     "it": "Vasca fino a 1 anno",
+     "en": "Tank up to 1 year old"
+    },
+    "per100l": 0.25,
+    "max": {
+     "tankAgeYears": 1
+    }
+   },
+   {
+    "when": {
+     "de": "Becken 1–2 Jahre alt",
+     "it": "Vasca di 1–2 anni",
+     "en": "Tank 1–2 years old"
+    },
+    "per100l": 0.5,
+    "min": {
+     "tankAgeYears": 1
+    },
+    "max": {
+     "tankAgeYears": 2
+    }
+   },
+   {
+    "when": {
+     "de": "Becken über 2 Jahre alt (0,5–1 ml)",
+     "it": "Vasca oltre 2 anni (0,5–1 ml)",
+     "en": "Tank over 2 years old (0.5–1 ml)"
+    },
+    "per100l": 0.5,
+    "min": {
+     "tankAgeYears": 2
+    }
+   }
+  ],
+  "hint": "Nur bei Phosphat 0,02–0,1 mg/l (darunter Plus-NP, darüber Elimi-NP). Täglich in starke Strömung, am besten zu Beginn der Beleuchtung. Startmenge nach Beckenalter, alle zwei Wochen um 0,25 ml je 100 l erhöhen; 1 ml je 100 l am Tag nie überschreiten. Wird das Wasser nach einer Erhöhung trüb, zur vorigen Menge zurück.",
+  "remark": "Unsicher: Als Kohlenstoffquelle eingeordnet; der Hersteller beschreibt es als Nährstoffausgleich, der Stickstoff und Phosphor in Biomasse überführt. Die Altersstufen sind Richtwerte, Stabilität zählt mehr.",
+  "composition": "Organische und anorganische Nährstoffe (keine Einzelangaben)",
+  "source": "https://www.tropic-marin-smartinfo.com/np-bacto-balance?lang=en",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Solo con fosfato 0,02–0,1 mg/l (sotto Plus-NP, sopra Elimi-NP). Ogni giorno in una corrente forte, meglio all'accensione delle luci. Quantità iniziale in base all'età della vasca, aumenta di 0,25 ml per 100 l ogni due settimane; non superare mai 1 ml per 100 l al giorno. Se dopo un aumento l'acqua diventa torbida, torna alla quantità precedente.",
+    "remark": "Incerto: classificato come fonte di carbonio; il produttore lo descrive come bilanciatore di nutrienti che trasforma azoto e fosforo in biomassa. Le fasce d'età sono indicative, conta di più la stabilità.",
+    "composition": "Nutrienti organici e inorganici (nessun dettaglio)"
+   },
+   "en": {
+    "hint": "Only with phosphate at 0.02–0.1 mg/l (below that Plus-NP, above it Elimi-NP). Daily into strong flow, ideally when the lights come on. Starting amount by tank age, increase by 0.25 ml per 100 l every two weeks; never exceed 1 ml per 100 l a day. If the water turns cloudy after an increase, go back to the previous amount.",
+    "remark": "Uncertain: Classed as a carbon source; the manufacturer describes it as a nutrient balancer that converts nitrogen and phosphorus into biomass. The age steps are guidelines; stability matters more.",
+    "composition": "Organic and inorganic nutrients (no individual details)"
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-bacto-energy",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Bacto Energy",
+  "category": "carbon",
+  "unit": "ml",
+  "dose": {
+   "start": 0.2,
+   "max": 0.5,
+   "interval": "day",
+   "step": {
+    "percent": 10,
+    "everyDays": 14
+   }
+  },
+  "hint": "Täglich 2–5 ml je 1000 l je nach Nährstofflage und Besatz. In älteren, nährstoffreichen Becken zuerst Phosphat senken (z. B. mit einem Adsorber) und mit 75 % der Menge beginnen. Alle zwei Wochen nach Messung um etwa 10 % erhöhen. Schleimige Beläge auf Scheiben und Gestein zeigen eine zu hohe Menge.",
+  "remark": "Unsicher: Die Herstellerseite nennt keine Menge; Dosierung und Zusammensetzung nur aus der Etikettabschrift eines Händlers. 0,5 ml je 100 l ist das obere Ende der Empfehlung, keine feste Grenze. Herstellerangabe nach Händlerseite.",
+  "composition": "Wasser, Mineralsalze, Acetate, Ethanol, Aminosäuren, B-Vitamine, Konservierungsstoff (laut Händler)",
+  "source": "https://www.saltwateraquarium.com/bacto-energy-250-ml-fauna-marin/ https://faunamarin.de/?p=8182 https://www.faunamarin.de/wp-content/uploads/2024/09/DILUTE_IT_EN_How-To-Use_RZ.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Ogni giorno 2–5 ml per 1000 l a seconda dei nutrienti e della popolazione. Nelle vasche più vecchie e ricche di nutrienti abbassa prima il fosfato (p. es. con un adsorbente) e inizia con il 75 % della quantità. Ogni due settimane, dopo una misurazione, aumenta di circa il 10 %. Patine mucose su vetri e rocce indicano una quantità troppo alta.",
+    "remark": "Incerto: la pagina del produttore non indica quantità; dosaggio e composizione solo dalla trascrizione dell'etichetta di un rivenditore. 0,5 ml per 100 l è l'estremo superiore della raccomandazione, non un limite fisso. Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Acqua, sali minerali, acetati, etanolo, amminoacidi, vitamine B, conservante (secondo il rivenditore)"
+   },
+   "en": {
+    "hint": "2–5 ml per 1000 l daily depending on nutrient levels and stocking. In older, nutrient-rich tanks lower phosphate first (e.g. with an adsorber) and start with 75 % of the amount. Increase by about 10 % every two weeks after testing. Slimy films on the glass and rock indicate too high an amount.",
+    "remark": "Uncertain: The manufacturer's page gives no amount; dosage and composition only from a retailer's transcript of the label. 0.5 ml per 100 l is the upper end of the recommendation, not a fixed limit. Manufacturer statement from a retailer page.",
+    "composition": "Water, mineral salts, acetates, ethanol, amino acids, B vitamins, preservative (according to retailer)"
+   }
+  }
+ },
+ {
+  "id": "aquaforest-nitraphos-minus",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – NitraPhos Minus",
+  "category": "carbon",
+  "unit": "ml",
+  "dose": {
+   "max": 3,
+   "interval": "day"
+  },
+  "table": [
+   {
+    "when": {
+     "de": "NO₃ über 10 mg/l und PO₄ über 0,2 mg/l",
+     "it": "NO₃ oltre 10 mg/l e PO₄ oltre 0,2 mg/l",
+     "en": "NO₃ above 10 mg/l and PO₄ above 0.2 mg/l"
+    },
+    "per100l": 3,
+    "min": {
+     "nitrate": 10,
+     "phosphate": 0.2
+    }
+   },
+   {
+    "when": {
+     "de": "NO₃ 2–10 mg/l und PO₄ 0,1–0,2 mg/l (2–2,5 ml)",
+     "it": "NO₃ 2–10 mg/l e PO₄ 0,1–0,2 mg/l (2–2,5 ml)",
+     "en": "NO₃ 2–10 mg/l and PO₄ 0.1–0.2 mg/l (2–2.5 ml)"
+    },
+    "per100l": 2,
+    "min": {
+     "nitrate": 2,
+     "phosphate": 0.1
+    },
+    "max": {
+     "nitrate": 10,
+     "phosphate": 0.2
+    }
+   },
+   {
+    "when": {
+     "de": "NO₃ unter 2 mg/l und PO₄ über 0,03 mg/l",
+     "it": "NO₃ sotto 2 mg/l e PO₄ oltre 0,03 mg/l",
+     "en": "NO₃ below 2 mg/l and PO₄ above 0.03 mg/l"
+    },
+    "per100l": 1.5,
+    "min": {
+     "phosphate": 0.03
+    },
+    "max": {
+     "nitrate": 2
+    }
+   },
+   {
+    "when": {
+     "de": "NO₃ unter 2 mg/l und PO₄ unter 0,03 mg/l",
+     "it": "NO₃ sotto 2 mg/l e PO₄ sotto 0,03 mg/l",
+     "en": "NO₃ below 2 mg/l and PO₄ below 0.03 mg/l"
+    },
+    "per100l": 1,
+    "max": {
+     "nitrate": 2,
+     "phosphate": 0.03
+    }
+   }
+  ],
+  "hint": "Mit der Hälfte des Tabellenwerts beginnen, Nitrat und Phosphat ein- bis zweimal pro Woche messen und die Menge anpassen, bis etwa 0–0,5 mg/l Nitrat und 0–0,02 mg/l Phosphat (Riff) erreicht sind. Bei Trübung oder Belägen mindestens halbieren, Ausgelassenes nicht nachholen. Starke Belüftung und Abschäumer nötig; nicht mit -NP Pro kombinieren. Zu schnelles Senken schadet.",
+  "remark": "Unsicher: Die Tabelle des Herstellers ist ein Bild; die Zahlen stammen aus der Abschrift eines Händlers, dessen letzte Zeile „NO2 < 2“ lautet (als Nitrat gelesen). 3 ml je 100 l ist der höchste Tabellenwert, keine feste Grenze. Herstellerangabe nach Händlerseite.",
+  "composition": "Mehrere organische Kohlenstoffquellen, Aminosäuren, Vitamine; entzündbar",
+  "source": "https://aquaforest.eu/en/products/seawater/probiotic-method/af-nitraphos-minus/ https://www.shop-meeresaquaristik.de/downloads/21851_1_nitra-phos-minus_manual.pdf https://bulkreefsupply.com/af-nitraphos-minus-aquaforest.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Inizia con metà del valore in tabella, misura nitrato e fosfato una o due volte a settimana e adatta la quantità finché non raggiungi circa 0–0,5 mg/l di nitrato e 0–0,02 mg/l di fosfato (reef). In caso di intorbidimento o patine almeno dimezza, non recuperare le dosi saltate. Servono forte aerazione e schiumatoio; non combinare con -NP Pro. Abbassare troppo in fretta è dannoso.",
+    "remark": "Incerto: la tabella del produttore è un'immagine; i numeri provengono dalla trascrizione di un rivenditore, la cui ultima riga dice «NO2 < 2» (letto come nitrato). 3 ml per 100 l è il valore più alto della tabella, non un limite fisso. Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Diverse fonti di carbonio organico, amminoacidi, vitamine; infiammabile"
+   },
+   "en": {
+    "hint": "Start with half the table value, test nitrate and phosphate once or twice a week and adjust the amount until about 0–0.5 mg/l nitrate and 0–0.02 mg/l phosphate (reef) are reached. If cloudiness or films appear, at least halve it; do not make up missed doses. Strong aeration and a skimmer are required; do not combine with -NP Pro. Lowering too fast is harmful.",
+    "remark": "Uncertain: The manufacturer's table is an image; the figures come from a retailer's transcript, whose last line reads “NO2 < 2” (read as nitrate). 3 ml per 100 l is the highest table value, not a fixed limit. Manufacturer statement from a retailer page.",
+    "composition": "Several organic carbon sources, amino acids, vitamins; flammable"
+   }
+  }
+ },
+ {
+  "id": "aquaforest-np-pro",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – -NP Pro",
+  "category": "carbon",
+  "unit": "drops",
+  "dose": {
+   "start": 1,
+   "max": 1,
+   "interval": "day"
+  },
+  "hint": "Täglich 1 Tropfen je 100 l, am besten zusammen mit Bakterien (Pro Bio S). Kann Nitrat bis unter die Nachweisgrenze senken – regelmäßig messen. Nach dem Öffnen bei über 24 °C Raumtemperatur im Kühlschrank lagern. Nicht zusammen mit NitraPhos Minus verwenden.",
+  "composition": "Biologisch abbaubare flüssige Polymere als Kohlenstoffquelle",
+  "source": "https://aquaforest.eu/en/product/np-pro/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Ogni giorno 1 goccia per 100 l, meglio insieme ai batteri (Pro Bio S). Può abbassare il nitrato sotto il limite di rilevabilità – misura regolarmente. Dopo l'apertura, con temperatura ambiente sopra 24 °C, conserva in frigorifero. Non usare insieme a NitraPhos Minus.",
+    "composition": "Polimeri liquidi biodegradabili come fonte di carbonio"
+   },
+   "en": {
+    "hint": "1 drop per 100 l daily, ideally together with bacteria (Pro Bio S). Can lower nitrate below the detection limit – test regularly. After opening, store in the fridge if the room temperature is above 24 °C. Do not use together with NitraPhos Minus.",
+    "composition": "Biodegradable liquid polymers as carbon source"
+   }
+  }
+ },
+ {
+  "id": "aquaforest-np-pro-2000-ml",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – -NP Pro (2000 ml)",
+  "category": "carbon",
+  "unit": "ml",
+  "dose": {
+   "start": 5,
+   "max": 5,
+   "interval": "day"
+  },
+  "hint": "Fassung für Dosierpumpen: täglich 5 ml je 100 l, am besten zusammen mit Bakterien (Pro Bio S). Kann Nitrat bis unter die Nachweisgrenze senken – regelmäßig messen. Nicht zusammen mit NitraPhos Minus verwenden.",
+  "composition": "Biologisch abbaubare flüssige Polymere als Kohlenstoffquelle",
+  "source": "https://aquaforest.eu/en/product/np-pro/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Versione per pompe dosometriche: ogni giorno 5 ml per 100 l, meglio insieme ai batteri (Pro Bio S). Può abbassare il nitrato sotto il limite di rilevabilità – misura regolarmente. Non usare insieme a NitraPhos Minus.",
+    "composition": "Polimeri liquidi biodegradabili come fonte di carbonio"
+   },
+   "en": {
+    "hint": "Version for dosing pumps: 5 ml per 100 l daily, ideally together with bacteria (Pro Bio S). Can lower nitrate below the detection limit – test regularly. Do not use together with NitraPhos Minus.",
+    "composition": "Biodegradable liquid polymers as carbon source"
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-reef-biofuel",
+  "manufacturer": "Brightwell Aquatics",
+  "name": "Brightwell Aquatics – Reef BioFuel",
+  "category": "carbon",
+  "unit": "ml",
+  "dose": {
+   "start": 2.642,
+   "max": 2.642,
+   "interval": "day"
+  },
+  "table": [
+   {
+    "when": {
+     "de": "Mittlere bis hohe Nährstoffe",
+     "it": "Nutrienti medi o alti",
+     "en": "Medium to high nutrients"
+    },
+    "per100l": 2.642
+   },
+   {
+    "when": {
+     "de": "Wenig Nährstoffe (NO₃/PO₄ kaum messbar)",
+     "it": "Pochi nutrienti (NO₃/PO₄ appena misurabili)",
+     "en": "Low nutrients (NO₃/PO₄ near undetectable)"
+    },
+    "per100l": 1.321
+   },
+   {
+    "when": {
+     "de": "Wenig Nährstoffe, stabil: bis zu 50 % weniger",
+     "it": "Pochi nutrienti, stabile: fino al 50 % in meno",
+     "en": "Low nutrients, stable: up to 50 % less"
+    },
+    "per100l": 0.66
+   }
+  ],
+  "hint": "Täglich nach Nährstofflage (Tabelle); nähern sich Nitrat und Phosphat der Nachweisgrenze, zur niedrigen Menge wechseln, die sich bis zur Hälfte senken lässt. Nach Umbauten oder mehr Besatz eine Woche lang täglich 1 Tropfen je 190 l. Nur mit gut arbeitendem Abschäumer; mehr wirkt nicht schneller. Vor Gebrauch schütteln.",
+  "remark": "Abgeleitet: Mengen je 100 l aus US-Gallonen umgerechnet.",
+  "composition": "Gereinigtes Wasser, organische Kohlenstoffquellen (nicht genannt)",
+  "source": "https://www.brightwellaquatics.com/products/reefbiofuelt.php https://www.brightwellaquatics.com/products/reefbiofuel.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Ogni giorno in base ai nutrienti (tabella); quando nitrato e fosfato si avvicinano al limite di rilevabilità, passa alla quantità bassa, che si può ridurre fino alla metà. Dopo modifiche alla vasca o con più animali, per una settimana 1 goccia al giorno per 190 l. Solo con uno schiumatoio efficiente; di più non agisce più in fretta. Agita prima dell'uso.",
+    "remark": "Derivato: quantità per 100 l convertite da galloni USA.",
+    "composition": "Acqua purificata, fonti di carbonio organico (non specificate)"
+   },
+   "en": {
+    "hint": "Daily according to nutrient levels (table); when nitrate and phosphate approach the detection limit, switch to the low amount, which can be reduced to half. After rebuilds or added livestock, 1 drop per 190 l daily for one week. Only with a well-working skimmer; more does not work faster. Shake before use.",
+    "remark": "Derived: amounts per 100 l converted from US gallons.",
+    "composition": "Purified water, organic carbon sources (not specified)"
+   }
+  }
+ },
+ {
+  "id": "korallen-zucht-zeostart-3",
+  "manufacturer": "Korallen-Zucht",
+  "name": "Korallen-Zucht – ZEOstart 3",
+  "category": "carbon",
+  "unit": "ml",
+  "maxPer100lPerDay": 0.2,
+  "dose": {
+   "start": 0.2,
+   "max": 0.2,
+   "interval": "day"
+  },
+  "hint": "Täglich 2 ml je 1000 l direkt ins Becken (ZEOvit-System). Hoch konzentriert – die Menge nicht erhöhen. Soll Nitrat, Phosphat und Schmieralgen senken und nitrifizierende Bakterien fördern. Für die Einfahrphase eines neuen Beckens gilt ein eigener Plan.",
+  "remark": "Unsicher: Der Hersteller nennt es nicht Kohlenstoffquelle, sondern bakterienfördernden Zusatz; die Einordnung ist eine Annahme.",
+  "source": "https://www.korallen-zucht.de/en/Salt-Water-Aquarium-Care/ZEOvit-basic-water-maintenance/ZEOstart-3-10-ml.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Ogni giorno 2 ml per 1000 l direttamente in vasca (sistema ZEOvit). Molto concentrato – non aumentare la quantità. Dovrebbe abbassare nitrato, fosfato e cianobatteri e favorire i batteri nitrificanti. Per la fase di avviamento di una vasca nuova vale un piano a parte.",
+    "remark": "Incerto: il produttore non lo chiama fonte di carbonio, ma additivo che favorisce i batteri; la classificazione è un'ipotesi."
+   },
+   "en": {
+    "hint": "2 ml per 1000 l daily directly into the tank (ZEOvit system). Highly concentrated – do not increase the amount. Meant to lower nitrate, phosphate and smear algae and to promote nitrifying bacteria. A separate plan applies to the cycling phase of a new tank.",
+    "remark": "Uncertain: The manufacturer calls it not a carbon source but a bacteria-promoting additive; the classification is an assumption."
+   }
+  }
+ },
+ {
+  "id": "aqua-medic-no3-reduct",
+  "manufacturer": "Aqua Medic",
+  "name": "Aqua Medic – NO3 reduct",
+  "category": "carbon",
+  "unit": "ml",
+  "maxPer100lPerDay": 2,
+  "dose": {
+   "max": 2,
+   "interval": "day"
+  },
+  "table": [
+   {
+    "when": {
+     "de": "NO₃ unter etwa 1 mg/l: pausieren",
+     "it": "NO₃ sotto circa 1 mg/l: sospendere",
+     "en": "NO₃ below about 1 mg/l: pause"
+    },
+    "factor": 0,
+    "max": {
+     "nitrate": 1
+    }
+   },
+   {
+    "when": {
+     "de": "PO₄ unter etwa 0,05 mg/l: pausieren",
+     "it": "PO₄ sotto circa 0,05 mg/l: sospendere",
+     "en": "PO₄ below about 0.05 mg/l: pause"
+    },
+    "factor": 0,
+    "max": {
+     "phosphate": 0.05
+    }
+   }
+  ],
+  "hint": "Höchstens 2 ml je 100 l am Tag; für Dosierpumpen 1 : 1 mit Osmosewasser verdünnbar (dann 4 ml der Mischung). Pausieren, wenn Nitrat unter etwa 1 mg/l oder Phosphat unter etwa 0,05 mg/l fällt, und erst wieder geben, wenn sie steigen. Regelmäßig messen; Nitrat sinkt meist schneller als Phosphat.",
+  "remark": "Unsicher: Die Anleitung des Herstellers ließ sich nicht laden; Zahlen aus Suchauszügen der Anleitung und einem Händlerangebot. Die Werte zum Pausieren mit dem Beipackzettel abgleichen.",
+  "source": "https://aqua-medic.de/manuals/NO3%20reduct%20manual_17134345160.pdf https://aquaristikshop.com/aquaristic/Aqua-Medic-NO3-reduct/365120",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Al massimo 2 ml per 100 l al giorno; per pompe dosometriche diluibile 1 : 1 con acqua osmotica (allora 4 ml della miscela). Sospendi quando il nitrato scende sotto circa 1 mg/l o il fosfato sotto circa 0,05 mg/l, e riprendi solo quando risalgono. Misura regolarmente; il nitrato di solito scende più in fretta del fosfato.",
+    "remark": "Incerto: non è stato possibile caricare le istruzioni del produttore; cifre da estratti di ricerca delle istruzioni e da un'offerta di un rivenditore. Confronta i valori per la sospensione con il foglietto illustrativo."
+   },
+   "en": {
+    "hint": "No more than 2 ml per 100 l a day; can be diluted 1 : 1 with RO water for dosing pumps (then 4 ml of the mixture). Pause when nitrate falls below about 1 mg/l or phosphate below about 0.05 mg/l, and resume only when they rise. Test regularly; nitrate usually falls faster than phosphate.",
+    "remark": "Uncertain: The manufacturer's instructions could not be loaded; figures from search snippets of the instructions and a retailer listing. Check the pause values against the package leaflet."
+   }
+  }
+ },
+ {
+  "id": "walton-bjornson-wodka-methode-40-ethanol",
+  "manufacturer": "Walton & Bjornson",
+  "name": "Walton & Bjornson – Wodka-Methode (40 % Ethanol)",
+  "category": "carbon",
+  "unit": "ml",
+  "dose": {
+   "start": 0.1,
+   "interval": "day",
+   "step": {
+    "total": 0.5,
+    "everyDays": 7
+   }
+  },
+  "table": [
+   {
+    "when": {
+     "de": "Tag 1–3",
+     "it": "Giorni 1–3",
+     "en": "Days 1–3"
+    },
+    "per100l": 0.1
+   },
+   {
+    "when": {
+     "de": "Tag 4–7",
+     "it": "Giorni 4–7",
+     "en": "Days 4–7"
+    },
+    "per100l": 0.2
+   },
+   {
+    "when": {
+     "de": "Danach jede Woche +0,5 ml am Tag (insgesamt), bis NO₃/PO₄ sinken",
+     "it": "Poi ogni settimana +0,5 ml al giorno (in totale), finché NO₃/PO₄ scendono",
+     "en": "Then +0.5 ml per day (in total) each week until NO₃/PO₄ fall"
+    },
+    "step": {
+     "total": 0.5,
+     "everyDays": 7
+    }
+   },
+   {
+    "when": {
+     "de": "NO₃ und PO₄ nicht mehr messbar: halbieren",
+     "it": "NO₃ e PO₄ non più misurabili: dimezzare",
+     "en": "NO₃ and PO₄ undetectable: halve"
+    },
+    "factor": 0.5
+   },
+   {
+    "when": {
+     "de": "NO₃/PO₄ wieder messbar: wöchentlich +0,1 ml (insgesamt), bis sie sinken",
+     "it": "NO₃/PO₄ di nuovo misurabili: +0,1 ml a settimana (in totale) finché scendono",
+     "en": "NO₃/PO₄ detectable again: +0.1 ml per week (in total) until they fall"
+    },
+    "step": {
+     "total": 0.1,
+     "everyDays": 7
+    }
+   }
+  ],
+  "hint": "Normaler Wodka mit 40 % Alkohol, bezogen auf das Nettowasser, am besten auf zwei Gaben am Tag verteilt. Ab Woche 2 wöchentlich um 0,5 ml am Tag (insgesamt) erhöhen, bis Nitrat und Phosphat sinken. Bakterienschleier: −50 %, dicker Schleim: halbieren, Stress: halbieren oder absetzen, Bleichen: absetzen. Nie nachholen; kräftiger Abschäumer nötig.",
+  "remark": "Unsicher: Erfahrungswert aus der Aquaristik (Reefkeeping Magazine 2008), keine Herstellerangabe; der Artikel rechnet 25 US-Gallonen (94,6 l) als 100 l. Keine Höchstmenge angegeben.",
+  "composition": "Ethanol 40 % vol (etwa 0,32 g Ethanol je ml)",
+  "source": "http://reefkeeping.com/issues/2008-08/nftt/index.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Normale vodka al 40 % di alcol, riferita all'acqua netta, meglio suddivisa in due dosi al giorno. Dalla settimana 2 aumenta ogni settimana di 0,5 ml al giorno (in totale), finché nitrato e fosfato scendono. Velo batterico: −50 %, muco denso: dimezza, stress: dimezza o sospendi, sbiancamento: sospendi. Non recuperare mai; serve uno schiumatoio potente.",
+    "remark": "Incerto: valore empirico dell'acquariofilia (Reefkeeping Magazine 2008), non un dato del produttore; l'articolo considera 25 galloni USA (94,6 l) come 100 l. Nessuna quantità massima indicata.",
+    "composition": "Etanolo 40 % vol (circa 0,32 g di etanolo per ml)",
+    "name": "Walton & Bjornson – Metodo della vodka (40 % etanolo)"
+   },
+   "en": {
+    "hint": "Ordinary vodka with 40 % alcohol, based on the net water volume, ideally split into two doses a day. From week 2, increase by 0.5 ml a day (in total) each week until nitrate and phosphate fall. Bacterial film: −50 %, thick slime: halve, stress: halve or stop, bleaching: stop. Never make up missed doses; a powerful skimmer is required.",
+    "remark": "Uncertain: Empirical value from the hobby (Reefkeeping Magazine 2008), not a manufacturer statement; the article counts 25 US gallons (94.6 l) as 100 l. No maximum amount stated.",
+    "composition": "Ethanol 40 % vol (about 0.32 g ethanol per ml)",
+    "name": "Walton & Bjornson – Vodka method (40 % ethanol)"
+   }
+  }
+ },
+ {
+  "id": "randy-holmes-farley-essig-methode-5-essigsaeure",
+  "manufacturer": "Randy Holmes-Farley",
+  "name": "Randy Holmes-Farley – Essig-Methode (5 % Essigsäure)",
+  "category": "carbon",
+  "unit": "ml",
+  "dose": {
+   "start": 0.8,
+   "interval": "day",
+   "step": {
+    "total": 4,
+    "everyDays": 7
+   }
+  },
+  "table": [
+   {
+    "when": {
+     "de": "Tag 1–3",
+     "it": "Giorni 1–3",
+     "en": "Days 1–3"
+    },
+    "per100l": 0.8
+   },
+   {
+    "when": {
+     "de": "Tag 4–7",
+     "it": "Giorni 4–7",
+     "en": "Days 4–7"
+    },
+    "per100l": 1.6
+   },
+   {
+    "when": {
+     "de": "Danach jede Woche +4 ml am Tag (insgesamt), bis NO₃/PO₄ sinken",
+     "it": "Poi ogni settimana +4 ml al giorno (in totale), finché NO₃/PO₄ scendono",
+     "en": "Then +4 ml per day (in total) each week until NO₃/PO₄ fall"
+    },
+    "step": {
+     "total": 4,
+     "everyDays": 7
+    }
+   }
+  ],
+  "hint": "Wie die Wodka-Methode, aber mit etwa der 8-fachen Menge Haushaltsessig (5 %, ohne Zusätze) für dieselbe Menge Kohlenstoff. Gleiche Warnzeichen: Bakterienschleier, Schleim, Bräunung oder Stress – Menge senken oder absetzen. Acetat zählt im KH-Test teilweise mit. Beobachteter Grenzfall: etwa 53 ml je 100 l am Tag schadeten einem Becken – keine Empfehlung.",
+  "remark": "Unsicher: Kein Originalartikel mit Essig-Tabelle gefunden; Mengen über den Kohlenstoffgehalt aus dem Wodka-Plan abgeleitet, der Grenzfall aus einem Forum. Keine Herstellerangabe.",
+  "composition": "Essigsäure etwa 5 % (Haushaltsessig)",
+  "source": "http://reefkeeping.com/issues/2008-08/nftt/index.php https://forums.reefcentral.com/threads/randys-vinegar-dosing-limit-i-found-it.1154030",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Come il metodo vodka, ma con circa 8 volte la quantità di aceto da cucina (5 %, senza additivi) per la stessa quantità di carbonio. Stessi segnali d'allarme: velo batterico, muco, imbrunimento o stress – riduci la quantità o sospendi. L'acetato viene in parte conteggiato nel test del KH. Caso limite osservato: circa 53 ml per 100 l al giorno hanno danneggiato una vasca – non è una raccomandazione.",
+    "remark": "Incerto: nessun articolo originale con tabella per l'aceto trovato; quantità derivate dal piano della vodka tramite il contenuto di carbonio, il caso limite da un forum. Non è un dato del produttore.",
+    "composition": "Acido acetico circa 5 % (aceto da cucina)",
+    "name": "Randy Holmes-Farley – metodo dell'aceto (5 % di acido acetico)"
+   },
+   "en": {
+    "hint": "Like the vodka method, but with about 8 times the amount of household vinegar (5 %, without additives) for the same amount of carbon. Same warning signs: bacterial film, slime, browning or stress – reduce the amount or stop. Acetate partly counts in the KH test. Observed borderline case: about 53 ml per 100 l a day harmed one tank – not a recommendation.",
+    "remark": "Uncertain: No original article with a vinegar table found; amounts derived from the vodka plan via the carbon content, the borderline case from a forum. Not a manufacturer statement.",
+    "composition": "Acetic acid about 5 % (household vinegar)",
+    "name": "Randy Holmes-Farley – vinegar method (5 % acetic acid)"
+   }
+  }
+ },
+ {
+  "id": "aqua-connect-energy-elements-no-1",
+  "manufacturer": "aqua connect",
+  "name": "aqua connect – ENERGY elements No. 1",
+  "category": "trace",
+  "unit": "ml",
+  "dose": {
+   "start": 1,
+   "interval": "day"
+  },
+  "hint": "Je 1 ml der Flaschen No. 1, 2 und 3 je 100 l; die Menge gilt für ein gut besetztes Korallenbecken. Laut Broschüre zu No. 4 werden No. 1–3 täglich gegeben. Ohne Konservierungs- und Farbstoffe.",
+  "remark": "Unsicher: Tägliche Gabe aus der Broschüre zu No. 4; das ältere Faltblatt zu No. 1–3 nennt nur die Menge, keinen Rhythmus.",
+  "composition": "Strontium-Barium-Konzentrat für das Korallenskelett; u. a. Mg, Sr, Ba, Li, Rb, Cr, Co, Mo, B, Se",
+  "source": "https://aquaconnect.de/shop/Pflegeprodukte/ENERGY-ELEMENTS-No-1-500-ml::178.html https://aquaconnect.de/shop/media/products/energyelements.pdf https://aquaconnect.de/shop/media/products/energyelements4.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "1 ml ciascuno dei flaconi No. 1, 2 e 3 per 100 l; la quantità vale per una vasca di coralli ben popolata. Secondo l'opuscolo di No. 4, No. 1–3 vanno dati ogni giorno. Senza conservanti e coloranti.",
+    "remark": "Incerto: somministrazione giornaliera dall'opuscolo di No. 4; il pieghevole più vecchio di No. 1–3 indica solo la quantità, nessun ritmo.",
+    "composition": "Concentrato di stronzio e bario per lo scheletro dei coralli; tra l'altro Mg, Sr, Ba, Li, Rb, Cr, Co, Mo, B, Se"
+   },
+   "en": {
+    "hint": "1 ml each of bottles No. 1, 2 and 3 per 100 l; the amount applies to a well-stocked coral tank. According to the brochure for No. 4, No. 1–3 are given daily. Without preservatives and colourings.",
+    "remark": "Uncertain: Daily dosing from the brochure for No. 4; the older leaflet for No. 1–3 gives only the amount, no rhythm.",
+    "composition": "Strontium-barium concentrate for the coral skeleton; including Mg, Sr, Ba, Li, Rb, Cr, Co, Mo, B, Se"
+   }
+  }
+ },
+ {
+  "id": "aqua-connect-energy-elements-no-2",
+  "manufacturer": "aqua connect",
+  "name": "aqua connect – ENERGY elements No. 2",
+  "category": "trace",
+  "unit": "ml",
+  "dose": {
+   "start": 1,
+   "interval": "day"
+  },
+  "hint": "Je 1 ml der Flaschen No. 1, 2 und 3 je 100 l; die Menge gilt für ein gut besetztes Korallenbecken. Laut Broschüre zu No. 4 werden No. 1–3 täglich gegeben. Ohne Konservierungs- und Farbstoffe.",
+  "remark": "Unsicher: Tägliche Gabe aus der Broschüre zu No. 4; das ältere Faltblatt zu No. 1–3 nennt nur die Menge, keinen Rhythmus.",
+  "composition": "Spurenelemente Fe, Mn, Cu, Zn, Ni, Sn",
+  "source": "https://aquaconnect.de/shop/Pflegeprodukte/ENERGY-ELEMENTS-No-2-500-ml::180.html https://aquaconnect.de/shop/media/products/energyelements.pdf https://aquaconnect.de/shop/media/products/energyelements4.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "1 ml ciascuno dei flaconi No. 1, 2 e 3 per 100 l; la quantità vale per una vasca di coralli ben popolata. Secondo l'opuscolo di No. 4, No. 1–3 vanno dati ogni giorno. Senza conservanti e coloranti.",
+    "remark": "Incerto: somministrazione giornaliera dall'opuscolo di No. 4; il pieghevole più vecchio di No. 1–3 indica solo la quantità, nessun ritmo.",
+    "composition": "Oligoelementi Fe, Mn, Cu, Zn, Ni, Sn"
+   },
+   "en": {
+    "hint": "1 ml each of bottles No. 1, 2 and 3 per 100 l; the amount applies to a well-stocked coral tank. According to the brochure for No. 4, No. 1–3 are given daily. Without preservatives and colourings.",
+    "remark": "Uncertain: Daily dosing from the brochure for No. 4; the older leaflet for No. 1–3 gives only the amount, no rhythm.",
+    "composition": "Trace elements Fe, Mn, Cu, Zn, Ni, Sn"
+   }
+  }
+ },
+ {
+  "id": "aqua-connect-energy-elements-no-3",
+  "manufacturer": "aqua connect",
+  "name": "aqua connect – ENERGY elements No. 3",
+  "category": "trace",
+  "unit": "ml",
+  "dose": {
+   "start": 1,
+   "interval": "day"
+  },
+  "hint": "Je 1 ml der Flaschen No. 1, 2 und 3 je 100 l; die Menge gilt für ein gut besetztes Korallenbecken. Laut Broschüre zu No. 4 werden No. 1–3 täglich gegeben. Ohne Konservierungs- und Farbstoffe.",
+  "remark": "Unsicher: Tägliche Gabe aus der Broschüre zu No. 4; das ältere Faltblatt zu No. 1–3 nennt nur die Menge, keinen Rhythmus.",
+  "composition": "Iod-Fluor-Mischung mit K, F, Br, I",
+  "source": "https://aquaconnect.de/shop/Pflegeprodukte/ENERGY-ELEMENTS-No-3-500-ml::182.html https://aquaconnect.de/shop/media/products/energyelements.pdf https://aquaconnect.de/shop/media/products/energyelements4.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "1 ml ciascuno dei flaconi No. 1, 2 e 3 per 100 l; la quantità vale per una vasca di coralli ben popolata. Secondo l'opuscolo di No. 4, No. 1–3 vanno dati ogni giorno. Senza conservanti e coloranti.",
+    "remark": "Incerto: somministrazione giornaliera dall'opuscolo di No. 4; il pieghevole più vecchio di No. 1–3 indica solo la quantità, nessun ritmo.",
+    "composition": "Miscela di iodio e fluoro con K, F, Br, I"
+   },
+   "en": {
+    "hint": "1 ml each of bottles No. 1, 2 and 3 per 100 l; the amount applies to a well-stocked coral tank. According to the brochure for No. 4, No. 1–3 are given daily. Without preservatives and colourings.",
+    "remark": "Uncertain: Daily dosing from the brochure for No. 4; the older leaflet for No. 1–3 gives only the amount, no rhythm.",
+    "composition": "Iodine-fluorine mix with K, F, Br, I"
+   }
+  }
+ },
+ {
+  "id": "aqua-connect-energy-elements-no-4",
+  "manufacturer": "aqua connect",
+  "name": "aqua connect – ENERGY elements No. 4",
+  "category": "trace",
+  "unit": "ml",
+  "maxPer100lPerDay": 1,
+  "dose": {
+   "start": 1,
+   "max": 1,
+   "interval": "day"
+  },
+  "hint": "Täglich 1 ml je 100 l bei gut besetztem Korallenbecken, bei wenig Besatz weniger. Am besten automatisch dosieren; die Menge nicht überschreiten.",
+  "composition": "Organischer Makronährstoffkomplex, bindet vorhandene Spurenelemente (kein Elementgehalt angegeben)",
+  "source": "https://aquaconnect.de/shop/Pflegeprodukte/ENERGY-ELEMENTS-No-4-500-ml::264.html https://aquaconnect.de/shop/media/products/energyelements4.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Ogni giorno 1 ml per 100 l in una vasca di coralli ben popolata, meno se poco popolata. Meglio dosare in automatico; non superare la quantità.",
+    "composition": "Complesso organico di macronutrienti, lega gli oligoelementi presenti (contenuto di elementi non indicato)"
+   },
+   "en": {
+    "hint": "1 ml per 100 l daily for a well-stocked coral tank, less with light stocking. Ideally dose automatically; do not exceed the amount.",
+    "composition": "Organic macronutrient complex, binds existing trace elements (no element content stated)"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-k-plus-elements",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – K+ Elements",
+  "category": "trace",
+  "unit": "ml",
+  "maxPer100lPerDay": 2,
+  "dose": {
+   "start": 1,
+   "max": 2,
+   "interval": "day"
+  },
+  "hint": "Einmal täglich 1 ml je 100 l, bei hohem Bedarf 2 ml. Vor Gebrauch schütteln, von Hand oder per Dosierpumpe, nicht direkt auf Tiere. Zusammen mit A- Elements verwenden.",
+  "composition": "Vor allem kationische Spurenelemente: Ba, B, Cr, Co, Fe, Cu, Mn, Ni, Sr, Zn",
+  "source": "https://www.tropic-marin-smartinfo.com/k-elements",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Una volta al giorno 1 ml per 100 l, con fabbisogno elevato 2 ml. Agita prima dell'uso, a mano o con pompa dosometrica, non direttamente sugli animali. Usa insieme ad A- Elements.",
+    "composition": "Soprattutto oligoelementi cationici: Ba, B, Cr, Co, Fe, Cu, Mn, Ni, Sr, Zn"
+   },
+   "en": {
+    "hint": "Once daily 1 ml per 100 l, 2 ml with high demand. Shake before use, by hand or with a dosing pump, not directly onto animals. Use together with A- Elements.",
+    "composition": "Mainly cationic trace elements: Ba, B, Cr, Co, Fe, Cu, Mn, Ni, Sr, Zn"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-a-elements",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – A- Elements",
+  "category": "trace",
+  "unit": "ml",
+  "maxPer100lPerDay": 2,
+  "dose": {
+   "start": 1,
+   "max": 2,
+   "interval": "day"
+  },
+  "hint": "Täglich 1 ml je 100 l, bei hohem Bedarf bis 2 ml. Vor Gebrauch schütteln, von Hand oder per Dosierpumpe, nicht direkt auf Tiere. Zusammen mit K+ Elements verwenden.",
+  "composition": "Vor allem anionische Spurenelemente: Br, F, I, Li, V, Mo, Se",
+  "source": "https://www.tropic-marin-smartinfo.com/a-elements",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Ogni giorno 1 ml per 100 l, con fabbisogno elevato fino a 2 ml. Agita prima dell'uso, a mano o con pompa dosometrica, non direttamente sugli animali. Usa insieme a K+ Elements.",
+    "composition": "Soprattutto oligoelementi anionici: Br, F, I, Li, V, Mo, Se"
+   },
+   "en": {
+    "hint": "1 ml per 100 l daily, up to 2 ml with high demand. Shake before use, by hand or with a dosing pump, not directly onto animals. Use together with K+ Elements.",
+    "composition": "Mainly anionic trace elements: Br, F, I, Li, V, Mo, Se"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-potassium",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Potassium",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "potassium": 100
+  },
+  "maxPer100lPerDay": 20,
+  "hint": "Nur nach einer Analyse mit Kaliummangel. 10 ml je 100 l heben Kalium um 10 mg/l; höchstens 20 ml je 100 l am Tag. Kalium etwas unter Calcium und unter 430 mg/l halten. Kühl und dunkel lagern.",
+  "composition": "Wasser, Kaliumsalze, Stabilisatoren",
+  "source": "https://www.tropic-marin-smartinfo.com/potassium",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Solo dopo un'analisi che mostra una carenza di potassio. 10 ml per 100 l alzano il potassio di 10 mg/l; al massimo 20 ml per 100 l al giorno. Tieni il potassio un po' sotto il calcio e sotto 430 mg/l. Conserva in luogo fresco e al buio.",
+    "composition": "Acqua, sali di potassio, stabilizzanti"
+   },
+   "en": {
+    "hint": "Only after an analysis showing a potassium deficiency. 10 ml per 100 l raise potassium by 10 mg/l; no more than 20 ml per 100 l a day. Keep potassium slightly below calcium and below 430 mg/l. Store cool and dark.",
+    "composition": "Water, potassium salts, stabilisers"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-iodine",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Iodine",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "iodine": 1
+  },
+  "maxPer100lPerDay": 3,
+  "hint": "Nach Messung oder Analyse dosieren. 1,5 ml je 100 l heben Iod um 15 µg/l; höchstens 3 ml je 100 l am Tag (+30 µg/l). Kühl und dunkel lagern.",
+  "composition": "Wasser, anorganische Iodverbindungen, Stabilisatoren",
+  "source": "https://www.tropic-marin-smartinfo.com/iodine",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Dosa in base a misurazione o analisi. 1,5 ml per 100 l alzano lo iodio di 15 µg/l; al massimo 3 ml per 100 l al giorno (+30 µg/l). Conserva in luogo fresco e al buio.",
+    "composition": "Acqua, composti inorganici dello iodio, stabilizzanti"
+   },
+   "en": {
+    "hint": "Dose according to a test or analysis. 1.5 ml per 100 l raise iodine by 15 µg/l; no more than 3 ml per 100 l a day (+30 µg/l). Store cool and dark.",
+    "composition": "Water, inorganic iodine compounds, stabilisers"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-strontium",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Strontium",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "sr": 20
+  },
+  "maxPer100lPerDay": 10,
+  "hint": "Nach Messung oder Analyse dosieren. 5 ml je 100 l heben Strontium um 1 mg/l; höchstens 10 ml je 100 l am Tag (+2 mg/l). Kühl und dunkel lagern.",
+  "composition": "Wasser, anorganische Strontiumsalze",
+  "source": "https://www.tropic-marin-smartinfo.com/strontium",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Dosa in base a misurazione o analisi. 5 ml per 100 l alzano lo stronzio di 1 mg/l; al massimo 10 ml per 100 l al giorno (+2 mg/l). Conserva in luogo fresco e al buio.",
+    "composition": "Acqua, sali inorganici di stronzio"
+   },
+   "en": {
+    "hint": "Dose according to a test or analysis. 5 ml per 100 l raise strontium by 1 mg/l; no more than 10 ml per 100 l a day (+2 mg/l). Store cool and dark.",
+    "composition": "Water, inorganic strontium salts"
+   }
+  }
+ },
+ {
+  "id": "red-sea-trace-colors-a-iodine-plus",
+  "manufacturer": "Red Sea",
+  "name": "Red Sea – Trace-Colors A (Iodine+)",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "iodine": 3
+  },
+  "maxPer100lPerDay": 1,
+  "table": [
+   {
+    "when": {
+     "de": "Je 20 mg/l zugegebenes Calcium (bzw. je 2 g Calciumverbrauch)",
+     "it": "Ogni 20 mg/l di calcio aggiunto (o 2 g di calcio consumato)",
+     "en": "Per 20 mg/l calcium added (or per 2 g calcium consumed)"
+    },
+    "per100l": 1,
+    "perCalcium": 20
+   }
+  ],
+  "hint": "Alle vier Trace-Colors täglich: 1 ml je 100 l für je 20 mg/l zugegebenes Calcium (bzw. je 2 g verbrauchtes Calcium), in nährstoffarmen Becken nach Test. In die Technik oder starke Strömung, nicht auf Korallen. 1 ml je 100 l hebt Iod um 0,03 mg/l, mehr nicht am Tag. Zu viel zeigt sich als Gewebeschwund bei Steinkorallen: 50 % Wasser wechseln, Menge halbieren.",
+  "composition": "Halogenkomplex: Iod, Brom, Fluor",
+  "source": "https://redseafish.com/reef-care-program/trace-elements/iodine-supplement/ https://g1.redseafish.com/wp-content/uploads/2013/12/Colors-Program_Multilanguage-Manual_GB_DE_FR_SE_NL_SP_PT_JP_CH_17A.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Tutti e quattro i Trace-Colors ogni giorno: 1 ml per 100 l per ogni 20 mg/l di calcio aggiunto (ovvero per ogni 2 g di calcio consumato), nelle vasche povere di nutrienti secondo il test. Nella sump o in una corrente forte, non sui coralli. 1 ml per 100 l alza lo iodio di 0,03 mg/l, non di più al giorno. Un eccesso si manifesta come ritiro dei tessuti nei coralli duri: cambia il 50 % dell'acqua, dimezza la quantità.",
+    "composition": "Complesso di alogeni: iodio, bromo, fluoro"
+   },
+   "en": {
+    "hint": "All four Trace-Colors daily: 1 ml per 100 l for every 20 mg/l of calcium added (or every 2 g of calcium consumed), in nutrient-poor tanks according to tests. Into the sump or strong flow, not onto corals. 1 ml per 100 l raises iodine by 0.03 mg/l, no more per day. Too much shows as tissue loss in stony corals: change 50 % of the water, halve the amount.",
+    "composition": "Halogen complex: iodine, bromine, fluorine"
+   }
+  }
+ },
+ {
+  "id": "red-sea-trace-colors-b-potassium-plus",
+  "manufacturer": "Red Sea",
+  "name": "Red Sea – Trace-Colors B (Potassium+)",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "potassium": 175
+  },
+  "maxPer100lPerDay": 5.71,
+  "table": [
+   {
+    "when": {
+     "de": "Je 20 mg/l zugegebenes Calcium (bzw. je 2 g Calciumverbrauch)",
+     "it": "Ogni 20 mg/l di calcio aggiunto (o 2 g di calcio consumato)",
+     "en": "Per 20 mg/l calcium added (or per 2 g calcium consumed)"
+    },
+    "per100l": 1,
+    "perCalcium": 20
+   }
+  ],
+  "hint": "Alle vier Trace-Colors täglich: 1 ml je 100 l für je 20 mg/l zugegebenes Calcium (bzw. je 2 g verbrauchtes Calcium), in nährstoffarmen Becken nach Test. In die Technik oder starke Strömung, nicht auf Korallen. 1 ml je 100 l hebt Kalium um 1,75 mg/l; höchstens +10 mg/l am Tag. Zu viel: dunkle Korallen, Algen – 25 % Wasser wechseln, Menge halbieren.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "composition": "Kalium-Bor-Komplex",
+  "source": "https://redseafish.com/reef-care-program/trace-elements/potassium-supplement/ https://g1.redseafish.com/wp-content/uploads/2013/12/Colors-Program_Multilanguage-Manual_GB_DE_FR_SE_NL_SP_PT_JP_CH_17A.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Tutti e quattro i Trace-Colors ogni giorno: 1 ml per 100 l per ogni 20 mg/l di calcio aggiunto (ovvero per ogni 2 g di calcio consumato), nelle vasche povere di nutrienti secondo il test. Nella sump o in una corrente forte, non sui coralli. 1 ml per 100 l alza il potassio di 1,75 mg/l; al massimo +10 mg/l al giorno. Eccesso: coralli scuri, alghe – cambia il 25 % dell'acqua, dimezza la quantità.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore.",
+    "composition": "Complesso potassio-boro"
+   },
+   "en": {
+    "hint": "All four Trace-Colors daily: 1 ml per 100 l for every 20 mg/l of calcium added (or every 2 g of calcium consumed), in nutrient-poor tanks according to tests. Into the sump or strong flow, not onto corals. 1 ml per 100 l raises potassium by 1.75 mg/l; no more than +10 mg/l a day. Too much: dark corals, algae – change 25 % of the water, halve the amount.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise.",
+    "composition": "Potassium-boron complex"
+   }
+  }
+ },
+ {
+  "id": "red-sea-trace-colors-c-iron-plus",
+  "manufacturer": "Red Sea",
+  "name": "Red Sea – Trace-Colors C (Iron+)",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "fe": 1
+  },
+  "maxPer100lPerDay": 5,
+  "table": [
+   {
+    "when": {
+     "de": "Je 20 mg/l zugegebenes Calcium (bzw. je 2 g Calciumverbrauch)",
+     "it": "Ogni 20 mg/l di calcio aggiunto (o 2 g di calcio consumato)",
+     "en": "Per 20 mg/l calcium added (or per 2 g calcium consumed)"
+    },
+    "per100l": 1,
+    "perCalcium": 20
+   }
+  ],
+  "hint": "Alle vier Trace-Colors täglich: 1 ml je 100 l für je 20 mg/l zugegebenes Calcium (bzw. je 2 g verbrauchtes Calcium), in nährstoffarmen Becken nach Test. In die Technik oder starke Strömung, nicht auf Korallen. 1 ml je 100 l hebt Eisen um 0,01 mg/l; höchstens +0,05 mg/l am Tag. Über dem Zielwert giftig für Wirbellose – 50 % Wasser wechseln, Menge halbieren.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "composition": "Komplex aus 8 Metallen: Fe, Mn, Co, Cu, Al, Zn, Cr, Ni",
+  "source": "https://redseafish.com/reef-care-program/trace-elements/iron-supplement/ https://g1.redseafish.com/wp-content/uploads/2013/12/Colors-Program_Multilanguage-Manual_GB_DE_FR_SE_NL_SP_PT_JP_CH_17A.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Tutti e quattro i Trace-Colors ogni giorno: 1 ml per 100 l per ogni 20 mg/l di calcio aggiunto (ovvero per ogni 2 g di calcio consumato), nelle vasche povere di nutrienti secondo il test. Nella sump o in una corrente forte, non sui coralli. 1 ml per 100 l alza il ferro di 0,01 mg/l; al massimo +0,05 mg/l al giorno. Sopra il valore obiettivo è tossico per gli invertebrati – cambia il 50 % dell'acqua, dimezza la quantità.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore.",
+    "composition": "Complesso di 8 metalli: Fe, Mn, Co, Cu, Al, Zn, Cr, Ni"
+   },
+   "en": {
+    "hint": "All four Trace-Colors daily: 1 ml per 100 l for every 20 mg/l of calcium added (or every 2 g of calcium consumed), in nutrient-poor tanks according to tests. Into the sump or strong flow, not onto corals. 1 ml per 100 l raises iron by 0.01 mg/l; no more than +0.05 mg/l a day. Above the target value toxic to invertebrates – change 50 % of the water, halve the amount.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise.",
+    "composition": "Complex of 8 metals: Fe, Mn, Co, Cu, Al, Zn, Cr, Ni"
+   }
+  }
+ },
+ {
+  "id": "red-sea-trace-colors-d-bioactive-elements",
+  "manufacturer": "Red Sea",
+  "name": "Red Sea – Trace-Colors D (Bioactive Elements)",
+  "category": "trace",
+  "unit": "ml",
+  "table": [
+   {
+    "when": {
+     "de": "Je 20 mg/l zugegebenes Calcium (bzw. je 2 g Calciumverbrauch)",
+     "it": "Ogni 20 mg/l di calcio aggiunto (o 2 g di calcio consumato)",
+     "en": "Per 20 mg/l calcium added (or per 2 g calcium consumed)"
+    },
+    "per100l": 1,
+    "perCalcium": 20
+   }
+  ],
+  "hint": "Alle vier Trace-Colors täglich: 1 ml je 100 l für je 20 mg/l zugegebenes Calcium (bzw. je 2 g verbrauchtes Calcium), in nährstoffarmen Becken nach Test. In die Technik oder starke Strömung, nicht auf Korallen. Nur nach Calciumbedarf, ohne Test. Zu viel führt zu starkem Gewebeschwund und stresst Krebstiere – 50 % Wasser wechseln, Menge halbieren.",
+  "composition": "Komplex aus 18 Spurenelementen, vor allem Silber, Gold, Vanadium, Wolfram",
+  "source": "https://redseafish.com/reef-care-program/trace-elements/bioactive-elements/ https://g1.redseafish.com/wp-content/uploads/2013/12/Colors-Program_Multilanguage-Manual_GB_DE_FR_SE_NL_SP_PT_JP_CH_17A.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Tutti e quattro i Trace-Colors ogni giorno: 1 ml per 100 l per ogni 20 mg/l di calcio aggiunto (ovvero per ogni 2 g di calcio consumato), nelle vasche povere di nutrienti secondo il test. Nella sump o in una corrente forte, non sui coralli. Solo in base al fabbisogno di calcio, senza test. Un eccesso causa un forte ritiro dei tessuti e stressa i crostacei – cambia il 50 % dell'acqua, dimezza la quantità.",
+    "composition": "Complesso di 18 oligoelementi, soprattutto argento, oro, vanadio, tungsteno"
+   },
+   "en": {
+    "hint": "All four Trace-Colors daily: 1 ml per 100 l for every 20 mg/l of calcium added (or every 2 g of calcium consumed), in nutrient-poor tanks according to tests. Into the sump or strong flow, not onto corals. Only according to calcium demand, without a test. Too much causes severe tissue loss and stresses crustaceans – change 50 % of the water, halve the amount.",
+    "composition": "Complex of 18 trace elements, mainly silver, gold, vanadium, tungsten"
+   }
+  }
+ },
+ {
+  "id": "red-sea-reef-energy-plus",
+  "manufacturer": "Red Sea",
+  "name": "Red Sea – Reef Energy Plus",
+  "category": "trace",
+  "unit": "ml",
+  "dose": {
+   "start": 4,
+   "max": 12,
+   "interval": "day"
+  },
+  "table": [
+   {
+    "when": {
+     "de": "SPS-Ableger",
+     "it": "Talee SPS",
+     "en": "SPS frags"
+    },
+    "per100l": 4,
+    "tank": [
+     "frag"
+    ]
+   },
+   {
+    "when": {
+     "de": "Mischbecken",
+     "it": "Vasca mista",
+     "en": "Mixed reef"
+    },
+    "per100l": 4,
+    "tank": [
+     "mixed"
+    ]
+   },
+   {
+    "when": {
+     "de": "SPS-dominiert",
+     "it": "Dominanza SPS",
+     "en": "SPS dominant"
+    },
+    "per100l": 8,
+    "tank": [
+     "sps"
+    ]
+   },
+   {
+    "when": {
+     "de": "ULNS (sehr nährstoffarm)",
+     "it": "ULNS (nutrienti molto bassi)",
+     "en": "ULNS (ultra-low nutrient)"
+    },
+    "per100l": 12,
+    "tank": [
+     "ulns"
+    ]
+   }
+  ],
+  "hint": "Tägliche Menge je 100 l nach Beckentyp (Tabelle), ausgerichtet auf die anspruchsvollsten Korallen. Direkt ins Becken, Abschäumer 15–30 Minuten aus. Ausgelassene Tage nicht nachholen. Zu viel zeigt sich als grau-brauner Belag und Algen. Nach dem Öffnen im Kühlschrank, binnen eines Jahres verbrauchen.",
+  "remark": "Korallenfutter, kein Elementzusatz; Nachfolger von Reef Energy A und B.",
+  "composition": "Kohlenhydrate, Aminosäuren, Fettsäuren, Vitamine",
+  "source": "https://redseafish.com/reef-energy-plus/ https://g1.redseafish.com/wp-content/uploads/2020/01/24839_NEW-Manual-Energy-Plus_EUR-_2019a-36p.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Quantità giornaliera per 100 l in base al tipo di vasca (tabella), calibrata sui coralli più esigenti. Direttamente in vasca, con lo schiumatoio spento per 15–30 minuti. Non recuperare i giorni saltati. Un eccesso si manifesta come patina grigio-marrone e alghe. Dopo l'apertura conserva in frigorifero e consuma entro un anno.",
+    "remark": "Alimento per coralli, non un integratore di elementi; successore di Reef Energy A e B.",
+    "composition": "Carboidrati, amminoacidi, acidi grassi, vitamine"
+   },
+   "en": {
+    "hint": "Daily amount per 100 l by tank type (table), geared to the most demanding corals. Directly into the tank, skimmer off for 15–30 minutes. Do not make up missed days. Too much shows as a grey-brown film and algae. After opening keep in the fridge, use within one year.",
+    "remark": "Coral food, not an element supplement; successor to Reef Energy A and B.",
+    "composition": "Carbohydrates, amino acids, fatty acids, vitamins"
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-color-elements-red-purple",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Color Elements Red Purple",
+  "category": "trace",
+  "unit": "ml",
+  "maxPer100lPerDay": 0.75,
+  "dose": {
+   "start": 0.5,
+   "max": 5.25,
+   "interval": "week",
+   "everyDays": 4,
+   "step": {
+    "per100l": 0.5,
+    "everyDays": 30
+   }
+  },
+  "hint": "Spurenelemente für rote, rosa, orange und violette Korallenfarben. Anfangs 0,5 ml je 100 l pro Woche, verteilt auf Gaben alle 3–4 Tage (2 Tage Abstand zu Coral Vitality); monatlich um 0,5 ml steigern. Üblich sind 1–2,5 ml, höchstens 3 ml je 100 l alle 4 Tage. Die drei Color Elements zusammen geben und nach Wunschfarbe abstimmen.",
+  "remark": "Unsicher: Dosierung aus der Anleitung zum Zeo-Light-System, die Produktseiten nennen keine; Händler nennen 2–3 ml je 100 l pro Woche. Abgeleitet: Tagesgrenze aus 3 ml je 100 l alle 4 Tage.",
+  "composition": "Organische und anorganische Spurenminerale, wachstumsfördernde Stoffe (keine Elementliste)",
+  "source": "https://www.faunamarin.de/color-elements-red-purple-complex-fuer-leuchtend-rote-korallen/ https://www.faunamarin.de/wp-content/uploads/2020/10/FM_HTU_Zeo_Light_System_DE.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Oligoelementi per i colori rossi, rosa, arancioni e viola dei coralli. All'inizio 0,5 ml per 100 l a settimana, suddivisi in dosi ogni 3–4 giorni (2 giorni di distanza da Coral Vitality); aumenta di 0,5 ml ogni mese. Di solito 1–2,5 ml, al massimo 3 ml per 100 l ogni 4 giorni. Somministra i tre Color Elements insieme e bilanciali secondo il colore desiderato.",
+    "remark": "Incerto: dosaggio dalle istruzioni del sistema Zeo-Light, le pagine dei prodotti non ne indicano; i rivenditori indicano 2–3 ml per 100 l a settimana. Derivato: limite giornaliero da 3 ml per 100 l ogni 4 giorni.",
+    "composition": "Minerali in traccia organici e inorganici, sostanze che favoriscono la crescita (nessun elenco degli elementi)"
+   },
+   "en": {
+    "hint": "Trace elements for red, pink, orange and purple coral colours. Start with 0.5 ml per 100 l per week, split into doses every 3–4 days (2 days apart from Coral Vitality); increase by 0.5 ml monthly. Usual are 1–2.5 ml, no more than 3 ml per 100 l every 4 days. Give the three Color Elements together and adjust to the desired colour.",
+    "remark": "Uncertain: Dosage from the instructions for the Zeo-Light system, the product pages give none; retailers state 2–3 ml per 100 l per week. Derived: daily limit from 3 ml per 100 l every 4 days.",
+    "composition": "Organic and inorganic trace minerals, growth-promoting substances (no element list)"
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-color-elements-green-blue",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Color Elements Green Blue",
+  "category": "trace",
+  "unit": "ml",
+  "maxPer100lPerDay": 0.75,
+  "dose": {
+   "start": 0.5,
+   "max": 5.25,
+   "interval": "week",
+   "everyDays": 4,
+   "step": {
+    "per100l": 0.5,
+    "everyDays": 30
+   }
+  },
+  "hint": "Spurenelemente für grüne, gelbe und türkise Korallenfarben. Anfangs 0,5 ml je 100 l pro Woche, verteilt auf Gaben alle 3–4 Tage (2 Tage Abstand zu Coral Vitality); monatlich um 0,5 ml steigern. Üblich sind 1–2,5 ml, höchstens 3 ml je 100 l alle 4 Tage. Die drei Color Elements zusammen geben und nach Wunschfarbe abstimmen.",
+  "remark": "Unsicher: Dosierung aus der Anleitung zum Zeo-Light-System, die Produktseiten nennen keine; Händler nennen 2–3 ml je 100 l pro Woche. Abgeleitet: Tagesgrenze aus 3 ml je 100 l alle 4 Tage.",
+  "composition": "Organische und anorganische Spurenminerale, wachstumsfördernde Stoffe (keine Elementliste)",
+  "source": "https://www.faunamarin.de/color-elements-green-blue-complex-fuer-leuchtend-gruene-korallen/ https://www.faunamarin.de/wp-content/uploads/2020/10/FM_HTU_Zeo_Light_System_DE.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Oligoelementi per i colori verdi, gialli e turchesi dei coralli. All'inizio 0,5 ml per 100 l a settimana, suddivisi in dosi ogni 3–4 giorni (2 giorni di distanza da Coral Vitality); aumenta di 0,5 ml ogni mese. Di solito 1–2,5 ml, al massimo 3 ml per 100 l ogni 4 giorni. Somministra i tre Color Elements insieme e bilanciali secondo il colore desiderato.",
+    "remark": "Incerto: dosaggio dalle istruzioni del sistema Zeo-Light, le pagine dei prodotti non ne indicano; i rivenditori indicano 2–3 ml per 100 l a settimana. Derivato: limite giornaliero da 3 ml per 100 l ogni 4 giorni.",
+    "composition": "Minerali in traccia organici e inorganici, sostanze che favoriscono la crescita (nessun elenco degli elementi)"
+   },
+   "en": {
+    "hint": "Trace elements for green, yellow and turquoise coral colours. Start with 0.5 ml per 100 l per week, split into doses every 3–4 days (2 days apart from Coral Vitality); increase by 0.5 ml monthly. Usual are 1–2.5 ml, no more than 3 ml per 100 l every 4 days. Give the three Color Elements together and adjust to the desired colour.",
+    "remark": "Uncertain: Dosage from the instructions for the Zeo-Light system, the product pages give none; retailers state 2–3 ml per 100 l per week. Derived: daily limit from 3 ml per 100 l every 4 days.",
+    "composition": "Organic and inorganic trace minerals, growth-promoting substances (no element list)"
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-color-elements-blue-purple",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Color Elements Blue Purple",
+  "category": "trace",
+  "unit": "ml",
+  "maxPer100lPerDay": 0.75,
+  "dose": {
+   "start": 0.5,
+   "max": 5.25,
+   "interval": "week",
+   "everyDays": 4,
+   "step": {
+    "per100l": 0.5,
+    "everyDays": 30
+   }
+  },
+  "hint": "Spurenelemente für blaue und violette Korallenfarben. Anfangs 0,5 ml je 100 l pro Woche, verteilt auf Gaben alle 3–4 Tage (2 Tage Abstand zu Coral Vitality); monatlich um 0,5 ml steigern. Üblich sind 1–2,5 ml, höchstens 3 ml je 100 l alle 4 Tage. Die drei Color Elements zusammen geben und nach Wunschfarbe abstimmen.",
+  "remark": "Unsicher: Dosierung aus der Anleitung zum Zeo-Light-System, die Produktseiten nennen keine; Händler nennen 2–3 ml je 100 l pro Woche. Abgeleitet: Tagesgrenze aus 3 ml je 100 l alle 4 Tage.",
+  "composition": "Organische und anorganische Spurenminerale, wachstumsfördernde Stoffe (keine Elementliste)",
+  "source": "https://www.faunamarin.de/color-elements-blue-purple-complex-fuer-leuchtend-blaue-korallen/ https://www.faunamarin.de/wp-content/uploads/2020/10/FM_HTU_Zeo_Light_System_DE.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Oligoelementi per i colori blu e viola dei coralli. All'inizio 0,5 ml per 100 l a settimana, suddivisi in dosi ogni 3–4 giorni (2 giorni di distanza da Coral Vitality); aumenta di 0,5 ml ogni mese. Di solito 1–2,5 ml, al massimo 3 ml per 100 l ogni 4 giorni. Somministra i tre Color Elements insieme e bilanciali secondo il colore desiderato.",
+    "remark": "Incerto: dosaggio dalle istruzioni del sistema Zeo-Light, le pagine dei prodotti non ne indicano; i rivenditori indicano 2–3 ml per 100 l a settimana. Derivato: limite giornaliero da 3 ml per 100 l ogni 4 giorni.",
+    "composition": "Minerali in traccia organici e inorganici, sostanze che favoriscono la crescita (nessun elenco degli elementi)"
+   },
+   "en": {
+    "hint": "Trace elements for blue and purple coral colours. Start with 0.5 ml per 100 l per week, split into doses every 3–4 days (2 days apart from Coral Vitality); increase by 0.5 ml monthly. Usual are 1–2.5 ml, no more than 3 ml per 100 l every 4 days. Give the three Color Elements together and adjust to the desired colour.",
+    "remark": "Uncertain: Dosage from the instructions for the Zeo-Light system, the product pages give none; retailers state 2–3 ml per 100 l per week. Derived: daily limit from 3 ml per 100 l every 4 days.",
+    "composition": "Organic and inorganic trace minerals, growth-promoting substances (no element list)"
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-ba",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace Ba",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "ba": 0.05
+  },
+  "maxPer100lPerDay": 10,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Barium. 10 ml je 100 l heben Barium um etwa 5 µg/l; höchstens 5 µg/l am Tag. Anwendung laut Hersteller: einfach. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di bario rilevata nell'analisi ICP. 10 ml per 100 l alzano il bario di circa 5 µg/l; al massimo 5 µg/l al giorno. Uso secondo il produttore: facile. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of barium found in an ICP analysis. 10 ml per 100 l raise barium by about 5 µg/l; no more than 5 µg/l a day. Use according to the manufacturer: easy. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-co",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace Co",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "co": 0.4
+  },
+  "maxPer100lPerDay": 0.25,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Cobalt. 1 ml je 100 l hebt Cobalt um etwa 4 µg/l; höchstens 1 µg/l am Tag. Anwendung laut Hersteller: vorsichtig. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di cobalto rilevata nell'analisi ICP. 1 ml per 100 l alza il cobalto di circa 4 µg/l; al massimo 1 µg/l al giorno. Uso secondo il produttore: con cautela. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of cobalt found in an ICP analysis. 1 ml per 100 l raises cobalt by about 4 µg/l; no more than 1 µg/l a day. Use according to the manufacturer: careful. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-cr",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace Cr",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "cr": 0.05
+  },
+  "maxPer100lPerDay": 1,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Chrom. 1 ml je 100 l hebt Chrom um etwa 0,5 µg/l; höchstens 0,5 µg/l am Tag. Anwendung laut Hersteller: äußerst vorsichtig, nur für Erfahrene. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di cromo rilevata nell'analisi ICP. 1 ml per 100 l alza il cromo di circa 0,5 µg/l; al massimo 0,5 µg/l al giorno. Uso secondo il produttore: con estrema cautela, solo per esperti. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of chromium found in an ICP analysis. 1 ml per 100 l raises chromium by about 0.5 µg/l; no more than 0.5 µg/l a day. Use according to the manufacturer: extremely careful, for experienced users only. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-f",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace F",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "f": 2
+  },
+  "maxPer100lPerDay": 25,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Fluor. 10 ml je 100 l heben Fluor um etwa 0,2 mg/l; höchstens 0,5 mg/l am Tag. Anwendung laut Hersteller: vorsichtig. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di fluoro rilevata nell'analisi ICP. 10 ml per 100 l alzano il fluoro di circa 0,2 mg/l; al massimo 0,5 mg/l al giorno. Uso secondo il produttore: con cautela. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of fluorine found in an ICP analysis. 10 ml per 100 l raise fluorine by about 0.2 mg/l; no more than 0.5 mg/l a day. Use according to the manufacturer: careful. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-fe",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace Fe",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "fe": 0.4
+  },
+  "maxPer100lPerDay": 0.25,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Eisen. 1 ml je 100 l hebt Eisen um etwa 4 µg/l; höchstens 1 µg/l am Tag. Anwendung laut Hersteller: vorsichtig. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di ferro rilevata nell'analisi ICP. 1 ml per 100 l alza il ferro di circa 4 µg/l; al massimo 1 µg/l al giorno. Uso secondo il produttore: con cautela. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of iron found in an ICP analysis. 1 ml per 100 l raises iron by about 4 µg/l; no more than 1 µg/l a day. Use according to the manufacturer: careful. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-i",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace I",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "iodine": 1
+  },
+  "maxPer100lPerDay": 3,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Iod. 1 ml je 100 l hebt Iod um etwa 10 µg/l; höchstens 30 µg/l am Tag. Anwendung laut Hersteller: einfach. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di iodio rilevata nell'analisi ICP. 1 ml per 100 l alza lo iodio di circa 10 µg/l; al massimo 30 µg/l al giorno. Uso secondo il produttore: facile. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of iodine found in an ICP analysis. 1 ml per 100 l raises iodine by about 10 µg/l; no more than 30 µg/l a day. Use according to the manufacturer: easy. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-li",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace Li",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "li": 1.5
+  },
+  "maxPer100lPerDay": 2,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Lithium. 1 ml je 100 l hebt Lithium um etwa 15 µg/l; höchstens 30 µg/l am Tag. Anwendung laut Hersteller: vorsichtig. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di litio rilevata nell'analisi ICP. 1 ml per 100 l alza il litio di circa 15 µg/l; al massimo 30 µg/l al giorno. Uso secondo il produttore: con cautela. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of lithium found in an ICP analysis. 1 ml per 100 l raises lithium by about 15 µg/l; no more than 30 µg/l a day. Use according to the manufacturer: careful. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-mn",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace Mn",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "mn": 0.4
+  },
+  "maxPer100lPerDay": 0.25,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Mangan. 1 ml je 100 l hebt Mangan um etwa 4 µg/l; höchstens 1 µg/l am Tag. Anwendung laut Hersteller: einfach. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di manganese rilevata nell'analisi ICP. 1 ml per 100 l alza il manganese di circa 4 µg/l; al massimo 1 µg/l al giorno. Uso secondo il produttore: facile. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of manganese found in an ICP analysis. 1 ml per 100 l raises manganese by about 4 µg/l; no more than 1 µg/l a day. Use according to the manufacturer: easy. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-mo",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace Mo",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "mo": 0.6
+  },
+  "maxPer100lPerDay": 1,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Molybdän. 1 ml je 100 l hebt Molybdän um etwa 6 µg/l; höchstens 6 µg/l am Tag. Anwendung laut Hersteller: einfach. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di molibdeno rilevata nell'analisi ICP. 1 ml per 100 l alza il molibdeno di circa 6 µg/l; al massimo 6 µg/l al giorno. Uso secondo il produttore: facile. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of molybdenum found in an ICP analysis. 1 ml per 100 l raises molybdenum by about 6 µg/l; no more than 6 µg/l a day. Use according to the manufacturer: easy. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-ni",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace Ni",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "ni": 0.4
+  },
+  "maxPer100lPerDay": 1,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Nickel. 1 ml je 100 l hebt Nickel um etwa 4 µg/l; höchstens 4 µg/l am Tag. Anwendung laut Hersteller: einfach. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di nichel rilevata nell'analisi ICP. 1 ml per 100 l alza il nichel di circa 4 µg/l; al massimo 4 µg/l al giorno. Uso secondo il produttore: facile. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of nickel found in an ICP analysis. 1 ml per 100 l raises nickel by about 4 µg/l; no more than 4 µg/l a day. Use according to the manufacturer: easy. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-v",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace V",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "v": 0.5
+  },
+  "maxPer100lPerDay": 0.4,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Vanadium. 1 ml je 100 l hebt Vanadium um etwa 5 µg/l; höchstens 2 µg/l am Tag. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di vanadio rilevata nell'analisi ICP. 1 ml per 100 l alza il vanadio di circa 5 µg/l; al massimo 2 µg/l al giorno. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of vanadium found in an ICP analysis. 1 ml per 100 l raises vanadium by about 5 µg/l; no more than 2 µg/l a day. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-trace-zn",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Trace Zn",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "zn": 1
+  },
+  "maxPer100lPerDay": 0.3,
+  "hint": "Einzelelement gegen einen in der ICP-Analyse gefundenen Mangel an Zink. 1 ml je 100 l hebt Zink um etwa 10 µg/l; höchstens 3 µg/l am Tag. Verschlossen, bei Raumtemperatur und dunkel lagern.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_TRACE_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo contro una carenza di zinco rilevata nell'analisi ICP. 1 ml per 100 l alza lo zinco di circa 10 µg/l; al massimo 3 µg/l al giorno. Conserva chiuso, a temperatura ambiente e al buio.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element against a deficiency of zinc found in an ICP analysis. 1 ml per 100 l raises zinc by about 10 µg/l; no more than 3 µg/l a day. Store closed, at room temperature and dark.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-k",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals K",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "potassium": 100
+  },
+  "maxPer100lPerDay": 50,
+  "hint": "Einzelelement, nach Messung oder Analyse dosieren. 10 ml je 100 l heben Kalium um etwa 10 mg/l; höchstens 50 mg/l am Tag. Kalium nie unter 370 mg/l fallen lassen.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo, dosa in base a misurazione o analisi. 10 ml per 100 l alzano il potassio di circa 10 mg/l; al massimo 50 mg/l al giorno. Non lasciare mai scendere il potassio sotto 370 mg/l.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element, dose according to a test or analysis. 10 ml per 100 l raise potassium by about 10 mg/l; no more than 50 mg/l a day. Never let potassium fall below 370 mg/l.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-sr",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Sr",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "sr": 20
+  },
+  "maxPer100lPerDay": 10,
+  "hint": "Einzelelement, nach Messung oder Analyse dosieren. 10 ml je 100 l heben Strontium um etwa 2 mg/l – das ist zugleich der höchste Anstieg am Tag.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo, dosa in base a misurazione o analisi. 10 ml per 100 l alzano lo stronzio di circa 2 mg/l – che è anche l'aumento massimo al giorno.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element, dose according to a test or analysis. 10 ml per 100 l raise strontium by about 2 mg/l – this is also the maximum rise per day.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-b",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals B",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "boron": 6.667
+  },
+  "maxPer100lPerDay": 30,
+  "hint": "Einzelelement, nach Messung oder Analyse dosieren. 15 ml je 100 l heben Bor um etwa 1 mg/l; höchstens 2 mg/l am Tag.",
+  "remark": "Abgeleitet: Tagesgrenze aus dem höchsten Tagesanstieg des Herstellers berechnet.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo, dosa in base a misurazione o analisi. 15 ml per 100 l alzano il boro di circa 1 mg/l; al massimo 2 mg/l al giorno.",
+    "remark": "Derivato: limite giornaliero calcolato dall'aumento giornaliero massimo indicato dal produttore."
+   },
+   "en": {
+    "hint": "Single element, dose according to a test or analysis. 15 ml per 100 l raise boron by about 1 mg/l; no more than 2 mg/l a day.",
+    "remark": "Derived: daily limit calculated from the manufacturer's highest daily rise."
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-elementals-br",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Elementals Br",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "br": 100
+  },
+  "hint": "Einzelelement, nach Messung oder Analyse dosieren. 10 ml je 100 l heben Brom um etwa 10 mg/l; eine Tagesgrenze nennt die Anleitung nicht.",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2020/11/FM_HTU_ELEMENTALS_EN.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Elemento singolo, dosa in base a misurazione o analisi. 10 ml per 100 l alzano il bromo di circa 10 mg/l; le istruzioni non indicano un limite giornaliero."
+   },
+   "en": {
+    "hint": "Single element, dose according to a test or analysis. 10 ml per 100 l raise bromine by about 10 mg/l; the instructions give no daily limit."
+   }
+  }
+ },
+ {
+  "id": "aquaforest-iodum",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – Iodum",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "iodine": 1
+  },
+  "maxPer100lPerDay": 2,
+  "dose": {
+   "start": 1,
+   "max": 2,
+   "interval": "day"
+  },
+  "hint": "Empfohlen täglich 1 ml je 100 l; 10 ml je 100 l heben Iod um 0,1 mg/l. Sicher sind höchstens 2 ml je 100 l am Tag, größere Korrekturen auf mehrere Tage verteilen. Ziel 0,055–0,07 mg/l.",
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/iodum/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Consigliato ogni giorno 1 ml per 100 l; 10 ml per 100 l alzano lo iodio di 0,1 mg/l. È sicuro al massimo 2 ml per 100 l al giorno, distribuisci le correzioni più grandi su più giorni. Obiettivo 0,055–0,07 mg/l."
+   },
+   "en": {
+    "hint": "Recommended 1 ml per 100 l daily; 10 ml per 100 l raise iodine by 0.1 mg/l. No more than 2 ml per 100 l a day is safe; spread larger corrections over several days. Target 0.055–0.07 mg/l."
+   }
+  }
+ },
+ {
+  "id": "aquaforest-strontium",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – Strontium",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "sr": 10
+  },
+  "maxPer100lPerDay": 10,
+  "dose": {
+   "start": 0.5,
+   "max": 10,
+   "interval": "day"
+  },
+  "hint": "Empfohlen täglich 0,5 ml je 100 l; 10 ml je 100 l heben Strontium um 1 mg/l, mehr nicht am Tag. Größere Korrekturen verteilen und nach Tests anpassen; Ziel 6–10 mg/l. Enthält auch etwas Barium.",
+  "composition": "Strontium mit Barium (Bariumgehalt nicht angegeben)",
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/strontium/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Consigliato ogni giorno 0,5 ml per 100 l; 10 ml per 100 l alzano lo stronzio di 1 mg/l, non di più al giorno. Distribuisci le correzioni più grandi e adatta in base ai test; obiettivo 6–10 mg/l. Contiene anche un po' di bario.",
+    "composition": "Stronzio con bario (contenuto di bario non indicato)"
+   },
+   "en": {
+    "hint": "Recommended 0.5 ml per 100 l daily; 10 ml per 100 l raise strontium by 1 mg/l, no more per day. Spread larger corrections and adjust according to tests; target 6–10 mg/l. Also contains some barium.",
+    "composition": "Strontium with barium (barium content not stated)"
+   }
+  }
+ },
+ {
+  "id": "aquaforest-ferrum",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – Ferrum",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "fe": 0.1
+  },
+  "maxPer100lPerDay": 1,
+  "dose": {
+   "start": 0.25,
+   "max": 1,
+   "interval": "day"
+  },
+  "hint": "Empfohlen täglich 0,25 ml je 100 l; 1 ml je 100 l hebt Eisen um 0,001 mg/l, höchstens 1 ml je 100 l am Tag. Ziel 0,002–0,006 mg/l.",
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/ferrum/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Consigliato ogni giorno 0,25 ml per 100 l; 1 ml per 100 l alza il ferro di 0,001 mg/l, al massimo 1 ml per 100 l al giorno. Obiettivo 0,002–0,006 mg/l."
+   },
+   "en": {
+    "hint": "Recommended 0.25 ml per 100 l daily; 1 ml per 100 l raises iron by 0.001 mg/l, no more than 1 ml per 100 l a day. Target 0.002–0.006 mg/l."
+   }
+  }
+ },
+ {
+  "id": "aquaforest-kalium-1000-ml",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – Kalium (1000 ml)",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "potassium": 100
+  },
+  "maxPer100lPerDay": 20,
+  "hint": "Nach Test dosieren. 10 ml je 100 l heben Kalium um 10 mg/l; sicher sind höchstens 20 ml je 100 l am Tag, größere Korrekturen verteilen. Ziel 360–420 mg/l.",
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/kalium/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Dosa in base al test. 10 ml per 100 l alzano il potassio di 10 mg/l; è sicuro al massimo 20 ml per 100 l al giorno, distribuisci le correzioni più grandi. Obiettivo 360–420 mg/l."
+   },
+   "en": {
+    "hint": "Dose according to tests. 10 ml per 100 l raise potassium by 10 mg/l; no more than 20 ml per 100 l a day is safe, spread larger corrections. Target 360–420 mg/l."
+   }
+  }
+ },
+ {
+  "id": "aquaforest-kalium-tropfen",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – Kalium (Tropfen)",
+  "category": "trace",
+  "unit": "drops",
+  "dose": {
+   "start": 1,
+   "interval": "day"
+  },
+  "hint": "Täglich 1 Tropfen je 100 l, an den Korallenbesatz anpassen. Laut Hersteller hebt 1 ml je 100 l Kalium um 1,86 mg/l (186 mg je ml); die Tropfengröße ist nicht angegeben. Ziel 360–380 mg/l.",
+  "remark": "Unsicher: Gleicher Name wie Kalium 1000 ml, aber andere Konzentration (186 statt 100 mg/ml); ein Tropfen am Tag bringt nur sehr wenig Kalium.",
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/kalium-2/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Ogni giorno 1 goccia per 100 l, da adattare alla popolazione di coralli. Secondo il produttore 1 ml per 100 l alza il potassio di 1,86 mg/l (186 mg per ml); la dimensione della goccia non è indicata. Obiettivo 360–380 mg/l.",
+    "remark": "Incerto: stesso nome di Kalium 1000 ml, ma concentrazione diversa (186 invece di 100 mg/ml); una goccia al giorno apporta pochissimo potassio.",
+    "name": "Aquaforest – Kalium (gocce)"
+   },
+   "en": {
+    "hint": "1 drop per 100 l daily, adjusted to the coral stocking. According to the manufacturer, 1 ml per 100 l raises potassium by 1.86 mg/l (186 mg per ml); the drop size is not stated. Target 360–380 mg/l.",
+    "remark": "Uncertain: Same name as Kalium 1000 ml, but a different concentration (186 instead of 100 mg/ml); one drop a day adds very little potassium.",
+    "name": "Aquaforest – Kalium (drops)"
+   }
+  }
+ },
+ {
+  "id": "aquaforest-micro-e",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – Micro E",
+  "category": "trace",
+  "unit": "drops",
+  "dose": {
+   "start": 1,
+   "interval": "day"
+  },
+  "hint": "Täglich 1 Tropfen je 100 l. Konzentrierte Mischung von Schwermetall-Spurenelementen; Anstieg je Tropfen und Höchstmenge nennt der Hersteller nicht.",
+  "composition": "Mn, V, Zn, Ni, Fe, Cr, Co, Cu",
+  "source": "https://aquaforest.eu/en/products/seawater/water-treatment/micro-e/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Ogni giorno 1 goccia per 100 l. Miscela concentrata di oligoelementi di metalli pesanti; il produttore non indica l'aumento per goccia né la quantità massima."
+   },
+   "en": {
+    "hint": "1 drop per 100 l daily. Concentrated mixture of heavy-metal trace elements; the manufacturer states neither the rise per drop nor a maximum amount."
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-iodion",
+  "manufacturer": "Brightwell Aquatics",
+  "name": "Brightwell Aquatics – Iodion",
+  "category": "trace",
+  "unit": "ml",
+  "dose": {
+   "start": 2.64
+  },
+  "hint": "5 ml (eine Kappe) je 190 l alle 2–3 Tage oder nach Bedarf, um Iod bei 0,04–0,06 mg/l zu halten (2,64 ml je 100 l je Gabe). Vor Gebrauch gut schütteln.",
+  "remark": "Unsicher: Menge steht nur auf der Flasche, hier nach der Etikettabschrift eines Händlers; der Anstieg je ml ist unklar (Angaben widersprechen sich). Abgeleitet: Mengen je 100 l aus US-Gallonen umgerechnet. Herstellerangabe nach Händlerseite.",
+  "composition": "Iodidlösung",
+  "source": "https://www.brightwellaquatics.com/products/iodiont.php https://www.bulkreefsupply.com/iodion-liquid-iodine-supplement-brightwell-aquatics.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "5 ml (un tappo) per 190 l ogni 2–3 giorni o secondo necessità, per mantenere lo iodio a 0,04–0,06 mg/l (2,64 ml per 100 l a dose). Agita bene prima dell'uso.",
+    "remark": "Incerto: la quantità è indicata solo sul flacone, qui secondo la trascrizione dell'etichetta di un rivenditore; l'aumento per ml non è chiaro (le indicazioni si contraddicono). Derivato: quantità per 100 l convertite da galloni USA. Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Soluzione di ioduro"
+   },
+   "en": {
+    "hint": "5 ml (one cap) per 190 l every 2–3 days or as needed to keep iodine at 0.04–0.06 mg/l (2.64 ml per 100 l per dose). Shake well before use.",
+    "remark": "Uncertain: The amount is only on the bottle, here taken from a retailer's transcript of the label; the rise per ml is unclear (statements contradict each other). Derived: amounts per 100 l converted from US gallons. Manufacturer statement from a retailer page.",
+    "composition": "Iodide solution"
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-potassion",
+  "manufacturer": "Brightwell Aquatics",
+  "name": "Brightwell Aquatics – Potassion",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "potassium": 80
+  },
+  "maxPer100lPerDay": 13.21,
+  "dose": {
+   "start": 1.32,
+   "max": 13.21,
+   "interval": "day"
+  },
+  "hint": "Einfach: 5 ml je 190 l jeden zweiten Tag oder nach Bedarf (Ziel 390–410 mg/l). Genau: 1 ml hebt Kalium in 3,785 l um etwa 21 mg/l; unter 390 mg/l täglich höchstens 10 ml je 76 l bis zum Zielbereich, danach nach gemessenem Tagesverbrauch, am besten täglich.",
+  "remark": "Abgeleitet: Mengen je 100 l aus US-Gallonen umgerechnet. Startmenge als Tagesmittel der Gabe jeden zweiten Tag.",
+  "composition": "Gereinigtes Wasser, Kaliumsulfat, Kaliumchlorid (80.000 ppm K)",
+  "source": "https://www.brightwellaquatics.com/products/potassiont.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Semplice: 5 ml per 190 l a giorni alterni o secondo necessità (obiettivo 390–410 mg/l). Preciso: 1 ml alza il potassio in 3,785 l di circa 21 mg/l; sotto 390 mg/l al massimo 10 ml per 76 l al giorno fino all'intervallo obiettivo, poi in base al consumo giornaliero misurato, meglio ogni giorno.",
+    "remark": "Derivato: quantità per 100 l convertite da galloni USA. Quantità iniziale come media giornaliera della dose a giorni alterni.",
+    "composition": "Acqua purificata, solfato di potassio, cloruro di potassio (80.000 ppm K)"
+   },
+   "en": {
+    "hint": "Simple: 5 ml per 190 l every other day or as needed (target 390–410 mg/l). Precise: 1 ml raises potassium in 3.785 l by about 21 mg/l; below 390 mg/l no more than 10 ml per 76 l daily until in the target range, then according to the measured daily consumption, ideally daily.",
+    "remark": "Derived: amounts per 100 l converted from US gallons. Starting amount as the daily average of the every-other-day dose.",
+    "composition": "Purified water, potassium sulfate, potassium chloride (80,000 ppm K)"
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-strontion",
+  "manufacturer": "Brightwell Aquatics",
+  "name": "Brightwell Aquatics – Strontion",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "sr": 30.28
+  },
+  "maxPer100lPerDay": 13.21,
+  "dose": {
+   "start": 3.3,
+   "max": 13.21,
+   "interval": "day"
+  },
+  "hint": "Einfach: 5 ml je 76 l jeden zweiten Tag oder nach Bedarf (Ziel 8–12 mg/l). Genau: 1 ml hebt Strontium in 3,785 l um 8 mg/l; unter 8 mg/l täglich höchstens 10 ml je 76 l bis zum Zielbereich, danach nach gemessenem Tagesverbrauch.",
+  "remark": "Abgeleitet: Mengen je 100 l aus US-Gallonen umgerechnet. Startmenge als Tagesmittel der Gabe jeden zweiten Tag.",
+  "composition": "Gereinigtes Wasser, Strontiumchlorid (30.280 ppm Sr)",
+  "source": "https://www.brightwellaquatics.com/products/strontiont.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Semplice: 5 ml per 76 l a giorni alterni o secondo necessità (obiettivo 8–12 mg/l). Preciso: 1 ml alza lo stronzio in 3,785 l di 8 mg/l; sotto 8 mg/l al massimo 10 ml per 76 l al giorno fino all'intervallo obiettivo, poi in base al consumo giornaliero misurato.",
+    "remark": "Derivato: quantità per 100 l convertite da galloni USA. Quantità iniziale come media giornaliera della dose a giorni alterni.",
+    "composition": "Acqua purificata, cloruro di stronzio (30.280 ppm Sr)"
+   },
+   "en": {
+    "hint": "Simple: 5 ml per 76 l every other day or as needed (target 8–12 mg/l). Precise: 1 ml raises strontium in 3.785 l by 8 mg/l; below 8 mg/l no more than 10 ml per 76 l daily until in the target range, then according to the measured daily consumption.",
+    "remark": "Derived: amounts per 100 l converted from US gallons. Starting amount as the daily average of the every-other-day dose.",
+    "composition": "Purified water, strontium chloride (30,280 ppm Sr)"
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-replenish",
+  "manufacturer": "Brightwell Aquatics",
+  "name": "Brightwell Aquatics – Replenish",
+  "category": "trace",
+  "unit": "ml",
+  "dose": {
+   "start": 2.64,
+   "interval": "week",
+   "step": {
+    "per100l": 2.64,
+    "everyDays": 28,
+    "upTo": 5.28
+   }
+  },
+  "hint": "Einfach: 0,5 ml (etwa 10 Tropfen) je 95 l jeden zweiten Tag. Genau: vier Wochen lang 2,64 ml je 100 l pro Woche, dann über weitere vier Wochen auf 5,28 ml je 100 l pro Woche steigern und dabei bleiben, am besten täglich verteilt. Starke Überdosis schadet; Abschäumer weiterlaufen lassen. Enthält kein Iod.",
+  "remark": "Abgeleitet: Mengen je 100 l aus US-Gallonen umgerechnet.",
+  "composition": "Salze von Ba, V, Zn, Ni, Cr, Fe, Mn, Hf, Co, Seltenen Erden u. a. (29 Neben- und Spurenelemente)",
+  "source": "https://www.brightwellaquatics.com/products/replenisht.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Semplice: 0,5 ml (circa 10 gocce) per 95 l a giorni alterni. Preciso: per quattro settimane 2,64 ml per 100 l a settimana, poi nell'arco di altre quattro settimane aumenta a 5,28 ml per 100 l a settimana e resta su quel valore, meglio suddiviso ogni giorno. Un forte sovradosaggio è dannoso; lascia acceso lo schiumatoio. Non contiene iodio.",
+    "remark": "Derivato: quantità per 100 l convertite da galloni USA.",
+    "composition": "Sali di Ba, V, Zn, Ni, Cr, Fe, Mn, Hf, Co, terre rare e altri (29 elementi minori e in traccia)"
+   },
+   "en": {
+    "hint": "Simple: 0.5 ml (about 10 drops) per 95 l every other day. Precise: 2.64 ml per 100 l per week for four weeks, then increase to 5.28 ml per 100 l per week over another four weeks and stay there, ideally split into daily doses. A heavy overdose is harmful; keep the skimmer running. Contains no iodine.",
+    "remark": "Derived: amounts per 100 l converted from US gallons.",
+    "composition": "Salts of Ba, V, Zn, Ni, Cr, Fe, Mn, Hf, Co, rare earths and others (29 minor and trace elements)"
+   }
+  }
+ },
+ {
+  "id": "seachem-reef-iodide",
+  "manufacturer": "Seachem",
+  "name": "Seachem – Reef Iodide",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "iodine": 8
+  },
+  "dose": {
+   "start": 1.25,
+   "interval": "day"
+  },
+  "hint": "Für den Einstieg 5 ml je 200 l jeden zweiten Tag. Genau: 1 ml je 80 l täglich hebt Iodid um 0,10 mg/l; auf 0,06–0,08 mg/l einstellen, 6–12 Stunden nach der Gabe messen und zweimal im Monat testen.",
+  "composition": "Stabilisiertes Kaliumiodid, 8.000 mg/l Iodid",
+  "source": "https://seachem.com/reef-iodide.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Per iniziare 5 ml per 200 l a giorni alterni. Preciso: 1 ml per 80 l al giorno alza lo ioduro di 0,10 mg/l; regola a 0,06–0,08 mg/l, misura 6–12 ore dopo la dose e testa due volte al mese.",
+    "composition": "Ioduro di potassio stabilizzato, 8000 mg/l di ioduro"
+   },
+   "en": {
+    "hint": "To start, 5 ml per 200 l every other day. Precise: 1 ml per 80 l daily raises iodide by 0.10 mg/l; adjust to 0.06–0.08 mg/l, test 6–12 hours after dosing and test twice a month.",
+    "composition": "Stabilised potassium iodide, 8,000 mg/l iodide"
+   }
+  }
+ },
+ {
+  "id": "seachem-reef-potassium",
+  "manufacturer": "Seachem",
+  "name": "Seachem – Reef Potassium",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "potassium": 100
+  },
+  "dose": {
+   "start": 6.25,
+   "interval": "week"
+  },
+  "hint": "Für den Einstieg 5 ml je 160 l zweimal pro Woche oder nach Bedarf (etwa +3 mg/l). Genau: ml = 0,01 × Liter × gewünschter Anstieg. Über mehrere Tage langsam anheben; Ziel 380–400 mg/l.",
+  "composition": "Kaliumchlorid, 10 % K",
+  "source": "https://seachem.com/reef-potassium.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Per iniziare 5 ml per 160 l due volte a settimana o secondo necessità (circa +3 mg/l). Preciso: ml = 0,01 × litri × aumento desiderato. Alza lentamente nell'arco di più giorni; obiettivo 380–400 mg/l.",
+    "composition": "Cloruro di potassio, 10 % K"
+   },
+   "en": {
+    "hint": "To start, 5 ml per 160 l twice a week or as needed (about +3 mg/l). Precise: ml = 0.01 × litres × desired rise. Raise slowly over several days; target 380–400 mg/l.",
+    "composition": "Potassium chloride, 10 % K"
+   }
+  }
+ },
+ {
+  "id": "seachem-reef-strontium",
+  "manufacturer": "Seachem",
+  "name": "Seachem – Reef Strontium",
+  "category": "trace",
+  "unit": "ml",
+  "effects": {
+   "sr": 10
+  },
+  "dose": {
+   "start": 12.5,
+   "interval": "week"
+  },
+  "hint": "Für den Einstieg 5 ml je 80 l zweimal pro Woche (je etwa +0,6 mg/l). Genau: ml = 0,1 × Liter × gewünschter Anstieg; Ziel 8–12 mg/l, große Korrekturen langsam. Nicht mit Carbonat-Zusätzen mischen; enthält Glutaraldehyd (kann allergisch wirken).",
+  "composition": "Strontiumgluconat-Komplex, 10.000 mg/l Sr",
+  "source": "https://seachem.com/reef-strontium.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Per iniziare 5 ml per 80 l due volte a settimana (ognuna circa +0,6 mg/l). Preciso: ml = 0,1 × litri × aumento desiderato; obiettivo 8–12 mg/l, grandi correzioni lentamente. Non mescolare con additivi a base di carbonato; contiene glutaraldeide (può causare allergie).",
+    "composition": "Complesso di gluconato di stronzio, 10.000 mg/l Sr"
+   },
+   "en": {
+    "hint": "To start, 5 ml per 80 l twice a week (about +0.6 mg/l each). Precise: ml = 0.1 × litres × desired rise; target 8–12 mg/l, make large corrections slowly. Do not mix with carbonate supplements; contains glutaraldehyde (may cause allergies).",
+    "composition": "Strontium gluconate complex, 10,000 mg/l Sr"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-elimi-phos",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Elimi-Phos",
+  "category": "adsorber",
+  "unit": "g",
+  "dose": {
+   "start": 20,
+   "max": 50,
+   "interval": "once"
+  },
+  "hint": "Menge, die im System bleibt: etwa 100 g je 200 l Gesamtwasser im Filterbeutel im Filter oder in starker Strömung. Bei vielen Gelbstoffen mit 100 g je 500 l beginnen und dann steigern. Einmal pro Woche auflockern und kurz unter fließendem Wasser spülen. Ersetzen, wenn Phosphat wieder steigt; bei sehr hohem Phosphat besser Elimi-Phos Rapid.",
+  "composition": "Aluminiumoxid-Granulat",
+  "source": "https://www.tropic-marin-smartinfo.com/elimi-phos-elimi-phos-longlife",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Quantità che resta nel sistema: circa 100 g per 200 l di acqua totale in un sacchetto filtrante nel filtro o in una corrente forte. Con molte sostanze ingiallenti inizia con 100 g per 500 l e poi aumenta. Una volta a settimana smuovi il materiale e sciacqualo brevemente sotto acqua corrente. Sostituisci quando il fosfato risale; con fosfato molto alto meglio Elimi-Phos Rapid.",
+    "composition": "Granulato di ossido di alluminio"
+   },
+   "en": {
+    "hint": "Amount that stays in the system: about 100 g per 200 l of total water in a filter bag in the filter or in strong flow. With a lot of yellowing substances, start with 100 g per 500 l and then increase. Loosen once a week and rinse briefly under running water. Replace when phosphate rises again; with very high phosphate Elimi-Phos Rapid is better.",
+    "composition": "Aluminium oxide granules"
+   }
+  }
+ },
+ {
+  "id": "tropic-marin-elimi-phos-longlife",
+  "manufacturer": "Tropic Marin",
+  "name": "Tropic Marin – Elimi-Phos Longlife",
+  "category": "adsorber",
+  "unit": "g",
+  "dose": {
+   "start": 20,
+   "max": 50,
+   "interval": "once"
+  },
+  "hint": "Menge, die im System bleibt: etwa 100 g je 200 l im Filter oder in starker Strömung; bei vielen Gelbstoffen mit 100 g je 500 l beginnen. Einmal pro Woche auflockern und kurz spülen; ersetzen, wenn Phosphat wieder steigt.",
+  "composition": "Reines, trockenes Eisenhydroxid-Granulat",
+  "source": "https://www.tropic-marin-smartinfo.com/elimi-phos-elimi-phos-longlife",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Quantità che resta nel sistema: circa 100 g per 200 l nel filtro o in una corrente forte; con molte sostanze ingiallenti inizia con 100 g per 500 l. Una volta a settimana smuovi e sciacqua brevemente; sostituisci quando il fosfato risale.",
+    "composition": "Granulato di idrossido di ferro puro e secco"
+   },
+   "en": {
+    "hint": "Amount that stays in the system: about 100 g per 200 l in the filter or in strong flow; with a lot of yellowing substances, start with 100 g per 500 l. Loosen once a week and rinse briefly; replace when phosphate rises again.",
+    "composition": "Pure, dry iron hydroxide granules"
+   }
+  }
+ },
+ {
+  "id": "rowa-rowaphos",
+  "manufacturer": "ROWA",
+  "name": "ROWA – ROWAphos",
+  "category": "adsorber",
+  "unit": "g",
+  "dose": {
+   "start": 50,
+   "max": 50,
+   "interval": "once"
+  },
+  "hint": "Herstellertabelle für 1 mg/l Phosphat: 100 g für bis zu 200 l Meerwasser, größere Packungen entsprechend. In einem langsam durchströmten Phosphatfilter oder als letzte Filterstufe, im Filterbeutel oder zwischen Filterwatte. Nicht vorspülen; kurze rötliche Trübung ist harmlos. Hält je nach Phosphat bis zu einige Monate; ersetzen, wenn Phosphat steigt. Dose verschlossen halten.",
+  "remark": "Unsicher: Die Anleitung des Herstellers (12/2016) liegt nur beim Händler; der US-Vertrieb nennt 100 g je 100 US-Gallonen (etwa 26 g je 100 l) und 25 g Phosphat je kg – das passt nicht zur Herstellertabelle. Herstellerangabe nach Händlerseite.",
+  "composition": "Eisenhydroxid-Granulat",
+  "source": "https://www.aquaristikshop.com/download/pdf/manuals/285000.pdf https://fresh.bulkreefsupply.com/rowaphos-phosphate-remover.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Tabella del produttore per 1 mg/l di fosfato: 100 g per un massimo di 200 l di acqua marina, confezioni più grandi in proporzione. In un filtro per fosfati a flusso lento o come ultimo stadio di filtrazione, in un sacchetto filtrante o tra la lana filtrante. Non sciacquare prima; un breve intorbidimento rossastro è innocuo. Dura fino ad alcuni mesi a seconda del fosfato; sostituisci quando il fosfato sale. Tieni il barattolo chiuso.",
+    "remark": "Incerto: le istruzioni del produttore (12/2016) si trovano solo presso il rivenditore; il distributore USA indica 100 g per 100 galloni USA (circa 26 g per 100 l) e 25 g di fosfato per kg – il che non corrisponde alla tabella del produttore. Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Granulato di idrossido di ferro"
+   },
+   "en": {
+    "hint": "Manufacturer's table for 1 mg/l phosphate: 100 g for up to 200 l of seawater, larger packs accordingly. In a slowly perfused phosphate filter or as the last filter stage, in a filter bag or between filter floss. Do not pre-rinse; brief reddish cloudiness is harmless. Lasts up to a few months depending on phosphate; replace when phosphate rises. Keep the tin closed.",
+    "remark": "Uncertain: The manufacturer's instructions (12/2016) are only available from a retailer; the US distributor states 100 g per 100 US gallons (about 26 g per 100 l) and 25 g phosphate per kg – this does not match the manufacturer's table. Manufacturer statement from a retailer page.",
+    "composition": "Iron hydroxide granules"
+   }
+  }
+ },
+ {
+  "id": "seachem-phosguard",
+  "manufacturer": "Seachem",
+  "name": "Seachem – PhosGuard",
+  "category": "adsorber",
+  "unit": "ml",
+  "dose": {
+   "start": 42.5,
+   "max": 42.5,
+   "interval": "once"
+  },
+  "hint": "Etwa 85 ml je 200 l Meerwasser. Kugeln in die doppelte Menge Süßwasser geben (nie Wasser auf das trockene Mittel, nie zuerst Meerwasser – wird heiß), dann spülen. Im Filterbeutel im Filter oder in starker Strömung, nicht im Reaktor. Nach 4 Tagen messen; ist Phosphat nicht bei etwa 0,02 mg/l, ersetzen. Lieber oft wenig als selten viel: zu schnelles Senken stresst Korallen.",
+  "composition": "Poröse Aluminiumoxid-Kugeln",
+  "source": "https://seachem.com/phosguard.php",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Circa 85 ml per 200 l di acqua marina. Versa le sfere nel doppio della quantità di acqua dolce (mai acqua sul prodotto asciutto, mai prima acqua marina – si scalda), poi sciacqua. In un sacchetto filtrante nel filtro o in una corrente forte, non nel reattore. Misura dopo 4 giorni; se il fosfato non è a circa 0,02 mg/l, sostituisci. Meglio poco e spesso che tanto e di rado: abbassare troppo in fretta stressa i coralli.",
+    "composition": "Sfere porose di ossido di alluminio"
+   },
+   "en": {
+    "hint": "About 85 ml per 200 l of seawater. Put the beads into twice the amount of fresh water (never water onto the dry medium, never seawater first – it gets hot), then rinse. In a filter bag in the filter or in strong flow, not in a reactor. Test after 4 days; if phosphate is not at about 0.02 mg/l, replace. Better little and often than a lot rarely: lowering too fast stresses corals.",
+    "composition": "Porous aluminium oxide beads"
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-power-phos",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Power Phos",
+  "category": "adsorber",
+  "unit": "ml",
+  "dose": {
+   "start": 33.3,
+   "max": 66.7,
+   "interval": "once"
+  },
+  "hint": "Anfangs 100 ml je 300 l, nach 5 Tagen darf es mehr sein, nie über 200 ml je 300 l. Am besten zwischen Filterwatte, im Filterbeutel oder Fließbettfilter. Nicht auswaschen; rötliche Trübung ist normal, das Material kann warm werden. Ersetzen, wenn Phosphat steigt; nicht bei schon sehr niedrigem Phosphat. Nur für Meerwasser, reizt die Augen.",
+  "remark": "Unsicher: Menge nur auf Händlerseiten; die Steigerung nennen sie widersprüchlich (150 ml je 200 l bzw. je 300 l). Herstellerangabe nach Händlerseite.",
+  "composition": "Feuchtes, granuliertes Eisenhydroxid",
+  "source": "https://www.shop-meeresaquaristik.de/Filtersysteme-medien/Adsorptive-Filtermedien/Phosphatadsober/Fauna-Marin-Power-Phos-Eisenhydroxyd-Adsorber-1600-g-2000-ml-12037::2503.html https://www.swelluk.com/fauna-marin-power-phos https://www.faunamarin.de/en/power-phos-wet-iron-hydroxide-based-adsorber/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "All'inizio 100 ml per 300 l, dopo 5 giorni si può aumentare, mai oltre 200 ml per 300 l. Meglio tra la lana filtrante, in un sacchetto filtrante o in un filtro a letto fluido. Non lavare; l'intorbidimento rossastro è normale, il materiale può scaldarsi. Sostituisci quando il fosfato sale; non usare con fosfato già molto basso. Solo per acqua marina, irrita gli occhi.",
+    "remark": "Incerto: quantità solo su pagine di rivenditori; l'aumento lo indicano in modo contraddittorio (150 ml per 200 l o per 300 l). Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Idrossido di ferro granulato umido"
+   },
+   "en": {
+    "hint": "Start with 100 ml per 300 l; after 5 days it may be more, never over 200 ml per 300 l. Ideally between filter floss, in a filter bag or a fluidised bed filter. Do not wash out; reddish cloudiness is normal, the material may get warm. Replace when phosphate rises; not when phosphate is already very low. For seawater only, irritates the eyes.",
+    "remark": "Uncertain: Amount only on retailer pages; they state the increase inconsistently (150 ml per 200 l or per 300 l). Manufacturer statement from a retailer page.",
+    "composition": "Moist, granulated iron hydroxide"
+   }
+  }
+ },
+ {
+  "id": "fauna-marin-ultra-phos",
+  "manufacturer": "Fauna Marin",
+  "name": "Fauna Marin – Ultra Phos",
+  "category": "adsorber",
+  "unit": "g",
+  "dose": {
+   "start": 25,
+   "max": 50,
+   "interval": "once"
+  },
+  "hint": "Anfangs 50 g je 200 l, nach 14 Tagen bis 100 g je 200 l, nie mehr. Kurz spülen; kann im Wasser warm werden. In gut durchströmter Filterkammer oder im Fließbettfilter – dort deutlich stärker, also halbe Menge und mäßige Strömung. Ersetzen, wenn Phosphat steigt. Nicht bei Phosphat unter 0,03 mg/l oder nicht messbarem Nitrat.",
+  "remark": "Unsicher: Händler verkaufen „(Ultra) Phos 0.04“ mit anderer Menge (50–100 ml je 100 l); ob es dasselbe Produkt ist, ist unklar. Übernommen ist das Herstellerblatt.",
+  "composition": "Adsorberkugeln auf Aluminiumbasis (99,8 %)",
+  "source": "https://www.faunamarin.de/wp-content/uploads/2023/09/Ly_Ultra_Phos_EN_-How-to-Use_10_08_23.pdf",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "All'inizio 50 g per 200 l, dopo 14 giorni fino a 100 g per 200 l, mai di più. Sciacqua brevemente; in acqua può scaldarsi. In una camera filtrante con buon flusso o in un filtro a letto fluido – lì molto più efficace, quindi metà quantità e flusso moderato. Sostituisci quando il fosfato sale. Non usare con fosfato sotto 0,03 mg/l o nitrato non misurabile.",
+    "remark": "Incerto: i rivenditori vendono «(Ultra) Phos 0.04» con un'altra quantità (50–100 ml per 100 l); non è chiaro se sia lo stesso prodotto. È stata adottata la scheda del produttore.",
+    "composition": "Sfere adsorbenti a base di alluminio (99,8 %)"
+   },
+   "en": {
+    "hint": "Start with 50 g per 200 l, after 14 days up to 100 g per 200 l, never more. Rinse briefly; may get warm in water. In a well-perfused filter chamber or in a fluidised bed filter – much stronger there, so use half the amount and moderate flow. Replace when phosphate rises. Not with phosphate below 0.03 mg/l or unmeasurable nitrate.",
+    "remark": "Uncertain: Retailers sell “(Ultra) Phos 0.04” with a different amount (50–100 ml per 100 l); whether it is the same product is unclear. The manufacturer's sheet is used.",
+    "composition": "Aluminium-based adsorber beads (99.8 %)"
+   }
+  }
+ },
+ {
+  "id": "aquaforest-phosphate-minus",
+  "manufacturer": "Aquaforest",
+  "name": "Aquaforest – Phosphate Minus",
+  "category": "adsorber",
+  "unit": "ml",
+  "dose": {
+   "start": 25,
+   "max": 100,
+   "interval": "once"
+  },
+  "hint": "25–100 ml je 100 l. Im Filterreaktor mit mindestens 400 l/h oder im Filterbeutel. Nicht spülen (das senkt die Wirkung); leichte Braunfärbung nach dem Einsetzen ist harmlos. Alle 4 Wochen ersetzen, früher, wenn Phosphat deutlich steigt.",
+  "source": "https://aquaforest.eu/en/products/lab/filtration-media/phosphate-minus/",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "25–100 ml per 100 l. In un reattore con almeno 400 l/h o in un sacchetto filtrante. Non sciacquare (riduce l'efficacia); una leggera colorazione marrone dopo l'inserimento è innocua. Sostituisci ogni 4 settimane, prima se il fosfato sale nettamente."
+   },
+   "en": {
+    "hint": "25–100 ml per 100 l. In a filter reactor with at least 400 l/h or in a filter bag. Do not rinse (that reduces the effect); slight brown discolouration after insertion is harmless. Replace every 4 weeks, sooner if phosphate rises noticeably."
+   }
+  }
+ },
+ {
+  "id": "ati-phos-stop",
+  "manufacturer": "ATI",
+  "name": "ATI – Phos Stop",
+  "category": "adsorber",
+  "unit": "ml",
+  "dose": {
+   "start": 50,
+   "max": 150,
+   "interval": "once"
+  },
+  "hint": "50–150 ml (etwa 30–90 g) je 100 l je nach Nährstofflast. Kurz spülen. Am besten im Reaktor mit langsamer, gleichmäßiger Strömung, sonst im Filterbeutel, den man ab und zu außerhalb des Wassers durchknetet. Ziel 0,03–0,1 mg/l Phosphat und unter 0,1 mg/l Silikat; ersetzen, wenn beide nicht mehr sinken.",
+  "remark": "Unsicher: Nur die Anleitung in der Abschrift eines Händlers gefunden. Herstellerangabe nach Händlerseite.",
+  "composition": "Adsorber auf Eisenbasis",
+  "source": "https://www.shop-meeresaquaristik.de/Filtersysteme-/-medien/Adsorptive-Filtermedien/Phosphatadsober/ATI-Phos-Stop-1-000ml-/-650g-2520004::46046.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "50–150 ml (circa 30–90 g) per 100 l a seconda del carico di nutrienti. Sciacqua brevemente. Meglio in reattore con flusso lento e uniforme, altrimenti in un sacchetto filtrante da strizzare ogni tanto fuori dall'acqua. Obiettivo 0,03–0,1 mg/l di fosfato e sotto 0,1 mg/l di silicato; sostituisci quando entrambi non scendono più.",
+    "remark": "Incerto: trovate solo le istruzioni nella trascrizione di un rivenditore. Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Adsorbente a base di ferro"
+   },
+   "en": {
+    "hint": "50–150 ml (about 30–90 g) per 100 l depending on the nutrient load. Rinse briefly. Ideally in a reactor with slow, even flow, otherwise in a filter bag that you knead now and then outside the water. Target 0.03–0.1 mg/l phosphate and below 0.1 mg/l silicate; replace when neither falls any more.",
+    "remark": "Uncertain: Only found the instructions in a retailer's transcript. Manufacturer statement from a retailer page.",
+    "composition": "Iron-based adsorber"
+   }
+  }
+ },
+ {
+  "id": "two-little-fishies-phosban",
+  "manufacturer": "Two Little Fishies",
+  "name": "Two Little Fishies – PhosBan",
+  "category": "adsorber",
+  "unit": "g",
+  "dose": {
+   "start": 26.4,
+   "max": 26.4,
+   "interval": "once"
+  },
+  "hint": "Etwa 50 g je 190 l Meerwasser. Für den Wirbelbetrieb im Reaktor gedacht; kleinere Mengen auch im Filterbeutel in starker Strömung. Meist nach 4–6 Wochen ersetzen, je nach Fütterung – sobald Phosphat steigt. Gibt Gebundenes nicht wieder ab.",
+  "remark": "Unsicher: Menge und Wechsel nach Händlerseite (Wechsel aus einer Herstellerantwort dort); die Herstellerseite war nicht erreichbar. Abgeleitet: Mengen je 100 l aus US-Gallonen umgerechnet. Herstellerangabe nach Händlerseite.",
+  "composition": "Synthetisches Eisenoxidhydroxid-Granulat (GFO)",
+  "source": "https://www.bulkreefsupply.com/phosban-phosphate-adsorption-media-two-little-fishies.html https://twolittlefishies.com/products/phosban-phosphate-adsorption-media-1",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Circa 50 g per 190 l di acqua marina. Pensato per l'uso a letto fluido nel reattore; quantità minori anche in un sacchetto filtrante in una corrente forte. Di solito si sostituisce dopo 4–6 settimane, a seconda dell'alimentazione – appena il fosfato sale. Non rilascia ciò che ha legato.",
+    "remark": "Incerto: quantità e sostituzione secondo la pagina di un rivenditore (la sostituzione da una risposta del produttore riportata lì); la pagina del produttore non era raggiungibile. Derivato: quantità per 100 l convertite da galloni USA. Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Granulato sintetico di ossido-idrossido di ferro (GFO)"
+   },
+   "en": {
+    "hint": "About 50 g per 190 l of seawater. Intended for tumbling in a reactor; smaller amounts also in a filter bag in strong flow. Usually replace after 4–6 weeks, depending on feeding – as soon as phosphate rises. Does not release what it has bound.",
+    "remark": "Uncertain: Amount and replacement interval from a retailer page (the interval from a manufacturer reply there); the manufacturer's page could not be reached. Derived: amounts per 100 l converted from US gallons. Manufacturer statement from a retailer page.",
+    "composition": "Synthetic iron oxide hydroxide granules (GFO)"
+   }
+  }
+ },
+ {
+  "id": "brightwell-aquatics-ferroxiphos-g",
+  "manufacturer": "Brightwell Aquatics",
+  "name": "Brightwell Aquatics – FerroxiPhos-G",
+  "category": "adsorber",
+  "unit": "g",
+  "dose": {
+   "start": 5.3,
+   "max": 26.4,
+   "interval": "once"
+  },
+  "hint": "Ohne Gewöhnung an Phosphatmedien erste Woche etwa 1 g je 19 l, dann wöchentlich steigern bis etwa 1 g je 3,8 l. In Süßwasser spülen. Im Reaktor, Außenfilter oder Fließbett mit mäßiger Strömung und Vorfilter. Reagieren Korallen schlecht, Menge halbieren. Ersetzen, wenn erschöpft (in nährstoffarmen Becken nach mehreren Monaten); Phosphat regelmäßig messen.",
+  "remark": "Abgeleitet: Mengen je 100 l aus US-Gallonen umgerechnet. Herstellerangabe nach Händlerseite.",
+  "composition": "Granuliertes Eisenoxid (GFO)",
+  "source": "https://www.bulkreefsupply.com/ferroxiphos-g-uniform-graded-granular-ferric-oxide-brightwell-aquatics.html",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "Se la vasca non è abituata ai media antifosfato, la prima settimana circa 1 g per 19 l, poi aumenta ogni settimana fino a circa 1 g per 3,8 l. Sciacqua in acqua dolce. In reattore, filtro esterno o letto fluido con flusso moderato e prefiltro. Se i coralli reagiscono male, dimezza la quantità. Sostituisci quando è esaurito (nelle vasche povere di nutrienti dopo diversi mesi); misura regolarmente il fosfato.",
+    "remark": "Derivato: quantità per 100 l convertite da galloni USA. Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Ossido di ferro granulato (GFO)"
+   },
+   "en": {
+    "hint": "Without prior acclimatisation to phosphate media, about 1 g per 19 l in the first week, then increase weekly up to about 1 g per 3.8 l. Rinse in fresh water. In a reactor, canister filter or fluidised bed with moderate flow and a prefilter. If corals react badly, halve the amount. Replace when exhausted (after several months in nutrient-poor tanks); test phosphate regularly.",
+    "remark": "Derived: amounts per 100 l converted from US gallons. Manufacturer statement from a retailer page.",
+    "composition": "Granulated iron oxide (GFO)"
+   }
+  }
+ },
+ {
+  "id": "grotech-remophos-al",
+  "manufacturer": "GroTech",
+  "name": "GroTech – RemoPhos Al",
+  "category": "adsorber",
+  "unit": "g",
+  "dose": {
+   "start": 25,
+   "interval": "once"
+  },
+  "hint": "Anfangs höchstens 25 g je 100 l. Kurz spülen; in einem mäßig durchströmten Bereich einsetzen, nicht im Fließbettfilter.",
+  "remark": "Unsicher: Nur ein gekürztes Angebot eines Online-Marktplatzes gefunden, keine Herstellerseite. Herstellerangabe nach Händlerseite.",
+  "composition": "Adsorber auf Aluminiumbasis (1–3 mm)",
+  "source": "https://www.ebay.de/p/20059113608",
+  "sourceDate": "2026-11-28",
+  "translations": {
+   "it": {
+    "hint": "All'inizio al massimo 25 g per 100 l. Sciacqua brevemente; posiziona in una zona con flusso moderato, non nel filtro a letto fluido.",
+    "remark": "Incerto: trovata solo un'offerta abbreviata di un marketplace online, nessuna pagina del produttore. Dato del produttore secondo la pagina di un rivenditore.",
+    "composition": "Adsorbente a base di alluminio (1–3 mm)"
+   },
+   "en": {
+    "hint": "Start with no more than 25 g per 100 l. Rinse briefly; place in an area with moderate flow, not in a fluidised bed filter.",
+    "remark": "Uncertain: Only found a shortened listing on an online marketplace, no manufacturer page. Manufacturer statement from a retailer page.",
+    "composition": "Aluminium-based adsorber (1–3 mm)"
+   }
+  }
+ }
+]

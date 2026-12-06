@@ -1,0 +1,528 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking  // URLSession on Linux
+#endif
+import Hummingbird
+import ReefCore
+
+// MARK: - Elements
+
+/// An element or value of an ICP analysis with display unit and mapping to the sources.
+///
+/// Units: macro elements and nutrients in mg/l, trace elements in µg/l – that is how both labs display them.
+/// AquaCalculator stores everything in mg/l (e.g. barium 0.124 mg/l = 124 µg/l at Fauna Marin, analysis of 21.08.2026).
+public struct ICPElement: Codable, Sendable {
+    enum CodingKeys: String, CodingKey { case key, name, unit, groupName = "group", acalc, tm, fm }
+    public var key: String
+    public var name: String
+    public var unit: String
+    public var groupName: String
+    /// Column in AquaCalculator (`ZMEASUREMENT`), values there in mg/l.
+    var acalc: String?
+    /// Key on the Tropic Marin share page (call of the history button).
+    var tm: String?
+    /// Anchor on the Fauna Marin share page.
+    var fm: String?
+
+    var traces: Bool { unit == "µg/l" }
+}
+
+public enum ICPElements {
+    static let macro = "icpGroup.macro"
+    static let nutrients = "icpGroup.nutrients"
+    static let traces = "icpGroup.traces"
+    static let contaminants = "icpGroup.contaminants"
+
+    public static let allItems: [ICPElement] = [
+        .init(key: "na", name: "icp.na", unit: "mg/l", groupName: macro, acalc: "ZSODIUM", tm: "na", fm: "Sodium"),
+        .init(key: "cl", name: "icp.cl", unit: "mg/l", groupName: macro, acalc: "ZCHLORIDE", tm: "chloride", fm: "Chloride"),
+        .init(key: "mg", name: "icp.mg", unit: "mg/l", groupName: macro, acalc: "ZMAGNESIUM", tm: "mg", fm: "Magnesium"),
+        .init(key: "ca", name: "icp.ca", unit: "mg/l", groupName: macro, acalc: "ZCALCIUM", tm: "ca", fm: "Calcium"),
+        .init(key: "k", name: "icp.k", unit: "mg/l", groupName: macro, acalc: "ZPOTASSIUM", tm: "k", fm: "Potassium"),
+        .init(key: "sr", name: "icp.sr", unit: "mg/l", groupName: macro, acalc: "ZSTRONTIUM", tm: "sr", fm: "Strontium"),
+        .init(key: "s", name: "icp.s", unit: "mg/l", groupName: macro, acalc: "ZSULFUR", tm: "s", fm: "Sulfur"),
+        .init(key: "so4", name: "icp.so4", unit: "mg/l", groupName: macro, acalc: "ZSULFATE", tm: "sulfate", fm: "Sulfate"),
+        .init(key: "b", name: "icp.b", unit: "mg/l", groupName: macro, acalc: "ZBORON", tm: "b", fm: "Boron"),
+        .init(key: "br", name: "icp.br", unit: "mg/l", groupName: macro, acalc: "ZBROMINE", tm: "br", fm: "Bromine"),
+        .init(key: "f", name: "icp.f", unit: "mg/l", groupName: macro, acalc: "ZFLUORIDE", tm: "fluoride", fm: "Fluoride"),
+        .init(key: "i", name: "icp.i", unit: "mg/l", groupName: macro, acalc: "ZIOD", tm: "i", fm: "Iodine"),
+        .init(key: "no3", name: "icp.no3", unit: "mg/l", groupName: nutrients, acalc: "ZNITRATE", tm: "nitrate", fm: "Nitrate"),
+        .init(key: "no2", name: "icp.no2", unit: "mg/l", groupName: nutrients, acalc: "ZNITRITE", tm: "nitrite", fm: "Nitrite"),
+        .init(key: "p", name: "icp.p", unit: "mg/l", groupName: nutrients, acalc: "ZPHOSPHORUS", tm: "p", fm: "Phosphor"),
+        .init(key: "po4ges", name: "icp.po4ges", unit: "mg/l", groupName: nutrients, acalc: nil, tm: "po4er", fm: "Totalphosphate"),
+        .init(key: "po4", name: "icp.po4", unit: "mg/l", groupName: nutrients, acalc: "ZORTHOPHOSPHATE", tm: "po4g", fm: "OrthoPhosphat"),
+        // AquaCalculator keeps the lab's silicon (Si) in ZSILICATE (e.g. 0.23 = Si of the analysis), not silicate
+        .init(key: "si", name: "icp.si", unit: "mg/l", groupName: nutrients, acalc: "ZSILICATE", tm: "si", fm: "Silicon"),
+        .init(key: "sio4", name: "icp.sio4", unit: "mg/l", groupName: nutrients, acalc: nil, tm: nil, fm: "Silicate"),
+        .init(key: "zn", name: "icp.zn", unit: "µg/l", groupName: traces, acalc: "ZZINC", tm: "zn", fm: "Zinc"),
+        .init(key: "mn", name: "icp.mn", unit: "µg/l", groupName: traces, acalc: "ZMANGANESE", tm: "mn", fm: "Manganese"),
+        .init(key: "fe", name: "icp.fe", unit: "µg/l", groupName: traces, acalc: "ZIRON", tm: "fe", fm: "Iron"),
+        .init(key: "mo", name: "icp.mo", unit: "µg/l", groupName: traces, acalc: "ZMOLYBDEN", tm: "mo", fm: "Molybdenum"),
+        .init(key: "v", name: "icp.v", unit: "µg/l", groupName: traces, acalc: "ZVANADIUM", tm: "v", fm: "Vanadium"),
+        .init(key: "cu", name: "icp.cu", unit: "µg/l", groupName: traces, acalc: "ZCOPPER", tm: "cu", fm: "Copper"),
+        .init(key: "ni", name: "icp.ni", unit: "µg/l", groupName: traces, acalc: "ZNICKEL", tm: "ni", fm: "Nickel"),
+        .init(key: "co", name: "icp.co", unit: "µg/l", groupName: traces, acalc: "ZCOBALT", tm: "co", fm: "Cobalt"),
+        .init(key: "cr", name: "icp.cr", unit: "µg/l", groupName: traces, acalc: "ZCHROME", tm: "cr", fm: "Chromium"),
+        .init(key: "li", name: "icp.li", unit: "µg/l", groupName: contaminants, acalc: "ZLITHIUM", tm: "li", fm: "Lithium"),
+        .init(key: "ba", name: "icp.ba", unit: "µg/l", groupName: contaminants, acalc: "ZBARIUM", tm: "ba", fm: "Barium"),
+        .init(key: "al", name: "icp.al", unit: "µg/l", groupName: contaminants, acalc: "ZALUMINIUM", tm: "al", fm: "Aluminum"),
+        .init(key: "se", name: "icp.se", unit: "µg/l", groupName: contaminants, acalc: "ZSELEN", tm: "se", fm: "Selenium"),
+        .init(key: "sn", name: "icp.sn", unit: "µg/l", groupName: contaminants, acalc: "ZTIN", tm: "sn", fm: "Tin"),
+        .init(key: "sb", name: "icp.sb", unit: "µg/l", groupName: contaminants, acalc: "ZANTIMONY", tm: "sb", fm: "Antimony"),
+        .init(key: "as", name: "icp.as", unit: "µg/l", groupName: contaminants, acalc: "ZARSENIC", tm: "as", fm: "Arsenic"),
+        .init(key: "be", name: "icp.be", unit: "µg/l", groupName: contaminants, acalc: "ZBERYLLIUM", tm: "be", fm: "Beryllium"),
+        .init(key: "cd", name: "icp.cd", unit: "µg/l", groupName: contaminants, acalc: "ZCADMIUM", tm: "cd", fm: "Cadmium"),
+        .init(key: "pb", name: "icp.pb", unit: "µg/l", groupName: contaminants, acalc: "ZLEAD", tm: "pb", fm: "Lead"),
+        .init(key: "hg", name: "icp.hg", unit: "µg/l", groupName: contaminants, acalc: "ZMERCURY", tm: "hg", fm: "Mercury"),
+        .init(key: "ag", name: "icp.ag", unit: "µg/l", groupName: contaminants, acalc: "ZARGENTUM", tm: "ag", fm: "Silver"),
+        .init(key: "la", name: "icp.la", unit: "µg/l", groupName: contaminants, acalc: "ZLANTHANUM", tm: "la", fm: "Lanthanum"),
+        .init(key: "ti", name: "icp.ti", unit: "µg/l", groupName: contaminants, acalc: "ZTITANIUM", tm: "ti", fm: "Titanium"),
+        .init(key: "w", name: "icp.w", unit: "µg/l", groupName: contaminants, acalc: "ZTUNGSTEN", tm: "w", fm: "Wolfram"),
+        .init(key: "zr", name: "icp.zr", unit: "µg/l", groupName: contaminants, acalc: "ZZIRCONIUM", tm: "zr", fm: "Zirconium"),
+        .init(key: "sc", name: "icp.sc", unit: "µg/l", groupName: contaminants, acalc: "ZSCANDIUM", tm: "sc", fm: "Scandium"),
+        .init(key: "rb", name: "icp.rb", unit: "µg/l", groupName: contaminants, acalc: "ZRUBIDIUM", tm: "rb", fm: "Rubidium"),
+        .init(key: "tl", name: "icp.tl", unit: "µg/l", groupName: contaminants, acalc: "ZTHALLIUM", tm: "tl", fm: "Thallium"),
+        .init(key: "bi", name: "icp.bi", unit: "µg/l", groupName: contaminants, acalc: "ZBISMUTH", tm: "bi", fm: nil),
+        .init(key: "te", name: "icp.te", unit: "µg/l", groupName: contaminants, acalc: "ZTELLUR", tm: "te", fm: "Tellur"),
+    ]
+
+    static let byKey = Dictionary(uniqueKeysWithValues: allItems.map { ($0.key, $0) })
+    static func toTM(_ k: String) -> ICPElement? { allItems.first { $0.tm == k } }
+    static func toFM(_ a: String) -> ICPElement? { allItems.first { $0.fm == a } }
+
+    /// Conversion to the element's display unit (mg/l ↔ µg/l).
+    static func convertUnit(_ x: Double, from unit: String, for e: ICPElement) -> Double {
+        let sourceMicro = unit.lowercased().hasPrefix("µg") || unit.lowercased().hasPrefix("ug")
+        let r: Double = switch (sourceMicro, e.traces) {
+        case (false, true): x * 1000
+        case (true, false): x / 1000
+        default: x
+        }
+        return (r * 1e9).rounded() / 1e9   // remove floating-point residue from the conversion (47.800000000000004 → 47.8)
+    }
+}
+
+// MARK: - Analysis
+
+public struct ICPValue: Codable, Sendable, Equatable {
+    enum CodingKeys: String, CodingKey { case element, value, status, idealMin, idealMax, idealSource, labMin, labMax }
+    public enum Status: String, Codable, Sendable { case measured, notDetectable, notMeasured }
+    public var element: String
+    /// In the element's display unit; `nil` if not detectable or not measured.
+    public var value: Double?
+    public var status: Status
+    /// Ideal range according to the lab (in the display unit), if given.
+    public var idealMin: Double?
+    public var idealMax: Double?
+    /// Only in deliveries (`Store.icpAnalysesWithIdealRanges`): "lab" = range from the lab, "app" = target range from the
+    /// test parameters (`ICPIdealRanges`). Never stored.
+    public var idealSource: String?
+    /// Only in deliveries with `AppSettings.icpRangeSource` = target: the lab's range, shown as information while `idealMin`/
+    /// `idealMax` hold the target range that rates the value. Never stored.
+    public var labMin: Double?
+    public var labMax: Double?
+}
+
+extension ICPAnalysis {
+    /// `phosphate` is this analysis's total phosphate taken over as phosphate (AquaCalculator stored P × 3.066 so): the analysis
+    /// has no orthophosphate and the value matches its total phosphate within ± 0.5 % (like the linking of measurements).
+    func isTotalPhosphate(_ phosphate: Double?) -> Bool {
+        guard let p = phosphate, value("po4")?.status != .measured,
+              let t = value("po4ges"), t.status == .measured, let total = t.value else { return false }
+        return abs(p - total) <= abs(total) * 0.005 + 1e-9
+    }
+}
+
+public struct ICPAnalysis: Codable, Sendable, Equatable {
+    enum CodingKeys: String, CodingKey { case id, tankId, lab, analysisNumber = "number", date, link, source, values, imported, measurementId, sampleId, analysisDate, measurementGenerated }
+    public var id: String
+    /// Tank the water sample comes from (column `icp.tankId`).
+    public var tankId: Int?
+    public var lab: String
+    public var analysisNumber: String?
+    /// Date of the analysis (Unix time).
+    public var date: Double
+    public var link: String?
+    /// "shareLink" or "aquacalculator".
+    public var source: String
+    public var values: [ICPValue]
+    public var imported: Double
+    /// Measurement that holds Ca, Mg, K and NO₃ of this analysis.
+    public var measurementId: Int?
+    /// Sample ID (number on the tube; Fauna Marin). AquaCalculator stores this number for newer analyses.
+    public var sampleId: String?
+    /// Analysis date of the lab; `date` is the sampling date, as far as known.
+    public var analysisDate: Double?
+    /// The measurement was created by the import (not an existing one linked); only then may a later
+    /// import move it or replace it with a matching existing one.
+    public var measurementGenerated: Bool?
+
+    public func value(_ key: String) -> ICPValue? { values.first { $0.element == key } }
+}
+
+extension ICPAnalysis: ResponseEncodable {}
+
+// MARK: - Reading share links
+
+public enum ICPError: Error, CustomStringConvertible {
+    case linkInvalid, fetchFailed(String), noValues
+    public var description: String {
+        switch self {
+        case .linkInvalid: T("icp.invalidLink")
+        case .fetchFailed(let m): T("icp.loadFailed", ["error": m])
+        case .noValues: T("icp.noValuesFound")
+        }
+    }
+}
+
+public enum ICPImport {
+    public enum Lab: String, Sendable {
+        case tropicMarin = "lab.tropic-marin.com"
+        case faunaMarin = "lab.faunamarin.de"
+        var name: String { self == .tropicMarin ? "Tropic Marin" : "Fauna Marin" }
+        var short: String { self == .tropicMarin ? "tm" : "fm" }
+    }
+
+    /// Checks the share link and builds the address to fetch itself
+    /// (only these two labs, only share pages – the server does not fetch arbitrary addresses).
+    public static func check(_ text: String) throws -> (Lab, String, URL) {
+        guard let u = URL(string: text.trimmingCharacters(in: .whitespacesAndNewlines)), u.scheme == "https",
+              let host = u.host?.lowercased(), let lab = Lab(rawValue: host) else { throw ICPError.linkInvalid }
+        let parts = u.path.split(separator: "/").map(String.init)
+        guard parts.count == 4, parts[1] == "share", parts[2] == "analysis",
+              let nr = parts.last, !nr.isEmpty, nr.count <= 12, nr.allSatisfy(\.isASCIIDigit) else { throw ICPError.linkInvalid }
+        return (lab, nr, URL(string: "https://\(lab.rawValue)/de/share/analysis/\(nr)")!)
+    }
+
+    /// Web address for a stored link, or nil: only http(s) with a host (imported files may carry any text in the link column).
+    public static func webLink(_ s: String?) -> String? {
+        guard let t = s?.trimmingCharacters(in: .whitespacesAndNewlines), let u = URL(string: t), let scheme = u.scheme?.lowercased(),
+              scheme == "http" || scheme == "https", u.host != nil else { return nil }
+        return t
+    }
+
+    /// Share link from lab and analysis ID (pattern of both labs: …/de/share/analysis/<analysis ID>).
+    public static func link(lab: Lab, analysisNumber: String) throws -> String {
+        let nr = analysisNumber.trimmingCharacters(in: .whitespaces)
+        guard !nr.isEmpty, nr.count <= 12, nr.allSatisfy(\.isASCIIDigit) else { throw ICPError.linkInvalid }
+        return "https://\(lab.rawValue)/de/share/analysis/\(nr)"
+    }
+
+    /// A share page has about 300 KB; more is no lab page.
+    static let maxPageBytes = 10_000_000
+
+    public static func load(_ link: String) async throws -> ICPAnalysis {
+        let (lab, nr, url) = try check(link)
+        var pendingRequest = URLRequest(url: url, timeoutInterval: 20)
+        pendingRequest.setValue("reefserver (private)", forHTTPHeaderField: "User-Agent")
+        let (data, httpResponse) = try await URLSession.shared.data(for: pendingRequest, delegate: SameHostRedirects(host: lab.rawValue))
+        guard let h = httpResponse as? HTTPURLResponse, h.statusCode == 200 else {
+            throw ICPError.fetchFailed("HTTP \((httpResponse as? HTTPURLResponse)?.statusCode ?? 0)")
+        }
+        // the page must come from the lab (also checked here in case a platform did not ask `SameHostRedirects`) and be of a page's size
+        guard h.url?.scheme == "https", h.url?.host?.lowercased() == lab.rawValue else { throw ICPError.fetchFailed("redirect") }
+        guard data.count <= maxPageBytes else { throw ICPError.fetchFailed("size") }
+        let page = String(decoding: data, as: UTF8.self)
+        return try read(page, lab: lab, analysisNumber: nr, link: url.absoluteString)
+    }
+
+    public static func read(_ page: String, lab: Lab, analysisNumber: String, link: String?) throws -> ICPAnalysis {
+        let values = lab == .tropicMarin ? tropicMarin(page) : faunaMarin(page)
+        guard values.contains(where: { $0.status == .measured }) else { throw ICPError.noValues }
+        // Fauna Marin states sample ID, sampling and analysis date; Tropic Marin only the analysis date in the title.
+        let text = visibleText(page)
+        let sample = captures(#"Proben-ID:[\s|]*(\d+)"#, text)?[1]
+        let sampling = captures(#"Entnahmedatum:[\s|]*(\d{2}\.\d{2}\.\d{4})"#, text).flatMap { date($0[1]) }
+        let analysis = captures(#"Analysedatum:[\s|]*(\d{2}\.\d{2}\.\d{4})"#, text).flatMap { date($0[1]) }
+            ?? captures(#"Analyse \d+ - (\d{2}\.\d{2}\.\d{4})"#, text).flatMap { date($0[1]) }
+        return ICPAnalysis(id: "\(lab.short)-\(analysisNumber)", lab: lab.name, analysisNumber: analysisNumber,
+                          date: sampling ?? analysis ?? date(page) ?? Date().timeIntervalSince1970, link: link,
+                          source: "shareLink", values: values, imported: Date().timeIntervalSince1970, measurementId: nil,
+                          sampleId: sample, analysisDate: analysis)
+    }
+
+    // MARK: Helpers
+
+    static func captures(_ regexPattern: String, _ text: String) -> [String]? {
+        guard let r = try? NSRegularExpression(pattern: regexPattern, options: [.dotMatchesLineSeparators]),
+              let m = r.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) else { return nil }
+        return (0..<m.numberOfRanges).map { i in Range(m.range(at: i), in: text).map { String(text[$0]) } ?? "" }
+    }
+
+    static func visibleText(_ html: String) -> String {
+        var t = html.replacingOccurrences(of: "<script[^>]*>.*?</script>", with: " ", options: [.regularExpression, .caseInsensitive])
+        t = t.replacingOccurrences(of: "<style[^>]*>.*?</style>", with: " ", options: [.regularExpression, .caseInsensitive])
+        t = t.replacingOccurrences(of: "<[^>]+>", with: " | ", options: .regularExpression)
+        for (a, b) in [("&nbsp;", " "), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"), ("&#181;", "µ"), ("&micro;", "µ")] {
+            t = t.replacingOccurrences(of: a, with: b)
+        }
+        return t.replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+    }
+
+    /// Blocks per anchor `<a class="anchor" name="…"></a>`.
+    static func blocks(_ page: String) -> [(String, String)] {
+        guard let r = try? NSRegularExpression(pattern: #"<a class="anchor" name="([^"]+)"></a>"#) else { return [] }
+        let ms = r.matches(in: page, range: NSRange(page.startIndex..., in: page))
+        return ms.enumerated().compactMap { i, m in
+            guard let name = Range(m.range(at: 1), in: page), let start = Range(m.range, in: page)?.upperBound else { return nil }
+            let endPos = i + 1 < ms.count ? Range(ms[i + 1].range, in: page)!.lowerBound : page.endIndex
+            return (String(page[name]), String(page[start..<endPos]))
+        }
+    }
+
+    /// Number formatted the German way on the lab pages ("10.582", "0,0584", "92,9").
+    static func parseNumber(_ s: String) -> Double? {
+        var t = s.trimmingCharacters(in: .whitespaces)
+        if t.contains(",") { t = t.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: ".") }
+        else if t.range(of: #"^\d{1,3}(\.\d{3})+$"#, options: .regularExpression) != nil { t = t.replacingOccurrences(of: ".", with: "") }
+        return Double(t)
+    }
+
+    static func status(_ text: String) -> ICPValue.Status? {
+        if text.contains("Nicht nachweisbar") || text.contains("unter der Nachweisgrenze") { return .notDetectable }
+        if text.contains("Nicht gemessen") { return .notMeasured }
+        return nil
+    }
+
+    static func date(_ page: String) -> Double? {
+        let t = page.contains("<") ? visibleText(page) : page
+        guard let m = captures(#"(\d{2})\.(\d{2})\.(\d{4})"#, t), let d = Int(m[1]), let mo = Int(m[2]), let j = Int(m[3]) else { return nil }
+        var k = DateComponents()
+        k.year = j; k.month = mo; k.day = d; k.hour = 12
+        return Calendar(identifier: .gregorian).date(from: k)?.timeIntervalSince1970
+    }
+
+    // MARK: Tropic Marin
+    // Per element: `var pointerValue = 10650;` (measured value) and the history button
+    // `('…', 'na', 1234567, 9400, 11000)` (key, analysis, ideal range). Units as on the page:
+    // macro elements and nutrients mg/l, trace elements µg/l (section headings of the page).
+
+    static func tropicMarin(_ page: String) -> [ICPValue] {
+        var r: [ICPValue] = []
+        for (anchorText, blk) in blocks(page) {
+            let buttonMatch = captures(#"'([a-z0-9_]+)',\s*\d+,\s*(-?[\d.]+),\s*(-?[\d.]+)\)"#, blk)
+            let e = buttonMatch.flatMap { ICPElements.toTM($0[1]) } ?? (anchorText == "Silicat" ? ICPElements.byKey["sio4"] : nil)
+            guard let e, !r.contains(where: { $0.element == e.key }) else { continue }
+            let text = visibleText(blk).components(separatedBy: "Deine Entwicklung").first ?? ""
+            let lo = buttonMatch.flatMap { Double($0[2]) }, hi = buttonMatch.flatMap { Double($0[3]) }
+            if let v = captures(#"var pointerValue\s*=\s*(-?[\d.eE+]+)"#, blk).flatMap({ Double($0[1]) }), status(text) == nil {
+                r.append(ICPValue(element: e.key, value: v, status: .measured, idealMin: lo, idealMax: hi))
+            } else if let s = status(text) {
+                r.append(ICPValue(element: e.key, value: nil, status: s, idealMin: lo, idealMax: hi))
+            }
+        }
+        return r
+    }
+
+    // MARK: Fauna Marin
+    // Per element visible as „Natrium: | 10.582 mg/l“; ideal range = green zone of the dial gauge
+    // (`strokeStyle: "#38C172", min: 400, max: 440`), in the same unit as the displayed value.
+
+    static func faunaMarin(_ page: String) -> [ICPValue] {
+        var r: [ICPValue] = []
+        for (anchorText, blk) in blocks(page) {
+            guard let e = ICPElements.toFM(anchorText), !r.contains(where: { $0.element == e.key }) else { continue }
+            let text = visibleText(blk)
+            let headerContent = text.components(separatedBy: "Deine Entwicklung").first ?? text
+            let greenRange = captures(##"strokeStyle:\s*"#38C172",\s*min:\s*(-?[\d.]+),\s*max:\s*(-?[\d.]+)"##, blk)
+            if let s = status(headerContent) {
+                r.append(ICPValue(element: e.key, value: nil, status: s, idealMin: nil, idealMax: nil))
+                continue
+            }
+            guard let m = captures(#":\s*\|\s*(?:\|\s*)*([<>]?)\s*([\d.,]+)\s*(mg/l|µg/l|mg/L|µg/L|ug/l)"#, headerContent) else { continue }
+            let unit = m[3]
+            func convert(_ x: Double?) -> Double? { x.map { ICPElements.convertUnit($0, from: unit, for: e) } }
+            if m[1] == "<" {
+                r.append(ICPValue(element: e.key, value: nil, status: .notDetectable, idealMin: nil, idealMax: nil))
+            } else if let v = parseNumber(m[2]) {
+                r.append(ICPValue(element: e.key, value: convert(v), status: .measured,
+                                 idealMin: convert(greenRange.flatMap { Double($0[1]) }), idealMax: convert(greenRange.flatMap { Double($0[2]) })))
+            }
+        }
+        return r
+    }
+}
+
+// MARK: - Storage
+
+extension Store {
+    /// Analyses of tank `tank` (all tanks for `nil`), newest first.
+    public func icpAnalyses(tank: Int? = nil) throws -> [ICPAnalysis] {
+        var sql = "SELECT data, tankId FROM icp"
+        var p: [SQLValue] = []
+        if let tank { sql += " WHERE tankId = ?"; p.append(.integer(Int64(tank))) }
+        return try db.query(sql + " ORDER BY date DESC", p).compactMap { z in
+            guard var a = z["data"]?.string.flatMap({ try? JSONDecoder().decode(ICPAnalysis.self, from: Data($0.utf8)) }) else { return nil }
+            a.tankId = z["tankId"]?.int
+            return a
+        }
+    }
+
+    func saveICP(_ a: ICPAnalysis) throws {
+        let tank = try a.tankId ?? defaultTankId()
+        var a = a
+        a.tankId = tank
+        a.link = ICPImport.webLink(a.link)   // only http(s): a link from an imported file must not become „javascript:…“
+        // the same analysis in another tank keeps its own row instead of replacing that tank's (code review 12)
+        let base = a.id
+        var n = 1
+        while let other = try db.query("SELECT tankId FROM icp WHERE id = ?", [.text(a.id)]).first?["tankId"]?.int, other != tank {
+            n += 1; a.id = "\(base)-\(n)"
+        }
+        let json = String(decoding: try JSONEncoder().encode(a), as: UTF8.self)
+        try db.query("INSERT OR REPLACE INTO icp (id, lab, date, data, tankId) VALUES (?, ?, ?, ?, ?)",
+                       [.text(a.id), .text(a.lab), .real(a.date), .text(json), .integer(Int64(tank))])
+    }
+
+    public func deleteICP(id: String) throws -> Bool {
+        try db.query("DELETE FROM icp WHERE id = ?", [.text(id)])
+        return db.changed > 0
+    }
+
+    /// The same analysis: same ID, or same lab and a common number (AquaCalculator stores the sample ID for
+    /// newer Fauna Marin analyses, the analysis ID for older ones). Only without any number: same
+    /// lab and at most 3 days between sampling dates.
+    func icpSame(_ a: ICPAnalysis) throws -> ICPAnalysis? {
+        let numbersA = Set([a.analysisNumber, a.sampleId].compactMap { $0 })
+        return try icpAnalyses(tank: a.tankId ?? defaultTankId()).first { b in
+            if b.id == a.id { return true }
+            guard b.lab == a.lab else { return false }
+            let numbersB = Set([b.analysisNumber, b.sampleId].compactMap { $0 })
+            if !numbersA.isEmpty && !numbersB.isEmpty { return !numbersA.isDisjoint(with: numbersB) }
+            return abs(b.date - a.date) <= 3 * 86400
+        }
+    }
+
+    /// Existing measurement of the same sample: at most 1 day apart, calcium and magnesium as in the analysis
+    /// (±0.5 %). Prevents a second measurement when the values were already entered by hand.
+    func matchingMeasurement(_ a: ICPAnalysis) throws -> Int? {
+        guard let ca = a.value("ca")?.value, let mg = a.value("mg")?.value else { return nil }
+        let constantTimeEqual = { (x: Double?, y: Double) in x.map { abs($0 - y) <= y * 0.005 } ?? false }
+        return try measurements(tank: a.tankId ?? defaultTankId(), since: a.date - 86400).first {
+            $0.time <= a.date + 86400 && $0.source != "icp" && constantTimeEqual($0.calcium, ca) && constantTimeEqual($0.magnesium, mg)
+        }?.id
+    }
+
+    public struct ICPResult: Codable, Sendable {
+    enum CodingKeys: String, CodingKey { case analysis, replaced, measurementCreated }
+        public var analysis: ICPAnalysis
+        public var replaced: Bool
+        public var measurementCreated: Bool
+    }
+
+    /// Stores an analysis from a share link. If the same one already exists (e.g. from AquaCalculator),
+    /// it is replaced and keeps its measurement; otherwise a measurement with Ca, Mg, K and NO₃ is created.
+    public func importICP(_ new: ICPAnalysis) throws -> ICPResult {
+        try db.transaction {
+            var a = new
+            var replaced = false
+            if let old = try icpSame(a) {
+                a.measurementId = old.measurementId
+                a.measurementGenerated = old.measurementGenerated
+                if old.id != a.id { _ = try deleteICP(id: old.id) }
+                replaced = true
+                // Reassign a measurement created earlier by the import (the date may have changed)
+                if let mid = a.measurementId, a.measurementGenerated == true, let m = try measurement(id: mid) {
+                    if let matching = try matchingMeasurement(a) {
+                        _ = try deleteMeasurement(id: mid)
+                        a.measurementId = matching
+                        a.measurementGenerated = false
+                    } else if abs(m.time - a.date) > 3600 {
+                        var new = m
+                        new.time = a.date
+                        _ = try updateMeasurement(id: mid, new)
+                    }
+                }
+            }
+            if a.measurementId == nil { a.measurementId = try matchingMeasurement(a) }
+            // The linked measurement becomes the ICP measurement: lab values, origin in source and note
+            if let mid = a.measurementId { try measurementFromICP(id: mid, a) }
+            var wasCreated = false
+            if a.measurementId == nil {
+                var m = MeasurementRecord(time: a.date)
+                m.tankId = a.tankId
+                for (key, value) in [("ca", WaterParameter.calcium), ("mg", .magnesium), ("k", .potassium), ("no3", .nitrate)] {
+                    if let w = a.value(key), w.status == .measured { m[value] = w.value }
+                }
+                if m.hasValues {
+                    m.source = "icp"
+                    m.note = Self.icpNote(a)
+                    a.measurementId = try createMeasurement(m).id
+                    a.measurementGenerated = true
+                    wasCreated = true
+                }
+            }
+            try saveICP(a)
+            return ICPResult(analysis: a, replaced: replaced, measurementCreated: wasCreated)
+        }
+    }
+
+    /// Note line that marks a measurement as an ICP measurement.
+    static func icpNote(_ a: ICPAnalysis) -> String {
+        "ICP-Analyse \(a.lab)" + (a.analysisNumber.map { ", Analyse \($0)" } ?? "") + (a.sampleId.map { ", Probe \($0)" } ?? "")
+    }
+
+    /// Write Ca, Mg, K and NO₃ from the analysis into the measurement, set source „icp“ and adjust the note:
+    /// origin lines (AquaCalculator, earlier ICP line) are replaced, own notes stay. A phosphate that is the analysis's total
+    /// phosphate (AquaCalculator stored P × 3.066 as phosphate) is removed: home tests measure orthophosphate.
+    func measurementFromICP(id: Int, _ a: ICPAnalysis) throws {
+        guard var m = try measurement(id: id) else { return }
+        for (key, value) in [("ca", WaterParameter.calcium), ("mg", .magnesium), ("k", .potassium), ("no3", .nitrate)] {
+            if let w = a.value(key), w.status == .measured { m[value] = w.value }
+        }
+        if a.isTotalPhosphate(m.phosphate) { m.phosphate = nil }
+        let ownLines = (m.note ?? "").split(separator: "\n").map(String.init)
+            .filter { !$0.hasPrefix(AquaCalculator.legacyNoteHint) && !$0.hasPrefix("ICP-Analyse ") }
+        m.note = ([Self.icpNote(a)] + ownLines).joined(separator: "\n")
+        m.source = "icp"
+        m.salinityCalculated = nil
+        _ = try updateMeasurement(id: id, m)
+    }
+
+    /// Take over analyses from AquaCalculator: only if no identical one exists; the measurement is the
+    /// already imported row (`acalcId`).
+    func icpFromAquaCalculator(_ list: [ICPAnalysis], tank: Int) throws -> Int {
+        var n = 0
+        for var a in list {
+            a.tankId = tank
+            if try icpSame(a) != nil { continue }
+            if let pk = Self.acalcNumber(a.id, prefix: "acalc-") {
+                a.measurementId = try db.query("SELECT id FROM measurement WHERE acalcId = ?", [.integer(Int64(pk))]).first?["id"]?.int
+                // ID like a share-link import („fm-<number>“), not the AquaCalculator key (transfer format only)
+                a.id = "fm-" + (a.analysisNumber ?? String(Int(a.date)))
+            }
+            try saveICP(a)
+            try clearTotalPhosphate(a)
+            n += 1
+        }
+        return n
+    }
+
+    /// Remove from the linked measurement a phosphate that is the analysis's total phosphate (`ICPAnalysis.isTotalPhosphate`;
+    /// AquaCalculator stored P × 3.066 as phosphate). For the paths that link without `measurementFromICP`: the AquaCalculator
+    /// import and the file import.
+    func clearTotalPhosphate(_ a: ICPAnalysis) throws {
+        guard let mid = a.measurementId, var m = try measurement(id: mid), a.isTotalPhosphate(m.phosphate) else { return }
+        m.phosphate = nil
+        _ = try updateMeasurement(id: mid, m)
+    }
+}
+
+extension Store.ICPResult: ResponseEncodable {}
+
+extension Character {
+    /// 0–9 only (`isNumber` also accepts other scripts' digits such as „٣“).
+    var isASCIIDigit: Bool { isASCII && isNumber }
+}
+
+/// Follows redirects only within the lab's host over HTTPS; the server fetches nothing else (no detour to other addresses).
+final class SameHostRedirects: NSObject, URLSessionTaskDelegate, Sendable {
+    let host: String
+    init(host: String) { self.host = host }
+    // completion-handler form: also called by swift-corelibs-foundation on Linux
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
+        guard let u = request.url, u.scheme == "https", u.host?.lowercased() == host else { return completionHandler(nil) }
+        completionHandler(request)
+    }
+}

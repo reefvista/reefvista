@@ -1,0 +1,2 @@
+network:
+  8585/tcp: "ReefVista outside Home Assistant (Mac app, MCP server, browser); needs the ReefVista sign-in. Not needed for the sidebar."

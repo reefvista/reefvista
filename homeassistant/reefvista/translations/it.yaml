@@ -1,0 +1,2 @@
+network:
+  8585/tcp: "ReefVista fuori da Home Assistant (app per Mac, server MCP, browser); richiede l'accesso di ReefVista. Non serve per la barra laterale."

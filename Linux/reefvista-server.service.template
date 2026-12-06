@@ -1,0 +1,12 @@
+[Unit]
+Description=ReefVista server (reefserver)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=@OPT@/reefserver serve --host @HOST@ --port @PORT@ --backup-dir "@BACKUPS@"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

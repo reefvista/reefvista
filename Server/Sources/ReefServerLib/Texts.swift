@@ -1,0 +1,291 @@
+import Foundation
+import ReefCore
+
+// Texts of the server (error messages of the JSON API) in German, Italian and English. Same rules as the ReefCore
+// dictionary (`ReefCore/Texts.swift`): ID `area.name`, placeholders `{name}`, fallback English, then the ID.
+// Names of water values, ICP elements, devices and product groups are in `Names` (Translation.swift, same ID form).
+
+/// Server text with ID `id` in the language of the request (`Language.current`); hides `ReefCore.T` in this module.
+func T(_ id: String, _ values: [String: String] = [:]) -> String {
+    localizedText(id, values, in: serverTexts)
+}
+
+let serverTexts: [String: (de: String, it: String, en: String)] = [
+    // MARK: Shared
+    "common.tooManyAttempts": (
+        "Zu viele Fehlversuche. Bitte in 15 Minuten erneut versuchen.",
+        "Troppi tentativi falliti. Riprovare tra 15 minuti.",
+        "Too many failed attempts. Please try again in 15 minutes."),
+    "backup.tooSoon": (
+        "Du hast gerade erst gesichert. Bitte warte eine Minute.",
+        "Hai appena fatto un backup. Aspetta un minuto.",
+        "You just made a backup. Please wait a minute."),
+    // MARK: Dosing calculator
+    "dosing.unknownAgent": (
+        "Unbekanntes Mittel „{agent}“.",
+        "Prodotto sconosciuto «{agent}».",
+        "Unknown product “{agent}”."),
+    // MARK: Salt calculator and salt profiles
+    "salt.amountPositive": (
+        "Menge und Salz je Liter müssen größer als 0 sein.",
+        "Quantità e sale per litro devono essere maggiori di 0.",
+        "Amount and salt per litre must be greater than 0."),
+    "salt.readingOutOfRange": (
+        "Messwert fehlt oder liegt außerhalb 0–50 ‰.",
+        "Valore mancante o fuori da 0–50 ‰.",
+        "Reading missing or outside 0–50 ‰."),
+    "salt.noProfiles": (
+        "Keine Salzprofile vorhanden. Bitte zuerst aus AquaCalculator importieren.",
+        "Nessun profilo di sale. Importarli prima da AquaCalculator.",
+        "No salt profiles. Please import them from AquaCalculator first."),
+    "salt.nameMissing": (
+        "Name fehlt.",
+        "Manca il nome.",
+        "Name is missing."),
+    "salt.perLiterPositive": (
+        "Salz je Liter muss größer als 0 sein.",
+        "Il sale per litro deve essere maggiore di 0.",
+        "Salt per litre must be greater than 0."),
+    "salt.referenceSalinityRange": (
+        "Die Bezugssalinität muss zwischen 20 und 45 ‰ liegen.",
+        "La salinità di riferimento deve essere tra 20 e 45 ‰.",
+        "The reference salinity must be between 20 and 45 ‰."),
+    // MARK: Tanks
+    "tank.defaultName": (
+        "Mein Becken",
+        "La mia vasca",
+        "My tank"),
+    "tank.defaultPartName": (
+        "Becken",
+        "Vasca",
+        "Tank"),
+    "dosing.productInUse": (
+        "Dieses Produkt steht in der laufenden Dosierung von „{tank}“. Nimm es dort zuerst heraus.",
+        "Questo prodotto è nel dosaggio in corso di «{tank}». Toglilo prima da lì.",
+        "This product is in the running dosing of “{tank}”. Remove it there first."),
+    "dosing.productBaseOfOwn": (
+        "Dein eigenes Mittel „{name}“ baut auf diesem Mittel auf. Lösch oder ändere zuerst das eigene Mittel.",
+        "Il tuo prodotto «{name}» si basa su questo prodotto. Elimina o modifica prima il tuo prodotto.",
+        "Your own additive “{name}” builds on this one. Delete or change your own additive first."),
+    "tank.gone": (
+        "Dieses Becken gibt es nicht mehr (auf einem anderen Gerät gelöscht). Bitte die Seite neu laden; nichts wurde gespeichert.",
+        "Questa vasca non esiste più (eliminata su un altro dispositivo). Ricarica la pagina; non è stato salvato nulla.",
+        "This tank no longer exists (deleted on another device). Please reload; nothing was saved."),
+    "tank.nameMissing": (
+        "Bitte einen Namen für das Becken eingeben.",
+        "Inserire un nome per la vasca.",
+        "Please enter a name for the tank."),
+    "tank.lastTank": (
+        "Das letzte Becken kann nicht gelöscht werden.",
+        "L'ultima vasca non può essere eliminata.",
+        "The last tank cannot be deleted."),
+    // MARK: Import from AquaCalculator
+    "setup.homeNetworkOnly": (
+        "Die Ersteinrichtung geht nur aus dem Heimnetz, direkt über die Adresse des Servers. Auf einem Server im Internet legst du den Benutzer mit „reefserver user NAME“ an.",
+        "La prima configurazione è possibile solo dalla rete di casa, direttamente tramite l'indirizzo del server. Su un server in Internet crei l'utente con „reefserver user NOME“.",
+        "The first-time setup only works from the home network, directly through the server's address. On a server on the internet, create the user with “reefserver user NAME”."),
+    "setup.alreadyDone": (
+        "Der Server ist schon eingerichtet.",
+        "Il server è già configurato.",
+        "The server is already set up."),
+    "setup.userMissing": (
+        "Bitte einen Benutzernamen angeben.",
+        "Indica un nome utente.",
+        "Enter a user name."),
+    "setup.passwordTooShort": (
+        "Das Passwort braucht mindestens {n} Zeichen.",
+        "La password deve avere almeno {n} caratteri.",
+        "The password needs at least {n} characters."),
+    "setup.addressInvalid": (
+        "Die Adresse ist ungültig. Beispiel: 192.168.1.10:8585 bzw. reef.example.com",
+        "L'indirizzo non è valido. Esempio: 192.168.1.10:8585 o reef.example.com",
+        "The address is not valid. Example: 192.168.1.10:8585 or reef.example.com"),
+    "mcp.nameMissing": (
+        "Bitte einen Namen für den Schlüssel angeben.",
+        "Indica un nome per la chiave.",
+        "Enter a name for the key."),
+    "import.wrongFile": (
+        "Erwartet werden die Dateien aCalc.sqlite, aCalc.sqlite-wal und aCalc.sqlite-shm.",
+        "Sono attesi i file aCalc.sqlite, aCalc.sqlite-wal e aCalc.sqlite-shm.",
+        "Expected are the files aCalc.sqlite, aCalc.sqlite-wal and aCalc.sqlite-shm."),
+    "import.notAquaCalculator": (
+        "Die Datei ist keine AquaCalculator-Datenbank (aCalc.sqlite).",
+        "Il file non è un database di AquaCalculator (aCalc.sqlite).",
+        "The file is not an AquaCalculator database (aCalc.sqlite)."),
+    "import.filesMissing": (
+        "Die Datei aCalc.sqlite fehlt noch.",
+        "Manca ancora il file aCalc.sqlite.",
+        "The file aCalc.sqlite is still missing."),
+    "import.busy": (
+        "Gerade laufen schon mehrere Importe. Versuch es in ein paar Minuten noch einmal.",
+        "Sono già in corso diverse importazioni. Riprova tra qualche minuto.",
+        "Several imports are already running. Try again in a few minutes."),
+    "import.sessionExpired": (
+        "Der Import ist abgelaufen. Bitte die Dateien neu auswählen.",
+        "L'importazione è scaduta. Selezionare di nuovo i file.",
+        "The import has expired. Please select the files again."),
+    "import.tankNotFound": (
+        "Das Becken gibt es in der AquaCalculator-Datenbank nicht.",
+        "La vasca non esiste nel database di AquaCalculator.",
+        "The tank does not exist in the AquaCalculator database."),
+    // MARK: Sign-in
+    "login.wrongCredentials": (
+        "Benutzer oder Passwort falsch.",
+        "Utente o password errati.",
+        "Wrong user name or password."),
+    "login.signInRequired": (
+        "Bitte anmelden.",
+        "Effettuare l'accesso.",
+        "Please sign in."),
+    // MARK: Settings (password, tank volume)
+    "settings.passwordNeedsLogin": (
+        "Passwort ändern geht nur angemeldet.",
+        "La password si può cambiare solo dopo l'accesso.",
+        "The password can only be changed when signed in."),
+    "settings.passwordTooShort": (
+        "Das neue Passwort braucht mindestens {count} Zeichen.",
+        "La nuova password deve avere almeno {count} caratteri.",
+        "The new password needs at least {count} characters."),
+    "settings.passwordUnchanged": (
+        "Das neue Passwort ist gleich dem alten.",
+        "La nuova password è uguale a quella vecchia.",
+        "The new password is the same as the old one."),
+    "settings.currentPasswordWrong": (
+        "Das bisherige Passwort stimmt nicht.",
+        "La password attuale non è corretta.",
+        "The current password is wrong."),
+    "settings.totalVolumeZero": (
+        "Gesamtvolumen ist 0: bei mindestens einem mitzählenden Beckenteil Volumen oder Maße eintragen.",
+        "Il volume totale è 0: inserire volume o misure in almeno una parte della vasca che conta.",
+        "Total volume is 0: enter a volume or dimensions for at least one counted tank section."),
+    "settings.recipeAmountInvalid": (
+        "Die Mengen des eigenen Balling-Ansatzes müssen größer als 0 sein (Part D ab 0).",
+        "Le quantità della tua miscela Balling devono essere maggiori di 0 (Part D da 0).",
+        "The amounts of your own Balling batch must be greater than 0 (Part D from 0)."),
+    "settings.volumePositive": (
+        "Volumen muss größer als 0 sein.",
+        "Il volume deve essere maggiore di 0.",
+        "Volume must be greater than 0."),
+    // MARK: Measurements
+    "measurements.enterOneValue": (
+        "Mindestens einen Wert oder eine Notiz eintragen.",
+        "Inserire almeno un valore o una nota.",
+        "Enter at least one value or a note."),
+    // MARK: Log of dosing changes (note-only measurements)
+    "dosingLog.current": ("Laufende Dosierung:", "Dosaggio in corso:", "Ongoing dosing:"),
+    "dosingLog.none": ("keine", "nessuno", "none"),
+    "dosingLog.adjusted": ("Laufende Dosierung angepasst (Dosierrechner):", "Dosaggio in corso adattato (calcolatore):", "Ongoing dosing adjusted (dosing calculator):"),
+    "dosingLog.changesSince": ("Änderungen seit {date}:", "Modifiche dal {date}:", "Changes since {date}:"),
+    "dosingLog.noChangesSince": ("Keine Änderungen seit {date}.", "Nessuna modifica dal {date}.", "No changes since {date}."),
+    "dosingLog.changedEntry": ("{name}: {change}", "{name}: {change}", "{name}: {change}"),
+    "dosingLog.added": ("{name}: neu, {new}", "{name}: nuovo, {new}", "{name}: new, {new}"),
+    "dosingLog.addedProduct": ("{name}: neu", "{name}: nuovo", "{name}: new"),
+    "dosingLog.removed": ("{name}: entfernt", "{name}: rimosso", "{name}: removed"),
+    "dosingLog.once": ("Einmaldosierung:", "Dosaggio singolo:", "One-off dose:"),
+    "saltLog.waterChange": ("Wasserwechsel (Salzrechner):", "Cambio d'acqua (calcolatore del sale):", "Water change (salt calculator):"),
+    "saltLog.salinity": ("Salinität angepasst (Salzrechner):", "Salinità regolata (calcolatore del sale):", "Salinity adjusted (salt calculator):"),
+    "dosingLog.rhythmDay": ("pro Tag", "al giorno", "per day"),
+    "dosingLog.rhythmWeek": ("pro Woche", "a settimana", "per week"),
+    "dosingLog.unitDrops": ("Tropfen", "gocce", "drops"),
+    "dosingLog.unitScoops": ("Messlöffel", "misurini", "scoops"),
+    "dosingLog.unitCapsules": ("Kapseln", "capsule", "capsules"),
+    // MARK: ICP analyses
+    "icp.samplingDateFormat": (
+        "Entnahmedatum im Format JJJJ-MM-TT angeben.",
+        "Indicare la data di prelievo nel formato AAAA-MM-GG.",
+        "Enter the sampling date as YYYY-MM-DD."),
+    "icp.labUnreachable": (
+        "Das Labor ist nicht erreichbar ({code}).",
+        "Il laboratorio non è raggiungibile ({code}).",
+        "The lab cannot be reached ({code})."),
+    "icp.invalidLink": (
+        "Kein gültiger Freigabelink. Erwartet z. B. https://lab.tropic-marin.com/de/share/analysis/1234567 oder https://lab.faunamarin.de/de/share/analysis/2345678.",
+        "Link di condivisione non valido. Atteso ad es. https://lab.tropic-marin.com/de/share/analysis/1234567 oppure https://lab.faunamarin.de/de/share/analysis/2345678.",
+        "Not a valid share link. Expected e.g. https://lab.tropic-marin.com/de/share/analysis/1234567 or https://lab.faunamarin.de/de/share/analysis/2345678."),
+    "icp.loadFailed": (
+        "Die Analyse konnte nicht geladen werden: {error}",
+        "Impossibile caricare l'analisi: {error}",
+        "The analysis could not be loaded: {error}"),
+    "icp.noValuesFound": (
+        "Auf der Seite wurden keine Messwerte gefunden. Hat das Labor die Seite umgestellt?",
+        "Nella pagina non sono stati trovati valori. Il laboratorio ha modificato la pagina?",
+        "No values were found on the page. Has the lab changed its page?"),
+    // MARK: Export and import (CSV, Excel, XML, JSON)
+    "exchange.colTank": ("Becken", "Vasca", "Tank"),
+    "exchange.colTime": ("Datum und Uhrzeit", "Data e ora", "Date and time"),
+    "exchange.colDate": ("Datum", "Data", "Date"),
+    "exchange.colClock": ("Uhrzeit", "Ora", "Time"),
+    "exchange.colNote": ("Notiz", "Nota", "Note"),
+    "exchange.colSource": ("Herkunft", "Origine", "Source"),
+    "exchange.colLab": ("Labor", "Laboratorio", "Lab"),
+    "exchange.colSamplingDate": ("Entnahmedatum", "Data del prelievo", "Sampling date"),
+    "exchange.colAnalysisDate": ("Analysedatum", "Data dell'analisi", "Analysis date"),
+    "exchange.colNumber": ("Analyse-Nr.", "N. analisi", "Analysis no."),
+    "exchange.colSampleId": ("Proben-ID", "ID campione", "Sample ID"),
+    "exchange.colLink": ("Link", "Link", "Link"),
+    "exchange.notDetectable": ("n. n.", "n.r.", "n.d."),
+    "exchange.sheetMeasurements": ("Messungen", "Misurazioni", "Measurements"),
+    "exchange.sheetICP": ("ICP-Analysen", "Analisi ICP", "ICP analyses"),
+    "exchange.fileMeasurements": ("Messungen", "Misurazioni", "Measurements"),
+    "exchange.fileICP": ("ICP-Analysen", "Analisi-ICP", "ICP-analyses"),
+    "exchange.fileAll": ("Daten", "Dati", "Data"),
+    "exchange.unknownFormat": (
+        "Unbekanntes Format. Möglich sind csv, xlsx, xml und json.",
+        "Formato sconosciuto. Sono possibili csv, xlsx, xml e json.",
+        "Unknown format. Possible are csv, xlsx, xml and json."),
+    "exchange.csvOneTable": (
+        "Eine CSV-Datei enthält nur eine Tabelle: bitte Messungen oder ICP-Analysen wählen (oder Excel, XML, JSON für beides).",
+        "Un file CSV contiene una sola tabella: scegli misurazioni o analisi ICP (oppure Excel, XML, JSON per entrambe).",
+        "A CSV file holds only one table: please choose measurements or ICP analyses (or Excel, XML, JSON for both)."),
+    "exchange.empty": ("Die Datei ist leer.", "Il file è vuoto.", "The file is empty."),
+    "exchange.oldExcel": (
+        "Alte Excel-Dateien (.xls) kann ReefVista nicht lesen. Bitte in Excel als .xlsx oder CSV speichern.",
+        "ReefVista non può leggere i vecchi file Excel (.xls). Salvali in Excel come .xlsx o CSV.",
+        "ReefVista cannot read old Excel files (.xls). Please save them in Excel as .xlsx or CSV."),
+    "exchange.numbers": (
+        "Numbers-Dateien kann ReefVista nicht lesen. Bitte in Numbers über „Exportieren“ als Excel oder CSV speichern.",
+        "ReefVista non può leggere i file Numbers. In Numbers usa «Esporta» come Excel o CSV.",
+        "ReefVista cannot read Numbers files. Please use “Export To” Excel or CSV in Numbers."),
+    "exchange.noData": (
+        "In der Datei wurden keine Messungen oder ICP-Analysen gefunden. Es braucht eine Spalte mit dem Datum und Spalten mit Werten (z. B. Calcium, KH).",
+        "Nel file non sono state trovate misurazioni o analisi ICP. Serve una colonna con la data e colonne con i valori (ad es. calcio, KH).",
+        "No measurements or ICP analyses were found in the file. It needs a column with the date and columns with values (e.g. calcium, KH)."),
+    "exchange.unreadable": (
+        "Die Datei konnte nicht gelesen werden ({format}).",
+        "Impossibile leggere il file ({format}).",
+        "The file could not be read ({format})."),
+    "exchange.tooLarge": (
+        "Die Datei ist zu groß: höchstens {cells} Zellen und {columns} Spalten. Teile sie auf oder exportiere nur die Werte.",
+        "Il file è troppo grande: al massimo {cells} celle e {columns} colonne. Dividilo o esporta solo i valori.",
+        "The file is too large: at most {cells} cells and {columns} columns. Split it or export only the values."),
+    "exchange.tooManyTanks": (
+        "Die Datei nennt mehr als {count} Becken. Prüfe die Spalte mit dem Becken.",
+        "Il file indica più di {count} vasche. Controlla la colonna della vasca.",
+        "The file names more than {count} tanks. Check the tank column."),
+    "exchange.badOptions": ("Ungültige Import-Optionen.", "Opzioni di importazione non valide.", "Invalid import options."),
+    "exchange.noDateColumn": (
+        "Tabelle „{table}“: keine Spalte mit dem Datum gefunden, Tabelle übersprungen.",
+        "Tabella «{table}»: nessuna colonna con la data, tabella saltata.",
+        "Table “{table}”: no column with the date found, table skipped."),
+    "exchange.analysisDateAsDate": (
+        "Tabelle „{table}“: kein Entnahmedatum in der Datei, als Datum der Analyse gilt das Analysedatum.",
+        "Tabella «{table}»: nel file manca la data del prelievo, come data dell'analisi vale la data di analisi.",
+        "Table “{table}”: the file has no sampling date, the analysis date is used as the date of the analysis."),
+    "exchange.rowDate": (
+        "Zeile {row}: Datum fehlt oder ist nicht lesbar, Zeile übersprungen.",
+        "Riga {row}: data mancante o illeggibile, riga saltata.",
+        "Row {row}: date missing or unreadable, row skipped."),
+    "exchange.rowNumber": (
+        "Zeile {row}: „{value}“ in Spalte „{column}“ ist keine Zahl.",
+        "Riga {row}: «{value}» nella colonna «{column}» non è un numero.",
+        "Row {row}: “{value}” in column “{column}” is not a number."),
+    "exchange.rowEmpty": (
+        "Zeile {row}: keine Werte, Zeile übersprungen.",
+        "Riga {row}: nessun valore, riga saltata.",
+        "Row {row}: no values, row skipped."),
+    // MARK: Test editor
+    "testEditor.requiredFields": (
+        "Name, Hersteller, Wert und mindestens ein Schritt mit Text sind nötig.",
+        "Servono nome, produttore, valore e almeno un passaggio con testo.",
+        "Name, manufacturer, value and at least one step with text are required."),
+]

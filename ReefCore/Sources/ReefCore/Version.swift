@@ -1,0 +1,39 @@
+/// Version of ReefVista, the same for server, web app, Mac app, Linux client and Home Assistant add-on. Calendar versioning
+/// year.month.patch (since 2026.12.0, before 0.x): 2026.12.0 is the first release of December 2026, 2026.12.1 a fix to it.
+/// A release is the git tag `v<version>` (pre-releases `v<version>-beta.N`), see `.github/workflows/release.yml`.
+/// The Mac app takes its version from `Config/ReefVista.xcconfig` (`MARKETING_VERSION`); the test `versionMatchesXcconfig`
+/// keeps both equal. Raise both together.
+public enum AppVersion {
+    public static let version = "2026.12.0"
+    /// Stage of a pre-release, the end of the tag `v<version>-<stage>` (`"beta.2"` for `v2026.12.0-beta.2`), `nil` for a release.
+    /// The release workflow checks it against the tag. `version` stays plain digits (macOS needs that for the Mac app); the stage only
+    /// shows in `label`.
+    public static let stage: String? = "beta.4"
+    /// Version as shown to people: „2026.12.0 Beta 2“, or just the version for a release.
+    public static var label: String { label(version, stage: stage) }
+    /// „beta.2“ → „2026.12.0 Beta 2“ (first letter upper case, the dot before the number a space).
+    public static func label(_ version: String, stage: String?) -> String {
+        guard let s = stage, !s.isEmpty else { return version }
+        return "\(version) \(s.prefix(1).uppercased())\(s.dropFirst().replacingOccurrences(of: ".", with: " "))"
+    }
+    /// Version of the interface between server and apps. Raised when an app needs a newer server (new or changed API);
+    /// the Mac app warns when its server reports a lower value.
+    public static let apiVersion = 1
+
+    /// Page with the releases (Mac app ZIP, server archives), shown when the server is newer than the Mac app (since 2026-12-02).
+    public static let releasesURL = "https://github.com/reefvista/reefvista/releases"
+    /// Ko-fi tip page of the project (the page itself is in .github/FUNDING.yml and the READMEs); a button under Settings → Data
+    /// and a link in the Mac app's About panel. Only a link: the apps load nothing from Ko-fi.
+    public static let supportURL = "https://ko-fi.com/reefvista/tip"
+
+    /// `a` is a later version than `b`, compared number by number („2026.12.1“ > „2026.12.0“, „2027.1.0“ > „2026.12.3“).
+    /// Parts that are not numbers count as 0.
+    public static func isNewer(_ a: String, than b: String) -> Bool {
+        let x = a.split(separator: ".").map { Int($0) ?? 0 }, y = b.split(separator: ".").map { Int($0) ?? 0 }
+        for i in 0..<max(x.count, y.count) {
+            let p = i < x.count ? x[i] : 0, q = i < y.count ? y[i] : 0
+            if p != q { return p > q }
+        }
+        return false
+    }
+}

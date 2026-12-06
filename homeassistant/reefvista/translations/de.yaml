@@ -1,0 +1,2 @@
+network:
+  8585/tcp: "ReefVista außerhalb von Home Assistant (Mac-App, MCP-Server, Browser); braucht die Anmeldung von ReefVista. Für die Seitenleiste nicht nötig."

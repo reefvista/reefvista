@@ -1,0 +1,22 @@
+# ReefVista server with Docker Compose:  docker compose up -d   then open http://<this machine>:8585 and create the user.
+# Update: docker compose pull && docker compose up -d   (or with a local build: docker compose up -d --build)
+# Access from the internet with HTTPS: docker/compose.caddy.yaml. More: docs/installation.md, section 9.
+services:
+  reefvista:
+    build: .                         # builds the image from this repository
+    # image: ghcr.io/reefvista/reefvista:beta   # instead of „build“: the published image (public beta; „latest“ from the release)
+    container_name: reefvista
+    restart: unless-stopped          # starts again after a reboot
+    ports:
+      - "8585:8585"                  # web app and API in the home network; change the left number for another port
+      # On a machine reachable from the internet write "127.0.0.1:8585:8585" until you have created the user: Docker shows every
+      # visitor as a private address, and the first-time setup is open to private addresses.
+    environment:
+      TZ: Europe/Berlin              # your time zone: dates of the measurements and the daily backup at 03:00
+      # REEFVISTA_BACKUP_KEEP: "30"  # daily backups kept in /data/backups
+    volumes:
+      - reefvista-data:/data         # database and backups; survives updates
+      # - ./reefvista-data:/data     # or a folder of your own (it must belong to user 1000: sudo chown 1000:1000 reefvista-data)
+
+volumes:
+  reefvista-data:

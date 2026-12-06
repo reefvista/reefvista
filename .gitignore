@@ -1,0 +1,51 @@
+# Local, machine-specific Claude Code settings and worktrees (the shared .claude/settings.json and .claude/skills/ are committed)
+.claude/settings.local.json
+.claude/worktrees/
+
+# macOS
+.DS_Store
+.AppleDouble
+._*
+
+# Xcode – per user
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+
+# Xcode – build artifacts
+build/
+DerivedData/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+
+# CocoaPods / Carthage (in case they are ever used)
+Pods/
+Carthage/Build/
+
+# Data: databases, backups, import seeds (never in the repository)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+seed*.json
+
+# Private: own measurements and AquaCalculator data, personal working notes, project documentation
+# with decisions (never in the repository)
+Private/
+Docu/
+CLAUDE.local.md
+Config/Local.xcconfig
+Ops/local.env
+
+# Python (Linux-Client)
+__pycache__/
+
+# Release archives (Linux/package-server.sh)
+dist/

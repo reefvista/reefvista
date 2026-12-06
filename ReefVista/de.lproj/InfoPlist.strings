@@ -1,0 +1,2 @@
+/* Text of the privacy prompt for the local network */
+"NSLocalNetworkUsageDescription" = "ReefVista liest und speichert die Wasserwerte auf dem ReefVista-Server im Heimnetz.";

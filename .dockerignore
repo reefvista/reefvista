@@ -1,0 +1,9 @@
+# Only the two Swift packages and the license go into the build (no local data, notes or build output)
+*
+!ReefCore
+!Server
+!LICENSE
+**/.build
+**/.swiftpm
+**/*.sqlite*
+**/.DS_Store

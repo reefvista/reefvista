@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to ReefVista. Versions are year.month.patch; a release is the git tag `v<version>`. The section of a version is
+the text of its GitHub release.
+
+## 2026.12.0
+
+First release with ready-made packages, published first as the public beta `2026.12.0-beta.4` (pre-release; Docker images under
+the tag `beta`). The final 2026.12.0 follows at the end of December.
+
+- **Server for Linux** as an archive without Swift (amd64 and arm64), with `install.sh` for a systemd user service.
+- **Server for macOS** as an archive without Xcode (Apple chips and Intel), with `install.sh` for a LaunchAgent.
+- **Mac app** as a ZIP (Apple chips and Intel); not notarized, macOS opens it after “Open Anyway”.
+- **Docker image** `ghcr.io/reefvista/reefvista` (amd64 and arm64), data in `/data`, daily backups, health check.
+- **Home Assistant add-on** in the sidebar through ingress, without a second login.
+- Water values with history against target ranges, ICP lab analyses, dosing calculator for calcium, magnesium and KH, additives,
+  salt calculator, water tests step by step, export and import (CSV, Excel, XML, JSON), read-only MCP server for AI agents.
+- Every default target range names its source; values just outside their range appear in gold.
+- **Help** in the web app and the Mac app, with frequently asked questions; AI agents read it over MCP.
+- Own Balling batch with Parts A–D or as powder, presets Original and Maximal, solubility warnings and step-by-step batch
+  instructions; nitrate and phosphate chemicals as a solution.
+- Catalogs of dosing systems, additives and salts in all three languages.
+- Interface in German, Italian and English. Own texts (own additives, names and notes of tank parts, notes of the ongoing dosing,
+  salt comments) are written once; versions for the other languages can be added.
+- **Sign-in required everywhere**, also in the home network; AI agents read with a key of their own.
+- **Backups in the app:** daily backup, back up now, and download a backup without sign-in data (web and Mac).
+- Powders dosed by scoop can be calculated in grams with your own scoop weight.
+- Numbers and dates in the device's region format; imperial units on request (°F, US gallons, inches, pounds).
