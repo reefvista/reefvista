@@ -493,6 +493,19 @@ struct ExchangeFile: Sendable {
         if warnings.count < 20 { warnings.append(text) }
     }
 
+    /// Exports of earlier versions hold an ICP measurement per analysis (copy of the lab values). The analysis stands in the
+    /// measurement list itself since 2026-12-08: a mere copy of an analysis of the same file (same tank, at most a day apart)
+    /// is left out, an ICP measurement with values of its own comes in as own measurement.
+    mutating func dropLabCopies() {
+        measurements = measurements.compactMap { item in
+            guard item.value.source == "icp" else { return item }
+            let copied = icp.contains { a in
+                a.tank.lowercased() == item.tank.lowercased() && abs(a.value.date - item.value.time) <= 86400 && a.value.isLabCopy(item.value)
+            }
+            return copied ? nil : ExchangeItem(tank: item.tank, value: ICPAnalysis.ownAgain(item.value))
+        }
+    }
+
     /// Own XML/JSON exports of format 1 stored copper and iron in mg/l; since format 2 (schema version 17) they are in µg/l.
     mutating func convertOldUnits(format: Int) {
         guard format < 2 else { return }
@@ -535,6 +548,7 @@ enum ExchangeReader {
                 for t in tables { add(t, to: &file) }
             }
         }
+        file.dropLabCopies()
         if file.measurements.isEmpty && file.icp.isEmpty { throw ExchangeError.noData(file.warnings.first) }
         return file
     }
@@ -1113,17 +1127,7 @@ extension Store {
                 a.values = a.values.filter { v in ICPElements.allItems.contains { $0.key == v.element } }
                 guard !a.values.isEmpty else { continue }
                 if try icpSame(a) != nil { result.icpSkipped += 1; continue }
-                // An ICP measurement of this analysis came along in the file (same note line): link it instead of a second one
-                let line = Self.icpNote(a)
-                if let m = try measurements(tank: tank, since: a.date - 86400).first(where: {
-                    $0.time <= a.date + 86400 && $0.source == "icp" && ($0.note ?? "").split(separator: "\n").first.map(String.init) == line
-                }), let id = m.id {
-                    a.measurementId = id
-                    try saveICP(a)
-                    try clearTotalPhosphate(a)
-                } else {
-                    _ = try importICP(a)
-                }
+                _ = try importICP(a)
                 result.icpCreated += 1
             }
         }

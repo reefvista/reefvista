@@ -94,7 +94,7 @@ Every switched-on value has a tile with the latest reading, a scale with the tar
 - **+** adds a new measurement.
 
 # Measurements {#measurements}
-Here are all measurements of the tank by month, newest at the top.
+Here are all measurements of the tank by month, newest at the top, together with every imported ICP analysis on the day of its sample (with the lab's badge, see [ICP analyses](#help/icp)).
 
 ## New measurement
 1. Tap **+**.
@@ -139,7 +139,7 @@ An ICP analysis from the lab measures many elements at once. ReefVista reads ana
 3. For Tropic Marin you enter the **sampling date**; Fauna Marin provides it itself. ATI only states when the sample arrived at the lab: best enter the sampling date.
 4. Instead of the ID you can also choose a **CSV file**: the lab's export or a table of your own. ATI's CSV export has no ideal ranges, only an ideal value; the values are then rated by your target ranges. The share link brings the lab's ranges.
 
-The analysis stands on its own under **ICP analyses**; the import creates no measurement. If you measured the same sample yourself, choose your measurement in the analysis under **Measurement of the same sample** (measurements up to 7 days around the sampling date are offered). The measurement list then shows it with the lab's badge, and the measurement leads to the analysis. Your home test values stay unchanged. Importing an analysis again replaces it and keeps the link.
+Every imported analysis is a row of its own in the **Measurements**, at its sampling date and with the lab's badge; a click opens it. If you measured the same sample yourself, choose your measurement in the analysis under **Measurement of the same sample** (measurements up to 7 days around the sampling date are offered). The analysis then shows the columns **Home test** and **Deviation**, so you see how far your tests are from the lab. Phosphate and silicate are not compared: the lab measures total phosphate and silicon. Your measurement stays unchanged and carries the lab's badge in the list. Importing an analysis again replaces it and keeps the link. Lab values you type in yourself as a measurement are an ordinary measurement.
 
 ## Viewing an analysis
 The analysis shows each element with value and ideal range, sorted by groups, and counts the values outside. “Not detectable” counts as 0. Where the lab gives no range for an element, your target range applies; such values carry a *.

@@ -29,7 +29,7 @@ public actor Store {
     public let pathname: String
 
     /// Schema version (PRAGMA user_version).
-    static let version = 19
+    static let version = 20
 
     /// - Parameter backupFolder: where the copy before a schema migration goes; default the folder `backups` next to the database.
     public init(pathname: String, backupFolder: String? = nil) throws {
@@ -283,6 +283,38 @@ public actor Store {
             // Version 19 (2026-12-06): the language of a salt's comment and its versions in other languages (JSON {language, translations})
             if try !db.query("PRAGMA table_info(salt)").contains(where: { $0["name"]?.string == "commentVersions" }) {
                 try db.exec("ALTER TABLE salt ADD COLUMN commentVersions TEXT")
+            }
+        }
+        if v < 20 {
+            // Version 20 (2026-12-08): an imported ICP analysis stands in the measurement list itself; a link to a measurement
+            // only serves the comparison home test ↔ lab. Measurements earlier imports created or turned into ICP measurements
+            // (copies of the lab values, also from AquaCalculator) are deleted; one with values of its own becomes an own
+            // measurement again (origin lines out of the note) and stays linked. Values overwritten back then cannot be restored.
+            let hasICP = try !db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'icp'").isEmpty
+            let enc = JSONEncoder()
+            for z in hasICP ? try db.query("SELECT id, data FROM icp") : [] {
+                guard let id = z["id"]?.string, let raw = z["data"]?.string,
+                      var a = try? JSONDecoder().decode(ICPAnalysis.self, from: Data(raw.utf8)), let mid = a.measurementId else { continue }
+                let row = try db.query("SELECT * FROM measurement WHERE id = ?", [.integer(Int64(mid))]).first
+                let m = row.map(Self.measurement)
+                a.measurementGenerated = nil
+                if let m, m.source == "icp" {
+                    if a.isLabCopy(m) {
+                        try db.query("DELETE FROM measurement WHERE id = ?", [.integer(Int64(mid))])
+                        a.measurementId = nil
+                        a.measurementLinkedByHand = nil
+                    } else {
+                        let own = ICPAnalysis.ownAgain(m)
+                        try db.query("UPDATE measurement SET source = ?, note = ? WHERE id = ?", [own.source.sql, own.note.sql, .integer(Int64(mid))])
+                        a.measurementLinkedByHand = true
+                    }
+                } else if m == nil {
+                    a.measurementId = nil
+                    a.measurementLinkedByHand = nil
+                } else {
+                    a.measurementLinkedByHand = true
+                }
+                try db.query("UPDATE icp SET data = ? WHERE id = ?", [.text(String(decoding: try enc.encode(a), as: UTF8.self)), .text(id)])
             }
         }
         try db.exec("PRAGMA user_version = \(version)")
@@ -993,7 +1025,12 @@ public actor Store {
             var new = 0, updated = 0, skipped = 0
             let needsTank = !seed.measurements.isEmpty || !(seed.icp ?? []).isEmpty
             let tank = needsTank ? try seedTank(seed, into: intoTank) : try defaultTankId()
+            // AquaCalculator keeps an ICP analysis as a measurement row with the lab values; the analysis stands in the
+            // measurement list itself (since 2026-12-08), so a row that is a mere copy of it is not taken over
+            let analysisOfRow = Dictionary((seed.icp ?? []).compactMap { a in Self.acalcNumber(a.id, prefix: "acalc-").map { ($0, a) } },
+                                           uniquingKeysWith: { a, _ in a })
             for m in seed.measurements {
+                if let pk = m.acalcId, let a = analysisOfRow[pk], a.isLabCopy(m) { skipped += 1; continue }
                 if let a = m.acalcId,
                    let z = try db.query("SELECT id, source FROM measurement WHERE acalcId = ?", [.integer(Int64(a))]).first,
                    let existing = z["id"]?.int {

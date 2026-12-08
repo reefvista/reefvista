@@ -425,6 +425,7 @@ table.icp td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.icp { table-layout: fixed; }
 table.icp col.c-value { width: 22%; }
 table.icp col.c-range { width: 27%; }
+table.icp col.c-home { width: 16%; }
 table.icp col.c-mark { width: 16px; }
 table.icp col.c-dot { width: 28px; }
 table.icp th.num, table.icp td.num { text-align: right; }

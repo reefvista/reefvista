@@ -408,7 +408,7 @@ nonisolated struct ICPValue: Codable, Sendable, Hashable {
 }
 
 nonisolated struct ICPAnalysis: Codable, Sendable, Identifiable, Hashable {
-    enum CodingKeys: String, CodingKey { case id, lab, analysisNumber = "number", date, link, source, values, measurementId, sampleId, analysisDate, measurementGenerated }
+    enum CodingKeys: String, CodingKey { case id, lab, analysisNumber = "number", date, link, source, values, measurementId, sampleId, analysisDate }
     var id: String
     var lab: String
     var analysisNumber: String?
@@ -421,8 +421,6 @@ nonisolated struct ICPAnalysis: Codable, Sendable, Identifiable, Hashable {
     var measurementId: Int?
     var sampleId: String?
     var analysisDate: Double?
-    /// The measurement is a copy of the lab values an import created (before 2026-12-08); it goes with the analysis.
-    var measurementGenerated: Bool?
 
     func value(_ key: String) -> ICPValue? { values.first { $0.element == key } }
 }

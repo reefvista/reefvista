@@ -96,7 +96,7 @@ Jeder eingeschaltete Wert hat eine Kachel mit dem letzten Messwert, einer Skala 
 - Mit **+** legst du eine neue Messung an.
 
 # Messungen {#measurements}
-Hier stehen alle Messungen des Beckens nach Monaten, die neueste oben.
+Hier stehen alle Messungen des Beckens nach Monaten, die neueste oben, dazu jede importierte ICP-Analyse am Tag der Probe (mit der Marke des Labors, siehe [ICP-Analysen](#help/icp)).
 
 ## Neue Messung
 1. Tippe auf **+**.
@@ -141,7 +141,7 @@ Eine ICP-Analyse aus dem Labor misst viele Elemente auf einmal. ReefVista liest 
 3. Bei Tropic Marin gibst du das **Entnahmedatum** an; Fauna Marin nennt es selbst. ATI nennt nur, wann die Probe im Labor ankam: Gib das Entnahmedatum am besten an.
 4. Statt der ID kannst du auch eine **CSV-Datei** wählen: den Export des Labors oder eine eigene Tabelle. Der CSV-Export von ATI enthält keine Idealbereiche, nur einen Idealwert; bewertet werden die Werte dann nach deinen Zielbereichen. Der Freigabelink bringt die Bereiche des Labors mit.
 
-Die Analyse steht für sich unter **ICP-Analysen**; der Import legt keine Messung an. Hast du dieselbe Probe auch selbst gemessen, wähle in der Analyse unter **Messung derselben Probe** deine Messung (angeboten werden Messungen bis 7 Tage um das Entnahmedatum). Die Messungsliste zeigt sie dann mit der Marke des Labors, und die Messung führt zur Analyse. Deine Heimtestwerte bleiben dabei unverändert. Importierst du eine Analyse noch einmal, wird sie ersetzt und behält die Verknüpfung.
+Jede importierte Analyse steht als eigene Zeile in den **Messungen**, am Entnahmedatum und mit der Marke des Labors; ein Klick öffnet sie. Hast du dieselbe Probe auch selbst gemessen, wähle in der Analyse unter **Messung derselben Probe** deine Messung (angeboten werden Messungen bis 7 Tage um das Entnahmedatum). Die Analyse zeigt dann die Spalten **Heimtest** und **Abweichung**, so siehst du, wie weit deine Tests vom Labor abweichen. Phosphat und Silikat werden nicht verglichen: Das Labor misst das gesamte Phosphat bzw. das Silicium. Deine Messung bleibt unverändert und trägt in der Liste die Marke des Labors. Importierst du eine Analyse noch einmal, wird sie ersetzt und behält die Verknüpfung. Tippst du Laborwerte selbst als Messung ab, ist das eine normale Messung.
 
 ## Analyse ansehen
 Die Analyse zeigt jedes Element mit Wert und Idealbereich, sortiert nach Gruppen, und zählt die Werte außerhalb. „Nicht nachweisbar“ zählt dabei als 0. Nennt das Labor für ein Element keinen Bereich, gilt dein Zielbereich; solche Werte tragen ein *.

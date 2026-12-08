@@ -120,35 +120,40 @@ struct ICPTests {
 struct ICPStoreTests {
     @Test func importReplacesOldDataAndLinksByHand() async throws {
         let store = try Store(pathname: FileManager.default.temporaryDirectory.appending(path: "reefvista-icp-\(UUID().uuidString).sqlite").path)
-        // Measurement from AquaCalculator (acalcId 901) and the matching ICP analysis from AquaCalculator
+        // AquaCalculator: a row with values of its own (home-test Ca; the analysis has only barium) stays and is linked for the comparison
         var m = MeasurementRecord(time: 1_770_715_800)   // 10.02.2026
         m.calcium = 430
         m.acalcId = 901
         let old = ICPAnalysis(id: "acalc-901", lab: "Fauna Marin", analysisNumber: "09876543", date: 1_770_715_800, link: nil,
                              source: "aquacalculator", values: [ICPValue(element: "ba", value: 21, status: .measured)], imported: 0)
-        let r0 = try await store.applySeed(Seed(source: "Test", createdAt: 0, tankName: "Riff Nord", measurements: [m], salts: [], icp: [old]))
-        #expect(r0.icp == 1)
+        // … a row that holds only the lab values of its analysis is not taken over: the analysis stands in the list itself
+        var copyRow = MeasurementRecord(time: 1_760_000_000)
+        copyRow.calcium = 425; copyRow.magnesium = 1370; copyRow.acalcId = 902
+        let copyAnalysis = ICPAnalysis(id: "acalc-902", lab: "Fauna Marin", analysisNumber: "07654321", date: 1_760_000_000, link: nil,
+                                       source: "aquacalculator", values: [ICPValue(element: "ca", value: 425, status: .measured),
+                                                                          ICPValue(element: "mg", value: 1370, status: .measured)], imported: 0)
+        let r0 = try await store.applySeed(Seed(source: "Test", createdAt: 0, tankName: "Riff Nord", measurements: [m, copyRow], salts: [],
+                                                icp: [old, copyAnalysis]))
+        #expect(r0.icp == 2)
+        #expect(try await store.measurements(tank: nil).map(\.acalcId) == [901])
         let beforeValue = try await store.icpAnalyses()
-        #expect(beforeValue.first?.measurementId != nil)
+        let rowId = try #require(beforeValue.first { $0.id == "fm-09876543" }?.measurementId)
+        #expect(beforeValue.first { $0.id == "fm-07654321" }?.measurementId == nil)
+        #expect(try await store.measurement(id: rowId)?.source != "icp")
 
-        // The same analysis via the share link: replaces the old data, no second measurement
+        // The same analysis via the share link: replaces the old data, keeps the link, leaves the measurement alone
         let page = try String(contentsOf: try #require(Bundle.module.url(forResource: "faunamarin-sample", withExtension: "html", subdirectory: "Fixtures")), encoding: .utf8)
         let new = try ICPImport.read(page, lab: .faunaMarin, analysisNumber: "2345678", link: nil)
         let r = try await store.importICP(new)
-        #expect(r.replaced && r.analysis.measurementId == beforeValue.first?.measurementId)
-        // The linked AquaCalculator measurement is now an ICP measurement with lab values and origin
-        let linked = try await store.measurement(id: try #require(r.analysis.measurementId))
-        #expect(linked?.source == "icp" && linked?.potassium == 395 && linked?.time == 1_770_715_800)
-        #expect(linked?.note == "ICP-Analyse Fauna Marin, Analyse 2345678, Probe 09876543")
-        // Importing again from AquaCalculator does not overwrite it
-        _ = try await store.applySeed(Seed(source: "Test", createdAt: 0, tankName: "Riff Nord", measurements: [m], salts: []))
-        let afterImport = try await store.measurement(id: try #require(r.analysis.measurementId))
-        #expect(afterImport?.source == "icp")
+        #expect(r.replaced && r.analysis.measurementId == rowId && !r.measurementCreated)
+        let linked = try await store.measurement(id: rowId)
+        #expect(linked?.source != "icp" && linked?.calcium == 430 && linked?.potassium == nil)
         let list = try await store.icpAnalyses()
-        #expect(list.count == 1 && list[0].id == "fm-2345678")
-        // Importing the old data again creates no duplicates
-        let r2 = try await store.applySeed(Seed(source: "Test", createdAt: 0, tankName: "Riff Nord", measurements: [], salts: [], icp: [old]))
-        #expect(r2.icp == 0)
+        #expect(list.count == 2 && list.contains { $0.id == "fm-2345678" })
+        // Importing the old data again creates no duplicates, and the copy row does not come back
+        let r2 = try await store.applySeed(Seed(source: "Test", createdAt: 0, tankName: "Riff Nord", measurements: [copyRow], salts: [],
+                                                icp: [old, copyAnalysis]))
+        #expect(r2.icp == 0 && r2.newMeasurements == 0)
 
         // Matching via the sample ID (AquaCalculator number), even if the date differs widely
         var remote = old
@@ -181,7 +186,10 @@ struct ICPStoreTests {
         #expect(tm2.replaced && tm2.analysis.measurementId == ownId)
         #expect(try await store.measurement(id: ownId)?.calcium == 440)
         // An ICP measurement of another analysis or a measurement that does not exist cannot be linked
-        await #expect(throws: ICPLinkError.self) { try await store.linkICP(id: tm.analysis.id, measurementId: try #require(r.analysis.measurementId)) }
+        var leftover = MeasurementRecord(time: 1_772_452_800)
+        leftover.calcium = 425; leftover.source = "icp"
+        let leftoverId = try #require(try await store.createMeasurement(leftover).id)
+        await #expect(throws: ICPLinkError.self) { try await store.linkICP(id: tm.analysis.id, measurementId: leftoverId) }
         await #expect(throws: ICPLinkError.self) { try await store.linkICP(id: tm.analysis.id, measurementId: 999_999) }
         // Unlinking keeps the measurement; deleting the measurement removes a link to it
         #expect(try await store.linkICP(id: tm.analysis.id, measurementId: nil)?.measurementId == nil)
@@ -192,33 +200,47 @@ struct ICPStoreTests {
         #expect(try await store.linkICP(id: "tm-0", measurementId: nil) == nil)
     }
 
-    /// A measurement an earlier import created for the analysis is only a copy of the lab values: it goes with the analysis
-    /// or when the link moves to an own measurement.
-    @Test func generatedMeasurementGoesWithTheAnalysis() async throws {
-        let store = try Store(pathname: FileManager.default.temporaryDirectory.appending(path: "reefvista-icp-\(UUID().uuidString).sqlite").path)
-        var copy = MeasurementRecord(time: 1_772_452_800)
-        copy.calcium = 425; copy.source = "icp"
-        let copyId = try #require(try await store.createMeasurement(copy).id)
-        var own = MeasurementRecord(time: 1_772_452_800)
-        own.calcium = 440
-        let ownId = try #require(try await store.createMeasurement(own).id)
-        var a = ICPAnalysis(id: "tm-4711", lab: "Tropic Marin", analysisNumber: "4711", date: 1_772_452_800, link: nil, source: "shareLink",
-                            values: [ICPValue(element: "ca", value: 425, status: .measured)], imported: 0, measurementId: copyId)
-        a.measurementGenerated = true
-        _ = try await store.importICP(a)
-        _ = try await store.linkICP(id: "tm-4711", measurementId: ownId)
-        #expect(try await store.measurement(id: copyId) == nil)
-        #expect(try await store.measurement(id: ownId)?.calcium == 440)
-
-        var b = a
-        b.id = "tm-4712"; b.analysisNumber = "4712"; b.date = 1_773_000_000
-        let copy2 = try #require(try await store.createMeasurement(copy).id)
-        b.measurementId = copy2
-        _ = try await store.importICP(b)
-        #expect(try await store.deleteICP(id: "tm-4712"))
-        #expect(try await store.measurement(id: copy2) == nil)
-        // Deleting the analysis linked by hand keeps the own measurement
-        #expect(try await store.deleteICP(id: "tm-4711"))
-        #expect(try await store.measurement(id: ownId) != nil)
+    /// Version 20: measurements earlier versions created or turned into ICP measurements are deleted if they are mere copies of
+    /// the lab values; with values of their own they become own measurements again and stay linked for the comparison.
+    @Test func migrationRemovesLabCopies() async throws {
+        let pathname = FileManager.default.temporaryDirectory.appending(path: "reefvista-icp20-\(UUID().uuidString).sqlite").path
+        let labValues = [ICPValue(element: "ca", value: 425, status: .measured), ICPValue(element: "mg", value: 1370, status: .measured),
+                         ICPValue(element: "k", value: 410, status: .measured), ICPValue(element: "sr", value: 8.2, status: .measured)]
+        func analysis(_ n: Int, _ mid: Int?, generated: Bool? = nil) -> ICPAnalysis {
+            var a = ICPAnalysis(id: "fm-\(n)", lab: "Fauna Marin", analysisNumber: "\(n)", date: 1_772_452_800 + Double(n) * 86_400,
+                                link: nil, source: "shareLink", values: labValues, imported: 0, measurementId: mid)
+            a.measurementGenerated = generated
+            return a
+        }
+        func copy(_ n: Int, _ change: (inout MeasurementRecord) -> Void = { _ in }) -> MeasurementRecord {
+            var m = MeasurementRecord(time: 1_772_452_800 + Double(n) * 86_400)
+            m.calcium = 425; m.magnesium = 1370; m.potassium = 410; m.source = "icp"
+            m.note = "ICP-Analyse Fauna Marin, Analyse \(n)"
+            change(&m)
+            return m
+        }
+        var ids: [Int] = []
+        do {
+            let store = try Store(pathname: pathname)
+            // 1 created by an import · 2 own measurement linked by an earlier import (own KH and note) · 3 AquaCalculator copy with
+            // Sr as further value · 4 AquaCalculator row with an own temperature · 5 own measurement linked by hand · 6 link to nothing
+            let rows = [copy(1), copy(2) { $0.kh = 8.1; $0.note! += "\nEigene Notiz" }, copy(3) { $0.acalcId = 77; $0.additional = ["sr": 8.2] },
+                        copy(4) { $0.acalcId = 78; $0.temperature = 25.2 }, { var m = MeasurementRecord(time: 1_773_000_000); m.calcium = 440; return m }()]
+            for m in rows { ids.append(try #require(try await store.createMeasurement(m).id)) }
+            for (i, id) in ids.enumerated() { try await store.saveICP(analysis(i + 1, id, generated: i == 0 ? true : nil)) }
+            try await store.saveICP(analysis(6, 999_999))
+        }
+        try SQLiteConnection(pathname: pathname).exec("PRAGMA user_version = 19")
+        let store = try Store(pathname: pathname)
+        let a = Dictionary(uniqueKeysWithValues: try await store.icpAnalyses().map { ($0.id, $0) })
+        #expect(try await store.measurement(id: ids[0]) == nil && a["fm-1"]?.measurementId == nil)
+        let own = try await store.measurement(id: ids[1])
+        #expect(own?.source == "app" && own?.note == "Eigene Notiz" && own?.kh == 8.1 && a["fm-2"]?.measurementId == ids[1])
+        #expect(a["fm-2"]?.measurementLinkedByHand == true && a["fm-2"]?.measurementGenerated == nil)
+        #expect(try await store.measurement(id: ids[2]) == nil && a["fm-3"]?.measurementId == nil)
+        let fromACalc = try await store.measurement(id: ids[3])
+        #expect(fromACalc?.source == "aquacalculator" && fromACalc?.note == nil && fromACalc?.temperature == 25.2)
+        #expect(try await store.measurement(id: ids[4])?.calcium == 440 && a["fm-5"]?.measurementLinkedByHand == true)
+        #expect(a["fm-6"]?.measurementId == nil)
     }
 }

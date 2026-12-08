@@ -7,15 +7,17 @@ struct MeasurementsView: View {
     /// Notes shown or hidden (per Mac, since 2026-11-28); hidden: note-only entries disappear, the others without their note.
     @AppStorage("measurementNotes") private var showNotes = true
 
-    private var shown: [MeasurementRecord] {
-        showNotes ? dataStore.measurements : dataStore.measurements.filter { m in m.hasValues || dataStore.icp.contains { $0.measurementId == m.id } }
+    /// Own measurements and the imported ICP analyses (since 2026-12-08: every analysis is a row of its own at its sampling date).
+    private var shown: [MeasurementListEntry] {
+        let own = showNotes ? dataStore.measurements : dataStore.measurements.filter { m in m.hasValues || dataStore.icp.contains { $0.measurementId == m.id } }
+        return (own.map(MeasurementListEntry.measurement) + dataStore.icp.map(MeasurementListEntry.analysis)).sorted { $0.time > $1.time }
     }
 
-    private var groups: [(String, [MeasurementRecord])] {
-        var r: [(String, [MeasurementRecord])] = []
-        for m in shown {
-            let k = m.date.formatted(.dateTime.month(.wide).year().locale(languageLocale))
-            if r.last?.0 == k { r[r.count - 1].1.append(m) } else { r.append((k, [m])) }
+    private var groups: [(String, [MeasurementListEntry])] {
+        var r: [(String, [MeasurementListEntry])] = []
+        for e in shown {
+            let k = Date(timeIntervalSince1970: e.time).formatted(.dateTime.month(.wide).year().locale(languageLocale))
+            if r.last?.0 == k { r[r.count - 1].1.append(e) } else { r.append((k, [e])) }
         }
         return r
     }
@@ -27,9 +29,12 @@ struct MeasurementsView: View {
             LazyVStack(alignment: .leading, spacing: 6) {
                 ForEach(groups, id: \.0) { monthLabel, list in
                     ListCard(monthLabel) {
-                        ForEach(Array(list.enumerated()), id: \.element.listId) { i, m in
+                        ForEach(Array(list.enumerated()), id: \.element.id) { i, e in
                             if i > 0 { Divider() }
-                            MeasurementRowView(showNote: showNotes, measurement: m)
+                            switch e {
+                            case .measurement(let m): MeasurementRowView(showNote: showNotes, measurement: m)
+                            case .analysis(let a): ICPRowView(analysis: a)
+                            }
                         }
                     }
                 }
@@ -67,7 +72,82 @@ struct MeasurementsView: View {
     }
 }
 
-/// One row of the measurement list. Measurements linked to an ICP analysis lead to the analysis.
+/// Entry of the measurement list: an own measurement or an imported ICP analysis (since 2026-12-08, like the web app).
+enum MeasurementListEntry: Identifiable {
+    case measurement(MeasurementRecord), analysis(ICPAnalysis)
+    var id: String {
+        switch self { case .measurement(let m): m.listId; case .analysis(let a): "icp-" + a.id }
+    }
+    var time: Double {
+        switch self { case .measurement(let m): m.time; case .analysis(let a): a.date }
+    }
+}
+
+/// Values of a list row as range bars or small gauges (view per Mac).
+struct ListValues: View {
+    @Environment(\.fontFactor) private var fontFactor
+    @AppStorage("measurementView") private var viewMode = "bars"
+    let values: [(id: String, value: Double, short: String?)]
+    let range: (String, Double) -> ValueRange
+
+    var body: some View {
+        if viewMode == "gauges" {
+            // one row without wrapping, scrollable sideways (like .mgauges in the web app)
+            ScrollView(.horizontal) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(values, id: \.id) { MiniGauge(id: $0.id, value: $0.value, short: $0.short, range: range($0.id, $0.value)) }
+                }
+                .padding(.vertical, 2)
+            }
+            .scrollIndicators(.automatic)
+        } else {
+            // Grid of equal columns (like .bars in the web app from 600 px): values in the same order stand under each other
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150 * fontFactor), spacing: 20 * fontFactor, alignment: .leading)],
+                      alignment: .leading, spacing: 8 * fontFactor) {
+                ForEach(values, id: \.id) { ValueBar(id: $0.id, value: $0.value, short: $0.short, range: range($0.id, $0.value)) }
+            }
+        }
+    }
+}
+
+/// Row of an imported ICP analysis: the switched-on values and the core ICP values, rated like in the analysis; leads to it.
+struct ICPRowView: View {
+    @Environment(DataStore.self) private var dataStore
+    @State private var via = false
+    let analysis: ICPAnalysis
+
+    var body: some View {
+        let a = analysis
+        let ids = MeasurementRecord.fixedValues.filter { dataStore.parameters[$0] != nil && DataStore.icpFixed[$0] != nil } + dataStore.additionalCatalog.map(\.key)
+        let values: [(id: String, value: Double, short: String?)] = ids.filter { dataStore.isEnabled($0) || DataStore.icpCore.contains($0) }
+            .compactMap { id in dataStore.icpValue(a, id).map { (id, $0, nil) } }
+        Button {
+            dataStore.area = .icp
+            dataStore.icpPath = [.analysis(a.id)]
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 8) {
+                    Text(dateText(a.date)).scaledFont(.headline)
+                    ICPBadge(lab: a.lab)
+                    Spacer()
+                    Text(tr("measurements.valuesCountArrow", ["n": "\(a.values.filter(\.measured).count)"])).foregroundStyle(.secondary)
+                }
+                ListValues(values: values) { dataStore.range($0, a, $1) }
+            }
+            .padding(.vertical, 12).padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            // colored edge on the left and slightly tinted (like .icp-row of the web app)
+            .background(labColor(a.lab).opacity(0.05))
+            .overlay(alignment: .leading) { Rectangle().fill(labColor(a.lab)).frame(width: 4) }
+            .background(via ? Color.primary.opacity(0.04) : Color.clear)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { via = $0 }
+    }
+}
+
+/// One row of the measurement list. An own measurement linked to an ICP analysis carries the lab's badge.
 struct MeasurementRowView: View {
     @Environment(DataStore.self) private var dataStore
     @Environment(\.fontFactor) private var fontFactor
@@ -80,10 +160,8 @@ struct MeasurementRowView: View {
     var body: some View {
         let m = measurement
         let analyses = dataStore.icp.filter { $0.measurementId == m.id }
-        // An ICP measurement (copy of the lab values) leads to the analysis, an own measurement linked by hand to its form
-        let labCopy = m.source == "icp" ? analyses.first : nil
         Button {
-            if let a = labCopy { dataStore.area = .icp; dataStore.icpPath = [.analysis(a.id)] } else { dataStore.entryForm = m }
+            dataStore.entryForm = m
         } label: {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
@@ -93,11 +171,7 @@ struct MeasurementRowView: View {
                     // note without values (since 2026-11-27), „Dosierung“ for the automatic log of dosing changes
                     if !m.hasValues && analyses.isEmpty { Chip(m.source == "dosing" ? tr("measurements.dosingNote") : m.source == "salt" ? tr("measurements.saltNote") : tr("measurements.noteOnly"), color: .secondary) }
                     Spacer()
-                    if let a = labCopy {
-                        Text(tr("measurements.valuesCountArrow", ["n": "\(a.values.filter(\.measured).count)"])).foregroundStyle(.secondary)
-                    } else {
-                        Text(m.date.formatted(.dateTime.hour(regionHour).minute(.twoDigits).locale(regionLocale))).foregroundStyle(.secondary)
-                    }
+                    Text(m.date.formatted(.dateTime.hour(regionHour).minute(.twoDigits).locale(regionLocale))).foregroundStyle(.secondary)
                 }
                 // Same values as for a manual measurement, switched-off ones too if the measurement has them stored (history stays
                 // visible when a test is no longer done); for ICP measurements the switched-on values and the core ICP values
@@ -109,22 +183,7 @@ struct MeasurementRowView: View {
                     }
                     + dataStore.additionalCatalog.compactMap { z in (fromICP(z.key) ? dataStore.valueWithICP(m, z.key) : m.additional?[z.key]).map { (z.key, $0, nil) } }
                     + (m.salinity == nil && dataStore.isEnabled("salinity") ? m.salinityCalculated.map { [("salinity", $0, tr("measurements.salinityApprox"))] } ?? [] : [])
-                if viewMode == "gauges" {
-                    // one row without wrapping, scrollable sideways (like .mgauges in the web app)
-                    ScrollView(.horizontal) {
-                        HStack(alignment: .top, spacing: 12) {
-                            ForEach(values, id: \.id) { MiniGauge(id: $0.id, value: $0.value, short: $0.short, range: dataStore.range($0.id, analyses.first, $0.value)) }
-                        }
-                        .padding(.vertical, 2)
-                    }
-                    .scrollIndicators(.automatic)
-                } else {
-                    // Grid of equal columns (like .bars in the web app from 600 px): values in the same order stand under each other
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150 * fontFactor), spacing: 20 * fontFactor, alignment: .leading)],
-                              alignment: .leading, spacing: 8 * fontFactor) {
-                        ForEach(values, id: \.id) { ValueBar(id: $0.id, value: $0.value, short: $0.short, range: dataStore.range($0.id, analyses.first, $0.value)) }
-                    }
-                }
+                ListValues(values: values) { dataStore.range($0, analyses.first, $1) }
                 if showNote, let n = m.note, !n.isEmpty {
                     // long notes wrap at about 700 pt instead of running across a wide window
                     // shortened to 3 lines with „Show more“ (since 2026-12-01, like the web app)
@@ -133,11 +192,6 @@ struct MeasurementRowView: View {
             }
             .padding(.vertical, 12).padding(.horizontal, 16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            // ICP measurement: colored edge on the left and slightly tinted (like .icp-zeile of the web app)
-            .background(analyses.isEmpty ? Color.clear : labColor(analyses.first?.lab).opacity(0.05))
-            .overlay(alignment: .leading) {
-                if let a = analyses.first { Rectangle().fill(labColor(a.lab)).frame(width: 4) }
-            }
             .background(via ? Color.primary.opacity(0.04) : Color.clear)
             .contentShape(Rectangle())
         }

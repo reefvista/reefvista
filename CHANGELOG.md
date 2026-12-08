@@ -26,3 +26,19 @@ the tag `beta`). The final 2026.12.0 follows at the end of December.
 - **Backups in the app:** daily backup, back up now, and download a backup without sign-in data (web and Mac).
 - Powders dosed by scoop can be calculated in grams with your own scoop weight.
 - Numbers and dates in the device's region format; imperial units on request (°F, US gallons, inches, pounds).
+- **ICP analyses** from Fauna Marin, Tropic Marin and ATI (share link or the labs' CSV export). Every imported analysis is a row
+  of its own in the measurement list; linked to your own measurement of the same sample, it shows your home tests beside the lab
+  values with their deviation.
+
+### Upgrading from 2026.12.0-beta.4 or earlier
+
+Earlier versions turned each imported ICP analysis into a measurement holding the lab's calcium, magnesium, potassium and nitrate,
+or wrote these values into a matching measurement of yours. On the first start the new version moves this data once (the server
+copies the database to `backups/reefvista-before-v20-….sqlite` first):
+
+- A measurement that holds nothing but the lab values of its analysis is deleted; the analysis now stands in the list itself.
+  This also applies to such rows taken over from AquaCalculator.
+- A measurement with values of its own (for example KH, temperature or an own note) stays as your measurement and remains linked
+  to the analysis for the comparison. The lab values written into it back then cannot be restored to the earlier home test values.
+- The Mac app of beta 4 still works with the new server but does not show the analyses in its measurement list; install the new
+  Mac app.

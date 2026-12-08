@@ -195,7 +195,7 @@ struct ICPImport: View {
 }
 
 /// „Measurement of the same sample“ (since 2026-12-08, like icpLinkCard in app.js): link an own measurement by hand, nearest to
-/// the sampling date first; its home test values stay unchanged. Not shown for an ICP measurement (copy of the lab values).
+/// the sampling date first, to compare its home tests with the lab (columns in the analysis); the measurement is not changed.
 struct ICPLinkBox: View {
     @Environment(DataStore.self) private var dataStore
     let analysis: ICPAnalysis
@@ -209,20 +209,17 @@ struct ICPLinkBox: View {
     var body: some View {
         let a = analysis
         let linked = a.measurementId.flatMap { mid in dataStore.measurements.first { $0.id == mid } }
-        // An ICP measurement from AquaCalculator stays; the copy an earlier import created can be replaced by an own measurement
-        let labCopy = linked?.source == "icp"
-        if !labCopy || a.measurementGenerated == true {
-            let own = candidates(a, linked)
+        let own = candidates(a, linked)
             GroupBox(tr("icp.sameSampleMeasurement")) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(tr("icp.linkHint", ["days": "\(Int(Self.days))"]) + (labCopy ? " " + tr("icp.replaceCopyHint") : "")).scaledFont(.caption).foregroundStyle(.secondary)
+                    Text(tr("icp.linkHint", ["days": "\(Int(Self.days))"])).scaledFont(.caption).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if own.isEmpty {
                         Text(tr("icp.noOwnMeasurementNearby", ["days": "\(Int(Self.days))"])).foregroundStyle(.secondary)
                     } else {
                         Picker(tr("icp.sameSampleMeasurement"), selection: Binding(get: { a.measurementId }, set: { link($0) })) {
                             Text(tr("icp.notLinked")).tag(Int?.none)
-                            ForEach(own, id: \.id) { m in Text((labCopy && m.id == linked?.id ? tr("icp.importedCopy") + " · " : "") + label(m)).tag(m.id) }
+                            ForEach(own, id: \.id) { m in Text(label(m)).tag(m.id) }
                         }
                         .labelsHidden()
                         .scaledFrame(max: 480, alignment: .leading)
@@ -232,7 +229,6 @@ struct ICPLinkBox: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(4)
             }
-        }
     }
 
     private func candidates(_ a: ICPAnalysis, _ linked: MeasurementRecord?) -> [MeasurementRecord] {
@@ -286,6 +282,8 @@ struct ICPDetail: View {
             let labColumn = byTarget && hasLab
             // * marks a range from the settings among the lab's ranges (own column, see below)
             let starColumn = !byTarget && mixed
+            let home = homeValues(a)
+            let homeColumns = !home.isEmpty
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text([a.lab, a.analysisNumber.map { tr("icp.analysisNumber", ["number": $0]) }, a.sampleId.map { tr("icp.sampleNumber", ["number": $0]) },
@@ -316,6 +314,10 @@ struct ICPDetail: View {
                                     GridRow {
                                         Text(tr("icp.element")).scaledFrame(min: 150, max: .infinity, alignment: .leading)
                                         Text(tr("common.value")).scaledFrame(min: 140, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
+                                        if homeColumns {
+                                            Text(tr("icp.homeTest")).scaledFrame(min: 110, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
+                                            Text(tr("icp.deviation")).scaledFrame(min: 130, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
+                                        }
                                         Text(tr(byTarget ? "icp.target" : "icp.ideal")).scaledFrame(min: 190, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
                                         if labColumn { Text(tr("icp.lab")).scaledFrame(min: 190, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing) }
                                         if starColumn { Text("") }
@@ -327,6 +329,11 @@ struct ICPDetail: View {
                                             Button(e.name) { dataStore.icpPath.append(.element(e.key)) }.buttonStyle(.link)
                                             Text(valueText(w)).monospacedDigit()
                                                 .foregroundStyle(w.rangePosition.outside ? w.rangePosition.offColor : w.measured ? Color.primary : Color.secondary)
+                                            if homeColumns {
+                                                let c = comparison(w, home[w.element], e.unit)
+                                                Text(c.home).monospacedDigit()
+                                                Text(c.deviation).monospacedDigit().foregroundStyle(.secondary)
+                                            }
                                             Text(rangeText(w.idealMin, w.idealMax, e.unit))
                                                 .monospacedDigit().foregroundStyle(.secondary)
                                                 .help(w.idealSource == "app" ? tr("icp.rangeSourceApp") : w.idealSource == "lab" ? tr("icp.rangeSourceLab") : "")
@@ -363,7 +370,7 @@ struct ICPDetail: View {
                 }
                 ToolbarElement { Button(tr("common.delete"), role: .destructive) { confirmDelete = true }.disabled(dataStore.offline).toolbarText() }
             }
-            .confirmationDialog(tr(a.measurementGenerated == true ? "icp.deleteAnalysisConfirmWithCopy" : "icp.deleteAnalysisConfirm", ["date": dateText(a.date)]), isPresented: $confirmDelete) {
+            .confirmationDialog(tr("icp.deleteAnalysisConfirm", ["date": dateText(a.date)]), isPresented: $confirmDelete) {
                 Button(tr("common.delete"), role: .destructive) {
                     Task {
                         do {
@@ -377,6 +384,28 @@ struct ICPDetail: View {
         } else {
             ContentUnavailableView(tr("icp.analysisNotFound"), systemImage: "questionmark")
         }
+    }
+
+    /// Home tests of the own measurement linked to the analysis, per ICP element in the element's unit (since 2026-12-08); only
+    /// values that are the same quantity (not phosphate ↔ total phosphate, not silicate ↔ silicon).
+    private func homeValues(_ a: ICPAnalysis) -> [String: Double] {
+        guard let mid = a.measurementId, let m = dataStore.measurements.first(where: { $0.id == mid }) else { return [:] }
+        var r: [String: Double] = [:]
+        for id in MeasurementRecord.fixedValues.filter({ DataStore.icpFixed[$0] != nil }) + dataStore.additionalCatalog.map(\.key) {
+            guard id != "phosphate", id != "sio4", let el = dataStore.icpElementKey(id), let v = m.value(id) else { continue }
+            r[el] = v * (dataStore.icpElement(el).unit == "µg/l" && dataStore.valueInfo(id)?.unit != "µg/l" ? 1000 : 1)
+        }
+        return r
+    }
+
+    /// Home test and its deviation from the lab value („+12 (+2,7 %)“), empty without a home test.
+    private func comparison(_ w: ICPValue, _ home: Double?, _ unit: String) -> (home: String, deviation: String) {
+        guard let h = home else { return ("", "") }
+        let dec = icpDecimals(abs(w.value ?? h))
+        guard w.measured, let lab = w.value else { return (withUnit(h, dec, unit), "") }
+        let d = h - lab
+        let pct = lab != 0 ? " (\(d > 0 ? "+" : "")\(fmt(d / lab * 100, 1)) %)" : ""
+        return (withUnit(h, dec, unit), "\(d > 0 ? "+" : "")\(fmt(d, dec))" + pct)
     }
 
     /// „min–max unit“, empty without a range.
