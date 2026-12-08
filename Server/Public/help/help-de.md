@@ -133,13 +133,13 @@ Der Verlauf zeigt einen Wert über die Zeit.
 Das Labor misst den Phosphor, also das gesamte Phosphat einschließlich organischem; Heimtests messen nur das gelöste Orthophosphat. Deshalb zeigt der Phosphat-Verlauf das Gesamtphosphat als eigene Reihe mit hohlen Rauten (**Gesamtphosphat (ICP)**). Beim Silikat ebenso: Das Silicium des Labors wird in Silikat umgerechnet (Si × 3,42) und als eigene Reihe gezeigt.
 
 # ICP-Analysen {#icp}
-Eine ICP-Analyse aus dem Labor misst viele Elemente auf einmal. ReefVista liest Analysen von Fauna Marin und Tropic Marin ein.
+Eine ICP-Analyse aus dem Labor misst viele Elemente auf einmal. ReefVista liest Analysen von Fauna Marin, Tropic Marin und ATI ein.
 
 ## Analyse importieren
 1. Öffne **ICP-Analysen** und wähle **Analyse importieren**.
-2. Wähle das **Labor** und trag die **Analysen-ID oder den Freigabelink** ein. Die Analysen-ID steht in deinem Laborkonto bei der Analyse, nicht auf dem Röhrchen.
-3. Bei Tropic Marin gibst du das **Entnahmedatum** an; Fauna Marin nennt es selbst.
-4. Statt der ID kannst du auch eine **CSV-Datei** wählen: den Export des Labors oder eine eigene Tabelle.
+2. Wähle das **Labor** und trag die **Analysen-ID oder den Freigabelink** ein. Die Analysen-ID steht in deinem Laborkonto bei der Analyse, nicht auf dem Röhrchen. Bei **ATI** geht es nur über den Freigabelink (…/share/…): Du erzeugst ihn im ATI-Konto bei der Analyse. Der Link `…/view/<Nummer>` öffnet sich nur mit deiner ATI-Anmeldung und taugt nicht für den Import. Löschst du den Freigabelink bei ATI, lässt sich die Analyse darüber nicht mehr laden; in ReefVista bleibt sie erhalten.
+3. Bei Tropic Marin gibst du das **Entnahmedatum** an; Fauna Marin nennt es selbst. ATI nennt nur, wann die Probe im Labor ankam: Gib das Entnahmedatum am besten an.
+4. Statt der ID kannst du auch eine **CSV-Datei** wählen: den Export des Labors oder eine eigene Tabelle. Der CSV-Export von ATI enthält keine Idealbereiche, nur einen Idealwert; bewertet werden die Werte dann nach deinen Zielbereichen. Der Freigabelink bringt die Bereiche des Labors mit.
 
 Calcium, Magnesium, Kalium und Nitrat kommen zusätzlich in die Messungen. Gibt es schon eine passende Messung (gleiche Werte, höchstens einen Tag daneben), verknüpft ReefVista die Analyse mit ihr, statt eine neue anzulegen. Importierst du eine Analyse noch einmal, wird sie ersetzt.
 

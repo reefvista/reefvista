@@ -246,7 +246,7 @@ In the web or Mac app under Settings → “Export and import”. Importing is a
 - **ICP or measurements:** the headers decide, per table (Excel sheet, CSV file). A table with a “Lab” column or with at least four
   elements only a lab measures (e.g. sodium, lithium, barium, molybdenum) counts as ICP analyses; otherwise as measurements. If ICP
   analyses have no sampling date, the analysis date is used. ReefVista recognises the CSV export of the Tropic Marin and
-  Fauna Marin labs (`icp-analysis-<number>-de.csv`, both in the same format) with lab, analysis number, sample ID and link; a 0 in ICP values counts as “not detectable”.
+  Fauna Marin labs (`icp-analysis-<number>-de.csv`, both in the same format) with lab, analysis number, sample ID and link, and the CSV export of the ATI lab (`analysis-<number>.csv`, one row per element; ATI's PO₄ counts as total phosphate); a 0 in ICP values counts as “not detectable”.
 - Measurements that already exist (same tank, at most 60 s apart) and ICP analyses that already exist are skipped; nothing is
   overwritten or deleted. Old `.xls` and Numbers files are not read: save them as `.xlsx` or CSV first.
 - API: `GET /api/export?format=xlsx|csv|xml|json&content=measurements|icp|all&scope=tank|all`,

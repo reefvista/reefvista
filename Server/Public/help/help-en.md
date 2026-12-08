@@ -131,13 +131,13 @@ The history shows one value over time.
 The lab measures phosphorus, that is all phosphate including organic phosphate; home tests measure only dissolved orthophosphate. That is why the phosphate history shows total phosphate as a separate series with hollow diamonds (**Total phosphate (ICP)**). The same for silicate: the lab's silicon is converted to silicate (Si × 3.42) and shown as a separate series.
 
 # ICP analyses {#icp}
-An ICP analysis from the lab measures many elements at once. ReefVista reads analyses from Fauna Marin and Tropic Marin.
+An ICP analysis from the lab measures many elements at once. ReefVista reads analyses from Fauna Marin, Tropic Marin and ATI.
 
 ## Import an analysis
 1. Open **ICP analyses** and choose **Import analysis**.
-2. Choose the **lab** and enter the **analysis ID or share link**. The analysis ID is shown with the analysis in your lab account, not on the tube.
-3. For Tropic Marin you enter the **sampling date**; Fauna Marin provides it itself.
-4. Instead of the ID you can also choose a **CSV file**: the lab's export or a table of your own.
+2. Choose the **lab** and enter the **analysis ID or share link**. The analysis ID is shown with the analysis in your lab account, not on the tube. For **ATI** only the share link works (…/share/…): you create it with the analysis in your ATI account. The link `…/view/<number>` only opens with your ATI login and cannot be imported. If you delete the share link at ATI, the analysis can no longer be loaded through it; it stays in ReefVista.
+3. For Tropic Marin you enter the **sampling date**; Fauna Marin provides it itself. ATI only states when the sample arrived at the lab: best enter the sampling date.
+4. Instead of the ID you can also choose a **CSV file**: the lab's export or a table of your own. ATI's CSV export has no ideal ranges, only an ideal value; the values are then rated by your target ranges. The share link brings the lab's ranges.
 
 Calcium, magnesium, potassium and nitrate also go into the measurements. If a matching measurement exists (same values, at most a day apart), ReefVista links the analysis to it instead of creating a new one. Importing an analysis again replaces it.
 

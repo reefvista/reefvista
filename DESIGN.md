@@ -27,7 +27,7 @@ Mac: system colors plus `Color.bordeaux` and `Color.variant` in `Components.swif
 | `--warn` (`-soft`) | `#9a5b00` | `#f2b866` | warnings only (unchecked, safety, timer) |
 | `--destructive` (`-soft`) | `#b0281f` | `#f39189` | danger messages, deleting |
 | `--variant` (`-soft`) | `#5b4bb7` | `#b3a9f2` | variants of a test step |
-| `--fm`, `--tm` | green / orange | | lab colors of ICP analyses (Fauna Marin, Tropic Marin) |
+| `--fm`, `--tm`, `--ati` | green / orange / blue | | lab colors of ICP analyses (Fauna Marin, Tropic Marin, ATI) |
 
 Named rules:
 - **Bordeaux means “outside the range”, nothing else:** gauge dot and value, status dot and “worse” trend of the overview, range bars,

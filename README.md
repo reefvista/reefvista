@@ -40,7 +40,7 @@ Italian and English.
 
 - **Water values:** measurements with date and time (calcium, magnesium, KH, potassium, nitrate, phosphate, temperature, density or
   salinity, pH and further home-test values), overview with gauges and trend, history charts with target range, several tanks.
-- **ICP analyses:** import of shared lab analyses (Fauna Marin, Tropic Marin) with all elements and ideal ranges; where a lab gives none, your target ranges from the test parameters apply (every ICP element is one, with defaults from natural seawater and the lab ranges), and the analysis says so. A setting decides which range rates ICP values everywhere: the lab's ideal range (default) or your target range.
+- **ICP analyses:** import of shared lab analyses (Fauna Marin, Tropic Marin, ATI) with all elements and ideal ranges; where a lab gives none, your target ranges from the test parameters apply (every ICP element is one, with defaults from natural seawater and the lab ranges), and the analysis says so. A setting decides which range rates ICP values everywhere: the lab's ideal range (default) or your target range.
 - **Dosing calculator:** correction from the measured value to the target and daily dose from consumption, within the manufacturer's
   daily limits; built-in products, pure chemicals for the Balling method and a catalogue of dosing systems from manufacturer
   statements, each with sources. Own additives with a mixing recipe; as an example a new installation includes a home-made carbon

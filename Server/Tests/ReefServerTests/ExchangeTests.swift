@@ -202,6 +202,47 @@ struct ExchangeTests {
         #expect(a.value("mg")?.value == 1310 && a.value("ag")?.status == .notDetectable)
     }
 
+    /// ATI lab export: header block, then one row per element; Windows-1252 with CRLF like the lab's file (invented values).
+    @Test func atiExport() async throws {
+        let csv = """
+        "User";"Tank ID";"Tank Name";"Analysis ID";"Analysis Type";"Date";"Barcode"\r
+        "Test User";"777";"Testbecken";"123456";"Base salt water";"2025-07-04 10:15:00";"ABCD-1234-EFGH-5678"\r
+        \r
+        "Element";"Symbol";"Value";"Ideal value";"Difference";"Unit";"Status"\r
+        "Salinity";"Sal. total";"34,80";"35,00";"-0,20";"PSU";"o"\r
+        "Carbonate hardness";"KH";"0,00";"0,00";"0,00";"°dKH";"n.n."\r
+        "Magnesium";"Mg";"1325,40";"1236,62";"+88,78";"mg/l";"+"\r
+        "Calcium";"Ca";"428,10";"395,90";"+32,20";"mg/l";"o"\r
+        "Fluorine";"F";"0,00";"0,00";"0,00";"mg/l";"n.n."\r
+        "Iodine";"I";"55,20";"61,13";"-5,93";"µg/l";"o"\r
+        "Silicon";"Si";"120,50";"94,04";"+26,46";"µg/l";"o"\r
+        "Arsenic";"As";"0,00";"0,47";"0,00";"µg/l";"n.n."\r
+        "Zinc";"Zn";"4,20";"1,88";"+2,32";"µg/l";"+"\r
+        "Phosphorus";"P";"30,00";"14,11";"+15,89";"µg/l";"+"\r
+        "Phosphate";"PO4";"0,09";"0,04";"+0,05";"mg/l";"+"\r
+        "Aluminium";"Al.";"1,50";"0,09";"+1,41";"µg/l";"o"\r
+        "Mercury";"Hg";"0,00";"0,00";"0,00";"µg/l";"n.n."\r
+
+        """
+        let store = try newStore()
+        let data = try #require(csv.data(using: .windowsCP1252))
+        let (preview, result) = try await importFile(store, data, name: "analysis-123456.csv")
+        #expect((preview["icp"] as? [String: Any])?["count"] as? Int == 1 && result["icpCreated"] as? Int == 1)
+        let a = try #require(try await store.icpAnalyses().first)
+        #expect(a.id == "ati-123456" && a.lab == "ATI" && a.analysisNumber == "123456" && a.sampleId == "ABCD-1234-EFGH-5678")
+        #expect(a.link == "https://lab.atiaquaristik.com/view/123456")
+        #expect(a.value("mg")?.value == 1325.4 && a.value("ca")?.value == 428.1 && a.value("zn")?.value == 4.2 && a.value("al")?.value == 1.5)
+        // µg/l → mg/l where ReefVista keeps mg/l (iodine, silicon, phosphorus); PO4 of ATI is total phosphate, not orthophosphate
+        #expect(a.value("i")?.value == 0.0552 && a.value("si")?.value == 0.1205 && a.value("p")?.value == 0.03)
+        #expect(a.value("po4ges")?.value == 0.09 && a.value("po4") == nil)
+        // n.n. with an ideal value: not detectable; with ideal value 0 not part of the analysis, except contaminants
+        #expect(a.value("as")?.status == .notDetectable && a.value("hg")?.status == .notDetectable && a.value("f")?.status == .notMeasured)
+        // ATI gives one ideal value, no range; salinity and KH are no ICP elements
+        #expect(a.values.allSatisfy { $0.idealMin == nil && $0.idealMax == nil } && a.values.count == 11)
+        let preview2 = try await importFile(store, data, name: "analysis-123456.csv").0
+        #expect((preview2["icp"] as? [String: Any])?["duplicates"] as? Int == 1)
+    }
+
     @Test func otherJSONAndXML() async throws {
         let json = #"[{"Date":"2025-03-12T19:30:00Z","Calcium":"430","Alkalinity (dKH)":8.1},{"Date":"2025-03-13T19:30:00Z","Calcium":425}]"#
         let store = try newStore()

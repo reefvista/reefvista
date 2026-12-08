@@ -89,6 +89,12 @@ public enum ICPElements {
     static let byKey = Dictionary(uniqueKeysWithValues: allItems.map { ($0.key, $0) })
     static func toTM(_ k: String) -> ICPElement? { allItems.first { $0.tm == k } }
     static func toFM(_ a: String) -> ICPElement? { allItems.first { $0.fm == a } }
+    /// Element of an ATI symbol (share page and CSV export): the symbol is the key (`Al.` and `La.` with a dot); `PO4` is
+    /// P × 3.066, the total phosphate of the ICP measurement, not orthophosphate. KH and salinity are no ICP elements.
+    static func toATI(_ symbol: String) -> ICPElement? {
+        let s = ColumnNames.normalized(symbol)
+        return byKey[s == "po4" ? "po4ges" : s]
+    }
 
     /// Conversion to the element's display unit (mg/l ↔ µg/l).
     static func convertUnit(_ x: Double, from unit: String, for e: ICPElement) -> Double {
@@ -165,10 +171,13 @@ extension ICPAnalysis: ResponseEncodable {}
 // MARK: - Reading share links
 
 public enum ICPError: Error, CustomStringConvertible {
-    case linkInvalid, fetchFailed(String), noValues
+    case linkInvalid, atiLoginPage, atiLinkGone, atiShareLinkOnly, fetchFailed(String), noValues
     public var description: String {
         switch self {
         case .linkInvalid: T("icp.invalidLink")
+        case .atiLoginPage: T("icp.atiLoginPage")
+        case .atiLinkGone: T("icp.atiLinkGone")
+        case .atiShareLinkOnly: T("icp.atiShareLinkOnly")
         case .fetchFailed(let m): T("icp.loadFailed", ["error": m])
         case .noValues: T("icp.noValuesFound")
         }
@@ -179,16 +188,29 @@ public enum ICPImport {
     public enum Lab: String, Sendable {
         case tropicMarin = "lab.tropic-marin.com"
         case faunaMarin = "lab.faunamarin.de"
-        var name: String { self == .tropicMarin ? "Tropic Marin" : "Fauna Marin" }
-        var short: String { self == .tropicMarin ? "tm" : "fm" }
+        case ati = "lab.atiaquaristik.com"
+        var name: String {
+            switch self { case .tropicMarin: "Tropic Marin"; case .faunaMarin: "Fauna Marin"; case .ati: "ATI" }
+        }
+        var short: String {
+            switch self { case .tropicMarin: "tm"; case .faunaMarin: "fm"; case .ati: "ati" }
+        }
     }
 
     /// Checks the share link and builds the address to fetch itself
-    /// (only these two labs, only share pages – the server does not fetch arbitrary addresses).
+    /// (only these labs, only share pages – the server does not fetch arbitrary addresses).
+    /// ATI: `https://lab.atiaquaristik.com/share/<token>` – the user creates the link in the ATI account and can delete it again;
+    /// the token is no analysis number (that comes from the page), so ATI has no link from lab + analysis ID.
     public static func check(_ text: String) throws -> (Lab, String, URL) {
         guard let u = URL(string: text.trimmingCharacters(in: .whitespacesAndNewlines)), u.scheme == "https",
               let host = u.host?.lowercased(), let lab = Lab(rawValue: host) else { throw ICPError.linkInvalid }
         let parts = u.path.split(separator: "/").map(String.init)
+        if lab == .ati {
+            if parts.first == "view" { throw ICPError.atiLoginPage }
+            guard parts.count == 2, parts[0] == "share", let token = parts.last, (8...64).contains(token.count),
+                  token.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber) }) else { throw ICPError.linkInvalid }
+            return (lab, token, URL(string: "https://\(lab.rawValue)/share/\(token)")!)
+        }
         guard parts.count == 4, parts[1] == "share", parts[2] == "analysis",
               let nr = parts.last, !nr.isEmpty, nr.count <= 12, nr.allSatisfy(\.isASCIIDigit) else { throw ICPError.linkInvalid }
         return (lab, nr, URL(string: "https://\(lab.rawValue)/de/share/analysis/\(nr)")!)
@@ -203,12 +225,20 @@ public enum ICPImport {
 
     /// Share link from lab and analysis ID (pattern of both labs: …/de/share/analysis/<analysis ID>).
     public static func link(lab: Lab, analysisNumber: String) throws -> String {
+        guard lab != .ati else { throw ICPError.atiShareLinkOnly }
         let nr = analysisNumber.trimmingCharacters(in: .whitespaces)
         guard !nr.isEmpty, nr.count <= 12, nr.allSatisfy(\.isASCIIDigit) else { throw ICPError.linkInvalid }
         return "https://\(lab.rawValue)/de/share/analysis/\(nr)"
     }
 
-    /// A share page has about 300 KB; more is no lab page.
+    /// Page of an ATI analysis in the user's account (needs the ATI login, so not loaded by the server): the link of CSV imports.
+    static func atiAccountLink(_ analysisNumber: String) -> String? {
+        let nr = analysisNumber.trimmingCharacters(in: .whitespaces)
+        guard !nr.isEmpty, nr.count <= 12, nr.allSatisfy(\.isASCIIDigit) else { return nil }
+        return "https://\(Lab.ati.rawValue)/view/\(nr)"
+    }
+
+    /// A share page has about 300 KB (ATI about 1 MB); more is no lab page.
     static let maxPageBytes = 10_000_000
 
     public static func load(_ link: String) async throws -> ICPAnalysis {
@@ -227,6 +257,7 @@ public enum ICPImport {
     }
 
     public static func read(_ page: String, lab: Lab, analysisNumber: String, link: String?) throws -> ICPAnalysis {
+        if lab == .ati { return try ati(page, link: link) }
         let values = lab == .tropicMarin ? tropicMarin(page) : faunaMarin(page)
         guard values.contains(where: { $0.status == .measured }) else { throw ICPError.noValues }
         // Fauna Marin states sample ID, sampling and analysis date; Tropic Marin only the analysis date in the title.
@@ -340,6 +371,87 @@ public enum ICPImport {
             }
         }
         return r
+    }
+}
+
+// MARK: - ATI
+
+extension ICPImport {
+    // The share page holds the analysis as JSON in a script: `var viewData = { data: {"0": {…}, …}, tank: {…}, analysis: {…}, … }`.
+    // Per element in `data`: `elements_value` (null = not detectable), `elementUnit.symbol`, `element.symbol`,
+    // `ref_norm_value_low_1`/`_high_1` = ideal range (inside it ATI shows „o“; below 0 means 0), `_low_2`/`_high_2` the outer band.
+    // Elements outside the analysis (KH, nitrate, fluoride in the base salt water analysis) have value 0 and no upper limit.
+    // `analysis`: `id` (analysis ID), `date_arrived` (sample arrived in the lab), `date_analysed`, `voucher.voucher` (barcode of the
+    // sample tube). Nothing else of the page (owner, tank, addresses) is read.
+
+    static func ati(_ page: String, link: String?) throws -> ICPAnalysis {
+        // a share link deleted at ATI leads to a page without the analysis
+        guard let start = page.range(of: "var viewData = {")?.upperBound else { throw ICPError.atiLinkGone }
+        guard let (data, dataEnd) = jsonObject(in: page, key: "data", from: start), let elements = data as? [String: Any],
+              let (analysisValue, _) = jsonObject(in: page, key: "analysis", from: dataEnd),
+              let analysis = analysisValue as? [String: Any] else { throw ICPError.noValues }
+        func number(_ x: Any?) -> Double? { (x as? NSNumber).map(\.doubleValue).flatMap { $0.isFinite ? $0 : nil } }
+        var values: [ICPValue] = []
+        for (_, item) in elements.sorted(by: { (Int($0.key) ?? 0) < (Int($1.key) ?? 0) }) {
+            guard let x = item as? [String: Any], let symbol = (x["element"] as? [String: Any])?["symbol"] as? String,
+                  let e = ICPElements.toATI(symbol), !values.contains(where: { $0.element == e.key }) else { continue }
+            let unit = (x["elementUnit"] as? [String: Any])?["symbol"] as? String ?? e.unit
+            func convert(_ v: Double?) -> Double? { v.map { ICPElements.convertUnit($0, from: unit, for: e) } }
+            let high = number(x["ref_norm_value_high_1"]), low = number(x["ref_norm_value_low_1"]).map { max(0, $0) }
+            switch number(x["elements_value"]) {
+            case 0? where high == nil: values.append(ICPValue(element: e.key, value: nil, status: .notMeasured))
+            case nil, 0?:
+                values.append(ICPValue(element: e.key, value: nil, status: .notDetectable, idealMin: convert(low), idealMax: convert(high)))
+            case let v?:
+                values.append(ICPValue(element: e.key, value: convert(v), status: .measured, idealMin: convert(low), idealMax: convert(high)))
+            }
+        }
+        guard values.contains(where: { $0.status == .measured }), let id = number(analysis["id"]).map({ String(Int($0)) }) else {
+            throw ICPError.noValues
+        }
+        let arrived = (analysis["date_arrived"] as? String).flatMap(atiDate)
+        let analysed = (analysis["date_analysed"] as? String).flatMap(atiDate)
+        let barcode = (analysis["voucher"] as? [String: Any])?["voucher"] as? String
+        return ICPAnalysis(id: "ati-\(id)", lab: Lab.ati.name, analysisNumber: id,
+                          date: arrived ?? analysed ?? Date().timeIntervalSince1970, link: link, source: "shareLink", values: values,
+                          imported: Date().timeIntervalSince1970, measurementId: nil,
+                          sampleId: barcode.map { String($0.prefix(64)) }, analysisDate: analysed)
+    }
+
+    /// „2026-01-31 14:44:10“ in the server's time zone.
+    static func atiDate(_ s: String) -> Double? {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX"); f.timeZone = .current; f.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        return f.date(from: s)?.timeIntervalSince1970
+    }
+
+    /// JSON object after `key:` (a key of a JavaScript object literal, not quoted) from `from` on, and the end of the object.
+    /// Braces inside strings are skipped; the slice is parsed by JSONSerialization.
+    static func jsonObject(in page: String, key: String, from: String.Index) -> (Any, String.Index)? {
+        guard let r = page.range(of: #"(^|[\s{,])"# + key + #"\s*:\s*\{"#, options: .regularExpression, range: from..<page.endIndex) else {
+            return nil
+        }
+        // bytes, not characters: a quote followed by a combining mark would otherwise be one grapheme and go unseen
+        let bytes = page.utf8, open = page.index(before: r.upperBound)
+        var depth = 0, inString = false, escaped = false
+        var i = open
+        while i < bytes.endIndex {
+            let c = bytes[i]
+            if inString {
+                if escaped { escaped = false } else if c == UInt8(ascii: "\\") { escaped = true } else if c == UInt8(ascii: "\"") { inString = false }
+            } else if c == UInt8(ascii: "\"") { inString = true }
+            else if c == UInt8(ascii: "{") { depth += 1 }
+            else if c == UInt8(ascii: "}") {
+                depth -= 1
+                if depth == 0 {
+                    let end = bytes.index(after: i)
+                    guard let v = try? JSONSerialization.jsonObject(with: Data(bytes[open..<end])) else { return nil }
+                    return (v, end)
+                }
+            }
+            i = bytes.index(after: i)
+        }
+        return nil
     }
 }
 

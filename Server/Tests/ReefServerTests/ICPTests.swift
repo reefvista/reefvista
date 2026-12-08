@@ -56,6 +56,51 @@ struct ICPTests {
         #expect(analysis.day == 13)
     }
 
+    /// ATI: share link with a token (made in the ATI account), values as JSON in the page; the account page `/view/<ID>` needs the login.
+    @Test func atiLink() throws {
+        let (l, token, url) = try ICPImport.check("https://lab.atiaquaristik.com/share/0a1b2c3d4e5f60718293")
+        #expect(l == .ati && token == "0a1b2c3d4e5f60718293" && url.absoluteString == "https://lab.atiaquaristik.com/share/0a1b2c3d4e5f60718293")
+        #expect(throws: ICPError.self) { try ICPImport.check("https://lab.atiaquaristik.com/view/123456") }
+        #expect(T("icp.atiLoginPage") != "icp.atiLoginPage")
+        for wrong in ["http://lab.atiaquaristik.com/share/0a1b2c3d4e5f60718293", "https://lab.atiaquaristik.com/share/abc",
+                      "https://lab.atiaquaristik.com/share/0a1b2c3d4e5f60718293/x", "https://lab.atiaquaristik.com/share/0a1b-2c3d4e5f6"] {
+            #expect(throws: ICPError.self) { try ICPImport.check(wrong) }
+        }
+        // ATI in the lab choice with a number: its own message (the share link has a token, not the analysis number)
+        #expect { try ICPImport.link(lab: .ati, analysisNumber: "123456") } throws: { e in
+            if case ICPError.atiShareLinkOnly = e { return T("icp.atiShareLinkOnly") != "icp.atiShareLinkOnly" } else { return false }
+        }
+    }
+
+    @Test func ati() throws {
+        let a = try ICPImport.read(try page("ati-sample"), lab: .ati, analysisNumber: "0a1b2c3d4e5f60718293", link: "https://lab.atiaquaristik.com/share/0a1b2c3d4e5f60718293")
+        #expect(a.id == "ati-123456" && a.lab == "ATI" && a.analysisNumber == "123456" && a.sampleId == "ABCD-1234-EFGH-5678")
+        #expect(a.link == "https://lab.atiaquaristik.com/share/0a1b2c3d4e5f60718293")
+        // date: arrival in the lab (closest to sampling on the page); analysis date separately
+        let cal = Calendar(identifier: .gregorian)
+        #expect(cal.dateComponents([.day], from: Date(timeIntervalSince1970: a.date)).day == 1)
+        #expect(cal.dateComponents([.day], from: Date(timeIntervalSince1970: a.analysisDate ?? 0)).day == 4)
+        #expect(a.value("mg")?.value == 1350.5 && a.value("mg")?.idealMin == 1110 && a.value("mg")?.idealMax == 1340)
+        #expect(a.value("ca")?.value == 420.25)
+        // µg/l → mg/l for iodine, silicon and phosphorus; negative lower limits are 0
+        #expect(a.value("i")?.value == 0.0585 && a.value("i")?.idealMin == 0.042 && a.value("si")?.value == 0.15 && a.value("p")?.value == 0.04)
+        #expect(a.value("al")?.value == 2.5 && a.value("al")?.idealMin == 0 && a.value("al")?.idealMax == 45)
+        // ATI's PO4 is total phosphate (P × 3.066)
+        #expect(a.value("po4ges")?.value == 0.12 && a.value("po4") == nil)
+        #expect(a.value("hg")?.status == .notDetectable && a.value("rb")?.status == .notDetectable && a.value("rb")?.idealMin == 75)
+        #expect(a.value("no3")?.status == .notMeasured)
+        // KH, salinity and elements ReefVista does not know (Nb) are left out
+        #expect(a.values.count == 10)
+    }
+
+    @Test func atiPageWithoutValues() {
+        #expect(throws: ICPError.self) { try ICPImport.read("<html><script>var viewData = {};</script></html>", lab: .ati, analysisNumber: "x", link: nil) }
+        // a deleted share link: page without the analysis, with its own message
+        #expect { try ICPImport.read("<html>Login</html>", lab: .ati, analysisNumber: "x", link: nil) } throws: { e in
+            if case ICPError.atiLinkGone = e { return T("icp.atiLinkGone") != "icp.atiLinkGone" } else { return false }
+        }
+    }
+
     @Test func linkFromNumber() throws {
         #expect(try ICPImport.link(lab: .faunaMarin, analysisNumber: "2345678") == "https://lab.faunamarin.de/de/share/analysis/2345678")
         #expect(throws: ICPError.self) { try ICPImport.link(lab: .tropicMarin, analysisNumber: "12a") }

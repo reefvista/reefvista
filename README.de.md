@@ -39,7 +39,7 @@ der Server läuft auch unter Linux, als Docker-Container (NAS, Raspberry Pi) und
 
 - **Wasserwerte:** Messungen mit Datum und Uhrzeit (Calcium, Magnesium, KH, Kalium, Nitrat, Phosphat, Temperatur, Dichte oder
   Salinität, pH und weitere Heimtest-Werte), Übersicht mit Gauges und Trend, Verlaufsdiagramme mit Zielbereich, mehrere Becken.
-- **ICP-Analysen:** Import geteilter Laboranalysen (Fauna Marin, Tropic Marin) mit allen Elementen und Idealbereichen; wo ein Labor keine nennt, gelten deine Zielbereiche aus den Testparametern (jedes ICP-Element ist einer, Vorgaben nach natürlichem Meerwasser und den Laborbereichen), mit Hinweis. Eine Einstellung legt fest, welcher Bereich ICP-Werte überall bewertet: der Idealbereich des Labors (Vorgabe) oder dein Zielbereich.
+- **ICP-Analysen:** Import geteilter Laboranalysen (Fauna Marin, Tropic Marin, ATI) mit allen Elementen und Idealbereichen; wo ein Labor keine nennt, gelten deine Zielbereiche aus den Testparametern (jedes ICP-Element ist einer, Vorgaben nach natürlichem Meerwasser und den Laborbereichen), mit Hinweis. Eine Einstellung legt fest, welcher Bereich ICP-Werte überall bewertet: der Idealbereich des Labors (Vorgabe) oder dein Zielbereich.
 - **Dosierrechner:** Korrektur vom Messwert zum Ziel und Tagesdosis aus dem Verbrauch, innerhalb der Tageshöchstmengen der Hersteller;
   eingebaute Mittel, reine Chemikalien für die Balling-Methode und ein Katalog von Dosiersystemen aus Herstellerangaben, jeweils mit
   Quellen. Eigene Mittel mit Ansatzrezept; als Beispiel bringt eine neue Installation eine selbst angesetzte Kohlenstoffquelle

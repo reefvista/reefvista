@@ -251,7 +251,7 @@ direttamente nelle misurazioni («Importa da file …») e nella finestra «Impo
   o con almeno quattro elementi misurati solo da un laboratorio (ad es. sodio, litio, bario, molibdeno) vale come analisi ICP;
   altrimenti come misurazioni. Se nelle analisi ICP manca la data del prelievo, vale la data di analisi. ReefVista riconosce
   l'esportazione CSV dei laboratori Tropic Marin e Fauna Marin (`icp-analysis-<numero>-de.csv`, entrambe nello stesso formato) con
-  laboratorio, numero di analisi, ID campione e link;
+  laboratorio, numero di analisi, ID campione e link, e l'esportazione CSV del laboratorio ATI (`analysis-<numero>.csv`, una riga per elemento; il PO₄ di ATI vale come fosfato totale);
   uno 0 nei valori ICP vale come «non rilevabile».
 - Le misurazioni già presenti (stessa vasca, al massimo 60 s di distanza) e le analisi ICP già presenti vengono saltate; nulla viene
   sovrascritto o cancellato. I vecchi file `.xls` e i file Numbers non vengono letti: salvali prima come `.xlsx` o CSV.
