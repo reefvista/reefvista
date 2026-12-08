@@ -824,6 +824,8 @@ nonisolated struct UpdateState: Codable, Sendable {
     struct Release: Codable, Sendable {
         var label: String
         var url: String
+        /// Pre-release stage („beta.6“), nil for a release: picks the image tag in the Docker steps
+        var stage: String?
     }
     var supported: Bool
     var installation: String

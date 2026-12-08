@@ -723,7 +723,7 @@ function updateSettingsHtml(u) {
   if (!u.supported) return `<p class="muted small">${T('update.addon')}</p>`;
   const status = !u.enabled ? '' : !u.checkedAt ? T('update.notYet')
     : u.failed ? T('update.failed', { date: dateTime(u.checkedAt) })
-    : u.newer ? `<strong>${T('update.newer', { version: `<span class="version">${esc(u.latest.label)}</span>` })}</strong> <a href="${esc(webUrl(u.latest.url) || '')}" target="_blank" rel="noopener">${T('update.releasePage')}</a><br>${T('update.steps.' + (['docker', 'macos', 'linux'].includes(u.installation) ? u.installation : 'linux'))}`
+    : u.newer ? `<strong>${T('update.newer', { version: `<span class="version">${esc(u.latest.label)}</span>` })}</strong> <a href="${esc(webUrl(u.latest.url) || '')}" target="_blank" rel="noopener">${T('update.releasePage')}</a><br>${T('update.steps.' + (['docker', 'macos', 'linux'].includes(u.installation) ? u.installation : 'linux'), { tag: u.latest.stage ? 'beta' : 'latest' })}`
     : T('update.upToDate', { version: esc(u.current), date: dateTime(u.checkedAt) });
   return `<label class="switch field wide"><input type="checkbox" id="e-update-on" ${u.enabled ? 'checked' : ''}> ${T('update.enable')}</label>
     <p class="muted small">${T('update.enableHint')}</p>

@@ -1485,7 +1485,7 @@ struct UpdateCheckSection: View {
         } else if u.newer, let r = u.latest {
             Text(accented(tr("update.newer", ["version": r.label]), [r.label])).fontWeight(.semibold)
             if let link = webURL(r.url) { Button(tr("update.releasePage")) { NSWorkspace.shared.open(link) } }
-            Text(tr("update.steps." + (["docker", "macos", "linux"].contains(u.installation) ? u.installation : "linux")))
+            Text(tr("update.steps." + (["docker", "macos", "linux"].contains(u.installation) ? u.installation : "linux"), ["tag": r.stage == nil ? "latest" : "beta"]))
                 .scaledFont(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         } else {
             Text(tr("update.upToDate", ["version": u.current, "date": dateTimeText(u.checkedAt ?? 0)])).foregroundStyle(.secondary)

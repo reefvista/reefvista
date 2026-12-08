@@ -578,6 +578,7 @@ zone (`TZ`, for dates and the daily backup at 03:00) and the volume; restart aft
 - **Settings:** the environment variables of 3.5 (e.g. `REEFVISTA_BACKUP_KEEP`, `REEFVISTA_ALLOWED_HOSTS`). Change the port on the
   left side of `ports`, not `REEFVISTA_PORT` (the health check uses 8585 inside the container).
 - **Update:** back up first (`docker compose exec reefvista /opt/reefvista/reefserver backup`, see above), then `docker compose pull && docker compose up -d` (with a build of your own: `docker compose up -d --build` with a newer checkout).
+- **Update without Compose** (started with `docker run`): back up (`docker exec <container> /opt/reefvista/reefserver backup`), `docker pull ghcr.io/reefvista/reefvista:beta` (`:latest` from the release), `docker stop <container> && docker rm <container>`, then the same `docker run` command as at the installation, with the same volume for `/data`. On a NAS (Synology Container Manager, QNAP, Unraid): get the new image, then recreate the project or container; the data stays in the volume.
 - **From outside with HTTPS:** `docker/compose.caddy.yaml` adds Caddy with a certificate from Let's Encrypt (a domain pointing to this
   machine, ports 80 and 443 forwarded): `cd docker && REEFVISTA_DOMAIN=reef.example.com docker compose -f compose.caddy.yaml up -d`.
   Port 8585 is open only on this machine there (`127.0.0.1:8585:8585`): Docker shows every visitor as a private address, and the
