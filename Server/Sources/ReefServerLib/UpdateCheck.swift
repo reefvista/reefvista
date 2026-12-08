@@ -61,10 +61,11 @@ public struct UpdateConfig: Sendable {
     }
 
     /// Kind of installation from the environment: the ingress proxy only exists in the Home Assistant add-on, `/.dockerenv` in
-    /// every Docker container.
-    public static func detect(ingressProxy: String) -> UpdateConfig {
+    /// every Docker container (also OrbStack, Docker Desktop, Colima), `/run/.containerenv` in every Podman container.
+    public static func detect(ingressProxy: String,
+                              fileExists: (String) -> Bool = { FileManager.default.fileExists(atPath: $0) }) -> UpdateConfig {
         if !ingressProxy.isEmpty { return UpdateConfig(supported: false, installation: "addon") }
-        if FileManager.default.fileExists(atPath: "/.dockerenv") { return UpdateConfig(supported: true, installation: "docker") }
+        if fileExists("/.dockerenv") || fileExists("/run/.containerenv") { return UpdateConfig(supported: true, installation: "docker") }
         #if os(macOS)
         return UpdateConfig(supported: true, installation: "macos")
         #else
