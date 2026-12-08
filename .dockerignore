@@ -1,8 +1,9 @@
-# Only the two Swift packages and the license go into the build (no local data, notes or build output)
+# Only the two Swift packages, the license and the add-on's start script go into the build (no local data, notes or build output)
 *
 !ReefCore
 !Server
 !LICENSE
+!docker/addon-start.sh
 **/.build
 **/.swiftpm
 **/*.sqlite*

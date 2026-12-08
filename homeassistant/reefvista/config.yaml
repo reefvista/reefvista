@@ -20,6 +20,9 @@ panel_title: ReefVista
 ports:
   8585/tcp: null
 watchdog: "http://[HOST]:[PORT:8585]/api/health"
+# announces itself to the ReefVista integration ("Discovered" in Home Assistant) with its internal address, see docker/addon-start.sh
+discovery:
+  - reefvista
 # SQLite database: stopped during a backup, so the copy is consistent
 backup: cold
 timeout: 30

@@ -18,6 +18,10 @@ bleiben auf deinem Home-Assistant-Rechner und sind Teil seiner Sicherungen. Ober
 2. Installiere **ReefVista**, starte es und schalte **In Seitenleiste anzeigen** ein.
 3. Öffne ReefVista aus der Seitenleiste und lege beim ersten Start den Benutzer an.
 
+Die Wasserwerte als Sensoren in Home Assistant zeigt die [ReefVista-Integration](https://github.com/reefvista/home-assistant-integration)
+(über HACS). Das Add-on meldet sich bei ihr: Sie erscheint unter **Einstellungen → Geräte & Dienste** als **Gefunden**, die Adresse ist
+schon eingetragen.
+
 Mehr in der Doku des Add-ons: [reefvista/DOCS.md](reefvista/DOCS.md) (auf Englisch, auch in Home Assistant zu sehen).
 
 ## Öffentliche Beta

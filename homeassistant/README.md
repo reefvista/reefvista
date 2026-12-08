@@ -18,6 +18,10 @@ Assistant machine and is part of its backups. Interface in English, German and I
 2. Install **ReefVista**, start it and turn on **Show in sidebar**.
 3. Open ReefVista from the sidebar and create the user on the first start.
 
+The water values as sensors in Home Assistant come with the [ReefVista integration](https://github.com/reefvista/home-assistant-integration)
+(through HACS). The add-on announces itself to it: it shows up under **Settings → Devices & services** as **Discovered**, with the
+address already filled in.
+
 More in the add-on's documentation: [reefvista/DOCS.md](reefvista/DOCS.md) (also shown in Home Assistant).
 
 ## Public beta

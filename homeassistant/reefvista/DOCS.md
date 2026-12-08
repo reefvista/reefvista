@@ -18,6 +18,12 @@ Home Assistant administrator can open it.
 
 On an iPhone or iPad, use the Home Assistant app or its web page. ReefVista's own “Add to Home Screen” needs the port below.
 
+## Water values as sensors (optional)
+
+The [ReefVista integration](https://github.com/reefvista/home-assistant-integration) shows the latest water values as sensors in
+Home Assistant. Install it through HACS; the add-on then appears under **Settings → Devices & services** as **Discovered**, with its
+address already filled in (no port needed). Create a read key in ReefVista under **Settings → AI agents (MCP)** and enter it there.
+
 ## Use outside Home Assistant (optional)
 
 The Mac app, the MCP server for AI agents and a browser without Home Assistant reach ReefVista through the add-on's port:

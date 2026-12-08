@@ -49,6 +49,11 @@ FROM runtime AS addon
 USER root
 ENV REEFVISTA_INGRESS_PROXY=172.30.32.2
 LABEL io.hass.type="addon" io.hass.name="ReefVista"
+# announces the add-on to Home Assistant (Supervisor discovery) and then runs the server, see docker/addon-start.sh
+COPY --chmod=755 docker/addon-start.sh /opt/reefvista/addon-start.sh
+ENTRYPOINT ["/opt/reefvista/addon-start.sh"]
+# a new ENTRYPOINT clears the CMD of the base stage
+CMD ["serve"]
 
 # default target: the plain server image
 FROM runtime
