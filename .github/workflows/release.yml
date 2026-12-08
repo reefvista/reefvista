@@ -3,7 +3,8 @@
 #   - on a Mac runner the Mac app ZIP and the macOS server archive (macOS/package-app.sh, macOS/package-server.sh),
 #   - the Docker image ghcr.io/<owner>/reefvista and the Home Assistant add-on image ghcr.io/<owner>/reefvista-addon
 #     (both amd64 and arm64, each built natively on its own runner, then merged into one multi-arch image),
-#   - the GitHub release with the archives, their checksums and the version's section of CHANGELOG.md.
+#   - the GitHub release with the archives, their checksums, their signatures (.sig, Ed25519, secret REEFVISTA_SIGNING_KEY;
+#     see ReleaseSignature.swift) and the version's section of CHANGELOG.md.
 # The version before "-" must equal ReefCore/Sources/ReefCore/Version.swift and have a section in CHANGELOG.md; a pre-release tag
 # (v2026.12.0-beta.N) needs `AppVersion.stage = "beta.N"` (or "beta"), a release tag needs `stage = nil`.
 # Image tags: <version>; a release also gets <year>.<month> and latest, a pre-release gets beta.
@@ -224,6 +225,28 @@ jobs:
           pattern: archive-*
           path: dist
           merge-multiple: true
+      - name: Sign the files
+        # Ed25519 signature of every file as <file>.sig (Base64), checked by the server before an update and by
+        # `reefserver verify`. The key exists only as this secret (.github/make-signing-key.sh).
+        env:
+          SIGNING_KEY: ${{ secrets.REEFVISTA_SIGNING_KEY }}
+        run: |
+          [[ -n "$SIGNING_KEY" ]] || { echo "::error::Secret REEFVISTA_SIGNING_KEY is missing (.github/make-signing-key.sh)"; exit 1; }
+          key="$RUNNER_TEMP/signing-key.pem"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$SIGNING_KEY" > "$key")
+          # the key must belong to the public key built into the server, else every server would refuse the archives
+          public=$(openssl pkey -in "$key" -pubout -outform DER | tail -c 32 | base64 -w0)
+          grep -qF "publicKey = \"$public\"" Server/Sources/ReefServerLib/ReleaseSignature.swift \
+            || { echo "::error::The signing key does not match ReleaseSignature.publicKey"; exit 1; }
+          openssl pkey -in "$key" -pubout -out "$RUNNER_TEMP/public.pem"
+          for f in dist/*; do
+            case "$f" in *.sha256|*.sig) continue ;; esac
+            openssl pkeyutl -sign -inkey "$key" -rawin -in "$f" -out "$RUNNER_TEMP/signature"
+            openssl pkeyutl -verify -pubin -inkey "$RUNNER_TEMP/public.pem" -rawin -in "$f" -sigfile "$RUNNER_TEMP/signature" >/dev/null
+            base64 -w0 "$RUNNER_TEMP/signature" > "$f.sig"; echo >> "$f.sig"
+          done
+          ls -l dist
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}

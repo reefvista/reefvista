@@ -13,6 +13,7 @@ import ReefCore
 ///   reefserver load seed.json [--db PATH]
 ///   reefserver user NAME [--db PATH]
 ///   reefserver version
+///   reefserver verify FILE [SIGNATURE-FILE]   (signature of a release file, see ReleaseSignature)
 ///
 /// Every option can also be set as an environment variable REEFVISTA_<NAME> (since 2026-11-30, for containers), e.g.
 /// REEFVISTA_PORT, REEFVISTA_DB, REEFVISTA_BACKUP_DIR; the command line goes first.
@@ -161,6 +162,19 @@ case "load":
 case "version", "--version":
     print("reefserver \(AppVersion.label) (API \(AppVersion.apiVersion))")
 
+case "verify":
+    // Checks a downloaded release file against its signature (<file>.sig next to it, or given as second argument)
+    guard let file = cliArguments.first, !file.hasPrefix("--") else {
+        output("Usage: reefserver verify FILE [SIGNATURE-FILE]"); exit(2)
+    }
+    let signatureFile = cliArguments.dropFirst().first.flatMap { $0.hasPrefix("--") ? nil : $0 }
+    do {
+        guard try ReleaseSignature.verify(file: file, signatureFile: signatureFile) else {
+            output("The signature does NOT match: do not install this file."); exit(1)
+        }
+        output("Signature valid: \(file) is an unchanged ReefVista release.")
+    } catch { output("Could not check: \(error.localizedDescription)"); exit(1) }
+
 case "user":
     // Set the password for login via the reverse proxy (hidden input, twice)
     guard let name = cliArguments.first, !name.hasPrefix("--") else {
@@ -194,6 +208,7 @@ default:
         reefserver load seed.json [--db PATH]
         reefserver user NAME [--db PATH]
         reefserver version
+        reefserver verify FILE [SIGNATURE-FILE]
         Every option also as environment variable REEFVISTA_<NAME>, e.g. REEFVISTA_PORT, REEFVISTA_BACKUP_DIR.
         """)
 }
