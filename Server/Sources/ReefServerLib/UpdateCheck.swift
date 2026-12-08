@@ -46,30 +46,43 @@ public struct UpdateState: Codable, Sendable, ResponseEncodable {
     /// `latest` is later than this server.
     public var newer: Bool
     public var current: String
+    /// The server can install `latest` itself (an archive installation set up by install.sh, see SelfUpdate).
+    public var canInstall: Bool = false
+    /// The last update started from the app, if any.
+    public var install: UpdateInstall?
 }
 
 /// Where the check runs and how it fetches the release list (tests pass their own).
 public struct UpdateConfig: Sendable {
     public var supported: Bool
     public var installation: String
+    /// Set up by install.sh from a release archive (`REEFVISTA_INSTALLED_BY=install.sh` from its service template): only then
+    /// does the server install an update itself. Not for Docker, the add-on, or servers set up another way (e.g. Ops/deploy.sh).
+    public var selfUpdate: Bool
+    /// Folder of the database: the update unpacks into `update/` there and writes `update.log`.
+    public var folder: String?
     public var fetch: @Sendable () async throws -> Data
 
-    public init(supported: Bool, installation: String, fetch: @escaping @Sendable () async throws -> Data = UpdateCheck.fetch) {
+    public init(supported: Bool, installation: String, selfUpdate: Bool = false,
+                fetch: @escaping @Sendable () async throws -> Data = UpdateCheck.fetch) {
         self.supported = supported
         self.installation = installation
+        self.selfUpdate = selfUpdate
         self.fetch = fetch
     }
 
     /// Kind of installation from the environment: the ingress proxy only exists in the Home Assistant add-on, `/.dockerenv` in
     /// every Docker container (also OrbStack, Docker Desktop, Colima), `/run/.containerenv` in every Podman container.
     public static func detect(ingressProxy: String,
+                              environment: [String: String] = ProcessInfo.processInfo.environment,
                               fileExists: (String) -> Bool = { FileManager.default.fileExists(atPath: $0) }) -> UpdateConfig {
         if !ingressProxy.isEmpty { return UpdateConfig(supported: false, installation: "addon") }
         if fileExists("/.dockerenv") || fileExists("/run/.containerenv") { return UpdateConfig(supported: true, installation: "docker") }
+        let byScript = environment["REEFVISTA_INSTALLED_BY"] == "install.sh"
         #if os(macOS)
-        return UpdateConfig(supported: true, installation: "macos")
+        return UpdateConfig(supported: true, installation: "macos", selfUpdate: byScript)
         #else
-        return UpdateConfig(supported: true, installation: "linux")
+        return UpdateConfig(supported: true, installation: "linux", selfUpdate: byScript)
         #endif
     }
 }
@@ -132,9 +145,11 @@ extension Store {
 
     public func updateState(_ config: UpdateConfig) throws -> UpdateState {
         let s = try updateSettings()
+        let newer = config.supported && s.enabled && s.latest.map(UpdateCheck.isNewer) == true
         return UpdateState(supported: config.supported, installation: config.installation, enabled: config.supported && s.enabled,
                            includeBetas: s.includeBetas, checkedAt: s.checkedAt, failed: s.failed == true, latest: s.latest,
-                           newer: config.supported && s.enabled && s.latest.map(UpdateCheck.isNewer) == true, current: AppVersion.label)
+                           newer: newer, current: AppVersion.label, canInstall: newer && config.selfUpdate,
+                           install: try updateInstall())
     }
 
     /// Changes the switches; switching betas on or off drops the last result (it was chosen by the other rule).
@@ -194,6 +209,7 @@ public enum UpdateAPI {
             }
             return try await store.updateState(config)
         }
+        addInstall(to: api, store: store, config: config)
         api.post("update/check") { _, _ -> UpdateState in
             guard await throttle.allowed() else { throw HTTPError(.tooManyRequests, message: T("update.tooOften")) }
             try await store.checkForUpdate(config)

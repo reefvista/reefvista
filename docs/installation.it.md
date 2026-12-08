@@ -300,6 +300,9 @@ il LaunchAgent `com.reefvista.server` (porta 8585, modificabile con `--port` e `
 - **Aggiornare:** estrai l'archivio della nuova versione ed esegui di nuovo `./install.sh`. Lo script fa prima un backup del database
   (`reefvista-before-update-…`), i dati restano. Porta e indirizzo restano quelli installati, a meno che tu non indichi di nuovo
   `--port`/`--host`. Se la nuova versione non si avvia, torna quella precedente con il database di prima dell'aggiornamento.
+- **Aggiornare dall'app:** con il controllo degli aggiornamenti attivo (Impostazioni → Dati), un server installato così mostra
+  **Installa ora** per una nuova versione. Scarica l'archivio dalla pagina della release, ne verifica la firma ed esegue il suo
+  `install.sh` come sopra.
 - **Rimuovere:** `./install.sh --uninstall`. Il database resta.
 - `Ops/deploy.sh` (3.2) usa le stesse cartelle e lo stesso nome del servizio; un Mac usa l'una o l'altra via.
 
@@ -551,7 +554,9 @@ Risponde “Signature valid” solo per una release di ReefVista non modificata.
 Installa come il passo 2 qui sotto e imposta anche `loginctl enable-linger` (il server parte all'avvio senza login; disattivabile
 con `--no-linger`). L'`install.sh` di un archivio più recente aggiorna: programma, web app e cataloghi vengono sostituiti, il database
 resta e prima viene copiato in `~/.local/share/ReefVista/backups`; porta e indirizzo restano quelli installati e, se la nuova versione
-non si avvia, torna quella precedente con il database di prima dell'aggiornamento. L'archivio si crea con `Linux/package-server.sh`
+non si avvia, torna quella precedente con il database di prima dell'aggiornamento. **Installa ora** in Impostazioni → Dati fa lo
+stesso dall'app (con il controllo degli aggiornamenti attivo): download, verifica della firma, poi l'`install.sh` dell'archivio.
+L'archivio si crea con `Linux/package-server.sh`
 sulla distribuzione più vecchia su cui deve funzionare (usa le librerie di quel sistema).
 
 **Dal codice sorgente:**

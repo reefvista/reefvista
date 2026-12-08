@@ -836,6 +836,17 @@ nonisolated struct UpdateState: Codable, Sendable {
     var latest: Release?
     var newer: Bool
     var current: String
+    /// The server can install the newer version itself (install.sh installation); missing on servers before 2026-12-09
+    var canInstall: Bool?
+    /// The last update started from an app
+    var install: Install?
+    struct Install: Codable, Sendable {
+        var label: String
+        /// running, installed or failed
+        var state: String
+        var finishedAt: Double?
+        var log: String?
+    }
 }
 
 /// Answer of `/api/version`.
