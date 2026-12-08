@@ -33,6 +33,17 @@ struct UpdateCheckTests {
         #expect(!UpdateCheck.isNewer(UpdateRelease(version: "2026.1.0", stage: nil, label: "", url: "", published: nil)))
     }
 
+    @Test func containersOfDockerAndPodmanAreDocker() {
+        let docker = UpdateConfig.detect(ingressProxy: "", fileExists: { $0 == "/.dockerenv" })
+        let podman = UpdateConfig.detect(ingressProxy: "", fileExists: { $0 == "/run/.containerenv" })
+        let addon = UpdateConfig.detect(ingressProxy: "172.30.32.2", fileExists: { _ in true })
+        let plain = UpdateConfig.detect(ingressProxy: "", fileExists: { _ in false })
+        #expect(docker.installation == "docker" && docker.supported)
+        #expect(podman.installation == "docker" && podman.supported)
+        #expect(addon.installation == "addon" && !addon.supported)
+        #expect(["macos", "linux"].contains(plain.installation))
+    }
+
     @Test func offUntilSwitchedOnAndNotInTheAddOn() async throws {
         let store = try Store(pathname: FileManager.default.temporaryDirectory.appending(path: "reefvista-update-\(UUID().uuidString).sqlite").path)
         let fetches = Counter()

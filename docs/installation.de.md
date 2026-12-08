@@ -587,6 +587,7 @@ wieder (`restart: unless-stopped`).
 - **Einstellungen:** die Umgebungsvariablen aus 3.5 (z. B. `REEFVISTA_BACKUP_KEEP`, `REEFVISTA_ALLOWED_HOSTS`). Den Port links bei
   `ports` ändern, nicht `REEFVISTA_PORT` (die Statusprüfung nutzt im Container 8585).
 - **Aktualisieren:** vorher sichern (`docker compose exec reefvista /opt/reefvista/reefserver backup`, siehe oben), dann `docker compose pull && docker compose up -d` (selbst gebaut: `docker compose up -d --build` mit einem neueren Abzug).
+- **Aktualisieren ohne Compose** (mit `docker run` gestartet): sichern (`docker exec <Container> /opt/reefvista/reefserver backup`), `docker pull ghcr.io/reefvista/reefvista:beta` (ab dem Release `:latest`), `docker stop <Container> && docker rm <Container>`, dann derselbe `docker run`-Befehl wie bei der Installation, mit demselben Volume für `/data`. Auf einem NAS (Synology Container Manager, QNAP, Unraid): das neue Image holen, dann das Projekt bzw. den Container neu erstellen; die Daten bleiben im Volume. Bei Podman `podman` statt `docker` schreiben (`podman compose` für Compose).
 - **Von außen mit HTTPS:** `docker/compose.caddy.yaml` ergänzt Caddy mit einem Zertifikat von Let's Encrypt (eine Domain, die auf diesen
   Rechner zeigt, Ports 80 und 443 weitergeleitet): `cd docker && REEFVISTA_DOMAIN=reef.example.com docker compose -f compose.caddy.yaml up -d`.
   Port 8585 ist dort nur auf diesem Rechner offen (`127.0.0.1:8585:8585`), denn Docker zeigt jeden Besucher als private Adresse und die
