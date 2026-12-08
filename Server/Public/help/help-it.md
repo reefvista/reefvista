@@ -306,6 +306,11 @@ Tramite l'indirizzo internet, con la tua chiave di lettura:
 - Poi chiudi del tutto Claude Desktop (⌘Q) e riaprilo.
 - Un **connettore personalizzato** nelle impostazioni di Claude non va bene: passa dai server di Anthropic, non raggiunge la tua rete di casa e richiede un accesso con OAuth invece di una chiave.
 
+## Home Assistant
+L'[integrazione ReefVista](https://github.com/reefvista/home-assistant-integration) mostra gli ultimi valori dell'acqua come sensori in Home Assistant. Legge tramite lo stesso server MCP e ha bisogno di una chiave di lettura; meglio crearne una apposta.
+- Se ReefVista gira come add-on di Home Assistant, compare in **Impostazioni → Dispositivi e servizi** come **Rilevato**, con l'indirizzo già inserito; la porta dell'add-on non deve essere aperta.
+- Altrimenti inserisci l'indirizzo del server, ad es. `http://server.local:8585`.
+
 ## Altri agenti
 Funziona ogni client MCP con il trasporto «Streamable HTTP»: l'indirizzo e l'intestazione `Authorization: Bearer rv_…`.
 

@@ -308,6 +308,11 @@ Im Heimnetz, mit deinem Lese-Schlüssel:
 - Danach Claude Desktop ganz beenden (⌘Q) und neu öffnen.
 - Ein **benutzerdefinierter Connector** in den Einstellungen von Claude passt nicht: Er läuft über die Server von Anthropic, erreicht dein Heimnetz nicht und erwartet eine Anmeldung per OAuth statt eines Schlüssels.
 
+## Home Assistant
+Die [ReefVista-Integration](https://github.com/reefvista/home-assistant-integration) zeigt die letzten Wasserwerte als Sensoren in Home Assistant. Sie liest über denselben MCP-Server und braucht einen Lese-Schlüssel; leg ihr am besten einen eigenen an.
+- Läuft ReefVista als Home-Assistant-Add-on, erscheint es unter **Einstellungen → Geräte & Dienste** als **Gefunden**, mit fertiger Adresse; der Port des Add-ons muss dafür nicht frei sein.
+- Sonst gibst du die Adresse des Servers ein, z. B. `http://server.local:8585`.
+
 ## Andere Agenten
 Jeder MCP-Client mit dem Transport „Streamable HTTP“ funktioniert: die Adresse und die Kopfzeile `Authorization: Bearer rv_…`.
 
