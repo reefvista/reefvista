@@ -435,7 +435,7 @@ nonisolated let texts: [String: [String]] = [
     "common.ok": ["OK", "OK", "OK"],
     "icp.fromFile": ["aus Datei", "da file", "from file"],
     "icp.chooseCsv": ["CSV-Datei wählen …", "Scegli file CSV …", "Choose CSV file …"],
-    "icp.fileImportHint": ["Statt der ID kannst du auch den CSV-Export der Analyse wählen (Fauna Marin oder Tropic Marin, auch eigene Tabellen als Excel, CSV, XML oder JSON). ReefVista zeigt vorher eine Vorschau.", "Invece dell'ID puoi anche scegliere l'esportazione CSV dell'analisi (Fauna Marin o Tropic Marin, anche tabelle proprie in Excel, CSV, XML o JSON). Prima ReefVista mostra un'anteprima.", "Instead of the ID you can also choose the CSV export of the analysis (Fauna Marin or Tropic Marin, also your own tables as Excel, CSV, XML or JSON). ReefVista shows a preview first."],
+    "icp.fileImportHint": ["Statt der ID kannst du auch den CSV-Export der Analyse wählen (Fauna Marin, Tropic Marin oder ATI, auch eigene Tabellen als Excel, CSV, XML oder JSON). ReefVista zeigt vorher eine Vorschau.", "Invece dell'ID puoi anche scegliere l'esportazione CSV dell'analisi (Fauna Marin, Tropic Marin o ATI, anche tabelle proprie in Excel, CSV, XML o JSON). Prima ReefVista mostra un'anteprima.", "Instead of the ID you can also choose the CSV export of the analysis (Fauna Marin, Tropic Marin or ATI, also your own tables as Excel, CSV, XML or JSON). ReefVista shows a preview first."],
     "exchange.importFromFile": ["Aus Datei importieren …", "Importa da file …", "Import from file …"],
     "icp.historyByElement": ["Verlauf je Element", "Andamento per elemento", "History by element"],
     "icp.noAnalyses": ["Noch keine Analysen", "Ancora nessuna analisi", "No analyses yet"],

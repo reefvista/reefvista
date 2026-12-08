@@ -137,7 +137,14 @@ struct ICPImport: View {
                         Text(verbatim: "Tropic Marin").tag("lab.tropic-marin.com")
                         Text(verbatim: "ATI").tag("lab.atiaquaristik.com")
                     }
-                    TextField(tr("icp.analysisIdOrLink"), text: $input, prompt: Text(verbatim: lab == "lab.atiaquaristik.com" ? "https://lab.atiaquaristik.com/share/…" : "2345678"))
+                    // Label above, bordered field across the full width: a long share link (ATI) otherwise ran into the label
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(tr("icp.analysisIdOrLink"))
+                        TextField(tr("icp.analysisIdOrLink"), text: $input,
+                                  prompt: Text(verbatim: lab == "lab.atiaquaristik.com" ? "https://lab.atiaquaristik.com/share/…" : "2345678"))
+                            .labelsHidden()
+                            .textFieldStyle(.roundedBorder)
+                    }
                     Toggle(tr("icp.specifySamplingDate"), isOn: $withSampling)
                     if withSampling { DatePicker(tr("icp.samplingDate"), selection: $sampling, displayedComponents: .date) }
                 } footer: {
