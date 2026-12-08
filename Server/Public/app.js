@@ -4384,22 +4384,26 @@ function icpDetail(main, id) {
     homeOf[el] = v * (icpEl(el).unit === 'µg/l' && valueInfo(id)?.unit !== 'µg/l' ? 1000 : 1);
   }
   const homeColumns = Object.keys(homeOf).length > 0;
-  const homeCells = (w, e) => {
+  // One column (the table had no room for two): home test, below it the deviation from the lab
+  // On the phone the column has no room: the same text stands under the element's name (CSS .home-inline)
+  const homeText = (w, e) => {
     const h = homeOf[w.element];
-    if (h == null) return '<td></td><td></td>';
+    if (h == null) return null;
     const d = w.status === 'measured' && w.value != null ? h - w.value : null, dec = icpDecimals(Math.abs(w.value ?? h));
     const pct = d != null && w.value ? ` (${d > 0 ? '+' : ''}${fmt(d / w.value * 100, 1)} %)` : '';
-    return `<td class="num">${withUnit(h, dec, e.unit)}</td><td class="num muted">${d != null ? `${d > 0 ? '+' : ''}${fmt(d, dec)}${pct}` : ''}</td>`;
+    return { home: withUnit(h, dec, e.unit), deviation: d != null ? `<span class="deviation" title="${T('icp.deviation')}">${d > 0 ? '+' : ''}${fmt(d, dec)}${pct}</span>` : '' };
   };
+  const homeCells = (w, e) => { const x = homeText(w, e); return `<td class="num home">${x ? x.home + x.deviation : ''}</td>`; };
+  const homeInline = (w, e) => { const x = homeText(w, e); return x ? `<span class="home-inline">${T('icp.homeTest')} ${x.home}${x.deviation}</span>` : ''; };
   const row = e => { const w = byElement[e.key]; if (!w) return '';
     const rangePosition = icpRangePosition(w), ideal = rangeText(w.idealMin, w.idealMax, e.unit);
-    return `<tr class="${w.status !== 'measured' ? 'muted' : ''}"><td><a href="#icp-history/${e.key}">${esc(e.name)}</a></td><td class="num ${icpOffClass(w)}">${icpValueText(w)}</td>${homeColumns ? homeCells(w, e) : ''}
+    return `<tr class="${w.status !== 'measured' ? 'muted' : ''}"><td><a href="#icp-history/${e.key}">${esc(e.name)}</a>${homeColumns ? homeInline(w, e) : ''}</td><td class="num ${icpOffClass(w)}">${icpValueText(w)}</td>${homeColumns ? homeCells(w, e) : ''}
       <td class="num muted">${ideal}</td>${labColumn ? `<td class="num muted">${rangeText(w.labMin, w.labMax, e.unit)}</td>` : ''}${markColumn ? `<td class="src-mark">${w.idealSource === 'app' ? `<span title="${T('icp.rangeSourceApp')}">*</span>` : ''}</td>` : ''}<td>${rangePosition === 'noRange' ? '' : `<span class="dot status-${rangePosition}${icpNear(w) ? ' near' : ''}" title="${{ ok: T('icp.withinIdealRange'), low: T('icp.belowIdealRange'), high: T('icp.aboveIdealRange') }[rangePosition]}"></span>`}</td></tr>`; };
   const outOfRange = a.values.filter(w => ['low', 'high'].includes(icpRangePosition(w)));
   main.innerHTML = `<div class="head"><div><h1>ICP ${date(a.date)} <span class="icp-badge large ${labClass(a.lab)}">${esc(a.lab)}</span> ${helpLink('icp')}</h1><p class="subtitle">${esc(a.lab)}${a.number ? ' · ' + T('common.analysisNumber', { number: esc(a.number) }) : ''}${a.sampleId ? ' · ' + T('icp.sampleNumber', { number: esc(a.sampleId) }) : ''} · ${T('icp.sampledOn', { date: date(a.date) })}${a.analysisDate ? ', ' + T('icp.analysedOn', { date: date(a.analysisDate) }) : ''} · ${a.source === 'aquacalculator' ? T('icp.importedFromAquaCalculator') : a.source === 'import' ? T('icp.importedFromFile') : T('icp.importedViaLink')}</p>${rangeSource}</div>
       <a class="button" href="#icp">${T('icp.allAnalyses')}</a></div>
     ${outOfRange.length ? messages([{ level: 'warning', text: T('icp.outsideIdealRange') + ' ' + outOfRange.map(w => `${icpEl(w.element).name} ${icpValueText(w)}`).join(', ') }]) : ''}
-    ${groups.map(g => { const rows = S.icpElements.filter(e => e.group === g).map(row).join(''); return rows ? `<div class="card"><h2>${esc(g)}</h2><table class="targets icp"><colgroup><col><col class="c-value">${homeColumns ? '<col class="c-home"><col class="c-home">' : ''}<col class="c-range">${labColumn ? '<col class="c-range">' : ''}${markColumn ? '<col class="c-mark">' : ''}<col class="c-dot"></colgroup><thead><tr><th>${T('icp.element')}</th><th class="num">${T('common.value')}</th>${homeColumns ? `<th class="num">${T('icp.homeTest')}</th><th class="num">${T('icp.deviation')}</th>` : ''}<th class="num">${T(byTarget ? 'icp.target' : 'icp.ideal')}</th>${labColumn ? `<th class="num">${T('icp.lab')}</th>` : ''}${markColumn ? '<th></th>' : ''}<th></th></tr></thead><tbody>${rows}</tbody></table></div>` : ''; }).join('')}
+    ${groups.map(g => { const rows = S.icpElements.filter(e => e.group === g).map(row).join(''); return rows ? `<div class="card"><h2>${esc(g)}</h2><table class="targets icp${homeColumns ? ' with-home' : ''}"><colgroup><col><col class="c-value">${homeColumns ? '<col class="c-home">' : ''}<col class="c-range">${labColumn ? '<col class="c-range">' : ''}${markColumn ? '<col class="c-mark">' : ''}<col class="c-dot"></colgroup><thead><tr><th>${T('icp.element')}</th><th class="num">${T('common.value')}</th>${homeColumns ? `<th class="num home">${T('icp.homeTest')}</th>` : ''}<th class="num">${T(byTarget ? 'icp.target' : 'icp.ideal')}</th>${labColumn ? `<th class="num">${T('icp.lab')}</th>` : ''}${markColumn ? '<th></th>' : ''}<th></th></tr></thead><tbody>${rows}</tbody></table></div>` : ''; }).join('')}
     ${icpLinkCard(a)}
     <div class="actions">${a.measurementId ? `<a class="button left" href="#measurement/${a.measurementId}">${T('icp.linkedMeasurement')}</a>` : ''}${webUrl(a.link) ? `<a class="button" href="${esc(webUrl(a.link))}" target="_blank" rel="noopener">${T('icp.reportAtLab')}</a>` : ''}<button type="button" class="button destructive" id="icp-remove">${T('common.delete')}</button></div>`;
   $('#icp-measurement')?.addEventListener('change', async ev => {

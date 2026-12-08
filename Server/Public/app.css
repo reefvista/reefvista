@@ -425,7 +425,10 @@ table.icp td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.icp { table-layout: fixed; }
 table.icp col.c-value { width: 22%; }
 table.icp col.c-range { width: 27%; }
-table.icp col.c-home { width: 16%; }
+table.icp col.c-home { width: 18%; }
+/* with the home-test column the value and range columns give up room, so the element names keep theirs */
+table.icp.with-home col.c-value { width: 15%; } table.icp.with-home col.c-range { width: 20%; } table.icp.with-home col.c-home { width: 17%; }
+table.icp td .deviation { display: block; font-size: .85em; color: var(--muted); white-space: nowrap; }
 table.icp col.c-mark { width: 16px; }
 table.icp col.c-dot { width: 28px; }
 table.icp th.num, table.icp td.num { text-align: right; }
@@ -433,6 +436,14 @@ table.icp .nowrap { white-space: nowrap; }
 table.icp td.src-mark { padding-left: 2px; color: var(--accent); font-weight: 600; }
 /* Phone: natural column widths, value and range may wrap before the unit so the table fits the card */
 @media (max-width: 599px) { table.icp { table-layout: auto; font-size: .86rem; } table.icp td.num { white-space: normal; } }
+/* home test of a linked measurement: own column, on the phone under the element's name (no room for a column) */
+table.icp .home-inline { display: none; }
+@media (max-width: 599px) {
+  table.icp.with-home col.c-home, table.icp.with-home .home { display: none; }
+  table.icp .home-inline { display: block; font-size: .85em; color: var(--muted); }
+  table.icp .home-inline .deviation { display: inline; font-size: 1em; white-space: normal; }
+  table.icp .home-inline .deviation::before { content: " · "; }
+}
 table.icp td.off { color: var(--bordeaux); font-weight: 600; }
 /* just outside the range (since 2026-12-01, at most 25 % of the range width beyond the bound): gold instead of bordeaux */
 .gauge .g-dot.off.near { stroke: var(--gold); } .gauge.off.near .g-value { fill: var(--gold); }
