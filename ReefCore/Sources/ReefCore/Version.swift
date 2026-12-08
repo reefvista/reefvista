@@ -8,7 +8,7 @@ public enum AppVersion {
     /// Stage of a pre-release, the end of the tag `v<version>-<stage>` (`"beta.2"` for `v2026.12.0-beta.2`), `nil` for a release.
     /// The release workflow checks it against the tag. `version` stays plain digits (macOS needs that for the Mac app); the stage only
     /// shows in `label`.
-    public static let stage: String? = "beta.4"
+    public static let stage: String? = "beta.5"
     /// Version as shown to people: „2026.12.0 Beta 2“, or just the version for a release.
     public static var label: String { label(version, stage: stage) }
     /// „beta.2“ → „2026.12.0 Beta 2“ (first letter upper case, the dot before the number a space).
