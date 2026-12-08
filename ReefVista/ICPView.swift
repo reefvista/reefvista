@@ -234,7 +234,7 @@ struct ICPLinkBox: View {
     private func candidates(_ a: ICPAnalysis, _ linked: MeasurementRecord?) -> [MeasurementRecord] {
         var own = dataStore.measurements.filter { m in
             m.id != nil && m.source != "icp" && abs(m.time - a.date) <= Self.days * 86400
-                && MeasurementRecord.fixedValues.contains { m[field: $0] != nil }
+                && (MeasurementRecord.fixedValues.contains { m[field: $0] != nil } || !(m.additional ?? [:]).isEmpty)
         }
         .sorted { abs($0.time - a.date) < abs($1.time - a.date) }
         if let linked, !own.contains(where: { $0.id == linked.id }) { own.insert(linked, at: 0) }

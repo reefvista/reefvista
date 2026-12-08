@@ -166,15 +166,30 @@ extension ICPAnalysis {
             if !same(x, key, factor) { return false }
         }
         let lines = (m.note ?? "").split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
-        return any && lines.allSatisfy { $0.hasPrefix("ICP-Analyse ") || $0.hasPrefix(AquaCalculator.legacyNoteHint) }
+        return any && lines.allSatisfy { Self.isOriginLine($0, lab: lab) }
+    }
+
+    /// Note line that earlier versions wrote as origin of an ICP measurement („ICP-Analyse <lab>[, Analyse <n>][, Probe <id>]“,
+    /// `Store.icpNote`) or the AquaCalculator hint; an own line that merely begins with „ICP-Analyse“ is not one.
+    static func isOriginLine(_ line: String, lab: String? = nil) -> Bool {
+        let t = line.trimmingCharacters(in: .whitespaces)
+        if t.hasPrefix(AquaCalculator.legacyNoteHint) { return true }
+        guard t.hasPrefix("ICP-Analyse ") else { return false }
+        let rest = t.dropFirst("ICP-Analyse ".count)
+        let labs = ([lab] + ICPImport.Lab.allCases.map { Optional($0.name) }).compactMap { $0 }.filter { !$0.isEmpty }
+        return labs.contains { l in
+            guard rest.hasPrefix(l) else { return false }
+            let tail = rest.dropFirst(l.count)
+            return tail.isEmpty || tail.hasPrefix(", Analyse ") || tail.hasPrefix(", Probe ")
+        }
     }
 
     /// A measurement that was turned into an ICP measurement but has values of its own becomes an own measurement again:
     /// origin lines out of the note, source as before (AquaCalculator or app). Values overwritten back then cannot be restored.
-    static func ownAgain(_ m: MeasurementRecord) -> MeasurementRecord {
+    static func ownAgain(_ m: MeasurementRecord, lab: String? = nil) -> MeasurementRecord {
         var m = m
         let lines = (m.note ?? "").split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
-            .filter { !$0.hasPrefix("ICP-Analyse ") && !$0.hasPrefix(AquaCalculator.legacyNoteHint) }
+            .filter { !isOriginLine($0, lab: lab) }
         let note = lines.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
         m.note = note.isEmpty ? nil : note
         if m.source == "icp" { m.source = m.acalcId != nil ? "aquacalculator" : "app" }
@@ -183,7 +198,7 @@ extension ICPAnalysis {
 }
 
 public struct ICPAnalysis: Codable, Sendable, Equatable {
-    enum CodingKeys: String, CodingKey { case id, tankId, lab, analysisNumber = "number", date, link, source, values, imported, measurementId, sampleId, analysisDate, measurementGenerated, measurementLinkedByHand }
+    enum CodingKeys: String, CodingKey { case id, tankId, lab, analysisNumber = "number", date, link, source, values, imported, measurementId, sampleId, analysisDate, measurementGenerated, measurementLinkedByHand, linkedMeasurementTime }
     public var id: String
     /// Tank the water sample comes from (column `icp.tankId`).
     public var tankId: Int?
@@ -207,6 +222,9 @@ public struct ICPAnalysis: Codable, Sendable, Equatable {
     public var measurementGenerated: Bool?
     /// The measurement was linked by hand: an own measurement whose values a later import never changes.
     public var measurementLinkedByHand: Bool?
+    /// Only in own exports and while importing them, never stored: time of the measurement linked by hand, so the link survives
+    /// export and import (the measurement IDs of another server differ).
+    public var linkedMeasurementTime: Double?
 
     public func value(_ key: String) -> ICPValue? { values.first { $0.element == key } }
 }
@@ -241,7 +259,7 @@ public enum ICPLinkError: Error, CustomStringConvertible {
 }
 
 public enum ICPImport {
-    public enum Lab: String, Sendable {
+    public enum Lab: String, Sendable, CaseIterable {
         case tropicMarin = "lab.tropic-marin.com"
         case faunaMarin = "lab.faunamarin.de"
         case ati = "lab.atiaquaristik.com"
@@ -526,10 +544,20 @@ extension Store {
         }
     }
 
+    /// Analyses of a tank for an export: a link set by hand carries the time of its measurement (`linkedMeasurementTime`).
+    func icpAnalysesForExport(tank: Int) throws -> [ICPAnalysis] {
+        try icpAnalyses(tank: tank).map { a in
+            var a = a
+            if a.measurementLinkedByHand == true, let mid = a.measurementId { a.linkedMeasurementTime = try measurement(id: mid)?.time }
+            return a
+        }
+    }
+
     func saveICP(_ a: ICPAnalysis) throws {
         let tank = try a.tankId ?? defaultTankId()
         var a = a
         a.tankId = tank
+        a.linkedMeasurementTime = nil
         a.link = ICPImport.webLink(a.link)   // only http(s): a link from an imported file must not become „javascript:…“
         // the same analysis in another tank keeps its own row instead of replacing that tank's (code review 12)
         let base = a.id
@@ -620,7 +648,7 @@ extension Store {
             a.measurementLinkedByHand = nil
             return
         }
-        m = ICPAnalysis.ownAgain(m)
+        m = ICPAnalysis.ownAgain(m, lab: a.lab)
         if a.isTotalPhosphate(m.phosphate) { m.phosphate = nil }   // AquaCalculator stored P × 3.066 as phosphate
         _ = try updateMeasurement(id: mid, m)
         a.measurementId = mid

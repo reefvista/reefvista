@@ -298,13 +298,15 @@ public actor Store {
                 let row = try db.query("SELECT * FROM measurement WHERE id = ?", [.integer(Int64(mid))]).first
                 let m = row.map(Self.measurement)
                 a.measurementGenerated = nil
-                if let m, m.source == "icp" {
+                // a link set by hand (since 2026-12-08) stays as it is; any other link came from an import or AquaCalculator,
+                // whatever source the row has (AquaCalculator rows never re-imported by link still say „aquacalculator“)
+                if let m, a.measurementLinkedByHand != true {
                     if a.isLabCopy(m) {
                         try db.query("DELETE FROM measurement WHERE id = ?", [.integer(Int64(mid))])
                         a.measurementId = nil
                         a.measurementLinkedByHand = nil
                     } else {
-                        let own = ICPAnalysis.ownAgain(m)
+                        let own = ICPAnalysis.ownAgain(m, lab: a.lab)
                         try db.query("UPDATE measurement SET source = ?, note = ? WHERE id = ?", [own.source.sql, own.note.sql, .integer(Int64(mid))])
                         a.measurementLinkedByHand = true
                     }

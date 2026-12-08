@@ -4426,7 +4426,8 @@ const ICP_LINK_DAYS = 7;
  *  sampling date first, to compare its home tests with the lab (columns in the analysis); the measurement is not changed. */
 function icpLinkCard(a) {
   const linked = a.measurementId != null ? S.measurements.find(m => m.id === a.measurementId) : null;
-  const own = S.measurements.filter(m => m.source !== 'icp' && Math.abs(m.time - a.date) <= ICP_LINK_DAYS * DAY && FORM_VALUES.some(id => m[id] != null))
+  const own = S.measurements.filter(m => m.source !== 'icp' && Math.abs(m.time - a.date) <= ICP_LINK_DAYS * DAY
+    && (FORM_VALUES.some(id => m[id] != null) || Object.keys(m.additional || {}).length > 0))
     .sort((x, y) => Math.abs(x.time - a.date) - Math.abs(y.time - a.date));
   if (linked && !own.includes(linked)) own.unshift(linked);
   const label = m => `${date(m.time)} ${new Date(m.time * 1000).toLocaleTimeString(NUMBER_LOCALE, { hour: HOUR, minute: '2-digit' })}`

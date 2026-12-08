@@ -120,9 +120,11 @@ struct ICPIdealRangeTests {
                 ids.append(id)
                 var values = [ICPValue(element: "po4ges", value: i == 0 ? 0.092 : 0.2, status: .measured)]
                 if ortho { values.append(ICPValue(element: "po4", value: 0.2, status: .measured)) }
-                try await store.saveICP(ICPAnalysis(id: "fm-\(i)", tankId: nil, lab: "Fauna Marin", analysisNumber: "\(i)",
-                                                    date: m.time, link: nil, source: "import", values: values, imported: m.time,
-                                                    measurementId: id))
+                // linked by hand, so version 20 leaves the measurements alone and only version 18 is seen
+                var a = ICPAnalysis(id: "fm-\(i)", tankId: nil, lab: "Fauna Marin", analysisNumber: "\(i)",
+                                    date: m.time, link: nil, source: "import", values: values, imported: m.time, measurementId: id)
+                a.measurementLinkedByHand = true
+                try await store.saveICP(a)
             }
         }
         try SQLiteConnection(pathname: pathname).exec("PRAGMA user_version = 17")

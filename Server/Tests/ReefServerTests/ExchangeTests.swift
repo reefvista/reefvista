@@ -209,6 +209,42 @@ struct ExchangeTests {
     }
 
     /// ATI lab export: header block, then one row per element; Windows-1252 with CRLF like the lab's file (invented values).
+    /// A link set by hand survives export and import (own JSON and XML); an ICP copy of an earlier version in a CSV of measurements
+    /// is left out when the analysis is already stored, other rows come in.
+    @Test func manualLinkAndOldCopies() async throws {
+        let analysis = ICPAnalysis(id: "fm-900002", lab: "Fauna Marin", analysisNumber: "900002", date: localTime("2025-04-02 10:00"),
+                                   link: nil, source: "shareLink", values: [ICPValue(element: "ca", value: 428, status: .measured)], imported: 0)
+        let source = try newStore()
+        var own = MeasurementRecord(time: localTime("2025-04-02 18:30"))
+        own.calcium = 440; own.source = "app"
+        let ownId = try #require(try await source.createMeasurement(own).id)
+        _ = try await source.importICP(analysis)
+        _ = try await source.linkICP(id: "fm-900002", measurementId: ownId)
+        for format in ["json", "xml"] {
+            let target = try newStore()
+            _ = try await importFile(target, try await export(source, "format=\(format)&content=all&scope=all"), name: "export.\(format)")
+            let a = try #require(try await target.icpAnalyses().first)
+            let m = try await target.measurements(tank: nil).first
+            #expect(m?.calcium == 440 && a.measurementId == m?.id && a.measurementLinkedByHand == true, "\(format)")
+        }
+
+        // Measurements exported by an earlier version: the ICP copy of the analysis and a home test
+        let old = try newStore()
+        var copy = MeasurementRecord(time: analysis.date)
+        copy.calcium = 428; copy.source = "icp"; copy.note = Store.icpNote(analysis)
+        _ = try await old.createMeasurement(copy)
+        var test = MeasurementRecord(time: localTime("2025-04-03 09:00"))
+        test.calcium = 445; test.source = "app"
+        _ = try await old.createMeasurement(test)
+        let csv = try await export(old, "format=csv&content=measurements")
+        let target = try newStore()
+        _ = try await target.importICP(analysis)
+        let (preview, result) = try await importFile(target, csv, name: "m.csv")
+        #expect(part(preview, "measurements")["duplicates"] as? Int == 1)
+        #expect(result["measurementsCreated"] as? Int == 1 && result["measurementsSkipped"] as? Int == 1)
+        #expect(try await target.measurements(tank: nil).map(\.calcium) == [445])
+    }
+
     @Test func atiExport() async throws {
         let csv = """
         "User";"Tank ID";"Tank Name";"Analysis ID";"Analysis Type";"Date";"Barcode"\r

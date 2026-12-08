@@ -224,10 +224,17 @@ struct ICPStoreTests {
             let store = try Store(pathname: pathname)
             // 1 created by an import · 2 own measurement linked by an earlier import (own KH and note) · 3 AquaCalculator copy with
             // Sr as further value · 4 AquaCalculator row with an own temperature · 5 own measurement linked by hand · 6 link to nothing
-            let rows = [copy(1), copy(2) { $0.kh = 8.1; $0.note! += "\nEigene Notiz" }, copy(3) { $0.acalcId = 77; $0.additional = ["sr": 8.2] },
-                        copy(4) { $0.acalcId = 78; $0.temperature = 25.2 }, { var m = MeasurementRecord(time: 1_773_000_000); m.calcium = 440; return m }()]
+            // · 7 AquaCalculator copy never re-imported by link (source still „aquacalculator“)
+            let rows = [copy(1), copy(2) { $0.kh = 8.1; $0.note! += "\nICP-Analyse kommt bald\nEigene Notiz" },
+                        copy(3) { $0.acalcId = 77; $0.additional = ["sr": 8.2] },
+                        copy(4) { $0.acalcId = 78; $0.temperature = 25.2 }, { var m = MeasurementRecord(time: 1_773_000_000); m.calcium = 440; return m }(),
+                        copy(7) { $0.acalcId = 79; $0.source = "aquacalculator"; $0.note = nil }]
             for m in rows { ids.append(try #require(try await store.createMeasurement(m).id)) }
-            for (i, id) in ids.enumerated() { try await store.saveICP(analysis(i + 1, id, generated: i == 0 ? true : nil)) }
+            for (i, id) in ids.enumerated() {
+                var a = analysis(i == 5 ? 7 : i + 1, id, generated: i == 0 ? true : nil)
+                if i == 4 { a.measurementLinkedByHand = true }
+                try await store.saveICP(a)
+            }
             try await store.saveICP(analysis(6, 999_999))
         }
         try SQLiteConnection(pathname: pathname).exec("PRAGMA user_version = 19")
@@ -235,12 +242,21 @@ struct ICPStoreTests {
         let a = Dictionary(uniqueKeysWithValues: try await store.icpAnalyses().map { ($0.id, $0) })
         #expect(try await store.measurement(id: ids[0]) == nil && a["fm-1"]?.measurementId == nil)
         let own = try await store.measurement(id: ids[1])
-        #expect(own?.source == "app" && own?.note == "Eigene Notiz" && own?.kh == 8.1 && a["fm-2"]?.measurementId == ids[1])
+        #expect(own?.source == "app" && own?.note == "ICP-Analyse kommt bald\nEigene Notiz" && own?.kh == 8.1 && a["fm-2"]?.measurementId == ids[1])
         #expect(a["fm-2"]?.measurementLinkedByHand == true && a["fm-2"]?.measurementGenerated == nil)
         #expect(try await store.measurement(id: ids[2]) == nil && a["fm-3"]?.measurementId == nil)
         let fromACalc = try await store.measurement(id: ids[3])
         #expect(fromACalc?.source == "aquacalculator" && fromACalc?.note == nil && fromACalc?.temperature == 25.2)
         #expect(try await store.measurement(id: ids[4])?.calcium == 440 && a["fm-5"]?.measurementLinkedByHand == true)
         #expect(a["fm-6"]?.measurementId == nil)
+        #expect(try await store.measurement(id: ids[5]) == nil && a["fm-7"]?.measurementId == nil)
+    }
+
+    @Test func originLines() {
+        #expect(ICPAnalysis.isOriginLine("ICP-Analyse Fauna Marin, Analyse 123, Probe 0456"))
+        #expect(ICPAnalysis.isOriginLine("ICP-Analyse ATI"))
+        #expect(ICPAnalysis.isOriginLine("ICP-Analyse Mein Labor, Analyse 7", lab: "Mein Labor"))
+        #expect(!ICPAnalysis.isOriginLine("ICP-Analyse kommt nächste Woche"))
+        #expect(!ICPAnalysis.isOriginLine("ICP-Analyse ATIX"))
     }
 }
