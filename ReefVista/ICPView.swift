@@ -312,15 +312,14 @@ struct ICPDetail: View {
                                 // the * of a range from the settings stands in a column of its own, so the units stay aligned
                                 Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 6) {
                                     GridRow {
-                                        Text(tr("icp.element")).scaledFrame(min: 150, max: .infinity, alignment: .leading)
-                                        Text(tr("common.value")).scaledFrame(min: 140, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
+                                        Text(tr("icp.element")).icpColumn(fixed: homeColumns, width: 140, min: 150, alignment: .leading)
+                                        Text(tr("common.value")).icpColumn(fixed: homeColumns, width: 110, min: 140, alignment: .trailing).gridColumnAlignment(.trailing)
                                         if homeColumns {
-                                            // fixed widths: more flexible columns made the grid's layout loop without end (hang, 2026-12-08)
-                                            Text(tr("icp.homeTest")).scaledFrame(120, nil, alignment: .trailing).gridColumnAlignment(.trailing)
-                                            Text(tr("icp.deviation")).scaledFrame(150, nil, alignment: .trailing).gridColumnAlignment(.trailing)
+                                            Text(tr("icp.homeTest")).scaledFrame(100, nil, alignment: .trailing).gridColumnAlignment(.trailing)
+                                            Text(tr("icp.deviation")).scaledFrame(130, nil, alignment: .trailing).gridColumnAlignment(.trailing)
                                         }
-                                        Text(tr(byTarget ? "icp.target" : "icp.ideal")).scaledFrame(min: 190, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
-                                        if labColumn { Text(tr("icp.lab")).scaledFrame(min: 190, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing) }
+                                        Text(tr(byTarget ? "icp.target" : "icp.ideal")).icpColumn(fixed: homeColumns, width: 150, min: 190, alignment: .trailing).gridColumnAlignment(.trailing)
+                                        if labColumn { Text(tr("icp.lab")).icpColumn(fixed: homeColumns, width: 150, min: 190, alignment: .trailing).gridColumnAlignment(.trailing) }
                                         if starColumn { Text("") }
                                         Text("")
                                     }
@@ -531,5 +530,13 @@ struct ICPElementHistory: View {
     private func switchTo(_ el: ICPElement) {
         if case .element = dataStore.icpPath.last { dataStore.icpPath[dataStore.icpPath.count - 1] = .element(el.key) }
         else { dataStore.icpPath.append(.element(el.key)) }
+    }
+}
+
+private extension View {
+    /// Column width of the analysis table: shared flexibly, or fixed while the comparison columns are shown. With them the
+    /// minimum widths of flexible columns could exceed the width, and SwiftUI's grid layout then never settled (hang, 2026-12-08).
+    @ViewBuilder func icpColumn(fixed: Bool, width: CGFloat, min: CGFloat, alignment: Alignment) -> some View {
+        if fixed { scaledFrame(width, nil, alignment: alignment) } else { scaledFrame(min: min, max: .infinity, alignment: alignment) }
     }
 }
