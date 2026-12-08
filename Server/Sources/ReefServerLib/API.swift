@@ -168,11 +168,12 @@ public enum API {
         api.get("health") { _, _ in "ok" }
         // Version of server and web app, and the API version the apps compare with theirs (no login needed)
         // `label` with the pre-release stage („2026.12.0 Beta“) for display; `version` stays the plain number
-        struct VersionInfo: Codable, ResponseEncodable { var version: String; var label: String; var apiVersion: Int; var instance: String? }
+        // `stage` („beta.5“, missing for a release) lets the Mac app tell betas of one version apart (since 2026-12-08)
+        struct VersionInfo: Codable, ResponseEncodable { var version: String; var label: String; var stage: String?; var apiVersion: Int; var instance: String? }
         // The installation's identity only for devices directly in the private network (as the addresses in /api/setup): the Mac app
         // remembers it and sends its session to the home address only when the same server answers there.
         api.get("version") { req, ctx in
-            VersionInfo(version: AppVersion.version, label: AppVersion.label, apiVersion: AppVersion.apiVersion,
+            VersionInfo(version: AppVersion.version, label: AppVersion.label, stage: AppVersion.stage, apiVersion: AppVersion.apiVersion,
                         instance: Authentication.fromPrivateNetwork(req, peer: ctx.remoteAddress) ? try await store.instanceId() : nil)
         }
 

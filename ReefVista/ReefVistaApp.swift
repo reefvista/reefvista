@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 import ReefCore
 
-/// The standard About panel with the Ko-fi link under the version (credits area, clickable).
+/// The standard About panel with the version and its stage, and the Ko-fi link under it (credits area, clickable).
 enum AboutPanel {
     static func show() {
         let center = NSMutableParagraphStyle()
@@ -14,7 +14,9 @@ enum AboutPanel {
             credits.append(NSAttributedString(string: url.host().map { $0 + url.path() } ?? AppVersion.supportURL,
                                               attributes: [.font: font, .link: url, .paragraphStyle: center]))
         }
-        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+        // version with the pre-release stage („2026.12.0 Beta 5“, since 2026-12-08), the build in brackets as before
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits, .applicationVersion: AppVersion.label,
+                                                     .version: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""])
         NSApp.activate()
     }
 }
@@ -352,7 +354,7 @@ struct ContentView: View {
         if dataStore.appOutdated, !dataStore.serverTooOld, let u = URL(string: AppVersion.releasesURL) {
             Button(tr("app.newAppAvailable")) { NSWorkspace.shared.open(u) }
                 .buttonStyle(.link).scaledFont(.caption)
-                .help(tr("app.newAppHelp", ["server": dataStore.serverVersion?.version ?? "", "app": AppVersion.version]))
+                .help(tr("app.newAppHelp", ["server": dataStore.serverVersion.map { $0.label ?? $0.version } ?? "", "app": AppVersion.label]))
         }
         }
         .padding(.horizontal, 14).padding(.vertical, 8)

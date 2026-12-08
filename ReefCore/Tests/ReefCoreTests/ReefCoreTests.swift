@@ -703,6 +703,15 @@ struct VersionTests {
         #expect(!AppVersion.isNewer("2026.12.0", than: "2026.12.0"))
         #expect(!AppVersion.isNewer("2026.11.5", than: "2026.12.0"))
         #expect(!AppVersion.isNewer("0.3.2", than: "2026.12.0"))
+        // with the pre-release stage: betas of one version share its number
+        #expect(AppVersion.isNewer("2026.12.0", stage: "beta.5", than: "2026.12.0", stage: "beta.4"))
+        #expect(AppVersion.isNewer("2026.12.0", stage: "beta.10", than: "2026.12.0", stage: "beta.9"))
+        #expect(AppVersion.isNewer("2026.12.0", stage: nil, than: "2026.12.0", stage: "beta.5"))
+        #expect(AppVersion.isNewer("2026.12.0", stage: "rc.1", than: "2026.12.0", stage: "beta.7"))
+        #expect(!AppVersion.isNewer("2026.12.0", stage: "beta.4", than: "2026.12.0", stage: "beta.4"))
+        #expect(!AppVersion.isNewer("2026.12.0", stage: "beta.5", than: "2026.12.0", stage: nil))
+        #expect(!AppVersion.isNewer("2026.12.0", stage: nil, than: "2026.12.0", stage: nil))
+        #expect(AppVersion.isNewer("2026.12.1", stage: "beta.1", than: "2026.12.0", stage: nil))
     }
 
     /// The Mac app takes its version from the xcconfig; server and web app from `AppVersion`. Both must be equal.

@@ -1234,3 +1234,6 @@ dl.dosinglist dt.dos-sub { padding-left: 14px; color: var(--muted); font-size: .
   .fields.own-recipe .mg-ratio { order: 5; }
   .fields.own-recipe .field:has(#d-rc-ballingDGramsPerLiter) { order: 6; }
 }
+
+/* version under Settings → Data (since 2026-12-08): accent color, so it stands out of the muted sentence */
+.version { color: var(--accent); font-weight: 600; }

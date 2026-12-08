@@ -71,8 +71,12 @@ final class DataStore {
     /// The server is older than this app needs (lower API version, or too old to report one).
     var serverTooOld: Bool { loadState == .ready && !offline && (serverVersion?.apiVersion ?? 0) < AppVersion.apiVersion }
     /// The server has a later version than this app (since 2026-12-02): a new Mac app is on the release page. Asks only the own server.
+    /// Betas of one version are compared by their stage; a server before 2026-12-08 does not send its stage, then only the number counts.
     var appOutdated: Bool {
-        loadState == .ready && !offline && serverVersion.map { AppVersion.isNewer($0.version, than: AppVersion.version) } == true
+        guard loadState == .ready, !offline, let s = serverVersion else { return false }
+        let knowsStage = s.stage != nil || s.label == nil || s.label == s.version
+        return knowsStage ? AppVersion.isNewer(s.version, stage: s.stage, than: AppVersion.version, stage: AppVersion.stage)
+                          : AppVersion.isNewer(s.version, than: AppVersion.version)
     }
     var snapshotTime: Double?
     /// New measurements taken offline; sent as soon as the server is reachable.
@@ -817,5 +821,7 @@ nonisolated struct ServerVersion: Decodable, Sendable {
     var version: String
     /// Version as shown, with the pre-release stage („2026.12.0 Beta“); missing on servers before 2026.12.0
     var label: String?
+    /// Pre-release stage („beta.5“), nil for a release; sent since 2026-12-08
+    var stage: String?
     var apiVersion: Int
 }

@@ -212,14 +212,17 @@ struct SettingsView: View {
             Card(tr("settings.data")) {
                 Text(tr("settings.databaseLocation"))
                     .foregroundStyle(.secondary)
-                Text(tr("settings.versions", ["app": "\(AppVersion.label) (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "–"))",
-                                              "server": dataStore.serverVersion.map { "\($0.label ?? $0.version) (API \($0.apiVersion))" } ?? "–"]))
+                // the versions in the accent color (since 2026-12-08), so they stand out of the sentence
+                let app = AppVersion.label, server = dataStore.serverVersion.map { $0.label ?? $0.version }
+                Text(accented(tr("settings.versions", ["app": "\(app) (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "–"))",
+                                                       "server": dataStore.serverVersion.map { "\($0.label ?? $0.version) (API \($0.apiVersion))" } ?? "–"]),
+                              [app, server].compactMap { $0 }))
                     .foregroundStyle(.secondary).textSelection(.enabled)
                 if dataStore.serverTooOld {
                     Text(tr("app.serverTooOldHelp")).foregroundStyle(.orange)
                 }
                 if dataStore.appOutdated, let u = URL(string: AppVersion.releasesURL) {
-                    Text(tr("app.newAppHelp", ["server": dataStore.serverVersion?.version ?? "", "app": AppVersion.version]))
+                    Text(tr("app.newAppHelp", ["server": dataStore.serverVersion.map { $0.label ?? $0.version } ?? "", "app": AppVersion.label]))
                     Button(tr("app.openReleases")) { NSWorkspace.shared.open(u) }
                 }
                 if let u = URL(string: AppVersion.supportURL) {
