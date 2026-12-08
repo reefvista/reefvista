@@ -140,7 +140,7 @@ extension ICPAnalysis {
 }
 
 public struct ICPAnalysis: Codable, Sendable, Equatable {
-    enum CodingKeys: String, CodingKey { case id, tankId, lab, analysisNumber = "number", date, link, source, values, imported, measurementId, sampleId, analysisDate, measurementGenerated }
+    enum CodingKeys: String, CodingKey { case id, tankId, lab, analysisNumber = "number", date, link, source, values, imported, measurementId, sampleId, analysisDate, measurementGenerated, measurementLinkedByHand }
     public var id: String
     /// Tank the water sample comes from (column `icp.tankId`).
     public var tankId: Int?
@@ -153,15 +153,17 @@ public struct ICPAnalysis: Codable, Sendable, Equatable {
     public var source: String
     public var values: [ICPValue]
     public var imported: Double
-    /// Measurement that holds Ca, Mg, K and NO₃ of this analysis.
+    /// Measurement of the same sample: an ICP measurement with the lab's Ca, Mg, K and NO₃ (AquaCalculator, earlier imports),
+    /// or an own measurement linked by hand (`measurementLinkedByHand`).
     public var measurementId: Int?
     /// Sample ID (number on the tube; Fauna Marin). AquaCalculator stores this number for newer analyses.
     public var sampleId: String?
     /// Analysis date of the lab; `date` is the sampling date, as far as known.
     public var analysisDate: Double?
-    /// The measurement was created by the import (not an existing one linked); only then may a later
-    /// import move it or replace it with a matching existing one.
+    /// The measurement was created by an import (before 2026-12-08): a copy of the lab values, deleted with the analysis.
     public var measurementGenerated: Bool?
+    /// The measurement was linked by hand: an own measurement whose values a later import never changes.
+    public var measurementLinkedByHand: Bool?
 
     public func value(_ key: String) -> ICPValue? { values.first { $0.element == key } }
 }
@@ -180,6 +182,17 @@ public enum ICPError: Error, CustomStringConvertible {
         case .atiShareLinkOnly: T("icp.atiShareLinkOnly")
         case .fetchFailed(let m): T("icp.loadFailed", ["error": m])
         case .noValues: T("icp.noValuesFound")
+        }
+    }
+}
+
+/// Refused manual link between an analysis and a measurement.
+public enum ICPLinkError: Error, CustomStringConvertible {
+    case measurementNotFound, icpMeasurement
+    public var description: String {
+        switch self {
+        case .measurementNotFound: T("icp.linkMeasurementNotFound")
+        case .icpMeasurement: T("icp.linkIcpMeasurement")
         }
     }
 }
@@ -486,9 +499,13 @@ extension Store {
                        [.text(a.id), .text(a.lab), .real(a.date), .text(json), .integer(Int64(tank))])
     }
 
+    /// Delete an analysis; a measurement its import created goes with it (an own linked measurement stays).
     public func deleteICP(id: String) throws -> Bool {
-        try db.query("DELETE FROM icp WHERE id = ?", [.text(id)])
-        return db.changed > 0
+        try db.transaction {
+            if let a = try icpAnalyses().first(where: { $0.id == id }) { try dropGeneratedMeasurement(of: a) }
+            try db.query("DELETE FROM icp WHERE id = ?", [.text(id)])
+            return db.changed > 0
+        }
     }
 
     /// The same analysis: same ID, or same lab and a common number (AquaCalculator stores the sample ID for
@@ -505,25 +522,17 @@ extension Store {
         }
     }
 
-    /// Existing measurement of the same sample: at most 1 day apart, calcium and magnesium as in the analysis
-    /// (±0.5 %). Prevents a second measurement when the values were already entered by hand.
-    func matchingMeasurement(_ a: ICPAnalysis) throws -> Int? {
-        guard let ca = a.value("ca")?.value, let mg = a.value("mg")?.value else { return nil }
-        let constantTimeEqual = { (x: Double?, y: Double) in x.map { abs($0 - y) <= y * 0.005 } ?? false }
-        return try measurements(tank: a.tankId ?? defaultTankId(), since: a.date - 86400).first {
-            $0.time <= a.date + 86400 && $0.source != "icp" && constantTimeEqual($0.calcium, ca) && constantTimeEqual($0.magnesium, mg)
-        }?.id
-    }
-
     public struct ICPResult: Codable, Sendable {
     enum CodingKeys: String, CodingKey { case analysis, replaced, measurementCreated }
         public var analysis: ICPAnalysis
         public var replaced: Bool
-        public var measurementCreated: Bool
+        /// Always false since 2026-12-08 (no measurement is created any more); still sent for Mac apps that expect it.
+        public var measurementCreated = false
     }
 
-    /// Stores an analysis from a share link. If the same one already exists (e.g. from AquaCalculator),
-    /// it is replaced and keeps its measurement; otherwise a measurement with Ca, Mg, K and NO₃ is created.
+    /// Stores an analysis from a share link. If the same one already exists (e.g. from AquaCalculator), it is replaced and keeps
+    /// its link to a measurement. A new analysis gets no measurement (decision 2026-12-08): it stands on its own under ICP
+    /// analyses and is linked to an own measurement of the same sample by hand (`linkICP`).
     public func importICP(_ new: ICPAnalysis) throws -> ICPResult {
         try db.transaction {
             var a = new
@@ -531,42 +540,52 @@ extension Store {
             if let old = try icpSame(a) {
                 a.measurementId = old.measurementId
                 a.measurementGenerated = old.measurementGenerated
-                if old.id != a.id { _ = try deleteICP(id: old.id) }
+                a.measurementLinkedByHand = old.measurementLinkedByHand
+                if old.id != a.id { try db.query("DELETE FROM icp WHERE id = ?", [.text(old.id)]) }
                 replaced = true
-                // Reassign a measurement created earlier by the import (the date may have changed)
-                if let mid = a.measurementId, a.measurementGenerated == true, let m = try measurement(id: mid) {
-                    if let matching = try matchingMeasurement(a) {
-                        _ = try deleteMeasurement(id: mid)
-                        a.measurementId = matching
-                        a.measurementGenerated = false
-                    } else if abs(m.time - a.date) > 3600 {
-                        var new = m
-                        new.time = a.date
-                        _ = try updateMeasurement(id: mid, new)
-                    }
+                // A measurement created by an earlier import follows a changed sampling date
+                if let mid = a.measurementId, a.measurementGenerated == true, var m = try measurement(id: mid), abs(m.time - a.date) > 3600 {
+                    m.time = a.date
+                    _ = try updateMeasurement(id: mid, m)
                 }
             }
-            if a.measurementId == nil { a.measurementId = try matchingMeasurement(a) }
-            // The linked measurement becomes the ICP measurement: lab values, origin in source and note
-            if let mid = a.measurementId { try measurementFromICP(id: mid, a) }
-            var wasCreated = false
-            if a.measurementId == nil {
-                var m = MeasurementRecord(time: a.date)
-                m.tankId = a.tankId
-                for (key, value) in [("ca", WaterParameter.calcium), ("mg", .magnesium), ("k", .potassium), ("no3", .nitrate)] {
-                    if let w = a.value(key), w.status == .measured { m[value] = w.value }
-                }
-                if m.hasValues {
-                    m.source = "icp"
-                    m.note = Self.icpNote(a)
-                    a.measurementId = try createMeasurement(m).id
-                    a.measurementGenerated = true
-                    wasCreated = true
-                }
-            }
+            // A measurement linked by AquaCalculator or an earlier import is a copy of the lab values and takes the new ones;
+            // an own measurement linked by hand keeps its home test values
+            if let mid = a.measurementId, a.measurementLinkedByHand != true { try measurementFromICP(id: mid, a) }
             try saveICP(a)
-            return ICPResult(analysis: a, replaced: replaced, measurementCreated: wasCreated)
+            return ICPResult(analysis: a, replaced: replaced)
         }
+    }
+
+    /// Link analysis `id` to measurement `measurementId` of the same tank, or remove the link (`nil`). The measurement is not
+    /// changed: its home test values stay. A measurement an earlier import created for the analysis (`measurementGenerated`)
+    /// is only a copy of the lab values and is deleted when the link moves away from it. Returns nil if the analysis does not exist.
+    public func linkICP(id: String, measurementId: Int?) throws -> ICPAnalysis? {
+        try db.transaction {
+            guard var a = try icpAnalyses().first(where: { $0.id == id }) else { return nil }
+            if let mid = measurementId {
+                let tank = try defaultTankId()
+                guard let m = try measurement(id: mid), (m.tankId ?? tank) == (a.tankId ?? tank) else {
+                    throw ICPLinkError.measurementNotFound
+                }
+                guard m.source != "icp" || mid == a.measurementId else { throw ICPLinkError.icpMeasurement }
+            }
+            if a.measurementId != measurementId {
+                try dropGeneratedMeasurement(of: a)
+                a.measurementGenerated = nil
+                a.measurementLinkedByHand = measurementId == nil ? nil : true
+            }
+            a.measurementId = measurementId
+            try saveICP(a)
+            return a
+        }
+    }
+
+    /// Delete the measurement an import created for analysis `a`, unless another analysis is linked to it.
+    func dropGeneratedMeasurement(of a: ICPAnalysis) throws {
+        guard a.measurementGenerated == true, let mid = a.measurementId,
+              try !icpAnalyses().contains(where: { $0.id != a.id && $0.measurementId == mid }) else { return }
+        _ = try deleteMeasurement(id: mid)
     }
 
     /// Note line that marks a measurement as an ICP measurement.

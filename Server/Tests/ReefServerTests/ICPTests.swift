@@ -118,7 +118,7 @@ struct ICPTests {
 
 @Suite("ICP storage")
 struct ICPStoreTests {
-    @Test func importReplacesOldDataAndCreatesMeasurement() async throws {
+    @Test func importReplacesOldDataAndLinksByHand() async throws {
         let store = try Store(pathname: FileManager.default.temporaryDirectory.appending(path: "reefvista-icp-\(UUID().uuidString).sqlite").path)
         // Measurement from AquaCalculator (acalcId 901) and the matching ICP analysis from AquaCalculator
         var m = MeasurementRecord(time: 1_770_715_800)   // 10.02.2026
@@ -135,7 +135,7 @@ struct ICPStoreTests {
         let page = try String(contentsOf: try #require(Bundle.module.url(forResource: "faunamarin-sample", withExtension: "html", subdirectory: "Fixtures")), encoding: .utf8)
         let new = try ICPImport.read(page, lab: .faunaMarin, analysisNumber: "2345678", link: nil)
         let r = try await store.importICP(new)
-        #expect(r.replaced && !r.measurementCreated && r.analysis.measurementId == beforeValue.first?.measurementId)
+        #expect(r.replaced && r.analysis.measurementId == beforeValue.first?.measurementId)
         // The linked AquaCalculator measurement is now an ICP measurement with lab values and origin
         let linked = try await store.measurement(id: try #require(r.analysis.measurementId))
         #expect(linked?.source == "icp" && linked?.potassium == 395 && linked?.time == 1_770_715_800)
@@ -159,25 +159,66 @@ struct ICPStoreTests {
         let r3 = try await store.importICP(fm2)
         #expect(r3.replaced)
 
-        // Values already entered by hand (measurement on the same day with the same Ca/Mg): no second measurement
-        var manual = MeasurementRecord(time: 1_772_452_800)   // 02.03.2026
-        manual.calcium = 425; manual.magnesium = 1370
-        let manualId = try #require(try await store.createMeasurement(manual).id)
-
-        // New analysis without a counterpart: creates a measurement with Ca, Mg, K
+        // A new analysis gets no measurement of its own, even if a measurement of the same day exists
+        var own = MeasurementRecord(time: 1_772_452_800)   // 02.03.2026, home tests
+        own.calcium = 440; own.magnesium = 1310; own.potassium = 380; own.note = "Heimtest"
+        let ownId = try #require(try await store.createMeasurement(own).id)
         let tmPage = try String(contentsOf: try #require(Bundle.module.url(forResource: "tropicmarin-sample", withExtension: "html", subdirectory: "Fixtures")), encoding: .utf8)
-        let tm = try await store.importICP(try ICPImport.read(tmPage, lab: .tropicMarin, analysisNumber: "1234567", link: nil))
-        #expect(tm.measurementCreated && !tm.replaced)   // analysis date 12.03.2026: no measurement nearby
-        let mid = try #require(tm.analysis.measurementId)
-        let tmMeasurement = try await store.measurement(id: mid)
-        #expect(tmMeasurement?.calcium == 425 && tmMeasurement?.potassium == 410 && tmMeasurement?.source == "icp")
+        var tmA = try ICPImport.read(tmPage, lab: .tropicMarin, analysisNumber: "1234567", link: nil)
+        tmA.date = 1_772_452_800
+        let count = try await store.measurements(tank: nil).count
+        let tm = try await store.importICP(tmA)
+        #expect(!tm.replaced && tm.analysis.measurementId == nil)
+        #expect(try await store.measurements(tank: nil).count == count)
 
-        // Importing again with sampling date 02.03.2026: the created measurement is dropped, the hand-entered one is linked
-        var tmNew = try ICPImport.read(tmPage, lab: .tropicMarin, analysisNumber: "1234567", link: nil)
-        tmNew.date = 1_772_452_800
-        let tm2 = try await store.importICP(tmNew)
-        #expect(tm2.replaced && !tm2.measurementCreated && tm2.analysis.measurementId == manualId)
-        let deleted = try await store.measurement(id: mid)
-        #expect(deleted == nil)
+        // Linked by hand: the home test values stay as they are
+        let linked2 = try #require(try await store.linkICP(id: tm.analysis.id, measurementId: ownId))
+        #expect(linked2.measurementId == ownId)
+        let after = try await store.measurement(id: ownId)
+        #expect(after?.calcium == 440 && after?.potassium == 380 && after?.source == own.source && after?.note == "Heimtest")
+        // Importing the analysis again keeps the link and still leaves the measurement alone
+        let tm2 = try await store.importICP(tmA)
+        #expect(tm2.replaced && tm2.analysis.measurementId == ownId)
+        #expect(try await store.measurement(id: ownId)?.calcium == 440)
+        // An ICP measurement of another analysis or a measurement that does not exist cannot be linked
+        await #expect(throws: ICPLinkError.self) { try await store.linkICP(id: tm.analysis.id, measurementId: try #require(r.analysis.measurementId)) }
+        await #expect(throws: ICPLinkError.self) { try await store.linkICP(id: tm.analysis.id, measurementId: 999_999) }
+        // Unlinking keeps the measurement; deleting the measurement removes a link to it
+        #expect(try await store.linkICP(id: tm.analysis.id, measurementId: nil)?.measurementId == nil)
+        #expect(try await store.measurement(id: ownId) != nil)
+        _ = try await store.linkICP(id: tm.analysis.id, measurementId: ownId)
+        _ = try await store.deleteMeasurement(id: ownId)
+        #expect(try await store.icpAnalyses().first { $0.id == tm.analysis.id }?.measurementId == nil)
+        #expect(try await store.linkICP(id: "tm-0", measurementId: nil) == nil)
+    }
+
+    /// A measurement an earlier import created for the analysis is only a copy of the lab values: it goes with the analysis
+    /// or when the link moves to an own measurement.
+    @Test func generatedMeasurementGoesWithTheAnalysis() async throws {
+        let store = try Store(pathname: FileManager.default.temporaryDirectory.appending(path: "reefvista-icp-\(UUID().uuidString).sqlite").path)
+        var copy = MeasurementRecord(time: 1_772_452_800)
+        copy.calcium = 425; copy.source = "icp"
+        let copyId = try #require(try await store.createMeasurement(copy).id)
+        var own = MeasurementRecord(time: 1_772_452_800)
+        own.calcium = 440
+        let ownId = try #require(try await store.createMeasurement(own).id)
+        var a = ICPAnalysis(id: "tm-4711", lab: "Tropic Marin", analysisNumber: "4711", date: 1_772_452_800, link: nil, source: "shareLink",
+                            values: [ICPValue(element: "ca", value: 425, status: .measured)], imported: 0, measurementId: copyId)
+        a.measurementGenerated = true
+        _ = try await store.importICP(a)
+        _ = try await store.linkICP(id: "tm-4711", measurementId: ownId)
+        #expect(try await store.measurement(id: copyId) == nil)
+        #expect(try await store.measurement(id: ownId)?.calcium == 440)
+
+        var b = a
+        b.id = "tm-4712"; b.analysisNumber = "4712"; b.date = 1_773_000_000
+        let copy2 = try #require(try await store.createMeasurement(copy).id)
+        b.measurementId = copy2
+        _ = try await store.importICP(b)
+        #expect(try await store.deleteICP(id: "tm-4712"))
+        #expect(try await store.measurement(id: copy2) == nil)
+        // Deleting the analysis linked by hand keeps the own measurement
+        #expect(try await store.deleteICP(id: "tm-4711"))
+        #expect(try await store.measurement(id: ownId) != nil)
     }
 }

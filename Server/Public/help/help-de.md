@@ -141,7 +141,7 @@ Eine ICP-Analyse aus dem Labor misst viele Elemente auf einmal. ReefVista liest 
 3. Bei Tropic Marin gibst du das **Entnahmedatum** an; Fauna Marin nennt es selbst. ATI nennt nur, wann die Probe im Labor ankam: Gib das Entnahmedatum am besten an.
 4. Statt der ID kannst du auch eine **CSV-Datei** wählen: den Export des Labors oder eine eigene Tabelle. Der CSV-Export von ATI enthält keine Idealbereiche, nur einen Idealwert; bewertet werden die Werte dann nach deinen Zielbereichen. Der Freigabelink bringt die Bereiche des Labors mit.
 
-Calcium, Magnesium, Kalium und Nitrat kommen zusätzlich in die Messungen. Gibt es schon eine passende Messung (gleiche Werte, höchstens einen Tag daneben), verknüpft ReefVista die Analyse mit ihr, statt eine neue anzulegen. Importierst du eine Analyse noch einmal, wird sie ersetzt.
+Die Analyse steht für sich unter **ICP-Analysen**; der Import legt keine Messung an. Hast du dieselbe Probe auch selbst gemessen, wähle in der Analyse unter **Messung derselben Probe** deine Messung (angeboten werden Messungen bis 7 Tage um das Entnahmedatum). Die Messungsliste zeigt sie dann mit der Marke des Labors, und die Messung führt zur Analyse. Deine Heimtestwerte bleiben dabei unverändert. Importierst du eine Analyse noch einmal, wird sie ersetzt und behält die Verknüpfung.
 
 ## Analyse ansehen
 Die Analyse zeigt jedes Element mit Wert und Idealbereich, sortiert nach Gruppen, und zählt die Werte außerhalb. „Nicht nachweisbar“ zählt dabei als 0. Nennt das Labor für ein Element keinen Bereich, gilt dein Zielbereich; solche Werte tragen ein *.

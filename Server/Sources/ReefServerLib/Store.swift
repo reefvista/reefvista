@@ -383,7 +383,15 @@ public actor Store {
 
     public func deleteMeasurement(id: Int) throws -> Bool {
         try db.query("DELETE FROM measurement WHERE id = ?", [.integer(Int64(id))])
-        return db.changed > 0
+        let deleted = db.changed > 0
+        // An analysis linked to it keeps no link to a measurement that is gone
+        for var a in try icpAnalyses() where a.measurementId == id {
+            a.measurementId = nil
+            a.measurementGenerated = nil
+            a.measurementLinkedByHand = nil
+            try saveICP(a)
+        }
+        return deleted
     }
 
     // MARK: Target ranges

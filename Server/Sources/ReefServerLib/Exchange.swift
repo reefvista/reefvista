@@ -761,7 +761,7 @@ enum ExchangeReader {
         }
         for (i, var o) in ((d["icpAnalyses"] as? [[String: Any]]) ?? []).enumerated() {
             let tank = o.removeValue(forKey: "tank") as? String ?? ""
-            for k in ["tankId", "measurementId", "measurementGenerated"] { o.removeValue(forKey: k) }
+            for k in ["tankId", "measurementId", "measurementGenerated", "measurementLinkedByHand"] { o.removeValue(forKey: k) }
             guard let data = try? JSONSerialization.data(withJSONObject: o), let a = try? JSONDecoder().decode(ICPAnalysis.self, from: data) else {
                 file.warn(T("exchange.rowDate", ["row": "icpAnalyses \(i + 1)"])); continue
             }
@@ -921,7 +921,7 @@ enum ExchangeWriter {
         if let icp {
             d["icpAnalyses"] = try icp.map { tank, a in
                 var o = try Store.dictionary(a)
-                for k in ["tankId", "measurementId", "measurementGenerated"] { o.removeValue(forKey: k) }
+                for k in ["tankId", "measurementId", "measurementGenerated", "measurementLinkedByHand"] { o.removeValue(forKey: k) }
                 o["tank"] = tank
                 o["dateISO"] = isoText(a.date)
                 return o
@@ -1109,6 +1109,7 @@ extension Store {
                 a.tankId = tank
                 a.measurementId = nil
                 a.measurementGenerated = nil
+                a.measurementLinkedByHand = nil
                 a.values = a.values.filter { v in ICPElements.allItems.contains { $0.key == v.element } }
                 guard !a.values.isEmpty else { continue }
                 if try icpSame(a) != nil { result.icpSkipped += 1; continue }

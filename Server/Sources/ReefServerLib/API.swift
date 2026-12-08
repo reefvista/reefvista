@@ -436,6 +436,7 @@ public enum API {
             /// Sampling date (yyyy-mm-dd), if the lab page does not state it (Tropic Marin).
             var sampling: String?
         }
+        struct ICPLinkRequest: Decodable { var measurementId: Int? }
         api.get("icp") { req, _ in try await store.icpAnalysesWithIdealRanges(tank: try await tankId(store, req)) }
         api.get("icp/elements") { _, _ in ICPElements.allItems.map(\.translated) }
         api.post("icp/import") { req, ctx -> Store.ICPResult in
@@ -464,6 +465,17 @@ public enum API {
                 throw HTTPError(.badRequest, message: f.description)
             } catch let f as URLError {
                 throw HTTPError(.badGateway, message: T("icp.labUnreachable", ["code": "\(f.code.rawValue)"]))
+            }
+        }
+        // Link an analysis to an own measurement of the same sample by hand, or remove the link (measurementId null)
+        api.put("icp/:id/measurement") { req, ctx -> ICPAnalysis in
+            let id = try ctx.parameters.require("id")
+            let body = try await req.decode(as: ICPLinkRequest.self, context: ctx)
+            do {
+                guard let a = try await store.linkICP(id: id, measurementId: body.measurementId) else { throw HTTPError(.notFound) }
+                return a.withIdealRanges(try await store.icpIdealRanges(), source: try await store.settings().icpRangeSource)
+            } catch let e as ICPLinkError {
+                throw HTTPError(.badRequest, message: e.description)
             }
         }
         api.delete("icp/:id") { _, ctx -> HTTPResponse.Status in

@@ -80,8 +80,10 @@ struct MeasurementRowView: View {
     var body: some View {
         let m = measurement
         let analyses = dataStore.icp.filter { $0.measurementId == m.id }
+        // An ICP measurement (copy of the lab values) leads to the analysis, an own measurement linked by hand to its form
+        let labCopy = m.source == "icp" ? analyses.first : nil
         Button {
-            if let a = analyses.first { dataStore.area = .icp; dataStore.icpPath = [.analysis(a.id)] } else { dataStore.entryForm = m }
+            if let a = labCopy { dataStore.area = .icp; dataStore.icpPath = [.analysis(a.id)] } else { dataStore.entryForm = m }
         } label: {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
@@ -91,7 +93,7 @@ struct MeasurementRowView: View {
                     // note without values (since 2026-11-27), „Dosierung“ for the automatic log of dosing changes
                     if !m.hasValues && analyses.isEmpty { Chip(m.source == "dosing" ? tr("measurements.dosingNote") : m.source == "salt" ? tr("measurements.saltNote") : tr("measurements.noteOnly"), color: .secondary) }
                     Spacer()
-                    if let a = analyses.first {
+                    if let a = labCopy {
                         Text(tr("measurements.valuesCountArrow", ["n": "\(a.values.filter(\.measured).count)"])).foregroundStyle(.secondary)
                     } else {
                         Text(m.date.formatted(.dateTime.hour(regionHour).minute(.twoDigits).locale(regionLocale))).foregroundStyle(.secondary)
@@ -292,6 +294,22 @@ struct MeasurementForm: View {
     var body: some View {
         VStack(spacing: 0) {
             Form {
+                // ICP analyses of the same sample (linked in the analysis): lead there
+                let analyses = new ? [] : dataStore.icp.filter { $0.measurementId == m.id }
+                if !analyses.isEmpty {
+                    Section {
+                        ForEach(analyses) { a in
+                            Button {
+                                close()
+                                dataStore.area = .icp
+                                dataStore.icpPath = [.analysis(a.id)]
+                            } label: {
+                                HStack(spacing: 8) { ICPBadge(lab: a.lab); Text(tr("icp.linkedWithAnalysis", ["lab": a.lab, "date": dateText(a.date)])) }
+                            }
+                            .buttonStyle(.link)
+                        }
+                    }
+                }
                 Section {
                     DatePicker(tr("measurements.dateAndTime"), selection: $date)
                 } footer: {

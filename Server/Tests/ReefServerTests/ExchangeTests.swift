@@ -41,6 +41,11 @@ struct ExchangeTests {
                                        ICPValue(element: "zn", value: 2.4, status: .measured)],
                               imported: 0)
         icp.values[2].idealMin = 10500; icp.values[2].idealMax = 11000
+        // An ICP measurement as earlier imports created it (copy of the lab values): the file links it again
+        var copy = MeasurementRecord(time: icp.date)
+        copy.calcium = 428; copy.magnesium = 1305; copy.source = "icp"; copy.note = Store.icpNote(icp)
+        icp.measurementId = try await store.createMeasurement(copy).id
+        icp.measurementGenerated = true
         _ = try await store.importICP(icp)
         return store
     }

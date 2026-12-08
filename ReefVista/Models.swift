@@ -408,7 +408,7 @@ nonisolated struct ICPValue: Codable, Sendable, Hashable {
 }
 
 nonisolated struct ICPAnalysis: Codable, Sendable, Identifiable, Hashable {
-    enum CodingKeys: String, CodingKey { case id, lab, analysisNumber = "number", date, link, source, values, measurementId, sampleId, analysisDate }
+    enum CodingKeys: String, CodingKey { case id, lab, analysisNumber = "number", date, link, source, values, measurementId, sampleId, analysisDate, measurementGenerated }
     var id: String
     var lab: String
     var analysisNumber: String?
@@ -421,15 +421,16 @@ nonisolated struct ICPAnalysis: Codable, Sendable, Identifiable, Hashable {
     var measurementId: Int?
     var sampleId: String?
     var analysisDate: Double?
+    /// The measurement is a copy of the lab values an import created (before 2026-12-08); it goes with the analysis.
+    var measurementGenerated: Bool?
 
     func value(_ key: String) -> ICPValue? { values.first { $0.element == key } }
 }
 
 nonisolated struct ICPResult: Codable, Sendable {
-    enum CodingKeys: String, CodingKey { case analysis, replaced, measurementCreated }
+    enum CodingKeys: String, CodingKey { case analysis, replaced }
     var analysis: ICPAnalysis
     var replaced: Bool
-    var measurementCreated: Bool
 }
 
 /// Range that rates a value (target range of the test parameters, or the lab's ideal range for a value from an ICP analysis).

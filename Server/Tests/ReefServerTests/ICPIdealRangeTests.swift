@@ -133,22 +133,32 @@ struct ICPIdealRangeTests {
         #expect(try await store.icpAnalyses().first { $0.id == "fm-0" }?.value("po4ges")?.value == 0.092)
     }
 
-    /// Every linking path removes a phosphate that is the analysis's total phosphate: the share-link import (`measurementFromICP`)
-    /// and the AquaCalculator import (`icpFromAquaCalculator`); the analysis keeps it.
+    /// Every path that links an ICP measurement (a copy of the lab values) removes a phosphate that is the analysis's total
+    /// phosphate: the share-link import of an analysis that already has one (`measurementFromICP`) and the AquaCalculator import
+    /// (`icpFromAquaCalculator`); the analysis keeps it. An own measurement linked by hand keeps its phosphate.
     @Test func linkingRemovesTotalPhosphate() async throws {
         let store = try freshStore()
-        // Share-link import: an existing measurement with the same Ca/Mg is linked
+        // Share-link import of an analysis whose ICP measurement came from AquaCalculator
         var m = MeasurementRecord(time: 1_800_000_000)
-        m.calcium = 431; m.magnesium = 1312; m.phosphate = 0.0874
+        m.calcium = 431; m.magnesium = 1312; m.phosphate = 0.0874; m.source = "icp"
         let linked = try #require(try await store.createMeasurement(m).id)
         let a = ICPAnalysis(id: "fm-9001", tankId: nil, lab: "Fauna Marin", analysisNumber: "9001", date: 1_800_000_000, link: nil,
                             source: "shareLink", values: [ICPValue(element: "ca", value: 431, status: .measured),
                                                           ICPValue(element: "mg", value: 1312, status: .measured),
                                                           ICPValue(element: "po4ges", value: 0.087, status: .measured)],
-                            imported: 1_800_000_000, measurementId: nil)
+                            imported: 1_800_000_000, measurementId: linked)
         let r = try await store.importICP(a)
         #expect(r.analysis.measurementId == linked)
         #expect(try await store.measurement(id: linked)?.phosphate == nil)
+        // Linked by hand: the own measurement keeps its phosphate
+        var own = MeasurementRecord(time: 1_800_000_000)
+        own.phosphate = 0.0874
+        let ownId = try #require(try await store.createMeasurement(own).id)
+        var b = a
+        b.id = "fm-9003"; b.analysisNumber = "9003"; b.measurementId = nil
+        _ = try await store.importICP(b)
+        _ = try await store.linkICP(id: "fm-9003", measurementId: ownId)
+        #expect(try await store.measurement(id: ownId)?.phosphate == 0.0874)
 
         // AquaCalculator import: the measurement is the row with the same Z_PK
         var row = MeasurementRecord(time: 1_810_000_000)

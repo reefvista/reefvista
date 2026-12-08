@@ -726,12 +726,12 @@ final class DataStore {
         return id == "sio4" ? nil : read(el)
     }
 
-    /// Value of a measurement, for a measurement linked to an ICP analysis also from the analysis (list and overview only;
-    /// the form keeps the stored values; like valueWithICP in app.js).
+    /// Value of a measurement, for an ICP measurement (copy of the lab values) also from its analysis (list and overview only;
+    /// the form keeps the stored values; like valueWithICP in app.js). An own measurement linked by hand shows only its values.
     func valueWithICP(_ m: MeasurementRecord?, _ id: String) -> Double? {
         guard let m else { return nil }
         if let v = m.value(id) { return v }
-        return icpValue(icpAnalysis(of: m), id)
+        return m.source == "icp" ? icpValue(icpAnalysis(of: m), id) : nil
     }
 
     /// ICP points of a value: directly from the analyses (µg/l → mg/l), plus ICP measurements without a matching analysis.

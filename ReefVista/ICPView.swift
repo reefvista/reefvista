@@ -194,6 +194,79 @@ struct ICPImport: View {
     }
 }
 
+/// „Measurement of the same sample“ (since 2026-12-08, like icpLinkCard in app.js): link an own measurement by hand, nearest to
+/// the sampling date first; its home test values stay unchanged. Not shown for an ICP measurement (copy of the lab values).
+struct ICPLinkBox: View {
+    @Environment(DataStore.self) private var dataStore
+    let analysis: ICPAnalysis
+    @Binding var failure: String?
+    @State private var saving = false
+    /// Days around the sampling date in which own measurements are offered.
+    static let days = 7.0
+
+    private struct LinkRequest: Encodable { var measurementId: Int? }
+
+    var body: some View {
+        let a = analysis
+        let linked = a.measurementId.flatMap { mid in dataStore.measurements.first { $0.id == mid } }
+        // An ICP measurement from AquaCalculator stays; the copy an earlier import created can be replaced by an own measurement
+        let labCopy = linked?.source == "icp"
+        if !labCopy || a.measurementGenerated == true {
+            let own = candidates(a, linked)
+            GroupBox(tr("icp.sameSampleMeasurement")) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(tr("icp.linkHint", ["days": "\(Int(Self.days))"]) + (labCopy ? " " + tr("icp.replaceCopyHint") : "")).scaledFont(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if own.isEmpty {
+                        Text(tr("icp.noOwnMeasurementNearby", ["days": "\(Int(Self.days))"])).foregroundStyle(.secondary)
+                    } else {
+                        Picker(tr("icp.sameSampleMeasurement"), selection: Binding(get: { a.measurementId }, set: { link($0) })) {
+                            Text(tr("icp.notLinked")).tag(Int?.none)
+                            ForEach(own, id: \.id) { m in Text((labCopy && m.id == linked?.id ? tr("icp.importedCopy") + " · " : "") + label(m)).tag(m.id) }
+                        }
+                        .labelsHidden()
+                        .scaledFrame(max: 480, alignment: .leading)
+                        .disabled(saving || dataStore.offline)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(4)
+            }
+        }
+    }
+
+    private func candidates(_ a: ICPAnalysis, _ linked: MeasurementRecord?) -> [MeasurementRecord] {
+        var own = dataStore.measurements.filter { m in
+            m.id != nil && m.source != "icp" && abs(m.time - a.date) <= Self.days * 86400
+                && MeasurementRecord.fixedValues.contains { m[field: $0] != nil }
+        }
+        .sorted { abs($0.time - a.date) < abs($1.time - a.date) }
+        if let linked, !own.contains(where: { $0.id == linked.id }) { own.insert(linked, at: 0) }
+        return own
+    }
+
+    private func label(_ m: MeasurementRecord) -> String {
+        let values = ["calcium", "magnesium", "kh"].compactMap { id in
+            m[field: id].map { v in "\(dataStore.parameters[id]?.short ?? dataStore.parameters[id]?.name ?? id) \(fmt(v, dataStore.parameters[id]?.decimals ?? 0))" }
+        }
+        return ([dateText(m.time) + " " + m.date.formatted(.dateTime.hour(regionHour).minute(.twoDigits).locale(regionLocale))] + values).joined(separator: " · ")
+    }
+
+    private func link(_ mid: Int?) {
+        guard mid != analysis.measurementId else { return }
+        saving = true
+        Task {
+            defer { saving = false }
+            do {
+                let path = "icp/\(analysis.id.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? analysis.id)/measurement"
+                let _: ICPAnalysis = try await dataStore.api.send(path, method: "PUT", LinkRequest(measurementId: mid))
+                failure = nil
+                await dataStore.loadReadings()
+            } catch { failure = error.localizedDescription }
+        }
+    }
+}
+
 /// One analysis: values per group with the ideal range (lab or ReefVista default).
 struct ICPDetail: View {
     @Environment(DataStore.self) private var dataStore
@@ -232,6 +305,7 @@ struct ICPDetail: View {
                         MessagesView(messages: [Message(.warning, tr("icp.outsideIdealRange") + " " + detect.map { "\(dataStore.icpElement($0.element).name) \(valueText($0))" }.joined(separator: ", "))])
                     }
                     if let failure { Text(failure).foregroundStyle(.red) }
+                    ICPLinkBox(analysis: a, failure: $failure)
                     ForEach(groups, id: \.self) { g in
                         let rows = dataStore.icpElements.filter { $0.groupName == g }.compactMap { e in a.value(e.key).map { (e, $0) } }
                         if !rows.isEmpty {
@@ -289,7 +363,7 @@ struct ICPDetail: View {
                 }
                 ToolbarElement { Button(tr("common.delete"), role: .destructive) { confirmDelete = true }.disabled(dataStore.offline).toolbarText() }
             }
-            .confirmationDialog(tr("icp.deleteAnalysisConfirm", ["date": dateText(a.date)]), isPresented: $confirmDelete) {
+            .confirmationDialog(tr(a.measurementGenerated == true ? "icp.deleteAnalysisConfirmWithCopy" : "icp.deleteAnalysisConfirm", ["date": dateText(a.date)]), isPresented: $confirmDelete) {
                 Button(tr("common.delete"), role: .destructive) {
                     Task {
                         do {
