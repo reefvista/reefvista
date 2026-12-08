@@ -486,8 +486,9 @@ extension ICPImport {
         let arrived = (analysis["date_arrived"] as? String).flatMap(atiDate)
         let analysed = (analysis["date_analysed"] as? String).flatMap(atiDate)
         let barcode = (analysis["voucher"] as? [String: Any])?["voucher"] as? String
+        // the report link is the page in the ATI account, not the share link: the user can delete that at ATI (since 2026-12-08)
         return ICPAnalysis(id: "ati-\(id)", lab: Lab.ati.name, analysisNumber: id,
-                          date: arrived ?? analysed ?? Date().timeIntervalSince1970, link: link, source: "shareLink", values: values,
+                          date: arrived ?? analysed ?? Date().timeIntervalSince1970, link: atiAccountLink(id) ?? link, source: "shareLink", values: values,
                           imported: Date().timeIntervalSince1970, measurementId: nil,
                           sampleId: barcode.map { String($0.prefix(64)) }, analysisDate: analysed)
     }

@@ -137,7 +137,7 @@ Eine ICP-Analyse aus dem Labor misst viele Elemente auf einmal. ReefVista liest 
 
 ## Analyse importieren
 1. Öffne **ICP-Analysen** und wähle **Analyse importieren**.
-2. Wähle das **Labor** und trag die **Analysen-ID oder den Freigabelink** ein. Die Analysen-ID steht in deinem Laborkonto bei der Analyse, nicht auf dem Röhrchen. Bei **ATI** geht es nur über den Freigabelink (…/share/…): Du erzeugst ihn im ATI-Konto bei der Analyse. Der Link `…/view/<Nummer>` öffnet sich nur mit deiner ATI-Anmeldung und taugt nicht für den Import. Löschst du den Freigabelink bei ATI, lässt sich die Analyse darüber nicht mehr laden; in ReefVista bleibt sie erhalten.
+2. Wähle das **Labor** und trag die **Analysen-ID oder den Freigabelink** ein. Die Analysen-ID steht in deinem Laborkonto bei der Analyse, nicht auf dem Röhrchen. Bei **ATI** geht es nur über den Freigabelink (…/share/…): Du erzeugst ihn im ATI-Konto bei der Analyse. Der Link `…/view/<Nummer>` öffnet sich nur mit deiner ATI-Anmeldung und taugt nicht für den Import. Löschst du den Freigabelink bei ATI, lässt sich die Analyse darüber nicht mehr laden; in ReefVista bleibt sie erhalten. **Bericht beim Labor** öffnet sie deshalb in deinem ATI-Konto (`…/view/<Nummer>`, mit deiner ATI-Anmeldung), nicht über den Freigabelink.
 3. Bei Tropic Marin gibst du das **Entnahmedatum** an; Fauna Marin nennt es selbst. ATI nennt nur, wann die Probe im Labor ankam: Gib das Entnahmedatum am besten an.
 4. Statt der ID kannst du auch eine **CSV-Datei** wählen: den Export des Labors oder eine eigene Tabelle. Der CSV-Export von ATI enthält keine Idealbereiche, nur einen Idealwert; bewertet werden die Werte dann nach deinen Zielbereichen. Der Freigabelink bringt die Bereiche des Labors mit.
 

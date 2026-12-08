@@ -135,7 +135,7 @@ An ICP analysis from the lab measures many elements at once. ReefVista reads ana
 
 ## Import an analysis
 1. Open **ICP analyses** and choose **Import analysis**.
-2. Choose the **lab** and enter the **analysis ID or share link**. The analysis ID is shown with the analysis in your lab account, not on the tube. For **ATI** only the share link works (…/share/…): you create it with the analysis in your ATI account. The link `…/view/<number>` only opens with your ATI login and cannot be imported. If you delete the share link at ATI, the analysis can no longer be loaded through it; it stays in ReefVista.
+2. Choose the **lab** and enter the **analysis ID or share link**. The analysis ID is shown with the analysis in your lab account, not on the tube. For **ATI** only the share link works (…/share/…): you create it with the analysis in your ATI account. The link `…/view/<number>` only opens with your ATI login and cannot be imported. If you delete the share link at ATI, the analysis can no longer be loaded through it; it stays in ReefVista. That is why **Report at the lab** opens it in your ATI account (`…/view/<number>`, with your ATI login), not through the share link.
 3. For Tropic Marin you enter the **sampling date**; Fauna Marin provides it itself. ATI only states when the sample arrived at the lab: best enter the sampling date.
 4. Instead of the ID you can also choose a **CSV file**: the lab's export or a table of your own. ATI's CSV export has no ideal ranges, only an ideal value; the values are then rated by your target ranges. The share link brings the lab's ranges.
 

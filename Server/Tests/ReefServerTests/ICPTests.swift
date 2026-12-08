@@ -75,7 +75,8 @@ struct ICPTests {
     @Test func ati() throws {
         let a = try ICPImport.read(try page("ati-sample"), lab: .ati, analysisNumber: "0a1b2c3d4e5f60718293", link: "https://lab.atiaquaristik.com/share/0a1b2c3d4e5f60718293")
         #expect(a.id == "ati-123456" && a.lab == "ATI" && a.analysisNumber == "123456" && a.sampleId == "ABCD-1234-EFGH-5678")
-        #expect(a.link == "https://lab.atiaquaristik.com/share/0a1b2c3d4e5f60718293")
+        // the report link is the page in the ATI account: the share link may be deleted at ATI
+        #expect(a.link == "https://lab.atiaquaristik.com/view/123456")
         // date: arrival in the lab (closest to sampling on the page); analysis date separately
         let cal = Calendar(identifier: .gregorian)
         #expect(cal.dateComponents([.day], from: Date(timeIntervalSince1970: a.date)).day == 1)
@@ -250,6 +251,26 @@ struct ICPStoreTests {
         #expect(try await store.measurement(id: ids[4])?.calcium == 440 && a["fm-5"]?.measurementLinkedByHand == true)
         #expect(a["fm-6"]?.measurementId == nil)
         #expect(try await store.measurement(id: ids[5]) == nil && a["fm-7"]?.measurementId == nil)
+    }
+
+    /// Version 21: an ATI analysis imported by share link gets the link to the page in the ATI account; other links stay.
+    @Test func migrationGivesATIAnalysesTheAccountLink() async throws {
+        let pathname = FileManager.default.temporaryDirectory.appending(path: "reefvista-icp21-\(UUID().uuidString).sqlite").path
+        do {
+            let store = try Store(pathname: pathname)
+            let values = [ICPValue(element: "ca", value: 425, status: .measured)]
+            try await store.saveICP(ICPAnalysis(id: "ati-123456", lab: "ATI", analysisNumber: "123456", date: 1_772_452_800,
+                                                link: "https://lab.atiaquaristik.com/share/0a1b2c3d4e5f60718293", source: "shareLink",
+                                                values: values, imported: 0))
+            try await store.saveICP(ICPAnalysis(id: "fm-4711", lab: "Fauna Marin", analysisNumber: "4711", date: 1_772_452_800,
+                                                link: "https://lab.faunamarin.de/de/share/analysis/4711", source: "shareLink",
+                                                values: values, imported: 0))
+        }
+        try SQLiteConnection(pathname: pathname).exec("PRAGMA user_version = 20")
+        let store = try Store(pathname: pathname)
+        let a = Dictionary(uniqueKeysWithValues: try await store.icpAnalyses().map { ($0.id, $0.link) })
+        #expect(a["ati-123456"] == "https://lab.atiaquaristik.com/view/123456")
+        #expect(a["fm-4711"] == "https://lab.faunamarin.de/de/share/analysis/4711")
     }
 
     @Test func originLines() {

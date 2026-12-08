@@ -29,7 +29,7 @@ public actor Store {
     public let pathname: String
 
     /// Schema version (PRAGMA user_version).
-    static let version = 20
+    static let version = 21
 
     /// - Parameter backupFolder: where the copy before a schema migration goes; default the folder `backups` next to the database.
     public init(pathname: String, backupFolder: String? = nil) throws {
@@ -316,6 +316,20 @@ public actor Store {
                 } else {
                     a.measurementLinkedByHand = true
                 }
+                try db.query("UPDATE icp SET data = ? WHERE id = ?", [.text(String(decoding: try enc.encode(a), as: UTF8.self)), .text(id)])
+            }
+        }
+        if v < 21 {
+            // Version 21 (2026-12-08): ATI analyses imported by share link point to the page in the ATI account (…/view/<analysis ID>)
+            // instead of the share link, which the user can delete at ATI
+            let hasICP = try !db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'icp'").isEmpty
+            let enc = JSONEncoder()
+            for z in hasICP ? try db.query("SELECT id, data FROM icp WHERE lab = 'ATI'") : [] {
+                guard let id = z["id"]?.string, let raw = z["data"]?.string,
+                      var a = try? JSONDecoder().decode(ICPAnalysis.self, from: Data(raw.utf8)),
+                      a.link?.hasPrefix("https://\(ICPImport.Lab.ati.rawValue)/share/") == true,
+                      let account = a.analysisNumber.flatMap(ICPImport.atiAccountLink) else { continue }
+                a.link = account
                 try db.query("UPDATE icp SET data = ? WHERE id = ?", [.text(String(decoding: try enc.encode(a), as: UTF8.self)), .text(id)])
             }
         }
