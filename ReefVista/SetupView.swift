@@ -41,6 +41,7 @@ struct SetupView: View {
     @State private var user = ""
     @State private var password = ""
     @State private var password2 = ""
+    @State private var updateCheck = false
     /// Answer of the server once the home address was checked.
     @State private var server: SetupState?
     @State private var busy = false
@@ -76,6 +77,11 @@ struct SetupView: View {
                             SecureField(tr("app.password"), text: $password)
                             SecureField(tr("setup.passwordRepeat"), text: $password2)
                             Text(tr("setup.accountHintMac")).scaledFont(.caption).foregroundStyle(.secondary)
+                        }
+                        // voluntary check for new versions, asked once (since 2026-12-08; off unless ticked)
+                        Section {
+                            Toggle(tr("setup.updateCheck"), isOn: $updateCheck)
+                            Text(tr("setup.updateCheckHint")).scaledFont(.caption).foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -133,7 +139,8 @@ struct SetupView: View {
             // New server: create the account and store the addresses; otherwise only the internet address if it changed
             if server.needsSetup {
                 try await send(url, "api/setup", method: "POST", ["user": user.trimmingCharacters(in: .whitespaces), "password": password,
-                                                                    "homeAddress": url.absoluteString, "internetAddress": internetAddress ?? ""])
+                                                                    "homeAddress": url.absoluteString, "internetAddress": internetAddress ?? "",
+                                                                    "updateCheck": updateCheck])
             } else if internetAddress != server.internetAddress {
                 try await send(url, "api/server-addresses", method: "PUT", ["homeAddress": server.homeAddress ?? url.absoluteString,
                                                                               "internetAddress": internetAddress ?? ""])
@@ -151,12 +158,12 @@ struct SetupView: View {
     }
 
     /// JSON request to the server at the home address; throws the server's message on an error status.
-    private func send(_ base: URL, _ path: String, method: String, _ body: [String: String]) async throws {
+    private func send(_ base: URL, _ path: String, method: String, _ body: [String: Any]) async throws {
         var r = URLRequest(url: base.appending(path: path), timeoutInterval: 10)
         r.httpMethod = method
         r.setValue("application/json", forHTTPHeaderField: "Content-Type")
         r.setValue(Language.current.rawValue, forHTTPHeaderField: "X-Language")
-        r.httpBody = try JSONEncoder().encode(body)
+        r.httpBody = try JSONSerialization.data(withJSONObject: body)
         let (data, response) = try await URLSession.shared.data(for: r)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else {

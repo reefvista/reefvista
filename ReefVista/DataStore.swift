@@ -68,6 +68,8 @@ final class DataStore {
     var offline = false
     /// Version of the server (`/api/version`); `nil` = not known (older server without the endpoint, or not loaded yet).
     var serverVersion: ServerVersion?
+    /// Result of the server's voluntary check for new versions (`/api/update`), nil on older servers.
+    var updateState: UpdateState?
     /// The server is older than this app needs (lower API version, or too old to report one).
     var serverTooOld: Bool { loadState == .ready && !offline && (serverVersion?.apiVersion ?? 0) < AppVersion.apiVersion }
     /// The server has a later version than this app (since 2026-12-02): a new Mac app is on the release page. Asks only the own server.
@@ -175,6 +177,7 @@ final class DataStore {
             if let t = state.overview.tankId, t != api.tankId { api.tankId = t }
             apply(state)
             serverVersion = try? await api.get("version")
+            updateState = try? await api.get("update")   // voluntary update check (since 2026-12-08); older servers have none
             // No internet address on this Mac: take the one the server knows (set up in the web or Mac app)
             if ConnectionSetting.externalDefault.isEmpty, (UserDefaults.standard.string(forKey: ConnectionSetting.external) ?? "").isEmpty,
                let s: SetupState = try? await api.get("setup"), let i = s.internetAddress, !i.isEmpty {
@@ -814,6 +817,23 @@ enum ICPDestination: Hashable {
 enum Page: Hashable {
     case test(String)
     case icp(ICPDestination)
+}
+
+/// Answer of `/api/update` (voluntary check for new versions, since 2026-12-08).
+nonisolated struct UpdateState: Codable, Sendable {
+    struct Release: Codable, Sendable {
+        var label: String
+        var url: String
+    }
+    var supported: Bool
+    var installation: String
+    var enabled: Bool
+    var includeBetas: Bool
+    var checkedAt: Double?
+    var failed: Bool
+    var latest: Release?
+    var newer: Bool
+    var current: String
 }
 
 /// Answer of `/api/version`.
