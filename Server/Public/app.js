@@ -2852,7 +2852,8 @@ function settingsView(main) {
       } catch (err) { $('#e-addresses-message').textContent = err.message; }
     };
   }).catch(() => {});
-  api('version').then(v => { const el = $('#e-version'); if (el) el.textContent = T('settings.versionWeb', { version: v.label || v.version, api: v.apiVersion }); }).catch(() => {});
+  // the version in the accent color (since 2026-12-08), so it stands out of the sentence
+  api('version').then(v => { const el = $('#e-version'); if (el) el.innerHTML = T('settings.versionWeb', { version: `<span class="version">${esc(v.label || v.version)}</span>`, api: esc(String(v.apiVersion)) }); }).catch(() => {});
   // Tanks: show another one, create (then its settings open), delete the shown one
   $('#e-tanks').addEventListener('click', async ev => {
     const show = ev.target.closest('[data-tank]');

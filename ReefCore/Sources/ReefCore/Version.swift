@@ -36,4 +36,23 @@ public enum AppVersion {
         }
         return false
     }
+
+    /// Like `isNewer(_:than:)`, with the pre-release stage when the versions are equal (since 2026-12-08): betas of one version
+    /// share the number, „2026.12.0 Beta 5“ is later than „2026.12.0 Beta 4“, and the release (`stage` nil) later than every beta.
+    /// Stages are ordered alpha < beta < rc, then by their number („beta.10“ > „beta.9“).
+    public static func isNewer(_ a: String, stage sa: String?, than b: String, stage sb: String?) -> Bool {
+        if a != b { return isNewer(a, than: b) }
+        switch (sa, sb) {
+        case (nil, nil), (nil, _?): return sb != nil
+        case (_?, nil): return false
+        case let (x?, y?):
+            func parts(_ s: String) -> (Int, Int) {
+                let p = s.lowercased().split(separator: ".")
+                let rank = ["alpha": 0, "beta": 1, "rc": 2][String(p.first ?? "")] ?? 1
+                return (rank, p.count > 1 ? Int(p[1]) ?? 0 : 0)
+            }
+            let (p, q) = (parts(x), parts(y))
+            return p.0 != q.0 ? p.0 > q.0 : p.1 > q.1
+        }
+    }
 }

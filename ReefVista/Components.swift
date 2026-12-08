@@ -328,6 +328,18 @@ func highlighted(_ text: String, _ part: String?) -> AttributedString {
     return a
 }
 
+/// A text with parts in the accent color and semibold, e.g. the versions under Settings → Data (like `.version` in the web app).
+func accented(_ text: String, _ parts: [String]) -> AttributedString {
+    var a = AttributedString(text)
+    for part in parts where !part.isEmpty {
+        if let r = a.range(of: part) {
+            a[r].foregroundColor = .accentColor
+            a[r].inlinePresentationIntent = .stronglyEmphasized
+        }
+    }
+    return a
+}
+
 /// Compact number field with a label above (for rows with many fields).
 struct SmallField: View {
     let heading: String
