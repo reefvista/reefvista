@@ -278,6 +278,14 @@ tar -xzf reefvista-server-*-macos.tar.gz
 cd reefvista-server-*-macos && ./install.sh
 ```
 
+**Firma:** ogni file di una release ha anche una firma `.sig` (dalla release successiva a 2026.12.0 Beta 5). Se ReefVista è già installato, verifica un nuovo archivio prima di estrarlo; il programma installato conosce la chiave del progetto:
+
+```bash
+~/.local/opt/reefvista/reefserver verify reefvista-server-*-macos.tar.gz
+```
+
+Risponde “Signature valid” solo per una release di ReefVista non modificata.
+
 `install.sh` non richiede diritti di amministratore. Installa programma, web app e cataloghi in `~/.local/opt/reefvista/`, configura
 il LaunchAgent `com.reefvista.server` (porta 8585, modificabile con `--port` e `--host`) e lo avvia. Il database si trova in
 `~/Library/Application Support/ReefVista/`, il backup giornaliero (03:00, 30 copie) in `backups/` accanto, i log in
@@ -531,6 +539,14 @@ tar -xzf reefvista-server-<versione>-linux-<arch>.tar.gz
 cd reefvista-server-<versione>-linux-<arch>
 ./install.sh --port 8585
 ```
+
+**Firma:** ogni file di una release ha anche una firma `.sig` (dalla release successiva a 2026.12.0 Beta 5). Se ReefVista è già installato, verifica un nuovo archivio prima di estrarlo; il programma installato conosce la chiave del progetto:
+
+```bash
+~/.local/opt/reefvista/reefserver verify reefvista-server-*-linux-*.tar.gz
+```
+
+Risponde “Signature valid” solo per una release di ReefVista non modificata.
 
 Installa come il passo 2 qui sotto e imposta anche `loginctl enable-linger` (il server parte all'avvio senza login; disattivabile
 con `--no-linger`). L'`install.sh` di un archivio più recente aggiorna: programma, web app e cataloghi vengono sostituiti, il database
