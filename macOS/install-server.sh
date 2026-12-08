@@ -8,6 +8,8 @@
 #   - from the repository: macOS/install-server.sh builds first (Xcode or the Command Line Tools with Swift 6.2 or later).
 # Options: [--port 8585] [--host 0.0.0.0]     Remove: --uninstall
 # Running it again updates: program, web app and catalogues are replaced, the database stays (copied before).
+# An update keeps port and address unless given again; if the new version does not start, the previous one comes back with
+# the database copied before the update.
 # The server backs up the database daily at 03:00 into ~/Library/Application Support/ReefVista/backups (30 kept).
 # Same folders and service name as Ops/deploy.sh: on a Mac set up with that script, this one replaces its server.
 set -euo pipefail
@@ -18,8 +20,8 @@ DATA="$HOME/Library/Application Support/ReefVista"
 LABEL=com.reefvista.server
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 SESSION="gui/$(id -u)"
-PORT=8585
-HOST=0.0.0.0
+PORT=""
+HOST=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -34,6 +36,12 @@ while [[ $# -gt 0 ]]; do
     *) echo "Unknown option: $1"; exit 1 ;;
   esac
 done
+# An update keeps the port and address of the installed server unless given again.
+if [[ -f "$PLIST" ]]; then
+  [[ -n "$PORT" ]] || PORT=$(grep -o -- '--port [0-9]*' "$PLIST" | head -1 | awk '{print $2}' || true)
+  [[ -n "$HOST" ]] || HOST=$(grep -o -- '--host [0-9A-Fa-f.:]*' "$PLIST" | head -1 | awk '{print $2}' || true)
+fi
+PORT=${PORT:-8585}; HOST=${HOST:-0.0.0.0}
 [[ "$PORT" =~ ^[0-9]+$ ]] && (( PORT >= 1 && PORT <= 65535 )) || { echo "--port needs a number from 1 to 65535"; exit 1; }
 [[ "$HOST" =~ ^[0-9A-Fa-f.:]+$ ]] || { echo "--host needs an IP address (e.g. 0.0.0.0 for all, 127.0.0.1 for this Mac only)"; exit 1; }
 [[ "$(uname -s)" == Darwin ]] || { echo "This script is for macOS (Linux: Linux/install-server.sh)."; exit 1; }
@@ -75,33 +83,61 @@ fi
 
 mkdir -p "$OPT" "$DATA" "$(dirname "$PLIST")"
 chmod 700 "$DATA"
+# Keep the installed version until the new one runs: if it does not start, it comes back (with the database from before).
+rm -rf "$OPT/previous"
+if (( UPDATE )) && [[ -x "$OPT/reefserver" ]]; then
+  mkdir -p "$OPT/previous"
+  for f in reefserver Public Data; do [[ -e "$OPT/$f" ]] && mv "$OPT/$f" "$OPT/previous/$f"; done
+fi
 install -m 755 "$SRC_BIN" "$OPT/reefserver.new" && mv -f "$OPT/reefserver.new" "$OPT/reefserver"
 rm -rf "$OPT/Public" "$OPT/Data"
 cp -R "$SRC_PUBLIC" "$OPT/Public"
 cp -R "$SRC_DATA" "$OPT/Data"
 sed -e "s|@HOST@|$HOST|" -e "s|@PORT@|$PORT|" "$TEMPLATE" > "$PLIST"
 plutil -lint -s "$PLIST" || { echo "The LaunchAgent file is not valid: $PLIST"; exit 1; }
-launchctl bootstrap "$SESSION" "$PLIST"
 
-for _ in $(seq 1 20); do
-  curl -fsS -o /dev/null "http://127.0.0.1:$PORT/api/health" 2>/dev/null && break
-  sleep 0.5
-done
-if curl -fsS -o /dev/null "http://127.0.0.1:$PORT/api/health" 2>/dev/null; then
-  # the address other devices use (only this Mac when bound to 127.0.0.1)
-  if [[ "$HOST" == 127.* || "$HOST" == ::1 ]]; then IP=127.0.0.1
-  else IP=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || true); fi
-  echo "ReefVista server $NEW_VERSION runs on port $PORT (launchctl print $SESSION/$LABEL)."
-  # First start only while the server has no user yet (also after an update of a server that was never set up);
-  # without an answer from the server a new database counts as a first start
-  setup=$(curl -fsS --retry 5 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$PORT/api/setup" 2>/dev/null || true)
-  if [[ "$setup" =~ \"needsSetup\"\ *:\ *true ]] || { [[ -z "$setup" ]] && (( ! UPDATE )); }; then
-    echo "First start: open http://${IP:-<this Mac>}:$PORT and create the user."
-  elif (( UPDATE )); then
-    echo "Updated${OLD_VERSION:+ from $OLD_VERSION} to $NEW_VERSION: your data is kept${BACKUP_FILE:+ (backup before the update: $BACKUP_FILE)}."
-  fi
-  echo "If macOS asks whether reefserver may accept incoming connections, allow it, otherwise other devices cannot reach it."
-else
+# Address for the checks: the loopback address when the server listens on all addresses, else the one it listens on
+case "$HOST" in 0.0.0.0|::|127.*|::1) CHECK=127.0.0.1 ;; *:*) CHECK="[$HOST]" ;; *) CHECK=$HOST ;; esac
+running() {
+  for _ in $(seq 1 30); do
+    curl -fsS -o /dev/null "http://$CHECK:$PORT/api/health" 2>/dev/null && return 0
+    sleep 0.5
+  done
+  return 1
+}
+
+launchctl bootstrap "$SESSION" "$PLIST"
+if ! running; then
   echo "The server did not start: see ~/Library/Logs/ReefVista/server.err.log"
+  if [[ -x "$OPT/previous/reefserver" ]]; then
+    echo "Going back to ${OLD_VERSION:-the version installed before} …"
+    launchctl bootout "$SESSION/$LABEL" 2>/dev/null || true
+    rm -rf "$OPT/reefserver" "$OPT/Public" "$OPT/Data"
+    for f in reefserver Public Data; do [[ -e "$OPT/previous/$f" ]] && mv "$OPT/previous/$f" "$OPT/$f"; done
+    rm -rf "$OPT/previous"
+    # the new version may have migrated the database before it failed: back to the copy from before the update
+    if [[ -n "$BACKUP_FILE" && -f "$BACKUP_FILE" ]]; then
+      cp -f "$BACKUP_FILE" "$DATA/reefvista.sqlite" && rm -f "$DATA/reefvista.sqlite-wal" "$DATA/reefvista.sqlite-shm"
+    fi
+    launchctl bootstrap "$SESSION" "$PLIST"
+    if running; then echo "${OLD_VERSION:-The previous version} runs again; nothing was changed."
+    else echo "The previous version does not start either: see ~/Library/Logs/ReefVista/server.err.log"; fi
+  fi
   exit 1
 fi
+rm -rf "$OPT/previous"
+
+# the address other devices use (only this Mac when bound to 127.0.0.1)
+if [[ "$HOST" == 127.* || "$HOST" == ::1 ]]; then IP=127.0.0.1
+elif [[ "$HOST" != 0.0.0.0 && "$HOST" != :: ]]; then IP=$HOST
+else IP=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || true); fi
+echo "ReefVista server $NEW_VERSION runs on port $PORT (launchctl print $SESSION/$LABEL)."
+# First start only while the server has no user yet (also after an update of a server that was never set up);
+# without an answer from the server a new database counts as a first start
+setup=$(curl -fsS "http://$CHECK:$PORT/api/setup" 2>/dev/null || true)
+if [[ "$setup" =~ \"needsSetup\"\ *:\ *true ]] || { [[ -z "$setup" ]] && (( ! UPDATE )); }; then
+  echo "First start: open http://${IP:-<this Mac>}:$PORT and create the user."
+elif (( UPDATE )); then
+  echo "Updated${OLD_VERSION:+ from $OLD_VERSION} to $NEW_VERSION: your data is kept${BACKUP_FILE:+ (backup before the update: $BACKUP_FILE)}."
+fi
+echo "If macOS asks whether reefserver may accept incoming connections, allow it, otherwise other devices cannot reach it."
