@@ -426,10 +426,9 @@ nonisolated struct ICPAnalysis: Codable, Sendable, Identifiable, Hashable {
 }
 
 nonisolated struct ICPResult: Codable, Sendable {
-    enum CodingKeys: String, CodingKey { case analysis, replaced, measurementCreated }
+    enum CodingKeys: String, CodingKey { case analysis, replaced }
     var analysis: ICPAnalysis
     var replaced: Bool
-    var measurementCreated: Bool
 }
 
 /// Range that rates a value (target range of the test parameters, or the lab's ideal range for a value from an ICP analysis).

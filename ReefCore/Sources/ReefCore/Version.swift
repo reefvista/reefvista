@@ -18,7 +18,7 @@ public enum AppVersion {
     }
     /// Version of the interface between server and apps. Raised when an app needs a newer server (new or changed API);
     /// the Mac app warns when its server reports a lower value.
-    public static let apiVersion = 1
+    public static let apiVersion = 2
 
     /// Page with the releases (Mac app ZIP, server archives), shown when the server is newer than the Mac app (since 2026-12-02).
     public static let releasesURL = "https://github.com/reefvista/reefvista/releases"

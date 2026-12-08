@@ -194,6 +194,75 @@ struct ICPImport: View {
     }
 }
 
+/// „Measurement of the same sample“ (since 2026-12-08, like icpLinkCard in app.js): link an own measurement by hand, nearest to
+/// the sampling date first, to compare its home tests with the lab (columns in the analysis); the measurement is not changed.
+struct ICPLinkBox: View {
+    @Environment(DataStore.self) private var dataStore
+    let analysis: ICPAnalysis
+    @Binding var failure: String?
+    @State private var saving = false
+    /// Days around the sampling date in which own measurements are offered.
+    static let days = 7.0
+
+    private struct LinkRequest: Encodable { var measurementId: Int? }
+
+    var body: some View {
+        let a = analysis
+        let linked = a.measurementId.flatMap { mid in dataStore.measurements.first { $0.id == mid } }
+        let own = candidates(a, linked)
+            GroupBox(tr("icp.sameSampleMeasurement")) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(tr("icp.linkHint", ["days": "\(Int(Self.days))"])).scaledFont(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if own.isEmpty {
+                        Text(tr("icp.noOwnMeasurementNearby", ["days": "\(Int(Self.days))"])).foregroundStyle(.secondary)
+                    } else {
+                        Picker(tr("icp.sameSampleMeasurement"), selection: Binding(get: { a.measurementId }, set: { link($0) })) {
+                            Text(tr("icp.notLinked")).tag(Int?.none)
+                            ForEach(own, id: \.id) { m in Text(label(m)).tag(m.id) }
+                        }
+                        .labelsHidden()
+                        .scaledFrame(max: 480, alignment: .leading)
+                        .disabled(saving || dataStore.offline)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(4)
+            }
+    }
+
+    private func candidates(_ a: ICPAnalysis, _ linked: MeasurementRecord?) -> [MeasurementRecord] {
+        var own = dataStore.measurements.filter { m in
+            m.id != nil && m.source != "icp" && abs(m.time - a.date) <= Self.days * 86400
+                && (MeasurementRecord.fixedValues.contains { m[field: $0] != nil } || !(m.additional ?? [:]).isEmpty)
+        }
+        .sorted { abs($0.time - a.date) < abs($1.time - a.date) }
+        if let linked, !own.contains(where: { $0.id == linked.id }) { own.insert(linked, at: 0) }
+        return own
+    }
+
+    private func label(_ m: MeasurementRecord) -> String {
+        let values = ["calcium", "magnesium", "kh"].compactMap { id in
+            m[field: id].map { v in "\(dataStore.parameters[id]?.short ?? dataStore.parameters[id]?.name ?? id) \(fmt(v, dataStore.parameters[id]?.decimals ?? 0))" }
+        }
+        return ([dateText(m.time) + " " + m.date.formatted(.dateTime.hour(regionHour).minute(.twoDigits).locale(regionLocale))] + values).joined(separator: " · ")
+    }
+
+    private func link(_ mid: Int?) {
+        guard mid != analysis.measurementId else { return }
+        saving = true
+        Task {
+            defer { saving = false }
+            do {
+                let path = "icp/\(analysis.id.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? analysis.id)/measurement"
+                let _: ICPAnalysis = try await dataStore.api.send(path, method: "PUT", LinkRequest(measurementId: mid))
+                failure = nil
+                await dataStore.loadReadings()
+            } catch { failure = error.localizedDescription }
+        }
+    }
+}
+
 /// One analysis: values per group with the ideal range (lab or ReefVista default).
 struct ICPDetail: View {
     @Environment(DataStore.self) private var dataStore
@@ -213,6 +282,8 @@ struct ICPDetail: View {
             let labColumn = byTarget && hasLab
             // * marks a range from the settings among the lab's ranges (own column, see below)
             let starColumn = !byTarget && mixed
+            let home = homeValues(a)
+            let homeColumns = !home.isEmpty
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text([a.lab, a.analysisNumber.map { tr("icp.analysisNumber", ["number": $0]) }, a.sampleId.map { tr("icp.sampleNumber", ["number": $0]) },
@@ -232,6 +303,7 @@ struct ICPDetail: View {
                         MessagesView(messages: [Message(.warning, tr("icp.outsideIdealRange") + " " + detect.map { "\(dataStore.icpElement($0.element).name) \(valueText($0))" }.joined(separator: ", "))])
                     }
                     if let failure { Text(failure).foregroundStyle(.red) }
+                    ICPLinkBox(analysis: a, failure: $failure)
                     ForEach(groups, id: \.self) { g in
                         let rows = dataStore.icpElements.filter { $0.groupName == g }.compactMap { e in a.value(e.key).map { (e, $0) } }
                         if !rows.isEmpty {
@@ -240,10 +312,14 @@ struct ICPDetail: View {
                                 // the * of a range from the settings stands in a column of its own, so the units stay aligned
                                 Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 6) {
                                     GridRow {
-                                        Text(tr("icp.element")).scaledFrame(min: 150, max: .infinity, alignment: .leading)
-                                        Text(tr("common.value")).scaledFrame(min: 140, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
-                                        Text(tr(byTarget ? "icp.target" : "icp.ideal")).scaledFrame(min: 190, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
-                                        if labColumn { Text(tr("icp.lab")).scaledFrame(min: 190, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing) }
+                                        Text(tr("icp.element")).icpColumn(fixed: homeColumns, width: 140, min: 150, alignment: .leading)
+                                        Text(tr("common.value")).icpColumn(fixed: homeColumns, width: 110, min: 140, alignment: .trailing).gridColumnAlignment(.trailing)
+                                        if homeColumns {
+                                            Text(tr("icp.homeTest")).scaledFrame(100, nil, alignment: .trailing).gridColumnAlignment(.trailing)
+                                            Text(tr("icp.deviation")).scaledFrame(130, nil, alignment: .trailing).gridColumnAlignment(.trailing)
+                                        }
+                                        Text(tr(byTarget ? "icp.target" : "icp.ideal")).icpColumn(fixed: homeColumns, width: 150, min: 190, alignment: .trailing).gridColumnAlignment(.trailing)
+                                        if labColumn { Text(tr("icp.lab")).icpColumn(fixed: homeColumns, width: 150, min: 190, alignment: .trailing).gridColumnAlignment(.trailing) }
                                         if starColumn { Text("") }
                                         Text("")
                                     }
@@ -253,6 +329,11 @@ struct ICPDetail: View {
                                             Button(e.name) { dataStore.icpPath.append(.element(e.key)) }.buttonStyle(.link)
                                             Text(valueText(w)).monospacedDigit()
                                                 .foregroundStyle(w.rangePosition.outside ? w.rangePosition.offColor : w.measured ? Color.primary : Color.secondary)
+                                            if homeColumns {
+                                                let c = comparison(w, home[w.element], e.unit)
+                                                Text(c.home).monospacedDigit()
+                                                Text(c.deviation).monospacedDigit().foregroundStyle(.secondary)
+                                            }
                                             Text(rangeText(w.idealMin, w.idealMax, e.unit))
                                                 .monospacedDigit().foregroundStyle(.secondary)
                                                 .help(w.idealSource == "app" ? tr("icp.rangeSourceApp") : w.idealSource == "lab" ? tr("icp.rangeSourceLab") : "")
@@ -303,6 +384,28 @@ struct ICPDetail: View {
         } else {
             ContentUnavailableView(tr("icp.analysisNotFound"), systemImage: "questionmark")
         }
+    }
+
+    /// Home tests of the own measurement linked to the analysis, per ICP element in the element's unit (since 2026-12-08); only
+    /// values that are the same quantity (not phosphate ↔ total phosphate, not silicate ↔ silicon).
+    private func homeValues(_ a: ICPAnalysis) -> [String: Double] {
+        guard let mid = a.measurementId, let m = dataStore.measurements.first(where: { $0.id == mid }) else { return [:] }
+        var r: [String: Double] = [:]
+        for id in MeasurementRecord.fixedValues.filter({ DataStore.icpFixed[$0] != nil }) + dataStore.additionalCatalog.map(\.key) {
+            guard id != "phosphate", id != "sio4", let el = dataStore.icpElementKey(id), let v = m.value(id) else { continue }
+            r[el] = v * (dataStore.icpElement(el).unit == "µg/l" && dataStore.valueInfo(id)?.unit != "µg/l" ? 1000 : 1)
+        }
+        return r
+    }
+
+    /// Home test and its deviation from the lab value („+12 (+2,7 %)“), empty without a home test.
+    private func comparison(_ w: ICPValue, _ home: Double?, _ unit: String) -> (home: String, deviation: String) {
+        guard let h = home else { return ("", "") }
+        let dec = icpDecimals(abs(w.value ?? h))
+        guard w.measured, let lab = w.value else { return (withUnit(h, dec, unit), "") }
+        let d = h - lab
+        let pct = lab != 0 ? " (\(d > 0 ? "+" : "")\(fmt(d / lab * 100, 1)) %)" : ""
+        return (withUnit(h, dec, unit), "\(d > 0 ? "+" : "")\(fmt(d, dec))" + pct)
     }
 
     /// „min–max unit“, empty without a range.
@@ -427,5 +530,13 @@ struct ICPElementHistory: View {
     private func switchTo(_ el: ICPElement) {
         if case .element = dataStore.icpPath.last { dataStore.icpPath[dataStore.icpPath.count - 1] = .element(el.key) }
         else { dataStore.icpPath.append(.element(el.key)) }
+    }
+}
+
+private extension View {
+    /// Column width of the analysis table: shared flexibly, or fixed while the comparison columns are shown. With them the
+    /// minimum widths of flexible columns could exceed the width, and SwiftUI's grid layout then never settled (hang, 2026-12-08).
+    @ViewBuilder func icpColumn(fixed: Bool, width: CGFloat, min: CGFloat, alignment: Alignment) -> some View {
+        if fixed { scaledFrame(width, nil, alignment: alignment) } else { scaledFrame(min: min, max: .infinity, alignment: alignment) }
     }
 }

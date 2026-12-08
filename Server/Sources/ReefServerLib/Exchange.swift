@@ -493,6 +493,17 @@ struct ExchangeFile: Sendable {
         if warnings.count < 20 { warnings.append(text) }
     }
 
+    /// Exports of earlier versions hold an ICP measurement per analysis (copy of the lab values). The analysis stands in the
+    /// measurement list itself since 2026-12-08: a mere copy of an analysis of the same file (same tank, at most a day apart)
+    /// is left out. Other ICP measurements are decided on import against the analyses already stored (`Store.labCopyOfStored`).
+    mutating func dropLabCopies() {
+        measurements = measurements.filter { item in
+            item.value.source != "icp" || !icp.contains { a in
+                a.tank.lowercased() == item.tank.lowercased() && abs(a.value.date - item.value.time) <= 86400 && a.value.isLabCopy(item.value)
+            }
+        }
+    }
+
     /// Own XML/JSON exports of format 1 stored copper and iron in mg/l; since format 2 (schema version 17) they are in µg/l.
     mutating func convertOldUnits(format: Int) {
         guard format < 2 else { return }
@@ -535,6 +546,7 @@ enum ExchangeReader {
                 for t in tables { add(t, to: &file) }
             }
         }
+        file.dropLabCopies()
         if file.measurements.isEmpty && file.icp.isEmpty { throw ExchangeError.noData(file.warnings.first) }
         return file
     }
@@ -745,6 +757,7 @@ enum ExchangeReader {
                                 source: n.attributes["source"] ?? "import", values: values, imported: Date().timeIntervalSince1970)
             a.sampleId = n.attributes["sampleId"]
             a.analysisDate = n.attributes["analysisDate"].flatMap { reader.date(.text($0)) }
+            a.linkedMeasurementTime = n.attributes["linkedMeasurement"].flatMap { reader.date(.text($0)) }
             file.icp.append(ExchangeItem(tank: n.attributes["tank"] ?? "", value: a))
         }
     }
@@ -761,7 +774,7 @@ enum ExchangeReader {
         }
         for (i, var o) in ((d["icpAnalyses"] as? [[String: Any]]) ?? []).enumerated() {
             let tank = o.removeValue(forKey: "tank") as? String ?? ""
-            for k in ["tankId", "measurementId", "measurementGenerated"] { o.removeValue(forKey: k) }
+            for k in ["tankId", "measurementId", "measurementGenerated", "measurementLinkedByHand"] { o.removeValue(forKey: k) }
             guard let data = try? JSONSerialization.data(withJSONObject: o), let a = try? JSONDecoder().decode(ICPAnalysis.self, from: data) else {
                 file.warn(T("exchange.rowDate", ["row": "icpAnalyses \(i + 1)"])); continue
             }
@@ -893,7 +906,7 @@ enum ExchangeWriter {
         for (tank, i) in icp {
             x += "    <icpAnalysis\(a("id", i.id))\(a("tank", tank))\(a("lab", i.lab))\(a("date", isoText(i.date)))"
             x += "\(a("analysisDate", i.analysisDate.map(isoText)))\(a("number", i.analysisNumber))\(a("sampleId", i.sampleId))"
-            x += "\(a("link", i.link))\(a("source", i.source))>\n"
+            x += "\(a("link", i.link))\(a("source", i.source))\(a("linkedMeasurement", i.linkedMeasurementTime.map(isoText)))>\n"
             for v in i.values {
                 let unit = ICPElements.allItems.first { $0.key == v.element }?.unit
                 x += "      <element\(a("key", v.element))\(a("unit", unit))\(a("status", v.status.rawValue))"
@@ -921,9 +934,10 @@ enum ExchangeWriter {
         if let icp {
             d["icpAnalyses"] = try icp.map { tank, a in
                 var o = try Store.dictionary(a)
-                for k in ["tankId", "measurementId", "measurementGenerated"] { o.removeValue(forKey: k) }
+                for k in ["tankId", "measurementId", "measurementGenerated", "measurementLinkedByHand"] { o.removeValue(forKey: k) }
                 o["tank"] = tank
                 o["dateISO"] = isoText(a.date)
+                if let t = a.linkedMeasurementTime { o["linkedMeasurementISO"] = isoText(t) }
                 return o
             }
         }
@@ -1026,6 +1040,12 @@ extension Store {
         return lo < sorted.count && sorted[lo] <= t + within
     }
 
+    /// ICP measurement of an earlier version that is a mere copy of an analysis already stored in `tank` (at most a day apart).
+    func labCopyOfStored(_ m: MeasurementRecord, tank: Int) throws -> Bool {
+        guard m.source == "icp" else { return false }
+        return try icpAnalyses(tank: tank).contains { abs($0.date - m.time) <= 86400 && $0.isLabCopy(m) }
+    }
+
     func exchangePreview(_ file: ExchangeFile, current: Int) throws -> ExchangePreview {
         var used = Set<Int>()
         var map: [String: Int?] = [:]
@@ -1044,7 +1064,7 @@ extension Store {
         for m in file.measurements {
             guard let tank = map[m.tank.lowercased()] ?? nil else { continue }
             if times[tank] == nil { times[tank] = try existingTimes(tank: tank) }
-            if Self.contains(times[tank]!, near: m.value.time) { duplicates += 1 }
+            if try Self.contains(times[tank]!, near: m.value.time) || labCopyOfStored(m.value, tank: tank) { duplicates += 1 }
         }
         var icpDuplicates = 0
         for i in file.icp {
@@ -1089,8 +1109,11 @@ extension Store {
             for item in file.measurements.sorted(by: { $0.value.time < $1.value.time }) {
                 guard let tank = map[item.tank.lowercased()] else { continue }
                 if times[tank] == nil { times[tank] = try existingTimes(tank: tank) }
-                if Self.contains(times[tank]!, near: item.value.time) { result.measurementsSkipped += 1; continue }
-                var m = item.value
+                if try Self.contains(times[tank]!, near: item.value.time) || labCopyOfStored(item.value, tank: tank) {
+                    result.measurementsSkipped += 1; continue
+                }
+                // an ICP measurement of an earlier version with values of its own comes in as own measurement
+                var m = item.value.source == "icp" ? ICPAnalysis.ownAgain(item.value) : item.value
                 m.id = nil
                 m.tankId = tank
                 m.acalcId = nil
@@ -1109,19 +1132,16 @@ extension Store {
                 a.tankId = tank
                 a.measurementId = nil
                 a.measurementGenerated = nil
+                a.measurementLinkedByHand = nil
                 a.values = a.values.filter { v in ICPElements.allItems.contains { $0.key == v.element } }
                 guard !a.values.isEmpty else { continue }
                 if try icpSame(a) != nil { result.icpSkipped += 1; continue }
-                // An ICP measurement of this analysis came along in the file (same note line): link it instead of a second one
-                let line = Self.icpNote(a)
-                if let m = try measurements(tank: tank, since: a.date - 86400).first(where: {
-                    $0.time <= a.date + 86400 && $0.source == "icp" && ($0.note ?? "").split(separator: "\n").first.map(String.init) == line
-                }), let id = m.id {
-                    a.measurementId = id
-                    try saveICP(a)
-                    try clearTotalPhosphate(a)
-                } else {
-                    _ = try importICP(a)
+                let linkTime = a.linkedMeasurementTime
+                let saved = try importICP(a).analysis
+                // the link set by hand on the exporting server: the measurement at the same time (± 1 minute) in this tank
+                if let t = linkTime, let m = try measurements(tank: tank, since: t - 60).last(where: { $0.time <= t + 60 && $0.source != "icp" }),
+                   let mid = m.id {
+                    _ = try linkICP(id: saved.id, measurementId: mid)
                 }
                 result.icpCreated += 1
             }
@@ -1176,7 +1196,7 @@ enum ExchangeAPI {
             var icp: [(String, ICPAnalysis)] = []
             for t in chosen {
                 if content != .icp { measurements += try await store.measurements(tank: t.id).map { (t.name, $0) } }
-                if content != .measurements { icp += try await store.icpAnalyses(tank: t.id).map { (t.name, $0) } }
+                if content != .measurements { icp += try await store.icpAnalysesForExport(tank: t.id).map { (t.name, $0) } }
             }
             measurements.sort { $0.1.time < $1.1.time }
             icp.sort { $0.1.date < $1.1.date }

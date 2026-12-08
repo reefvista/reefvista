@@ -94,7 +94,7 @@ Ogni valore attivo ha un riquadro con l'ultima misurazione, una scala con l'inte
 - Con **+** crei una nuova misurazione.
 
 # Misurazioni {#measurements}
-Qui trovi tutte le misurazioni della vasca, raggruppate per mese, la più recente in alto.
+Qui trovi tutte le misurazioni della vasca, raggruppate per mese, la più recente in alto, e ogni analisi ICP importata al giorno del prelievo (con l'etichetta del laboratorio, vedi [Analisi ICP](#help/icp)).
 
 ## Nuova misurazione
 1. Tocca **+**.
@@ -139,7 +139,7 @@ Un'analisi ICP del laboratorio misura molti elementi in una volta. ReefVista leg
 3. Per Tropic Marin indichi la **data di prelievo**; Fauna Marin la fornisce da sé. ATI indica solo quando il campione è arrivato in laboratorio: meglio indicare la data di prelievo.
 4. Invece dell'ID puoi anche scegliere un **file CSV**: l'esportazione del laboratorio o una tabella tua. L'esportazione CSV di ATI non contiene intervalli ideali, solo un valore ideale; i valori vengono allora valutati secondo i tuoi intervalli obiettivo. Il link di condivisione porta con sé gli intervalli del laboratorio.
 
-Calcio, magnesio, potassio e nitrati finiscono anche nelle misurazioni. Se esiste già una misurazione corrispondente (stessi valori, al massimo un giorno di distanza), ReefVista collega l'analisi a quella invece di crearne una nuova. Se importi di nuovo un'analisi, viene sostituita.
+Ogni analisi importata è una riga a sé nelle **Misurazioni**, alla data di prelievo e con l'etichetta del laboratorio; un clic la apre. Se hai misurato lo stesso campione anche tu, scegli nell'analisi la tua misurazione in **Misurazione dello stesso campione** (vengono proposte le misurazioni fino a 7 giorni attorno alla data di prelievo). L'analisi mostra allora le colonne **Test** e **Scostamento**: vedi quanto i tuoi test si discostano dal laboratorio. Fosfati e silicati non vengono confrontati: il laboratorio misura il fosfato totale e il silicio. La tua misurazione resta invariata e nell'elenco porta l'etichetta del laboratorio. Se importi di nuovo un'analisi, viene sostituita e mantiene il collegamento. Se trascrivi tu i valori del laboratorio come misurazione, è una misurazione normale.
 
 ## Vedere un'analisi
 L'analisi mostra ogni elemento con valore e intervallo ideale, ordinato per gruppi, e conta i valori fuori intervallo. “Non rilevabile” conta come 0. Se il laboratorio non indica un intervallo per un elemento, vale il tuo intervallo obiettivo; questi valori hanno un *.

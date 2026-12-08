@@ -922,11 +922,11 @@ function rangeFor(id, a, v, notDetectable = false) {
   if (r?.source === 'lab' && Math.abs(r.v - v) <= Math.abs(v) * 0.005 + 1e-9) return { min: r.min, max: r.max };
   return valueInfo(id);
 }
-/** Value of a measurement, for a measurement linked to an ICP analysis also from the analysis (list and overview only;
- *  the form keeps the stored values). */
+/** Value of a measurement, for an ICP measurement (copy of the lab values) also from its analysis (list and overview only;
+ *  the form keeps the stored values). An own measurement linked by hand shows only its home test values. */
 function valueWithICP(m, id) {
   const v = m ? valueFor(m, id) : null;
-  return v != null || !m ? v : icpValueOf(icpOf(m), id);
+  return v != null || !m || m.source !== 'icp' ? v : icpValueOf(icpOf(m), id);
 }
 /** Value of an overview tile: the newer of the latest own measurement (`latestPerValue`) and the newest ICP analysis with this
  *  value; a value the lab did not detect counts as 0 and is shown as "n. d." (`notDetectable`). */
@@ -1106,18 +1106,30 @@ function measurementsView(main, arg, restoreY = 0) {
   // Notes shown or hidden (per device, since 2026-11-28); hidden: note-only entries disappear, the others without their note
   const notesOn = loadLocal('measurementNotes') !== false;
   const hasValues = m => FORM_VALUES.some(id => m[id] != null) || Object.keys(m.additional || {}).length > 0 || S.icp.some(a => a.measurementId === m.id);
-  const shown = notesOn ? S.measurements : S.measurements.filter(hasValues);
+  // Own measurements and the imported ICP analyses (since 2026-12-08: every analysis is a row of its own at its sampling date)
+  const shown = [...(notesOn ? S.measurements : S.measurements.filter(hasValues)).map(m => ({ t: m.time, m })), ...S.icp.map(a => ({ t: a.date, a }))]
+    .sort((x, y) => y.t - x.t);
   const groups = new Map();
-  for (const m of shown) {
-    const k = new Date(m.time * 1000).toLocaleDateString(LOCALE, { month: 'long', year: 'numeric' });
+  for (const x of shown) {
+    const k = new Date(x.t * 1000).toLocaleDateString(LOCALE, { month: 'long', year: 'numeric' });
     if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(m);
+    groups.get(k).push(x);
   }
-  const entries = [...groups], index = new Map(shown.map((m, i) => [m, i]));
+  const entries = [...groups], index = new Map(shown.map((x, i) => [x, i]));
   let next = 0;   // next month to draw
   // View per device: range bars (wrapping) or small gauges in one row that scrolls sideways
   const gauges = loadLocal('measurementView') === 'gauges', cell = gauges ? miniGauge : rangeBar;
-  const row = (m, i) => {
+  const badge = a => `<span class="icp-badge ${labClass(a.lab)}" title="${esc(a.lab)} · ${T('common.analysisNumber', { number: esc(a.number || '') })}">ICP · ${esc(a.lab)}</span>`;
+  // An analysis: the switched-on values and the core ICP values (ICP_CORE), rated like in the analysis; leads to the analysis
+  const analysisRow = a => {
+    const ids = [...FORM_VALUES.filter(id => S.parameters[id] && ICP_FIXED[id]), ...S.additionalCatalog.map(z => z.key)]
+      .filter(id => isEnabled(id) || ICP_CORE.includes(id));
+    const chips = ids.map(id => [id, icpValueOf(a, id)]).filter(([, v]) => v != null).map(([id, v]) => cell(id, v, undefined, rangeFor(id, a, v))).join('');
+    return `<a class="measrow icp-row ${labClass(a.lab)}" href="#icp/${encodeURIComponent(a.id)}"><div class="date"><span class="date-text">${date(a.date)}${badge(a)}</span> <span>${T('measurements.valueCount', { n: a.values.filter(w => w.status === 'measured').length })}</span></div>
+      ${chips ? `<div class="${gauges ? 'mgauges' : 'bars'}">${chips}</div>` : ''}</a>`;
+  };
+  const row = (x, i) => x.a ? analysisRow(x.a) : measurementRow(x.m, i);
+  const measurementRow = (m, i) => {
     // Same values as for a measurement entered by hand; for ICP measurements the switched-on values also from the analysis
     // Switched-off values too, if the measurement has them stored (history stays visible when a test is no longer done);
     // values from a linked ICP analysis for switched-on values and the core ICP values (ICP_CORE)
@@ -1128,13 +1140,13 @@ function measurementsView(main, arg, restoreY = 0) {
     const chips = FORM_VALUES.filter(id => S.parameters[id] && fixedValue(id) != null).map(id => rated(id, fixedValue(id))).join('')
       + additional.map(([k, v]) => rated(k, v)).join('');
     const sal = m.salinity == null && m.salinityCalculated != null ? cell('salinity', m.salinityCalculated, T('measurements.salinityApprox')) : '';
-    // Measurement linked to an ICP analysis: marked as ICP, leads to the full analysis
+    // An own measurement linked to an analysis for the comparison carries the lab's badge and leads to its form
     const icp = S.icp.filter(a => a.measurementId === m.id);
-    const target = icp.length ? `#icp/${encodeURIComponent(icp[0].id)}` : `#measurement/${m.id}`;
-    const marker = icp.map(a => `<span class="icp-badge ${labClass(a.lab)}" title="${esc(a.lab)} · ${T('common.analysisNumber', { number: esc(a.number || '') })}">ICP · ${esc(a.lab)}</span>`).join('')
+    const target = `#measurement/${m.id}`;
+    const marker = icp.map(badge).join('')
       // note without values (since 2026-11-27): own badge, „Dosierung“ for the automatic log of dosing changes
       + (!chips && !sal ? `<span class="icp-badge note-badge">${m.source === 'dosing' ? T('measurements.dosingNote') : m.source === 'salt' ? T('measurements.saltNote') : T('measurements.noteOnly')}</span>` : '');
-    return `<a class="measrow${icp.length ? ' icp-row ' + labClass(icp[0].lab) : ''}" href="${target}"><div class="date"><span class="date-text">${date(m.time)}${marker}</span> <span>${icp.length ? T('measurements.valueCount', { n: icp[0].values.filter(w => w.status === 'measured').length }) : new Date(m.time * 1000).toLocaleTimeString(NUMBER_LOCALE, { hour: HOUR, minute: '2-digit' })}</span></div>
+    return `<a class="measrow" href="${target}"><div class="date"><span class="date-text">${date(m.time)}${marker}</span> <span>${new Date(m.time * 1000).toLocaleTimeString(NUMBER_LOCALE, { hour: HOUR, minute: '2-digit' })}</span></div>
       ${chips || sal ? `<div class="${gauges ? 'mgauges' : 'bars'}">${chips}${sal}</div>` : ''}${m.note && notesOn ? `<div class="note clamp short" id="mnote-${i}">${esc(m.note)}</div><button type="button" class="more-link note-more" data-note="mnote-${i}" aria-expanded="false" aria-controls="mnote-${i}" hidden>${T('overview.showMore')}</button>` : ''}</a>`;
   };
   main.innerHTML = `<div class="head"><div><h1>${T('common.measurements')} ${helpLink('measurements')}</h1><p class="subtitle">${T('measurements.countNewestFirst', { n: shown.length })}</p></div><div class="row" style="margin:0"><button type="button" class="button icon-only toggle" id="meas-notes" aria-pressed="${notesOn}" ${iconLabel(T('measurements.showNotes'))}>${icon('notes')}</button>${seg('meas-view', [['bars', T('measurements.bars')], ['gauges', T('measurements.gauges')]], gauges ? 'gauges' : 'bars')}<a class="button icon-only" href="#icp" ${iconLabel(`${T('common.icpAnalyses')} (${S.icp.length})`)}>${icon('icp')}</a><button type="button" class="button icon-only" id="meas-import" ${iconLabel(T('exchange.importFromFile'))}>${icon('import')}</button><a class="button primary icon-only" href="#measurement/new" ${iconLabel(T('measurementForm.newMeasurement'))}>${icon('plus')}</a></div></div>
@@ -1146,7 +1158,7 @@ function measurementsView(main, arg, restoreY = 0) {
   const list = $('#meas-list'), sentinel = $('#meas-more');
   const more = () => {
     let html = '', n = 0;
-    while (next < entries.length && n < MEAS_CHUNK) { const [k, ms] = entries[next++]; html += `<div class="month">${esc(k)}</div><div class="measlist">${ms.map(m => row(m, index.get(m))).join('')}</div>`; n += ms.length; }
+    while (next < entries.length && n < MEAS_CHUNK) { const [k, ms] = entries[next++]; html += `<div class="month">${esc(k)}</div><div class="measlist">${ms.map(x => row(x, index.get(x))).join('')}</div>`; n += ms.length; }
     list.insertAdjacentHTML('beforeend', html);
     // long notes shortened to 3 lines with „Show more“ like the Mac app (since 2026-12-01)
     list.querySelectorAll('.measrow .note-more:not([data-ready])').forEach(b => { b.dataset.ready = '1'; noteWithMore(document.getElementById(b.dataset.note), b); });
@@ -1199,7 +1211,9 @@ function measurementForm(main, id) {
       ${formBar(wid, v)}<div class="input"><input id="f-${wid}" class="num" inputmode="decimal" autocomplete="off" data-dot-decimal="${dot ? 1 : 0}" value="${esc(inputText(v, d + 2))}"><span class="unit">${esc(w.unit || '')}</span></div></div>`;
   };
   const group = (heading, ids) => ids.length ? `${heading ? `<h2 class="vgroup-head">${heading}</h2>` : ''}<div class="card vgroup">${ids.map(f).join('')}</div>` : '';
+  const analyses = isNew ? [] : S.icp.filter(a => a.measurementId === m.id);
   main.innerHTML = `<h1>${isNew ? T('measurementForm.newMeasurement') : T('measurementForm.editMeasurement')} ${helpLink('measurements')}</h1>
+    ${analyses.map(a => `<p class="subtitle"><a href="#icp/${encodeURIComponent(a.id)}"><span class="icp-badge ${labClass(a.lab)}">ICP · ${esc(a.lab)}</span> ${T('icp.linkedWithAnalysis', { lab: esc(a.lab), date: date(a.date) })}</a></p>`).join('')}
     <form id="form" class="mform" autocomplete="off">
       <div class="card vgroup"><div class="vrow date-row"><label for="f-time">${T('measurementForm.dateTime')}</label><div class="input date"><input id="f-time" type="datetime-local" value="${localTime(m.time)}" required></div></div></div>
       <p class="muted small vgroup-foot">${T('measurementForm.leaveUnmeasuredEmpty')}</p>
@@ -4360,20 +4374,69 @@ function icpDetail(main, id) {
   const byElement = Object.fromEntries(a.values.map(w => [w.element, w]));
   // * marks a range from the settings among the lab's ranges, in a column of its own so the units stay aligned (like the Mac app)
   const labColumn = byTarget && hasLab, markColumn = !byTarget && mixed;
+  // Comparison with the own measurement linked to the analysis (since 2026-12-08): home test and its deviation from the lab,
+  // in the element's unit; only for values that are the same quantity (not phosphate ↔ total phosphate, not silicate ↔ silicon)
+  const home = a.measurementId != null ? S.measurements.find(m => m.id === a.measurementId) : null;
+  const homeOf = {};
+  if (home) for (const id of [...FORM_VALUES.filter(id => ICP_FIXED[id]), ...S.additionalCatalog.map(z => z.key)]) {
+    const el = icpElementOf(id), v = valueFor(home, id);
+    if (!el || id === 'phosphate' || id === 'sio4' || v == null) continue;
+    homeOf[el] = v * (icpEl(el).unit === 'µg/l' && valueInfo(id)?.unit !== 'µg/l' ? 1000 : 1);
+  }
+  const homeColumns = Object.keys(homeOf).length > 0;
+  // One column (the table had no room for two): home test, below it the deviation from the lab
+  // On the phone the column has no room: the same text stands under the element's name (CSS .home-inline)
+  const homeText = (w, e) => {
+    const h = homeOf[w.element];
+    if (h == null) return null;
+    const d = w.status === 'measured' && w.value != null ? h - w.value : null, dec = icpDecimals(Math.abs(w.value ?? h));
+    const pct = d != null && w.value ? ` (${d > 0 ? '+' : ''}${fmt(d / w.value * 100, 1)} %)` : '';
+    return { home: withUnit(h, dec, e.unit), deviation: d != null ? `<span class="deviation" title="${T('icp.deviation')}">${d > 0 ? '+' : ''}${fmt(d, dec)}${pct}</span>` : '' };
+  };
+  const homeCells = (w, e) => { const x = homeText(w, e); return `<td class="num home">${x ? x.home + x.deviation : ''}</td>`; };
+  const homeInline = (w, e) => { const x = homeText(w, e); return x ? `<span class="home-inline">${T('icp.homeTest')} ${x.home}${x.deviation}</span>` : ''; };
   const row = e => { const w = byElement[e.key]; if (!w) return '';
     const rangePosition = icpRangePosition(w), ideal = rangeText(w.idealMin, w.idealMax, e.unit);
-    return `<tr class="${w.status !== 'measured' ? 'muted' : ''}"><td><a href="#icp-history/${e.key}">${esc(e.name)}</a></td><td class="num ${icpOffClass(w)}">${icpValueText(w)}</td>
+    return `<tr class="${w.status !== 'measured' ? 'muted' : ''}"><td><a href="#icp-history/${e.key}">${esc(e.name)}</a>${homeColumns ? homeInline(w, e) : ''}</td><td class="num ${icpOffClass(w)}">${icpValueText(w)}</td>${homeColumns ? homeCells(w, e) : ''}
       <td class="num muted">${ideal}</td>${labColumn ? `<td class="num muted">${rangeText(w.labMin, w.labMax, e.unit)}</td>` : ''}${markColumn ? `<td class="src-mark">${w.idealSource === 'app' ? `<span title="${T('icp.rangeSourceApp')}">*</span>` : ''}</td>` : ''}<td>${rangePosition === 'noRange' ? '' : `<span class="dot status-${rangePosition}${icpNear(w) ? ' near' : ''}" title="${{ ok: T('icp.withinIdealRange'), low: T('icp.belowIdealRange'), high: T('icp.aboveIdealRange') }[rangePosition]}"></span>`}</td></tr>`; };
   const outOfRange = a.values.filter(w => ['low', 'high'].includes(icpRangePosition(w)));
   main.innerHTML = `<div class="head"><div><h1>ICP ${date(a.date)} <span class="icp-badge large ${labClass(a.lab)}">${esc(a.lab)}</span> ${helpLink('icp')}</h1><p class="subtitle">${esc(a.lab)}${a.number ? ' · ' + T('common.analysisNumber', { number: esc(a.number) }) : ''}${a.sampleId ? ' · ' + T('icp.sampleNumber', { number: esc(a.sampleId) }) : ''} · ${T('icp.sampledOn', { date: date(a.date) })}${a.analysisDate ? ', ' + T('icp.analysedOn', { date: date(a.analysisDate) }) : ''} · ${a.source === 'aquacalculator' ? T('icp.importedFromAquaCalculator') : a.source === 'import' ? T('icp.importedFromFile') : T('icp.importedViaLink')}</p>${rangeSource}</div>
       <a class="button" href="#icp">${T('icp.allAnalyses')}</a></div>
     ${outOfRange.length ? messages([{ level: 'warning', text: T('icp.outsideIdealRange') + ' ' + outOfRange.map(w => `${icpEl(w.element).name} ${icpValueText(w)}`).join(', ') }]) : ''}
-    ${groups.map(g => { const rows = S.icpElements.filter(e => e.group === g).map(row).join(''); return rows ? `<div class="card"><h2>${esc(g)}</h2><table class="targets icp"><colgroup><col><col class="c-value"><col class="c-range">${labColumn ? '<col class="c-range">' : ''}${markColumn ? '<col class="c-mark">' : ''}<col class="c-dot"></colgroup><thead><tr><th>${T('icp.element')}</th><th class="num">${T('common.value')}</th><th class="num">${T(byTarget ? 'icp.target' : 'icp.ideal')}</th>${labColumn ? `<th class="num">${T('icp.lab')}</th>` : ''}${markColumn ? '<th></th>' : ''}<th></th></tr></thead><tbody>${rows}</tbody></table></div>` : ''; }).join('')}
+    ${groups.map(g => { const rows = S.icpElements.filter(e => e.group === g).map(row).join(''); return rows ? `<div class="card"><h2>${esc(g)}</h2><table class="targets icp${homeColumns ? ' with-home' : ''}"><colgroup><col><col class="c-value">${homeColumns ? '<col class="c-home">' : ''}<col class="c-range">${labColumn ? '<col class="c-range">' : ''}${markColumn ? '<col class="c-mark">' : ''}<col class="c-dot"></colgroup><thead><tr><th>${T('icp.element')}</th><th class="num">${T('common.value')}</th>${homeColumns ? `<th class="num home">${T('icp.homeTest')}</th>` : ''}<th class="num">${T(byTarget ? 'icp.target' : 'icp.ideal')}</th>${labColumn ? `<th class="num">${T('icp.lab')}</th>` : ''}${markColumn ? '<th></th>' : ''}<th></th></tr></thead><tbody>${rows}</tbody></table></div>` : ''; }).join('')}
+    ${icpLinkCard(a)}
     <div class="actions">${a.measurementId ? `<a class="button left" href="#measurement/${a.measurementId}">${T('icp.linkedMeasurement')}</a>` : ''}${webUrl(a.link) ? `<a class="button" href="${esc(webUrl(a.link))}" target="_blank" rel="noopener">${T('icp.reportAtLab')}</a>` : ''}<button type="button" class="button destructive" id="icp-remove">${T('common.delete')}</button></div>`;
+  $('#icp-measurement')?.addEventListener('change', async ev => {
+    const v = ev.target.value, box = $('#icp-link-status');
+    ev.target.disabled = true;
+    try {
+      await api(`icp/${encodeURIComponent(a.id)}/measurement`, { method: 'PUT', body: { measurementId: v ? Number(v) : null } });
+      await loadReadings(); hint(T('common.saved')); icpDetail(main, id);
+    } catch (e) { box.innerHTML = messages([{ level: 'danger', text: e.message }]); ev.target.disabled = false; }
+  });
   $('#icp-remove').addEventListener('click', async () => {
     if (!confirm(T('icp.deleteConfirm', { date: date(a.date) }))) return;
     try { await api(`icp/${encodeURIComponent(a.id)}`, { method: 'DELETE' }); await loadReadings(); hint(T('common.deleted')); location.hash = '#icp'; } catch (e) { hint(e.message); }
   });
+}
+
+/** Days around the sampling date in which own measurements are offered for linking. */
+const ICP_LINK_DAYS = 7;
+/** Card „Measurement of the same sample“ in the analysis (since 2026-12-08): link an own measurement by hand, nearest to the
+ *  sampling date first, to compare its home tests with the lab (columns in the analysis); the measurement is not changed. */
+function icpLinkCard(a) {
+  const linked = a.measurementId != null ? S.measurements.find(m => m.id === a.measurementId) : null;
+  const own = S.measurements.filter(m => m.source !== 'icp' && Math.abs(m.time - a.date) <= ICP_LINK_DAYS * DAY
+    && (FORM_VALUES.some(id => m[id] != null) || Object.keys(m.additional || {}).length > 0))
+    .sort((x, y) => Math.abs(x.time - a.date) - Math.abs(y.time - a.date));
+  if (linked && !own.includes(linked)) own.unshift(linked);
+  const label = m => `${date(m.time)} ${new Date(m.time * 1000).toLocaleTimeString(NUMBER_LOCALE, { hour: HOUR, minute: '2-digit' })}`
+    + (['calcium', 'magnesium', 'kh'].filter(id => m[id] != null).map(id => ` · ${S.parameters[id]?.short || S.parameters[id]?.name} ${fmt(m[id], S.parameters[id]?.decimals)}`).join(''));
+  return `<div class="card"><h2><label for="icp-measurement">${T('icp.sameSampleMeasurement')}</label></h2>
+    <p class="muted small">${T('icp.linkHint', { days: ICP_LINK_DAYS })}</p>
+    ${own.length ? `<select id="icp-measurement"><option value="">${T('icp.notLinked')}</option>${own.map(m => `<option value="${m.id}"${m === linked ? ' selected' : ''}>${esc(label(m))}</option>`).join('')}</select>`
+      : `<p class="muted">${T('icp.noOwnMeasurementNearby', { days: ICP_LINK_DAYS })}</p>`}
+    <div id="icp-link-status"></div></div>`;
 }
 
 function icpHistory(main, key) {
