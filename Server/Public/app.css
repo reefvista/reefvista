@@ -165,6 +165,9 @@ main p, main li, main dd, main h1, main h2, main h3, .tankrow-name, main .button
 .field textarea { min-height: 70px; resize: vertical; font-size: 1rem; }
 .field .unit { padding: 0 10px 0 2px; color: var(--muted); font-size: .9rem; white-space: nowrap; }
 .field.wide { grid-column: 1 / -1; }
+/* ICP import: the field for the analysis ID or a long share link (ATI) gets most of the width, on the phone a row of its own */
+.fields.icp-fields { grid-template-columns: minmax(130px, 1fr) minmax(240px, 3fr) minmax(150px, 1fr); }
+@media (max-width: 599px) { .fields.icp-fields { grid-template-columns: 1fr; } }
 /* presets Original | Maximal of the own Balling batch: as wide as the two buttons, not the whole row */
 /* own row outside the subgrid of the fields (it was cut off at the bottom there) */
 .fields > .field.preset-pick { display: block; grid-row: auto; }

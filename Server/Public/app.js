@@ -4316,9 +4316,9 @@ function icpView(main, id) {
   const elements = S.icpElements.filter(e => S.icp.some(a => a.values.some(w => w.element === e.key && w.status === 'measured')));
   main.innerHTML = `<div class="head"><div><h1>${T('common.icpAnalyses')} ${helpLink('icp')}</h1><p class="subtitle">${T('icp.analysesSubtitle', { n: S.icp.length })}</p></div><a class="button icon-only" href="#measurements" ${iconLabel(`${T('common.measurements')} (${S.measurements.length})`)}>${icon('measurements')}</a></div>
     <form class="card" id="icp-import" autocomplete="off"><h2>${T('icp.importAnalysis')}</h2>
-      <div class="fields">
+      <div class="fields icp-fields">
         <div class="field"><label for="icp-lab">${T('icp.lab')}</label><select id="icp-lab"><option value="lab.faunamarin.de">Fauna Marin</option><option value="lab.tropic-marin.com">Tropic Marin</option><option value="lab.atiaquaristik.com">ATI</option></select></div>
-        <div class="field"><label for="icp-link">${T('icp.analysisIdOrLink')}</label><div class="input"><input id="icp-link" inputmode="url" autocapitalize="off" placeholder="2345678"></div></div>
+        <div class="field icp-link"><label for="icp-link">${T('icp.analysisIdOrLink')}</label><div class="input"><input id="icp-link" inputmode="url" autocapitalize="off" placeholder="2345678"></div></div>
         <div class="field"><label for="icp-sampled">${T('icp.samplingDate')}</label><div class="input"><input id="icp-sampled" type="date"></div><div class="info">${T('icp.onlyForTropicMarin')}</div></div>
         <div class="field wide"><div class="info">${T('icp.analysisIdHint')}</div></div>
         <div class="field wide"><div class="info">${T('icp.fileImportHint')}</div></div></div>
