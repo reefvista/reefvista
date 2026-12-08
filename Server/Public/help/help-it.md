@@ -131,13 +131,13 @@ L'andamento mostra un valore nel tempo.
 Il laboratorio misura il fosforo, cioè tutti i fosfati compresi quelli organici; i test casalinghi misurano solo l'ortofosfato disciolto. Per questo l'andamento dei fosfati mostra i fosfati totali come serie a parte con rombi vuoti (**Fosfati totali (ICP)**). Lo stesso per i silicati: il silicio del laboratorio viene convertito in silicato (Si × 3,42) e mostrato come serie a parte.
 
 # Analisi ICP {#icp}
-Un'analisi ICP del laboratorio misura molti elementi in una volta. ReefVista legge le analisi di Fauna Marin e Tropic Marin.
+Un'analisi ICP del laboratorio misura molti elementi in una volta. ReefVista legge le analisi di Fauna Marin, Tropic Marin e ATI.
 
 ## Importare un'analisi
 1. Apri **Analisi ICP** e scegli **Importa analisi**.
-2. Scegli il **laboratorio** e inserisci l'**ID analisi o il link di condivisione**. L'ID dell'analisi si trova nel tuo account del laboratorio presso l'analisi, non sulla provetta.
-3. Per Tropic Marin indichi la **data di prelievo**; Fauna Marin la fornisce da sé.
-4. Invece dell'ID puoi anche scegliere un **file CSV**: l'esportazione del laboratorio o una tabella tua.
+2. Scegli il **laboratorio** e inserisci l'**ID analisi o il link di condivisione**. L'ID dell'analisi si trova nel tuo account del laboratorio presso l'analisi, non sulla provetta. Per **ATI** funziona solo il link di condivisione (…/share/…): lo crei nel tuo account ATI presso l'analisi. Il link `…/view/<numero>` si apre solo con il tuo accesso ATI e non si può importare. Se elimini il link di condivisione su ATI, l'analisi non si può più caricare tramite il link; in ReefVista rimane.
+3. Per Tropic Marin indichi la **data di prelievo**; Fauna Marin la fornisce da sé. ATI indica solo quando il campione è arrivato in laboratorio: meglio indicare la data di prelievo.
+4. Invece dell'ID puoi anche scegliere un **file CSV**: l'esportazione del laboratorio o una tabella tua. L'esportazione CSV di ATI non contiene intervalli ideali, solo un valore ideale; i valori vengono allora valutati secondo i tuoi intervalli obiettivo. Il link di condivisione porta con sé gli intervalli del laboratorio.
 
 Calcio, magnesio, potassio e nitrati finiscono anche nelle misurazioni. Se esiste già una misurazione corrispondente (stessi valori, al massimo un giorno di distanza), ReefVista collega l'analisi a quella invece di crearne una nuova. Se importi di nuovo un'analisi, viene sostituita.
 

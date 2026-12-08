@@ -199,9 +199,17 @@ let serverTexts: [String: (de: String, it: String, en: String)] = [
         "Il laboratorio non è raggiungibile ({code}).",
         "The lab cannot be reached ({code})."),
     "icp.invalidLink": (
-        "Kein gültiger Freigabelink. Erwartet z. B. https://lab.tropic-marin.com/de/share/analysis/1234567 oder https://lab.faunamarin.de/de/share/analysis/2345678.",
-        "Link di condivisione non valido. Atteso ad es. https://lab.tropic-marin.com/de/share/analysis/1234567 oppure https://lab.faunamarin.de/de/share/analysis/2345678.",
-        "Not a valid share link. Expected e.g. https://lab.tropic-marin.com/de/share/analysis/1234567 or https://lab.faunamarin.de/de/share/analysis/2345678."),
+        "Kein gültiger Freigabelink. Erwartet z. B. https://lab.tropic-marin.com/de/share/analysis/1234567, https://lab.faunamarin.de/de/share/analysis/2345678 oder https://lab.atiaquaristik.com/share/5a6b7c8d9e.",
+        "Link di condivisione non valido. Atteso ad es. https://lab.tropic-marin.com/de/share/analysis/1234567, https://lab.faunamarin.de/de/share/analysis/2345678 oppure https://lab.atiaquaristik.com/share/5a6b7c8d9e.",
+        "Not a valid share link. Expected e.g. https://lab.tropic-marin.com/de/share/analysis/1234567, https://lab.faunamarin.de/de/share/analysis/2345678 or https://lab.atiaquaristik.com/share/5a6b7c8d9e."),
+    "icp.atiLoginPage": (
+        "Diese ATI-Seite öffnet sich nur mit deiner ATI-Anmeldung. Erzeuge bei der Analyse im ATI-Konto einen Freigabelink (…/share/…) und füge ihn hier ein, oder importiere den CSV-Export der Analyse.",
+        "Questa pagina ATI si apre solo con il tuo accesso ATI. Crea un link di condivisione dell'analisi nel tuo account ATI (…/share/…) e incollalo qui, oppure importa l'esportazione CSV dell'analisi.",
+        "This ATI page only opens with your ATI login. Create a share link for the analysis in your ATI account (…/share/…) and paste it here, or import the analysis's CSV export."),
+    "icp.atiLinkGone": (
+        "Unter diesem ATI-Link ist keine Analyse zu finden. Vielleicht wurde der Freigabelink im ATI-Konto gelöscht: Erzeuge dort einen neuen oder importiere den CSV-Export der Analyse.",
+        "A questo link ATI non si trova nessuna analisi. Forse il link di condivisione è stato eliminato nell'account ATI: creane uno nuovo lì oppure importa l'esportazione CSV dell'analisi.",
+        "No analysis can be found at this ATI link. The share link may have been deleted in the ATI account: create a new one there or import the analysis's CSV export."),
     "icp.loadFailed": (
         "Die Analyse konnte nicht geladen werden: {error}",
         "Impossibile caricare l'analisi: {error}",

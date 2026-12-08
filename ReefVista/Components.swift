@@ -235,11 +235,12 @@ extension RangePosition {
     var offColor: Color { near ? .gold : .bordeaux }
 }
 
-/// Color per lab (Fauna Marin green, Tropic Marin orange; like labClass in app.js).
+/// Color per lab (Fauna Marin green, Tropic Marin orange, ATI blue; like labClass in app.js).
 func labColor(_ lab: String?) -> Color {
     let l = (lab ?? "").lowercased()
     if l.contains("tropic") { return Color(red: 0.90, green: 0.47, blue: 0.10) }
     if l.contains("fauna") { return Color(red: 0.16, green: 0.62, blue: 0.36) }
+    if l == "ati" || l.hasPrefix("ati ") { return Color(red: 0.17, green: 0.45, blue: 0.80) }
     return .purple
 }
 

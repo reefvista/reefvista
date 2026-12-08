@@ -40,7 +40,7 @@ nativa per Mac e da un'app desktop per Linux; il server funziona anche su Linux,
 - **Valori dell'acqua:** misurazioni con data e ora (calcio, magnesio, KH, potassio, nitrato, fosfato, temperatura, densità o
   salinità, pH e altri valori dei test casalinghi), panoramica con indicatori e tendenza, grafici dell'andamento con intervallo
   obiettivo, più vasche.
-- **Analisi ICP:** importazione di analisi di laboratorio condivise (Fauna Marin, Tropic Marin) con tutti gli elementi e gli
+- **Analisi ICP:** importazione di analisi di laboratorio condivise (Fauna Marin, Tropic Marin, ATI) con tutti gli elementi e gli
   intervalli ideali; dove un laboratorio non li indica, valgono i tuoi intervalli obiettivo dei parametri dei test (ogni
   elemento ICP è uno di essi, con valori predefiniti secondo l'acqua di mare naturale e gli intervalli dei laboratori), con indicazione.
   Un'impostazione stabilisce quale intervallo valuta ovunque i valori ICP: l'intervallo ideale del laboratorio (predefinito) o il tuo

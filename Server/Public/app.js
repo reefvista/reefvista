@@ -4290,8 +4290,8 @@ function testEditor(main, id) {
 }
 
 // ---------- ICP analyses ----------
-/** Color class per lab (Fauna Marin green, Tropic Marin orange). */
-const labClass = lab => /tropic/i.test(lab) ? 'lab-tm' : /fauna/i.test(lab) ? 'lab-fm' : 'lab-x';
+/** Color class per lab (Fauna Marin green, Tropic Marin orange, ATI blue). */
+const labClass = lab => /tropic/i.test(lab) ? 'lab-tm' : /fauna/i.test(lab) ? 'lab-fm' : /^ati\b/i.test(lab) ? 'lab-ati' : 'lab-x';
 const icpEl = key => S.icpElements.find(e => e.key === key) || { key, name: key, unit: '', group: '' };
 /** Digits by magnitude: 10.582 · 92,9 · 4,88 · 0,0584 */
 const icpDecimals = v => v == null || v === 0 ? 0 : Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : Math.abs(v) >= 1 ? 2 : Math.abs(v) >= 0.1 ? 3 : 4;

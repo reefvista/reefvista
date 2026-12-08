@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ATI ICP Analysis</title>
+<script src="https://lab.atiaquaristik.com/js/vendor/angular.min.js"></script>
+</head>
+<body ng-app="lab">
+<!-- Invented share page in the structure of the ATI lab page (analysis number, barcode, tank and values made up). -->
+<div id="content">Loading …</div>
+<script>
+    var notDetectableTranslation = "n.d.";
+    var LANG = "en";
+    var viewData = {
+            data: {"quality_index":[{"type":5,"id":1,"percentage_value":90,"name_en":"Major elements"}],
+"0":{"id":0,"elements_value":null,"result_status":0,"ref_norm_value":0,"ref_norm_value_low_1":-18.5,"ref_norm_value_low_2":-37,"ref_norm_value_high_1":0.9,"ref_norm_value_high_2":2.8,"elementUnit":{"id":1,"symbol":"µg\/l"},"element":{"id":1,"symbol":"Hg","description_en":"<p>Text with {braces} and \"quotes\"<\/p>"}},
+"1":{"id":1,"elements_value":1350.5,"result_status":1,"ref_norm_value":1250,"ref_norm_value_low_1":1110,"ref_norm_value_low_2":970,"ref_norm_value_high_1":1340,"ref_norm_value_high_2":1500,"elementUnit":{"id":2,"symbol":"mg\/l"},"element":{"id":12,"symbol":"Mg"}},
+"2":{"id":2,"elements_value":420.25,"result_status":0,"ref_norm_value":400,"ref_norm_value_low_1":375,"ref_norm_value_low_2":350,"ref_norm_value_high_1":440,"ref_norm_value_high_2":470,"elementUnit":{"id":2,"symbol":"mg\/l"},"element":{"id":13,"symbol":"Ca"}},
+"3":{"id":3,"elements_value":58.5,"result_status":0,"ref_norm_value":60,"ref_norm_value_low_1":42,"ref_norm_value_low_2":30,"ref_norm_value_high_1":95,"ref_norm_value_high_2":120,"elementUnit":{"id":1,"symbol":"µg\/l"},"element":{"id":20,"symbol":"I"}},
+"4":{"id":4,"elements_value":150,"result_status":0,"ref_norm_value":95,"ref_norm_value_low_1":28,"ref_norm_value_low_2":10,"ref_norm_value_high_1":280,"ref_norm_value_high_2":400,"elementUnit":{"id":1,"symbol":"µg\/l"},"element":{"id":21,"symbol":"Si"}},
+"5":{"id":5,"elements_value":2.5,"result_status":0,"ref_norm_value":0.1,"ref_norm_value_low_1":-18.5,"ref_norm_value_low_2":-37,"ref_norm_value_high_1":45,"ref_norm_value_high_2":90,"elementUnit":{"id":1,"symbol":"µg\/l"},"element":{"id":22,"symbol":"Al."}},
+"6":{"id":6,"elements_value":0.12,"result_status":2,"ref_norm_value":0.04,"ref_norm_value_low_1":0.03,"ref_norm_value_low_2":0.02,"ref_norm_value_high_1":0.07,"ref_norm_value_high_2":0.1,"elementUnit":{"id":2,"symbol":"mg\/l"},"element":{"id":23,"symbol":"PO4"}},
+"7":{"id":7,"elements_value":40,"result_status":2,"ref_norm_value":14,"ref_norm_value_low_1":11,"ref_norm_value_low_2":8,"ref_norm_value_high_1":23,"ref_norm_value_high_2":30,"elementUnit":{"id":1,"symbol":"µg\/l"},"element":{"id":24,"symbol":"P"}},
+"8":{"id":8,"elements_value":0,"result_status":0,"ref_norm_value":0,"ref_norm_value_low_1":0,"ref_norm_value_low_2":0,"ref_norm_value_high_1":null,"ref_norm_value_high_2":null,"elementUnit":{"id":2,"symbol":"mg\/l"},"element":{"id":25,"symbol":"NO3"}},
+"9":{"id":9,"elements_value":0,"result_status":0,"ref_norm_value":0,"ref_norm_value_low_1":0,"ref_norm_value_low_2":0,"ref_norm_value_high_1":null,"ref_norm_value_high_2":null,"elementUnit":{"id":3,"symbol":"°dKH"},"element":{"id":26,"symbol":"KH"}},
+"10":{"id":10,"elements_value":34.6,"result_status":0,"ref_norm_value":35,"ref_norm_value_low_1":33.3,"ref_norm_value_low_2":32,"ref_norm_value_high_1":36.1,"ref_norm_value_high_2":37,"elementUnit":{"id":4,"symbol":"PSU"},"element":{"id":27,"symbol":"Sal. total"}},
+"11":{"id":11,"elements_value":null,"result_status":-2,"ref_norm_value":120,"ref_norm_value_low_1":75,"ref_norm_value_low_2":50,"ref_norm_value_high_1":170,"ref_norm_value_high_2":200,"elementUnit":{"id":1,"symbol":"µg\/l"},"element":{"id":28,"symbol":"Rb"}},
+"12":{"id":12,"elements_value":1.5,"result_status":0,"ref_norm_value":0,"ref_norm_value_low_1":-23,"ref_norm_value_low_2":-46,"ref_norm_value_high_1":0.9,"ref_norm_value_high_2":2,"elementUnit":{"id":1,"symbol":"µg\/l"},"element":{"id":29,"symbol":"Nb"}}},
+            tank:  {"id":777,"tankname":"Testbecken","netto_size_liter":300},
+            analysis: {"id":123456,"tanks_id":777,"type":5,"date_arrived":"2025-07-01 09:30:00","date_analysed":"2025-07-04 10:15:00","hash":"0a1b2c3d4e5f60718293","voucher":{"id":1,"analysis_id":123456,"voucher":"ABCD-1234-EFGH-5678"}},
+            childAnalysis: null,
+            publish: "Share"
+        };
+</script>
+</body>
+</html>

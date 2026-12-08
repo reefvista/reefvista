@@ -512,7 +512,8 @@ enum ExchangeReader {
         switch format {
         case .csv:
             let base = (name as NSString).deletingPathExtension
-            add(try limited(CSV.read(data, name: base.isEmpty ? "CSV" : base)), to: &file)
+            let table = try limited(CSV.read(data, name: base.isEmpty ? "CSV" : base))
+            if ATIExport.matches(table) { ATIExport.add(table, to: &file) } else { add(table, to: &file) }
         case .xlsx:
             let tables = try XLSX.read(data)
             guard !tables.isEmpty else { throw ExchangeError.noData(nil) }
@@ -1203,5 +1204,79 @@ enum ExchangeAPI {
             let current = try await API.writeTankId(store, req)
             do { return try await store.exchangeImport(file, options: options, current: current) } catch ExchangeError.tooManyTanks { throw httpError(ExchangeError.tooManyTanks) }
         }
+    }
+}
+
+// MARK: - ATI lab export
+
+/// CSV export of the ATI lab („analysis-<number>.csv“, since 2026-12-08), unlike the other labs one row per element:
+/// a header block `User; Tank ID; Tank Name; Analysis ID; Analysis Type; Date; Barcode` with one row, an empty row, then
+/// `Element; Symbol; Value; Ideal value; Difference; Unit; Status` – semicolons, decimal comma, Windows-1252 (µg/l, °dKH).
+/// - Elements by their symbol (`Al.` with a dot); salinity (`Sal. total`) and KH are no ICP elements and are left out.
+/// - `PO4` is P × 3.066 (total phosphate of the ICP measurement, like `po4er` at Tropic Marin), not orthophosphate.
+/// - `Si` is silicon in µg/l (stored in mg/l like the other labs).
+/// - `n.n.` (or 0): not detectable; with an ideal value of 0 as well the element was not part of the analysis (e.g. nitrate,
+///   fluoride and KH in the base salt water analysis) – except contaminants, whose ideal value is 0.
+/// - ATI gives one ideal value, no range: the values carry no lab range (the app's target ranges rate them, `ICPIdealRanges`).
+/// - `Date` is the date of the analysis; the sampling date is not in the file. `Barcode` is the ID on the sample tube.
+/// - Link: the analysis in the ATI account (`/view/<analysis ID>`, opens after the ATI login); the share link has a token that is
+///   not in the file.
+enum ATIExport {
+    static let labName = "ATI"
+    static let headerColumns = ["user", "tankid", "tankname", "analysisid", "analysistype", "date", "barcode"]
+    static let elementColumns = ["element", "symbol", "value", "idealvalue", "difference", "unit", "status"]
+
+    static func matches(_ t: Table) -> Bool {
+        Set(t.headers.map(ColumnNames.normalized)).isSuperset(of: headerColumns)
+            && t.rows.contains { row in Set(row.compactMap { $0.text.map(ColumnNames.normalized) }).isSuperset(of: elementColumns) }
+    }
+
+    static func add(_ t: Table, to file: inout ExchangeFile) {
+        let reader = CellReader(decimalComma: t.decimalComma)
+        func column(_ name: String, in headers: [String]) -> Int? { headers.firstIndex { ColumnNames.normalized($0) == name } }
+        func cell(_ row: [Cell], _ i: Int?) -> Cell { i.flatMap { row.indices.contains($0) ? row[$0] : nil } ?? .empty }
+        guard let head = t.rows.first,
+              let start = t.rows.firstIndex(where: { row in row.compactMap { $0.text.map(ColumnNames.normalized) }.contains("symbol") }) else {
+            file.warn(T("exchange.rowEmpty", ["row": t.name])); return
+        }
+        let names = t.rows[start].map { $0.text ?? "" }
+        let symbolColumn = column("symbol", in: names), valueColumn = column("value", in: names)
+        let idealColumn = column("idealvalue", in: names), unitColumn = column("unit", in: names)
+        let elementColumn = column("element", in: names), statusColumn = column("status", in: names)
+        guard let time = reader.date(cell(head, column("date", in: t.headers))) else {
+            file.warn(T("exchange.rowDate", ["row": "\(t.name) 2"])); return
+        }
+        var values: [ICPValue] = []
+        for (r, row) in t.rows[(start + 1)...].enumerated() {
+            guard let symbol = cell(row, symbolColumn).text else { continue }
+            let rowName = "\(t.name) \(start + r + 3)"
+            let unit = cell(row, unitColumn).text.map(ColumnNames.unit)
+            let header = [cell(row, elementColumn).text ?? symbol, unit.map { "(\($0))" }].compactMap { $0 }.joined(separator: " ")
+            guard let e = ICPElements.toATI(symbol), !values.contains(where: { $0.element == e.key }) else {
+                file.columns.append(ExchangeColumnInfo(table: t.name, header: header, target: nil, conversion: nil)); continue
+            }
+            file.columns.append(ExchangeColumnInfo(table: t.name, header: header, target: ExchangeColumn.element(e.key).label,
+                                                   conversion: UnitConversion.note(column: .element(e.key), unit: unit)))
+            let value = cell(row, valueColumn)
+            let notDetected = ColumnNames.normalized(cell(row, statusColumn).text ?? "") == "nn" || reader.number(value) == 0
+            if notDetected {
+                let notPart = reader.number(cell(row, idealColumn)) == 0 && e.groupName != ICPElements.contaminants
+                values.append(ICPValue(element: e.key, value: nil, status: notPart ? .notMeasured : .notDetectable))
+            } else if let v = reader.number(value) {
+                values.append(ICPValue(element: e.key, value: UnitConversion.element(v, key: e.key, unit: unit), status: .measured))
+            } else if let text = value.text {
+                file.warn(T("exchange.rowNumber", ["row": rowName, "column": header, "value": text]))
+            }
+        }
+        guard values.contains(where: { $0.status == .measured }) else { file.warn(T("exchange.rowEmpty", ["row": t.name])); return }
+        let number = cell(head, column("analysisid", in: t.headers)).text?.trimmingCharacters(in: .whitespaces)
+        var a = ICPAnalysis(id: ExchangeReader.analysisId(lab: labName, number: number, date: time), lab: labName,
+                            analysisNumber: number, date: time, link: number.flatMap(ICPImport.atiAccountLink), source: "import", values: values,
+                            imported: Date().timeIntervalSince1970)
+        a.sampleId = cell(head, column("barcode", in: t.headers)).text?.trimmingCharacters(in: .whitespaces)
+        a.analysisDate = time
+        file.warn(T("exchange.analysisDateAsDate", ["table": t.name]))
+        let tank = cell(head, column("tankname", in: t.headers)).text?.trimmingCharacters(in: .whitespaces) ?? ""
+        file.icp.append(ExchangeItem(tank: tank, value: a))
     }
 }

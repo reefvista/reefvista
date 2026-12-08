@@ -251,7 +251,7 @@ In der Web- oder Mac-App unter Einstellungen → „Export und Import“. Import
 - **ICP oder Messungen:** Je Tabelle (Excel-Blatt, CSV-Datei) entscheiden die Überschriften. Als ICP-Analysen gilt eine Tabelle mit
   einer Spalte „Labor“ oder mit mindestens vier Elementen, die nur ein Labor misst (z. B. Natrium, Lithium, Barium, Molybdän);
   sonst als Messungen. Fehlt bei ICP-Analysen das Entnahmedatum, gilt das Analysedatum. Den CSV-Export der Labore Tropic Marin und Fauna
-  Marin (`icp-analysis-<Nummer>-de.csv`, beide im selben Format) erkennt ReefVista mit Labor, Analysen-Nummer, Proben-ID und Link; eine 0 gilt bei ICP-Werten als „nicht
+  Marin (`icp-analysis-<Nummer>-de.csv`, beide im selben Format) erkennt ReefVista mit Labor, Analysen-Nummer, Proben-ID und Link, ebenso den CSV-Export des Labors ATI (`analysis-<Nummer>.csv`, eine Zeile je Element; PO₄ von ATI gilt als Gesamtphosphat); eine 0 gilt bei ICP-Werten als „nicht
   nachweisbar“.
 - Schon vorhandene Messungen (gleiches Becken, höchstens 60 s Abstand) und ICP-Analysen werden übersprungen; nichts wird
   überschrieben oder gelöscht. Alte `.xls`- und Numbers-Dateien liest ReefVista nicht: vorher als `.xlsx` oder CSV speichern.
