@@ -210,6 +210,10 @@ let serverTexts: [String: (de: String, it: String, en: String)] = [
         "Unter diesem ATI-Link ist keine Analyse zu finden. Vielleicht wurde der Freigabelink im ATI-Konto gelöscht: Erzeuge dort einen neuen oder importiere den CSV-Export der Analyse.",
         "A questo link ATI non si trova nessuna analisi. Forse il link di condivisione è stato eliminato nell'account ATI: creane uno nuovo lì oppure importa l'esportazione CSV dell'analisi.",
         "No analysis can be found at this ATI link. The share link may have been deleted in the ATI account: create a new one there or import the analysis's CSV export."),
+    "icp.atiShareLinkOnly": (
+        "Bei ATI geht der Import nicht über die Analysen-ID. Erzeuge bei der Analyse im ATI-Konto einen Freigabelink (https://lab.atiaquaristik.com/share/…) und füge ihn hier ein, oder importiere den CSV-Export der Analyse.",
+        "Con ATI l'importazione non funziona tramite l'ID analisi. Crea un link di condivisione dell'analisi nel tuo account ATI (https://lab.atiaquaristik.com/share/…) e incollalo qui, oppure importa l'esportazione CSV dell'analisi.",
+        "ATI analyses cannot be imported by analysis ID. Create a share link for the analysis in your ATI account (https://lab.atiaquaristik.com/share/…) and paste it here, or import the analysis's CSV export."),
     "icp.loadFailed": (
         "Die Analyse konnte nicht geladen werden: {error}",
         "Impossibile caricare l'analisi: {error}",

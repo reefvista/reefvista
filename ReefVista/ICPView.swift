@@ -135,8 +135,9 @@ struct ICPImport: View {
                     Picker(tr("common.lab"), selection: $lab) {
                         Text(verbatim: "Fauna Marin").tag("lab.faunamarin.de")
                         Text(verbatim: "Tropic Marin").tag("lab.tropic-marin.com")
+                        Text(verbatim: "ATI").tag("lab.atiaquaristik.com")
                     }
-                    TextField(tr("icp.analysisIdOrLink"), text: $input, prompt: Text(verbatim: "2345678"))
+                    TextField(tr("icp.analysisIdOrLink"), text: $input, prompt: Text(verbatim: lab == "lab.atiaquaristik.com" ? "https://lab.atiaquaristik.com/share/…" : "2345678"))
                     Toggle(tr("icp.specifySamplingDate"), isOn: $withSampling)
                     if withSampling { DatePicker(tr("icp.samplingDate"), selection: $sampling, displayedComponents: .date) }
                 } footer: {

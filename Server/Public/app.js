@@ -4317,7 +4317,7 @@ function icpView(main, id) {
   main.innerHTML = `<div class="head"><div><h1>${T('common.icpAnalyses')} ${helpLink('icp')}</h1><p class="subtitle">${T('icp.analysesSubtitle', { n: S.icp.length })}</p></div><a class="button icon-only" href="#measurements" ${iconLabel(`${T('common.measurements')} (${S.measurements.length})`)}>${icon('measurements')}</a></div>
     <form class="card" id="icp-import" autocomplete="off"><h2>${T('icp.importAnalysis')}</h2>
       <div class="fields">
-        <div class="field"><label for="icp-lab">${T('icp.lab')}</label><select id="icp-lab"><option value="lab.faunamarin.de">Fauna Marin</option><option value="lab.tropic-marin.com">Tropic Marin</option></select></div>
+        <div class="field"><label for="icp-lab">${T('icp.lab')}</label><select id="icp-lab"><option value="lab.faunamarin.de">Fauna Marin</option><option value="lab.tropic-marin.com">Tropic Marin</option><option value="lab.atiaquaristik.com">ATI</option></select></div>
         <div class="field"><label for="icp-link">${T('icp.analysisIdOrLink')}</label><div class="input"><input id="icp-link" inputmode="url" autocapitalize="off" placeholder="2345678"></div></div>
         <div class="field"><label for="icp-sampled">${T('icp.samplingDate')}</label><div class="input"><input id="icp-sampled" type="date"></div><div class="info">${T('icp.onlyForTropicMarin')}</div></div>
         <div class="field wide"><div class="info">${T('icp.analysisIdHint')}</div></div>
@@ -4327,6 +4327,8 @@ function icpView(main, id) {
       <div class="chips"><span>${T('icp.valueCount', { n: z.n })}</span>${z.outOfRange ? `<span class="off target-off">${T('icp.outsideIdealCount', { n: z.outOfRange })}</span>` : ''}<span>${a.source === 'aquacalculator' ? T('icp.fromAquaCalculator') : a.source === 'import' ? T('icp.fromFile') : T('icp.shareLink')}</span></div></a>`; }).join('') || `<p class="muted" style="padding:12px">${T('icp.noAnalysesYet')}</p>`}</div>
     ${elements.length ? `<div class="card" style="margin-top:14px"><h2>${T('icp.historyByElement')}</h2>${valuePickerHtml(elements.map(e => ({ href: `#icp-history/${e.key}`, name: e.name })), T('icp.historyByElement'), T('icp.chooseElement') + ' …')}</div>` : ''}`;
   $('#icp-file').addEventListener('click', () => chooseImportFile($('#icp-message')));
+  // ATI has no import by analysis ID, only by the share link the user creates in the ATI account
+  $('#icp-lab').addEventListener('change', () => { $('#icp-link').placeholder = $('#icp-lab').value === 'lab.atiaquaristik.com' ? 'https://lab.atiaquaristik.com/share/…' : '2345678'; });
   $('#icp-import').addEventListener('submit', async ev => {
     ev.preventDefault();
     const input = $('#icp-link').value.trim(), button = $('#icp-go'), box = $('#icp-message');

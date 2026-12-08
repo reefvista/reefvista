@@ -171,12 +171,13 @@ extension ICPAnalysis: ResponseEncodable {}
 // MARK: - Reading share links
 
 public enum ICPError: Error, CustomStringConvertible {
-    case linkInvalid, atiLoginPage, atiLinkGone, fetchFailed(String), noValues
+    case linkInvalid, atiLoginPage, atiLinkGone, atiShareLinkOnly, fetchFailed(String), noValues
     public var description: String {
         switch self {
         case .linkInvalid: T("icp.invalidLink")
         case .atiLoginPage: T("icp.atiLoginPage")
         case .atiLinkGone: T("icp.atiLinkGone")
+        case .atiShareLinkOnly: T("icp.atiShareLinkOnly")
         case .fetchFailed(let m): T("icp.loadFailed", ["error": m])
         case .noValues: T("icp.noValuesFound")
         }
@@ -224,7 +225,7 @@ public enum ICPImport {
 
     /// Share link from lab and analysis ID (pattern of both labs: …/de/share/analysis/<analysis ID>).
     public static func link(lab: Lab, analysisNumber: String) throws -> String {
-        guard lab != .ati else { throw ICPError.linkInvalid }
+        guard lab != .ati else { throw ICPError.atiShareLinkOnly }
         let nr = analysisNumber.trimmingCharacters(in: .whitespaces)
         guard !nr.isEmpty, nr.count <= 12, nr.allSatisfy(\.isASCIIDigit) else { throw ICPError.linkInvalid }
         return "https://\(lab.rawValue)/de/share/analysis/\(nr)"

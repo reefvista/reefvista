@@ -66,7 +66,10 @@ struct ICPTests {
                       "https://lab.atiaquaristik.com/share/0a1b2c3d4e5f60718293/x", "https://lab.atiaquaristik.com/share/0a1b-2c3d4e5f6"] {
             #expect(throws: ICPError.self) { try ICPImport.check(wrong) }
         }
-        #expect(throws: ICPError.self) { try ICPImport.link(lab: .ati, analysisNumber: "123456") }
+        // ATI in the lab choice with a number: its own message (the share link has a token, not the analysis number)
+        #expect { try ICPImport.link(lab: .ati, analysisNumber: "123456") } throws: { e in
+            if case ICPError.atiShareLinkOnly = e { return T("icp.atiShareLinkOnly") != "icp.atiShareLinkOnly" } else { return false }
+        }
     }
 
     @Test func ati() throws {
