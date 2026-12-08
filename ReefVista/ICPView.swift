@@ -315,8 +315,9 @@ struct ICPDetail: View {
                                         Text(tr("icp.element")).scaledFrame(min: 150, max: .infinity, alignment: .leading)
                                         Text(tr("common.value")).scaledFrame(min: 140, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
                                         if homeColumns {
-                                            Text(tr("icp.homeTest")).scaledFrame(min: 110, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
-                                            Text(tr("icp.deviation")).scaledFrame(min: 130, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
+                                            // fixed widths: more flexible columns made the grid's layout loop without end (hang, 2026-12-08)
+                                            Text(tr("icp.homeTest")).scaledFrame(120, nil, alignment: .trailing).gridColumnAlignment(.trailing)
+                                            Text(tr("icp.deviation")).scaledFrame(150, nil, alignment: .trailing).gridColumnAlignment(.trailing)
                                         }
                                         Text(tr(byTarget ? "icp.target" : "icp.ideal")).scaledFrame(min: 190, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing)
                                         if labColumn { Text(tr("icp.lab")).scaledFrame(min: 190, max: .infinity, alignment: .trailing).gridColumnAlignment(.trailing) }
