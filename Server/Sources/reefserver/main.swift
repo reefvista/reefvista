@@ -118,9 +118,12 @@ case "serve":
             }
         }
     }
+    // Voluntary check for new versions (off until switched on in the settings; not in the Home Assistant add-on)
+    let updates = UpdateConfig.detect(ingressProxy: ingressProxy)
+    UpdateAPI.startDaily(store: store, config: updates)
     let app = Application(router: API.router(store: store, publicDir: web, access: AccessPolicy(allowedHosts: allowedHosts,
                                                                                          ingressProxy: ingressProxy),
-                                      backups: backups),
+                                      backups: backups, updates: updates),
                           configuration: .init(address: .hostname(host, port: port), serverName: "reefserver"))
     try await app.runService()
 

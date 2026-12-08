@@ -42,11 +42,13 @@ struct SetupState: Codable, ResponseEncodable {
 }
 
 struct SetupRequest: Decodable {
-    enum CodingKeys: String, CodingKey { case user, passwordText = "password", homeAddress, internetAddress }
+    enum CodingKeys: String, CodingKey { case user, passwordText = "password", homeAddress, internetAddress, updateCheck }
     var user: String
     var passwordText: String
     var homeAddress: String?
     var internetAddress: String?
+    /// The voluntary check for new versions, asked once at the setup (since 2026-12-08; off if missing)
+    var updateCheck: Bool?
 }
 
 struct AddressesRequest: Decodable {
@@ -100,6 +102,7 @@ enum SetupAPI {
                 throw HTTPError(.conflict, message: T("setup.alreadyDone"))
             }
             try await store.setServerAddresses(a)
+            if r.updateCheck == true { try await store.setUpdateCheck(enabled: true, includeBetas: nil) }
             // a new installation brings the example own additive along (in the language of this request)
             try await store.addOwnAdditiveExample(language: Language.current)
             // signed in right away: every request needs a session

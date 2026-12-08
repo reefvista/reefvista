@@ -221,6 +221,7 @@ struct SettingsView: View {
                 if dataStore.serverTooOld {
                     Text(tr("app.serverTooOldHelp")).foregroundStyle(.orange)
                 }
+                UpdateCheckSection()
                 if dataStore.appOutdated, let u = URL(string: AppVersion.releasesURL) {
                     Text(tr("app.newAppHelp", ["server": dataStore.serverVersion.map { $0.label ?? $0.version } ?? "", "app": AppVersion.label]))
                     Button(tr("app.openReleases")) { NSWorkspace.shared.open(u) }
@@ -1446,5 +1447,64 @@ struct RemovedDosingProducts: View {
             try await dataStore.reloadDosingProfiles()
             await load()
         } catch { failure = error.localizedDescription }
+    }
+}
+
+/// Voluntary check for new versions under Settings → Data (since 2026-12-08, like `updateSettingsHtml` in app.js): switches,
+/// last result with the update steps for the server's kind of installation; in the Home Assistant add-on only a hint.
+struct UpdateCheckSection: View {
+    @Environment(DataStore.self) private var dataStore
+    @State private var busy = false
+    @State private var failure: String?
+    private struct Switches: Encodable { var enabled: Bool?; var includeBetas: Bool? }
+
+    var body: some View {
+        if let u = dataStore.updateState {
+            if !u.supported {
+                Text(tr("update.addon")).foregroundStyle(.secondary)
+            } else {
+                Toggle(tr("update.enable"), isOn: Binding(get: { u.enabled }, set: { v in change(Switches(enabled: v)) }))
+                    .disabled(busy || dataStore.offline)
+                Text(tr("update.enableHint")).scaledFont(.caption).foregroundStyle(.secondary)
+                Toggle(tr("update.betas"), isOn: Binding(get: { u.includeBetas }, set: { v in change(Switches(includeBetas: v)) }))
+                    .disabled(busy || dataStore.offline || !u.enabled)
+                if u.enabled {
+                    status(u)
+                    Button(tr("update.checkNow")) { check() }.disabled(busy || dataStore.offline)
+                }
+                if let failure { Text(failure).foregroundStyle(.red) }
+            }
+        }
+    }
+
+    @ViewBuilder private func status(_ u: UpdateState) -> some View {
+        if u.checkedAt == nil {
+            Text(tr("update.notYet")).foregroundStyle(.secondary)
+        } else if u.failed {
+            Text(tr("update.failed", ["date": dateTimeText(u.checkedAt ?? 0)])).foregroundStyle(.secondary)
+        } else if u.newer, let r = u.latest {
+            Text(accented(tr("update.newer", ["version": r.label]), [r.label])).fontWeight(.semibold)
+            if let link = webURL(r.url) { Button(tr("update.releasePage")) { NSWorkspace.shared.open(link) } }
+            Text(tr("update.steps." + (["docker", "macos", "linux"].contains(u.installation) ? u.installation : "linux")))
+                .scaledFont(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        } else {
+            Text(tr("update.upToDate", ["version": u.current, "date": dateTimeText(u.checkedAt ?? 0)])).foregroundStyle(.secondary)
+        }
+    }
+
+    private func change(_ s: Switches) {
+        run { try await dataStore.api.send("update", method: "PUT", s) }
+    }
+
+    private func check() {
+        run { try await dataStore.api.send("update/check", method: "POST", Switches()) }
+    }
+
+    private func run(_ request: @escaping () async throws -> UpdateState) {
+        busy = true
+        Task {
+            defer { busy = false }
+            do { dataStore.updateState = try await request(); failure = nil } catch { failure = error.localizedDescription }
+        }
     }
 }

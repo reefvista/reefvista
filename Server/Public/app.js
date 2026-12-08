@@ -520,6 +520,8 @@ async function loadAll() {
   const [u, m, mi, sa, zi, icp, ie, zk, pr] = await Promise.all([api('overview'), api('measurements'), api('agents'), api('salts'), api('target-ranges'), api('icp'), api('icp/elements'), api('additional-parameters'), api('dosing-products')]);
   S.agent = mi; S.salts = sa; S.targetRanges = zi; S.icpElements = ie; S.additionalCatalog = zk; S.products = pr;
   applyReadings(u, m, icp);
+  // voluntary update check (since 2026-12-08): only the stored result, the server asks GitHub itself; an older server has no route
+  S.update = await api('update').catch(() => null);
 }
 /** After a measurement, test result or ICP analysis was saved or deleted (since 2026-12-06): only overview, measurements and ICP analyses
  *  again, not the catalogs (agents, products, test instructions …), which a measurement does not change. */
@@ -574,6 +576,7 @@ function setupPage(main) {
       <div class="field"><label for="s-pw2">${T('setup.passwordRepeat')}</label><div class="input"><input id="s-pw2" type="password" autocomplete="new-password" required></div></div>
       <div class="field"><label for="s-home">${T('setup.homeAddress')}</label><div class="input"><input id="s-home" value="${INGRESS ? '' : esc(location.origin)}" autocapitalize="off" autocorrect="off"${INGRESS ? '' : ' required'}></div><div class="info">${T('setup.homeAddressHint')}</div></div>
       <div class="field"><label for="s-internet">${T('setup.internetAddress')}</label><div class="input"><input id="s-internet" placeholder="https://reef.example.com" autocapitalize="off" autocorrect="off"></div><div class="info">${T('setup.internetAddressHint')}</div></div>
+      ${INGRESS ? '' : `<label class="switch field wide"><input type="checkbox" id="s-update"> ${T('setup.updateCheck')}</label><div class="info">${T('setup.updateCheckHint')}</div>`}
       <div id="s-message"></div>
       <button class="button primary" type="submit" style="width:100%">${T('setup.submit')}</button></form>`
     : `<div class="errorcard">${T('setup.homeNetworkOnly')}</div>`}</div>`;
@@ -584,7 +587,7 @@ function setupPage(main) {
     if ($('#s-pw').value !== $('#s-pw2').value) { $('#s-message').innerHTML = messages([{ level: 'danger', text: T('setup.mismatch') }]); return; }
     const button = $('#setup button'); button.disabled = true;
     try {
-      S.setup = await api('setup', { method: 'POST', body: { user: $('#s-user').value, password: $('#s-pw').value, homeAddress: $('#s-home').value, internetAddress: $('#s-internet').value } });
+      S.setup = await api('setup', { method: 'POST', body: { user: $('#s-user').value, password: $('#s-pw').value, homeAddress: $('#s-home').value, internetAddress: $('#s-internet').value, updateCheck: !!$('#s-update')?.checked } });
       S.overview = null; await show();
     } catch (e) { $('#s-message').innerHTML = messages([{ level: 'danger', text: e.message }]); button.disabled = false; }
   });
@@ -707,6 +710,37 @@ function tilesSorted(ids) {
 let arrangingTiles = false;   // Arrange mode of the overview
 window.addEventListener('hashchange', () => { if (!['', '#', '#overview'].includes(location.hash)) arrangingTiles = false; });
 
+// ---------- Update check (since 2026-12-08, voluntary) ----------
+/** Notice above the overview when the check found a later version. */
+function updateNotice() {
+  const u = S.update;
+  if (!u?.newer || !u.latest) return '';
+  return `<div class="message info update-notice">${T('update.overview', { version: esc(u.latest.label) })} <a href="${esc(webUrl(u.latest.url) || '#settings')}" target="_blank" rel="noopener">${T('update.releasePage')}</a> · <a href="#settings">${T('update.howTo')}</a></div>`;
+}
+/** Switches and state under Settings → Data; in the Home Assistant add-on only the hint that Home Assistant offers updates. */
+function updateSettingsHtml(u) {
+  if (!u) return '';
+  if (!u.supported) return `<p class="muted small">${T('update.addon')}</p>`;
+  const status = !u.enabled ? '' : !u.checkedAt ? T('update.notYet')
+    : u.failed ? T('update.failed', { date: dateTime(u.checkedAt) })
+    : u.newer ? `<strong>${T('update.newer', { version: `<span class="version">${esc(u.latest.label)}</span>` })}</strong> <a href="${esc(webUrl(u.latest.url) || '')}" target="_blank" rel="noopener">${T('update.releasePage')}</a><br>${T('update.steps.' + (['docker', 'macos', 'linux'].includes(u.installation) ? u.installation : 'linux'))}`
+    : T('update.upToDate', { version: esc(u.current), date: dateTime(u.checkedAt) });
+  return `<label class="switch field wide"><input type="checkbox" id="e-update-on" ${u.enabled ? 'checked' : ''}> ${T('update.enable')}</label>
+    <p class="muted small">${T('update.enableHint')}</p>
+    <label class="switch field wide"><input type="checkbox" id="e-update-betas" ${u.includeBetas ? 'checked' : ''} ${u.enabled ? '' : 'disabled'}> ${T('update.betas')}</label>
+    ${u.enabled ? `<p class="small" id="e-update-status">${status}</p><div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="e-update-check">${T('update.checkNow')}</button></div>` : ''}
+    <div id="e-update-message"></div>`;
+}
+function updateSettingsEvents() {
+  const box = $('#e-update');
+  if (!box) return;
+  const show = u => { S.update = u; box.innerHTML = updateSettingsHtml(u); updateSettingsEvents(); };
+  const fail = e => { const m = $('#e-update-message'); if (m) m.innerHTML = messages([{ level: 'danger', text: e.message }]); };
+  $('#e-update-on')?.addEventListener('change', ev => api('update', { method: 'PUT', body: { enabled: ev.target.checked } }).then(show).catch(fail));
+  $('#e-update-betas')?.addEventListener('change', ev => api('update', { method: 'PUT', body: { includeBetas: ev.target.checked } }).then(show).catch(fail));
+  $('#e-update-check')?.addEventListener('click', ev => { ev.target.disabled = true; api('update/check', { method: 'POST' }).then(show).catch(e => { ev.target.disabled = false; fail(e); }); });
+}
+
 function overviewView(main) {
   const u = S.overview, e = S.settings, latest = u.latest, arranging = arrangingTiles;
   // Lab-only ICP values only when an analysis (or an own measurement) has them
@@ -723,7 +757,7 @@ function overviewView(main) {
       ? `<div class="tile" data-id="${id}">${innerContent}<span class="tile-handle"><button type="button" class="arrow" data-r="-1" aria-label="${T('overview.moveForward', { name: esc(w.name) })}" title="${T('overview.moveForward', { name: esc(w.name) })}">‹</button><span class="handle" title="${T('overview.dragMove')}" aria-hidden="true">⠿</span><button type="button" class="arrow" data-r="1" aria-label="${T('overview.moveBack', { name: esc(w.name) })}" title="${T('overview.moveBack', { name: esc(w.name) })}">›</button></span></div>`
       : `<a class="tile" data-id="${id}" href="#history/${id}">${innerContent}</a>`;
   }).join('');
-  main.innerHTML = `
+  main.innerHTML = `${updateNotice()}
     <div class="head"><div><h1>${esc(e.tankName)} ${helpLink('overview')}</h1><p class="subtitle">${T('common.litresEffective', { v: waterVolume(e.volume) })} · ${T('overview.measurementCount', { n: u.measurementCount })}${latest ? ` · ${T('overview.latestOn', { time: dateTime(latest.time) })}` : ''}</p></div>
     <div class="row" style="margin:0">${arranging
       ? `<button type="button" class="button" id="k-default">${T('overview.default')}</button><button type="button" class="button primary" id="k-done">${T('overview.done')}</button>`
@@ -2832,6 +2866,7 @@ function settingsView(main) {
       <p class="muted small">${T('backup.downloadHint')}</p>
       <p class="muted small">${T('backup.restoreHint')}</p></div>
     <div class="card"><h2>${T('settings.data')}</h2><p class="muted small">${T('settings.databaseHint')} <a href="api/measurements">/api/measurements</a> · <a href="api/salts">/api/salts</a> · <a href="api/target-ranges">/api/target-ranges</a></p><p class="muted small" id="e-version"></p>
+      <div id="e-update">${updateSettingsHtml(S.update)}</div>
       <p class="muted small">${T('settings.support')}</p>
       <div class="actions" style="justify-content:flex-start"><a class="button primary support-button" href="${SUPPORT_URL}" target="_blank" rel="noopener"><img class="kofi-cup" src="kofi-cup.svg" alt="">${T('settings.supportButton').replace('Ko-fi', 'Ko\u2011fi')}</a></div></div>`;
 
@@ -2854,6 +2889,7 @@ function settingsView(main) {
   }).catch(() => {});
   // the version in the accent color (since 2026-12-08), so it stands out of the sentence
   api('version').then(v => { const el = $('#e-version'); if (el) el.innerHTML = T('settings.versionWeb', { version: `<span class="version">${esc(v.label || v.version)}</span>`, api: esc(String(v.apiVersion)) }); }).catch(() => {});
+  updateSettingsEvents();
   // Tanks: show another one, create (then its settings open), delete the shown one
   $('#e-tanks').addEventListener('click', async ev => {
     const show = ev.target.closest('[data-tank]');

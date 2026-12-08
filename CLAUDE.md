@@ -95,7 +95,8 @@ Large files: find the place with `grep -n` and read with an offset and limit, ne
   apps show them as measured by users (`DosingComponentInfo.scoopGramsByUsers`, text `dosing.scoopWeightDefaultUsers`). A measurement of
   the maintainer (repository owner) needs no further confirmation: its statement says “measured by the maintainer (YYYY-MM-DD)”, and it is
   marked the same way.
-- No analytics or tracking SDKs, no calls to third-party services except where the user asks for it (e.g. ICP lab links).
+- No analytics or tracking SDKs, no calls to third-party services except where the user asks for it (e.g. ICP lab links) or switches it
+  on (the voluntary update check, off by default, asks only GitHub's release list and sends no data).
 
 **Security** (lessons of the code review)
 - SQL only with bound parameters (`SQLite.swift`), never string-built statements.

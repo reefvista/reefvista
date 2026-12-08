@@ -150,7 +150,8 @@ struct ValueStatus: Codable {
 
 public enum API {
     public static func router(store: Store, publicDir: String?, access: AccessPolicy = AccessPolicy(),
-                              backups: BackupSettings? = nil) -> Router<ReefRequestContext> {
+                              backups: BackupSettings? = nil,
+                              updates: UpdateConfig = UpdateConfig(supported: false, installation: "unknown")) -> Router<ReefRequestContext> {
         let router = Router(context: ReefRequestContext.self)
         router.add(middleware: LogRequestsMiddleware(.info))
         router.add(middleware: SecurityHeadersMiddleware())
@@ -549,6 +550,7 @@ public enum API {
         ImportAPI.add(to: api, store: store)
         ExchangeAPI.add(to: api, store: store)
         // Backups: list, back up now, download without login data (see Backup.swift)
+        UpdateAPI.add(to: api, store: store, config: updates)
         BackupAPI.add(to: api, store: store,
                       settings: backups ?? BackupSettings(folder: Backup.defaultFolder(database: store.pathname), daily: false))
 
