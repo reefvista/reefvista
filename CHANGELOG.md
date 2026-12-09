@@ -24,6 +24,7 @@ the tag `beta`). The final 2026.12.0 follows at the end of December.
   salt comments) are written once; versions for the other languages can be added.
 - **Sign-in required everywhere**, also in the home network; AI agents read with a key of their own.
 - **Backups in the app:** daily backup, back up now, and download a backup without sign-in data (web and Mac).
+- **Signed releases:** every file has an Ed25519 signature (`.sig`); `reefserver verify <file>` checks a download.
 - Powders dosed by scoop can be calculated in grams with your own scoop weight.
 - Numbers and dates in the device's region format; imperial units on request (°F, US gallons, inches, pounds).
 - **ICP analyses** from Fauna Marin, Tropic Marin and ATI (share link or the labs' CSV export). Every imported analysis is a row
