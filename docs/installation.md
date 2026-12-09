@@ -100,6 +100,9 @@ A new server has no user and no addresses. The first time the web app is opened 
 - **User and password** (at least 10 characters) – the account for signing in, on the home network as through the internet address.
 - **Address on the home network** – prefilled with the address in use.
 - **Internet address** (optional) – only if the server is reachable from outside through an HTTPS proxy (3.4).
+- **Anonymous usage statistics** (optional, off unless ticked) – once a week a random ID, version, kind of installation, app
+  language, processor and yes/no per area in use go to `stats.reefvista.com`, never values or names ([privacy policy](https://reefvista.com/privacy.html#usage-statistics)). Settings →
+  “Anonymous usage statistics” shows the exact report and switches it off again; a server set up earlier asks once in the overview.
 
 The setup is possible only once and only directly from a private network (e.g. `192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`, the
 server itself, a Tailscale address `100.x.y.z`, local IPv6 addresses), never through the proxy. Afterwards the browser is signed in

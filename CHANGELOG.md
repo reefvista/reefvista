@@ -27,6 +27,9 @@ the tag `beta`). The final 2026.12.0 follows at the end of December.
 - **Signed releases:** every file has an Ed25519 signature (`.sig`); `reefserver verify <file>` checks a download.
 - **Update check** (off by default): when switched on, the server asks GitHub's release list once a day and the apps say when a
   newer version is out, betas only on request; it sends no data. Web app and Mac app show the version with its beta stage.
+- **Anonymous usage statistics** (off by default): switched on at the setup, in the settings or by a one-time question, the server
+  sends once a week a random ID, version, kind of installation, app language, processor and yes/no per area in use to
+  `stats.reefvista.com` – never values or names. The apps show the exact report first ([privacy policy](https://reefvista.com/privacy.html#usage-statistics)).
 - **Update from the app** for servers installed with `install.sh` (macOS and Linux archives): **Install now** downloads the new
   version, checks its signature and installs it; if it does not start, the previous version runs again.
 - Powders dosed by scoop can be calculated in grams with your own scoop weight.

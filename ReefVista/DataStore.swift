@@ -70,6 +70,8 @@ final class DataStore {
     var serverVersion: ServerVersion?
     /// Result of the server's voluntary check for new versions (`/api/update`), nil on older servers.
     var updateState: UpdateState?
+    /// Voluntary anonymous usage statistics (since 2026-12-09); older servers have none
+    var usageState: UsageStatsState?
     /// The server is older than this app needs (lower API version, or too old to report one).
     var serverTooOld: Bool { loadState == .ready && !offline && (serverVersion?.apiVersion ?? 0) < AppVersion.apiVersion }
     /// The server has a later version than this app (since 2026-12-02): a new Mac app is on the release page. Asks only the own server.
@@ -178,6 +180,7 @@ final class DataStore {
             apply(state)
             serverVersion = try? await api.get("version")
             updateState = try? await api.get("update")   // voluntary update check (since 2026-12-08); older servers have none
+            usageState = try? await api.get("usage-stats")
             // No internet address on this Mac: take the one the server knows (set up in the web or Mac app)
             if ConnectionSetting.externalDefault.isEmpty, (UserDefaults.standard.string(forKey: ConnectionSetting.external) ?? "").isEmpty,
                let s: SetupState = try? await api.get("setup"), let i = s.internetAddress, !i.isEmpty {

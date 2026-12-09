@@ -103,6 +103,10 @@ Ein neuer Server hat keinen Benutzer und keine Adressen. Beim ersten Öffnen der
 - **Benutzer und Passwort** (mindestens 10 Zeichen) – das Konto für die Anmeldung, im Heimnetz wie über die Internet-Adresse.
 - **Adresse im Heimnetz** – vorbelegt mit der gerade benutzten Adresse.
 - **Internet-Adresse** (optional) – nur wenn der Server über einen HTTPS-Proxy von außen erreichbar ist (3.4).
+- **Anonyme Nutzungsstatistik** (optional, nur wenn angehakt) – einmal pro Woche gehen eine Zufallskennung, Version, Installationsart,
+  App-Sprache, Prozessor und je Bereich ja oder nein an `stats.reefvista.com`, nie Werte oder Namen ([Datenschutzerklärung](https://reefvista.com/privacy.html#usage-statistics),
+  englisch). Einstellungen → „Anonyme Nutzungsstatistik“ zeigt die genaue Meldung und schaltet sie wieder aus; ein früher eingerichteter
+  Server fragt einmal in der Übersicht.
 
 Die Einrichtung geht nur einmal und nur direkt aus einem privaten Netz (z. B. `192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`, der
 Server selbst, eine Tailscale-Adresse `100.x.y.z`, lokale IPv6-Adressen), nie über den Proxy. Danach ist der Browser gleich

@@ -42,6 +42,7 @@ struct SetupView: View {
     @State private var password = ""
     @State private var password2 = ""
     @State private var updateCheck = false
+    @State private var usageStats = false
     /// Answer of the server once the home address was checked.
     @State private var server: SetupState?
     @State private var busy = false
@@ -82,6 +83,12 @@ struct SetupView: View {
                         Section {
                             Toggle(tr("setup.updateCheck"), isOn: $updateCheck)
                             Text(tr("setup.updateCheckHint")).scaledFont(.caption).foregroundStyle(.secondary)
+                        }
+                        // voluntary anonymous usage statistics, asked once (since 2026-12-09; off unless ticked)
+                        Section {
+                            Toggle(tr("usage.enable"), isOn: $usageStats)
+                            Text(tr("usage.intro") + " " + tr("setup.usageStatsHint")).scaledFont(.caption).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }
@@ -140,7 +147,7 @@ struct SetupView: View {
             if server.needsSetup {
                 try await send(url, "api/setup", method: "POST", ["user": user.trimmingCharacters(in: .whitespaces), "password": password,
                                                                     "homeAddress": url.absoluteString, "internetAddress": internetAddress ?? "",
-                                                                    "updateCheck": updateCheck])
+                                                                    "updateCheck": updateCheck, "usageStats": usageStats])
             } else if internetAddress != server.internetAddress {
                 try await send(url, "api/server-addresses", method: "PUT", ["homeAddress": server.homeAddress ?? url.absoluteString,
                                                                               "internetAddress": internetAddress ?? ""])

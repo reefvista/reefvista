@@ -522,6 +522,8 @@ async function loadAll() {
   applyReadings(u, m, icp);
   // voluntary update check (since 2026-12-08): only the stored result, the server asks GitHub itself; an older server has no route
   S.update = await api('update').catch(() => null);
+  // voluntary anonymous usage statistics (since 2026-12-09): the report as it would be sent; an older server has no route
+  S.usage = await api('usage-stats').catch(() => null);
 }
 /** After a measurement, test result or ICP analysis was saved or deleted (since 2026-12-06): only overview, measurements and ICP analyses
  *  again, not the catalogs (agents, products, test instructions …), which a measurement does not change. */
@@ -577,6 +579,7 @@ function setupPage(main) {
       <div class="field"><label for="s-home">${T('setup.homeAddress')}</label><div class="input"><input id="s-home" value="${INGRESS ? '' : esc(location.origin)}" autocapitalize="off" autocorrect="off"${INGRESS ? '' : ' required'}></div><div class="info">${T('setup.homeAddressHint')}</div></div>
       <div class="field"><label for="s-internet">${T('setup.internetAddress')}</label><div class="input"><input id="s-internet" placeholder="https://reef.example.com" autocapitalize="off" autocorrect="off"></div><div class="info">${T('setup.internetAddressHint')}</div></div>
       ${INGRESS ? '' : `<label class="switch field wide"><input type="checkbox" id="s-update"> ${T('setup.updateCheck')}</label><div class="info">${T('setup.updateCheckHint')}</div>`}
+      <label class="switch field wide"><input type="checkbox" id="s-usage"> ${T('usage.enable')}</label><div class="info">${T('usage.intro')} ${T('setup.usageStatsHint')}</div>
       <div id="s-message"></div>
       <button class="button primary" type="submit" style="width:100%">${T('setup.submit')}</button></form>`
     : `<div class="errorcard">${T('setup.homeNetworkOnly')}</div>`}</div>`;
@@ -587,7 +590,7 @@ function setupPage(main) {
     if ($('#s-pw').value !== $('#s-pw2').value) { $('#s-message').innerHTML = messages([{ level: 'danger', text: T('setup.mismatch') }]); return; }
     const button = $('#setup button'); button.disabled = true;
     try {
-      S.setup = await api('setup', { method: 'POST', body: { user: $('#s-user').value, password: $('#s-pw').value, homeAddress: $('#s-home').value, internetAddress: $('#s-internet').value, updateCheck: !!$('#s-update')?.checked } });
+      S.setup = await api('setup', { method: 'POST', body: { user: $('#s-user').value, password: $('#s-pw').value, homeAddress: $('#s-home').value, internetAddress: $('#s-internet').value, updateCheck: !!$('#s-update')?.checked, usageStats: $('#s-usage').checked } });
       S.overview = null; await show();
     } catch (e) { $('#s-message').innerHTML = messages([{ level: 'danger', text: e.message }]); button.disabled = false; }
   });
@@ -770,6 +773,41 @@ function waitForUpdate() {
   setTimeout(ask, 5000);
 }
 
+// ---------- Anonymous usage statistics (since 2026-12-09, voluntary) ----------
+/** Report as the server would send it, shown before anything is sent. */
+function usagePreview(u) {
+  return `<details class="usage-preview"><summary>${T('usage.preview')}</summary><pre class="help-code">${esc(JSON.stringify(u.report, null, 2))}</pre></details>`;
+}
+/** One-time question in the overview while the user has not answered (setup or this question). */
+function usageQuestion() {
+  const u = S.usage;
+  if (!u || u.answered) return '';
+  return `<div class="card" id="usage-question"><h2>${T('usage.question')}</h2><p class="muted small">${T('usage.intro')}</p>${usagePreview(u)}
+    <div class="actions" style="justify-content:flex-start"><button type="button" class="button primary" data-usage="1">${T('usage.yes')}</button><button type="button" class="button" data-usage="0">${T('usage.no')}</button></div>
+    <p class="muted small">${T('usage.questionHint')}</p></div>`;
+}
+function usageQuestionEvents() {
+  $('#usage-question')?.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-usage]');
+    if (!b) return;
+    api('usage-stats', { method: 'PUT', body: { enabled: b.dataset.usage === '1' } }).then(u => { S.usage = u; $('#usage-question')?.remove(); })
+      .catch(e => { $('#usage-question').insertAdjacentHTML('beforeend', messages([{ level: 'danger', text: e.message }])); });
+  });
+}
+/** Card under Settings: switch, what is sent, state. */
+function usageSettingsHtml(u) {
+  if (!u) return '';
+  const state = !u.receiver ? T('usage.noReceiver') : u.failed ? T('usage.failed') : u.sentAt ? T('usage.sent', { date: dateTime(u.sentAt) }) : '';
+  return `<label class="switch field wide"><input type="checkbox" id="e-usage-on" ${u.enabled ? 'checked' : ''}> ${T('usage.enable')}</label>
+    <p class="muted small">${T('usage.intro')}</p>${usagePreview(u)}${u.enabled && state ? `<p class="small">${state}</p>` : ''}<div id="e-usage-message"></div>`;
+}
+function usageSettingsEvents() {
+  const box = $('#e-usage-body');
+  $('#e-usage-on')?.addEventListener('change', ev => api('usage-stats', { method: 'PUT', body: { enabled: ev.target.checked } })
+    .then(u => { S.usage = u; box.innerHTML = usageSettingsHtml(u); usageSettingsEvents(); })
+    .catch(e => { $('#e-usage-message').innerHTML = messages([{ level: 'danger', text: e.message }]); ev.target.checked = !ev.target.checked; }));
+}
+
 function overviewView(main) {
   const u = S.overview, e = S.settings, latest = u.latest, arranging = arrangingTiles;
   // Lab-only ICP values only when an analysis (or an own measurement) has them
@@ -786,7 +824,7 @@ function overviewView(main) {
       ? `<div class="tile" data-id="${id}">${innerContent}<span class="tile-handle"><button type="button" class="arrow" data-r="-1" aria-label="${T('overview.moveForward', { name: esc(w.name) })}" title="${T('overview.moveForward', { name: esc(w.name) })}">‹</button><span class="handle" title="${T('overview.dragMove')}" aria-hidden="true">⠿</span><button type="button" class="arrow" data-r="1" aria-label="${T('overview.moveBack', { name: esc(w.name) })}" title="${T('overview.moveBack', { name: esc(w.name) })}">›</button></span></div>`
       : `<a class="tile" data-id="${id}" href="#history/${id}">${innerContent}</a>`;
   }).join('');
-  main.innerHTML = `${updateNotice()}
+  main.innerHTML = `${updateNotice()}${usageQuestion()}
     <div class="head"><div><h1>${esc(e.tankName)} ${helpLink('overview')}</h1><p class="subtitle">${T('common.litresEffective', { v: waterVolume(e.volume) })} · ${T('overview.measurementCount', { n: u.measurementCount })}${latest ? ` · ${T('overview.latestOn', { time: dateTime(latest.time) })}` : ''}</p></div>
     <div class="row" style="margin:0">${arranging
       ? `<button type="button" class="button" id="k-default">${T('overview.default')}</button><button type="button" class="button primary" id="k-done">${T('overview.done')}</button>`
@@ -798,6 +836,7 @@ function overviewView(main) {
       <dl class="list dosinglist">${(e.dosings || []).map(d => `<dt>${esc(agentName(d))}${dosingForm(d) ? `<span class="remark">${esc(dosingForm(d).label)}</span>` : ''}${remarkShown(d) ? `<span class="remark">${esc(remarkShown(d))}</span>` : ''}</dt>${dosingPartsHtml(d)}`).join('')}
       <dt>${T('common.waterChange')}${(a => a != null ? `<span class="remark">${T('overview.shareOfEffectiveVolume', { p: fmt(a, 1) })}${e.waterChangeIntervalDays > 0 ? `, ${T('common.sharePerWeek', { p: fmt(a * 7 / e.waterChangeIntervalDays, 1) })}` : ''}</span>` : '')(waterChangeShare(e))}</dt><dd>${waterVolume(e.waterChangeLiters)} ${intervalText(e.waterChangeIntervalDays)}, ${T('overview.mixedBatchLitres', { v: waterVolume(e.batchLiters) })}</dd></dl></div>`;
   noteWithMore($('#ov-note'), $('#ov-note-more'));
+  usageQuestionEvents();
   if (arranging) enableTileArranging(main); else $('#k-arrange').addEventListener('click', () => { arrangingTiles = true; overviewView(main); });
 }
 
@@ -2894,6 +2933,7 @@ function settingsView(main) {
       <div id="b-list"></div>
       <p class="muted small">${T('backup.downloadHint')}</p>
       <p class="muted small">${T('backup.restoreHint')}</p></div>
+    ${S.usage ? `<div class="card" id="e-usage"><h2>${T('usage.title')}</h2><div id="e-usage-body">${usageSettingsHtml(S.usage)}</div></div>` : ''}
     <div class="card"><h2>${T('settings.data')}</h2><p class="muted small">${T('settings.databaseHint')} <a href="api/measurements">/api/measurements</a> · <a href="api/salts">/api/salts</a> · <a href="api/target-ranges">/api/target-ranges</a></p><p class="muted small" id="e-version"></p>
       <div id="e-update">${updateSettingsHtml(S.update)}</div>
       <p class="muted small">${T('settings.support')}</p>
@@ -2919,6 +2959,7 @@ function settingsView(main) {
   // the version in the accent color (since 2026-12-08), so it stands out of the sentence
   api('version').then(v => { const el = $('#e-version'); if (el) el.innerHTML = T('settings.versionWeb', { version: `<span class="version">${esc(v.label || v.version)}</span>`, api: esc(String(v.apiVersion)) }); }).catch(() => {});
   updateSettingsEvents();
+  usageSettingsEvents();
   // Tanks: show another one, create (then its settings open), delete the shown one
   $('#e-tanks').addEventListener('click', async ev => {
     const show = ev.target.closest('[data-tank]');
