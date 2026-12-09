@@ -62,8 +62,9 @@ public struct UsageConfig: Sendable {
 }
 
 public enum UsageStats {
-    /// The project's own receiver. Not set up yet: until it is, nothing is sent (the switch and the preview work already).
-    public static let endpoint: URL? = nil
+    /// The project's own receiver: a Scaleway Serverless Function in Paris (source: github.com/reefvista/usage-stats), behind the
+    /// project's domain so that the provider can change without a new version. Stores no IP address (see its README).
+    public static let endpoint: URL? = URL(string: "https://stats.reefvista.com/v1/report")
     /// About once a week; the loop looks every few hours whether a week has passed.
     static let interval: Double = 7 * 86_400
 

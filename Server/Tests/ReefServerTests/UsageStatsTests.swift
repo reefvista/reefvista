@@ -79,12 +79,13 @@ struct UsageStatsTests {
         #expect(try await store.usageState(failing).failed)
         #expect(try await store.usageReportDue())   // not counted as sent
 
-        // without a receiver (as in this version) nothing goes out, even when switched on
+        // without a receiver nothing goes out, even when switched on
         let none = UsageConfig(installation: "linux", send: nil)
         #expect(try await !store.usageState(none).receiver)
         try await store.sendUsageReport(none)
         #expect(try await store.usageState(none).sentAt == nil)
-        #expect(UsageStats.endpoint == nil)
+        // the project's own receiver, nothing else
+        #expect(UsageStats.endpoint?.absoluteString == "https://stats.reefvista.com/v1/report")
     }
 
     @Test func askedAtTheSetupAndTheExampleAdditiveDoesNotCount() async throws {
