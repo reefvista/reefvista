@@ -33,6 +33,7 @@ Read this file first, then `README.md`, `CONTRIBUTING.md` (the way from an issue
 | `Server/Data/` | catalogs shipped with the server: test instructions, salts, dosing profiles, additives (each value with a manufacturer source, or confirmed by three users and marked) |
 | `ReefVista/` | Mac app (SwiftUI, Swift Charts, macOS 26): a client of the JSON API; `DataStore.swift` state, `LocalCalculator.swift` offline calculators with ReefCore, `Translation.swift` dictionary |
 | `Dockerfile`, `compose.yaml`, `docker/` | container image (build on `swift:<version>-jammy`, run on `ubuntu:24.04` as user 1000, data in `/data`), compose file, variant with Caddy for HTTPS |
+| `UsageStats/` | receiver of the voluntary anonymous usage statistics (Scaleway Serverless Function behind `stats.reefvista.com`, Node without packages, `npm test`); the server side is `UsageStats.swift` |
 | `homeassistant/` | Home Assistant add-on (`repository.yaml`, `reefvista/config.yaml`, docs, translations), published to the repository `reefvista/home-assistant-addon` with `homeassistant/publish.sh`; image from the `Dockerfile` target `addon`, trusted ingress proxy `--ingress-proxy` in `AuthMiddleware` |
 | `macOS/` | `package-app.sh`: the Mac app as a release ZIP (neutral settings, Universal, signed ad hoc); `package-server.sh` + `install-server.sh`: the server as an archive with a LaunchAgent (no Xcode needed) |
 | `Linux/` | Linux desktop window around the web app (`client/reefvista.py`, GTK 4, WebKitGTK) and scripts for the server (`install-server.sh`, `package-server.sh`) |

@@ -32,3 +32,13 @@ jobs:
         run: cd ReefCore && swift test
       - name: Server tests
         run: cd Server && swift test
+
+  usage-stats:
+    name: Usage statistics receiver tests (Node)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container: node:24-slim
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Receiver tests
+        run: cd UsageStats && npm test
