@@ -41,7 +41,7 @@ struct SettingsView: View {
         [("tanks", tr("tanks.title")), ("tank", tr("common.tank")), ("dosing", tr("settings.dosing")), ("waterChange", tr("common.waterChange")),
          ("testParameters", tr("settings.testParameters")), ("agents", tr("common.product")), ("ownAdditives", tr("additive.groupOwn")),
          ("limits", tr("settings.limits")),
-         ("salts", tr("settings.salts")), ("login", tr("settings.loginSection")), ("exchange", tr("exchange.title")), ("mcp", tr("mcp.title")), ("backup", tr("backup.title"))]
+         ("salts", tr("settings.salts")), ("login", tr("settings.loginSection")), ("exchange", tr("exchange.title")), ("mcp", tr("mcp.title")), ("backup", tr("backup.title")), ("usage", tr("usage.title"))]
     }
 
     var body: some View {
@@ -209,6 +209,7 @@ struct SettingsView: View {
             ExchangeSection()
             MCPSection()
             BackupSection()
+            UsageStatsSection()
             Card(tr("settings.data")) {
                 Text(tr("settings.databaseLocation"))
                     .foregroundStyle(.secondary)

@@ -12,6 +12,7 @@ struct OverviewView: View {
             let e = u.settings
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    UsageQuestion()
                     Text(tr("common.litresEffective", ["v": Units.volumeText(e.volume)]) + " · " + tr("overview.measurementCount", ["n": "\(dataStore.measurements.count)"])
                          + (dataStore.latestMeasurement.map { " · " + tr("overview.latestOn", ["date": dateTimeText($0.time)]) } ?? ""))
                         .foregroundStyle(.secondary)
