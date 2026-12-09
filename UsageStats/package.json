@@ -1,0 +1,10 @@
+{
+  "name": "reefvista-usage-stats",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Receiver of the voluntary anonymous usage statistics of ReefVista (Scaleway Serverless Function)",
+  "license": "GPL-3.0-or-later",
+  "main": "handler.js",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=22" }
+}
