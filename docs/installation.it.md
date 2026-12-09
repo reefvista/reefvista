@@ -626,30 +626,30 @@ container: `docker compose exec reefvista /opt/reefvista/reefserver user NOME`. 
   domestica, così telefono e tablet la raggiungono. Il PC deve essere acceso finché usi l'app.
 - **Synology, QNAP, Unraid:** un progetto compose (ad es. Container Manager → Progetto) con lo stesso `compose.yaml`.
 
-## 10. Add-on di Home Assistant
+## 10. App di Home Assistant
 
-Su Home Assistant OS (o Supervised) ReefVista funziona come add-on e si apre nella barra laterale di Home Assistant, senza un secondo
-accesso (ingress). Si installa dal repository di add-on `https://github.com/reefvista/home-assistant-addon`: aggiungilo in
-**Impostazioni → Componenti aggiuntivi → Raccolta di componenti aggiuntivi → ⋮ → Repository** (oppure apri [questo link](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), che lo
-fa nel tuo Home Assistant), poi installa **ReefVista**. I file dell'add-on stanno qui in `homeassistant/` e vengono copiati là a ogni
+Su Home Assistant OS (o Supervised) ReefVista funziona come app e si apre nella barra laterale di Home Assistant, senza un secondo
+accesso (ingress). Si installa dal repository di app `https://github.com/reefvista/home-assistant-addon`: aggiungilo in
+**Impostazioni → Applicazioni → Installa app → ⋮ → Archivi digitali** (oppure apri [questo link](https://my.home-assistant.io/redirect/supervisor_app/?app=4d7c3219_reefvista&repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), che lo
+fa nel tuo Home Assistant), poi installa **ReefVista**. I file dell'app stanno qui in `homeassistant/` e vengono copiati là a ogni
 rilascio (`reefvista/DOCS.md` è la documentazione mostrata da Home Assistant).
 
 - **Accesso:** le richieste dal proxy ingress di Home Assistant (`REEFVISTA_INGRESS_PROXY`, sempre `172.30.32.2`) non richiedono l'accesso
   a ReefVista; il server si fida dell'indirizzo della connessione, non delle intestazioni. Tutto il resto richiede l'accesso,
   come per ogni server ReefVista.
-- **Fuori da Home Assistant:** la porta `8585/tcp` dell'add-on è inizialmente disattivata. Se attivata, serve l'app per Mac, il server MCP e
+- **Fuori da Home Assistant:** la porta `8585/tcp` dell'app è inizialmente disattivata. Se attivata, serve l'app per Mac, il server MCP e
   i browser, sempre con l'accesso a ReefVista.
 - **Fuori casa:** con l'accesso remoto di Home Assistant stesso (Home Assistant Cloud o il suo indirizzo HTTPS) ReefVista si apre nella
   barra laterale come a casa. La porta parla solo HTTP – non inoltrarla su internet; per l'app per Mac o MCP fuori casa usa una VPN (ad es.
-  l'add-on Tailscale) o un reverse proxy con HTTPS davanti alla porta (sezione 3.4). Entrambi richiedono la porta dell'add-on, aperta
+  l'app Tailscale) o un reverse proxy con HTTPS davanti alla porta (sezione 3.4). Entrambi richiedono la porta dell'app, aperta
   solo nella rete di casa:
-  - **Add-on Tailscale:** installalo, accedi a Tailscale dalla sua interfaccia web, installa l'app Tailscale con lo stesso account sul Mac
+  - **App Tailscale:** installala, accedi a Tailscale dalla sua interfaccia web, installa Tailscale con lo stesso account sul Mac
     o sull'iPhone e apri `http://<indirizzo-tailscale>:8585` – l'indirizzo `100.x.y.z` o il nome breve senza punti; un nome completo
     `….ts.net` solo dopo averlo inserito in **Impostazioni → Indirizzi del server**.
-  - **Add-on Nginx Proxy Manager** (richiede l'add-on MariaDB): un nome per la tua connessione (dominio proprio o l'add-on DuckDNS), porte
+  - **App Nginx Proxy Manager** (richiede l'app MariaDB): un nome per la tua connessione (dominio proprio o l'app DuckDNS), porte
     80 e 443 inoltrate dal router a Home Assistant, un proxy host `reef.example.com` → IP di Home Assistant, porta `8585`, con certificato
-    Let's Encrypt e **Force SSL**. Le porte 80/443 servono un solo add-on (non insieme all'add-on NGINX SSL proxy).
+    Let's Encrypt e **Force SSL**. Le porte 80/443 servono una sola app (non insieme all'app NGINX SSL proxy).
     Inserisci l'indirizzo `https://reef.example.com` in **Impostazioni → Indirizzi del server** come indirizzo internet, altrimenti il
     server rifiuta le richieste con questo nome (vedi 3.4).
-- **Dati:** `/data` dell'add-on, incluso in ogni backup di Home Assistant (l'add-on si ferma durante il backup: `backup: cold`).
-- **Immagine:** `docker build --target addon .` (gira come root come d'uso per gli add-on; `/data` del Supervisor appartiene a root).
+- **Dati:** `/data` dell'app, incluso in ogni backup di Home Assistant (l'app si ferma durante il backup: `backup: cold`).
+- **Immagine:** `docker build --target addon .` (gira come root come d'uso per le app; `/data` del Supervisor appartiene a root).

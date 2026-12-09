@@ -193,6 +193,6 @@ paid developer account, and the App Store terms do not fit the GPL, so such an a
 allows the maintainer to use contributions in that app as well; its income covers the developer account and further work on
 ReefVista.
 
-**What stays free:** everything in this repository – server, web app, Mac app, Linux client, Docker image and Home Assistant add-on –
+**What stays free:** everything in this repository – server, web app, Mac app, Linux client, Docker image and Home Assistant app –
 stays free under GPL-3.0-or-later for good, including every contribution merged here (section 6 of the CLA). You keep the copyright
 of your contribution and may use it however you like.

@@ -613,30 +613,30 @@ zone (`TZ`, for dates and the daily backup at 03:00) and the volume; restart aft
   network, so that phones and tablets reach it. The PC must be running for the app to work.
 - **Synology, QNAP, Unraid:** a compose project (e.g. Container Manager → Project) with the same `compose.yaml`.
 
-## 10. Home Assistant add-on
+## 10. Home Assistant app
 
-On Home Assistant OS (or Supervised) ReefVista runs as an add-on and opens in the Home Assistant sidebar, without a second login
-(ingress). Install it from the add-on repository `https://github.com/reefvista/home-assistant-addon`: add it under **Settings →
-Add-ons → Add-on store → ⋮ → Repositories** (or open [this link](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), which does it in your Home Assistant), then install
-**ReefVista**. The add-on files are kept in `homeassistant/` here and copied there with each release (`reefvista/DOCS.md` is the
+On Home Assistant OS (or Supervised) ReefVista runs as an app and opens in the Home Assistant sidebar, without a second login
+(ingress). Install it from the app repository `https://github.com/reefvista/home-assistant-addon`: add it under **Settings →
+Apps → Install app → ⋮ → Repositories** (or open [this link](https://my.home-assistant.io/redirect/supervisor_app/?app=4d7c3219_reefvista&repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), which does it in your Home Assistant), then install
+**ReefVista**. The app files are kept in `homeassistant/` here and copied there with each release (`reefvista/DOCS.md` is the
 documentation shown in Home Assistant).
 
 - **Sign-in:** requests from Home Assistant's ingress proxy (`REEFVISTA_INGRESS_PROXY`, always `172.30.32.2`) need no ReefVista login;
   the server trusts the address of the connection, not headers. Everything else needs the sign-in, as on every ReefVista
   server.
-- **Outside Home Assistant:** the add-on port `8585/tcp` is off by default. Opened, it serves the Mac app, the MCP server and browsers,
+- **Outside Home Assistant:** the app port `8585/tcp` is off by default. Opened, it serves the Mac app, the MCP server and browsers,
   always with the ReefVista sign-in.
 - **On the go:** through Home Assistant's own remote access (Home Assistant Cloud or its HTTPS address) ReefVista opens in the
   sidebar as at home. The port speaks plain HTTP – do not forward it to the internet; for the Mac app or MCP on the go use a VPN (e.g. the
-  Tailscale add-on) or a reverse proxy with HTTPS in front of the port (section 3.4). Both need the add-on port, opened only in the home
+  Tailscale app) or a reverse proxy with HTTPS in front of the port (section 3.4). Both need the app port, opened only in the home
   network:
-  - **Tailscale add-on:** install it, sign in to Tailscale in its web UI, install the Tailscale app with the same account on the Mac or
+  - **Tailscale app:** install it, sign in to Tailscale in its web UI, install Tailscale with the same account on the Mac or
     iPhone and open `http://<tailscale-address>:8585` – the `100.x.y.z` address or the short name without dots; a full `….ts.net` name
     only after entering it under **Settings → Server addresses**.
-  - **Nginx Proxy Manager add-on** (needs the MariaDB add-on): a name for your connection (own domain or the DuckDNS add-on), ports 80 and
+  - **Nginx Proxy Manager app** (needs the MariaDB app): a name for your connection (own domain or the DuckDNS app), ports 80 and
     443 forwarded to Home Assistant, a proxy host `reef.example.com` → IP of Home Assistant, port `8585`, with a Let's Encrypt certificate
-    and **Force SSL**. Ports 80/443 serve only one add-on (not together with the NGINX SSL proxy add-on).
+    and **Force SSL**. Ports 80/443 serve only one app (not together with the NGINX SSL proxy app).
     Enter `https://reef.example.com` under **Settings → Server addresses** as the internet address, otherwise the server refuses the
     requests with this name (see 3.4).
-- **Data:** `/data` of the add-on, part of every Home Assistant backup (the add-on stops during the backup: `backup: cold`).
-- **Image:** `docker build --target addon .` (runs as root, as add-ons do; the Supervisor's `/data` belongs to root).
+- **Data:** `/data` of the app, part of every Home Assistant backup (the app stops during the backup: `backup: cold`).
+- **Image:** `docker build --target addon .` (runs as root, as apps do; the Supervisor's `/data` belongs to root).
