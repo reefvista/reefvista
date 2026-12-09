@@ -96,7 +96,11 @@ Large files: find the place with `grep -n` and read with an offset and limit, ne
   the maintainer (repository owner) needs no further confirmation: its statement says “measured by the maintainer (YYYY-MM-DD)”, and it is
   marked the same way.
 - No analytics or tracking SDKs, no calls to third-party services except where the user asks for it (e.g. ICP lab links) or switches it
-  on (the voluntary update check, off by default, asks only GitHub's release list and sends no data).
+  on (the voluntary update check, off by default, asks only GitHub's release list and sends no data). The one exception that sends
+  data: the **voluntary anonymous usage statistics** (`UsageStats.swift`), off by default, switched on only by the user (setting, setup
+  question or a one-time question), sent about weekly to the project's own receiver. A report holds only a random ID (new each time it is
+  switched on), version, kind of installation, app language, processor and yes/no per area in use – never values, names, notes or
+  addresses – and the apps show it before it is sent. Adding a field to it needs the maintainer's decision.
 
 **Security** (lessons of the code review)
 - SQL only with bound parameters (`SQLite.swift`), never string-built statements.

@@ -173,6 +173,8 @@ extension Backup {
             if tables.contains("benutzer") { try c.exec("DELETE FROM benutzer") }
             if tables.contains("sitzung") { try c.exec("DELETE FROM sitzung") }
             if tables.contains("setting") { try c.exec("DELETE FROM setting WHERE key = 'mcpTokens'") }
+            // the usage statistics ID belongs to this installation: a server set up from the copy asks again and makes its own
+            if tables.contains("setting") { try c.exec("DELETE FROM setting WHERE key = 'usageStats'") }
             try c.exec("VACUUM")
         }
         return try Data(contentsOf: URL(fileURLWithPath: tmp))

@@ -45,6 +45,7 @@ struct BackupAPITests {
         _ = try await store.createMeasurement(m)
         #expect(try await store.createFirstUser(name: "tester", passwordText: "invented-password-1"))
         _ = try await store.createMCPToken(name: "agent")
+        try await store.setUsageStats(enabled: true, language: "de")
         let settings = BackupSettings(folder: folder + "/backups", daily: true, at: "04:30", keep: 12)
         try "not a backup".write(toFile: folder + "/backups-other.txt", atomically: true, encoding: .utf8)
         let app = Application(router: API.router(store: store, publicDir: nil, access: .noLogin, backups: settings))
@@ -75,6 +76,7 @@ struct BackupAPITests {
                 #expect(try c.query("SELECT COUNT(*) AS n FROM user").first?["n"]?.int == 0)
                 #expect(try c.query("SELECT COUNT(*) AS n FROM session").first?["n"]?.int == 0)
                 #expect(try c.query("SELECT value FROM setting WHERE key = 'mcpTokens'").isEmpty)
+                #expect(try c.query("SELECT value FROM setting WHERE key = 'usageStats'").isEmpty)
                 // nothing of the hash remains in free pages either
                 #expect(try Data(contentsOf: URL(fileURLWithPath: copy)).range(of: Data("tester".utf8)) == nil)
             }
