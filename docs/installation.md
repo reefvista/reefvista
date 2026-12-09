@@ -297,7 +297,7 @@ the LaunchAgent `com.reefvista.server` (port 8585, change it with `--port` and `
 - **Update from the app:** with the update check on (Settings → Data), a server installed this way shows **Install now** for a new
   version. It downloads the archive from the release page, checks its signature, and runs its `install.sh` as above.
 - **Remove:** `./install.sh --uninstall`. The database stays.
-- `Ops/deploy.sh` (3.2) uses the same folders and service name; a Mac uses one way or the other.
+- `Ops/deploy.sh` (3.2) uses the same folders and service name; a Mac uses one way or the other. `deploy.sh` does not deploy to a server set up by `install.sh` (that would remove **Install now**). Switching from `deploy.sh` to the archive works at any time: make a backup, then run `install.sh` of the archive.
 
 ## 4. Web app
 

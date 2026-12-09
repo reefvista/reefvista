@@ -304,7 +304,7 @@ il LaunchAgent `com.reefvista.server` (porta 8585, modificabile con `--port` e `
   **Installa ora** per una nuova versione. Scarica l'archivio dalla pagina della release, ne verifica la firma ed esegue il suo
   `install.sh` come sopra.
 - **Rimuovere:** `./install.sh --uninstall`. Il database resta.
-- `Ops/deploy.sh` (3.2) usa le stesse cartelle e lo stesso nome del servizio; un Mac usa l'una o l'altra via.
+- `Ops/deploy.sh` (3.2) usa le stesse cartelle e lo stesso nome del servizio; un Mac usa l'una o l'altra via. Su un server installato con `install.sh`, `deploy.sh` non distribuisce (altrimenti **Installa ora** sparirebbe). Passare da `deploy.sh` all'archivio è possibile in ogni momento: prima fai un backup, poi esegui `install.sh` dell'archivio.
 
 ## 4. Web app
 

@@ -8,6 +8,13 @@ set -a; source Ops/local.env; set +a   # exported for the template step
 : "${HOST:?}" "${BACKUP_DIR:?}"
 [[ "$HOST" =~ ^[A-Za-z0-9._@-]+$ ]] || { echo "Ops/local.env: HOST may only contain letters, digits and . _ @ -"; exit 1; }
 export LABEL="${LABEL:-com.reefvista.server}"   # LaunchAgent label; neutral default
+# A server installed with install.sh from a release archive updates itself (Install now in the app); deploying over it would
+# replace its LaunchAgent and remove the update button. A Mac uses one way or the other (docs/installation.md).
+if ssh "$HOST" "grep -q REEFVISTA_INSTALLED_BY \"\$HOME/Library/LaunchAgents/$LABEL.plist\" 2>/dev/null"; then
+  echo "$HOST runs a server installed with install.sh from a release archive: update it with Install now in the app"
+  echo "(Settings → Data) or with install.sh of the newer archive, not with deploy.sh."
+  exit 1
+fi
 export PROXY="${PROXY:-none}"                   # access from the internet: none (default) or apache
 case "$PROXY" in
   none) ;;
