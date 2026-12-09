@@ -5,7 +5,7 @@
 
 // Version of the app (same as ReefCore AppVersion.version, checked by a test) and build number (raise with every release)
 MARKETING_VERSION = 2026.12.0
-CURRENT_PROJECT_VERSION = 11
+CURRENT_PROJECT_VERSION = 12
 
 PRODUCT_BUNDLE_IDENTIFIER = com.reefvista.app
 DEVELOPMENT_TEAM =
