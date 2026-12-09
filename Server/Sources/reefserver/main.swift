@@ -125,9 +125,12 @@ case "serve":
     // an update started from the app ends with this start: installed, or the previous version came back
     try await store.settleUpdateInstall()
     UpdateAPI.startDaily(store: store, config: updates)
+    // Voluntary anonymous usage statistics (off until switched on; nothing is sent while no receiver is set up)
+    let usage = UsageConfig(installation: updates.installation)
+    UsageAPI.startWeekly(store: store, config: usage)
     let app = Application(router: API.router(store: store, publicDir: web, access: AccessPolicy(allowedHosts: allowedHosts,
                                                                                          ingressProxy: ingressProxy),
-                                      backups: backups, updates: updates),
+                                      backups: backups, updates: updates, usage: usage),
                           configuration: .init(address: .hostname(host, port: port), serverName: "reefserver"))
     try await app.runService()
 
