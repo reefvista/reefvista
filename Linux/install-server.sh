@@ -68,13 +68,21 @@ else
   TEMPLATE="$PWD/Linux/reefvista-server.service.template"
 fi
 
-NEW_VERSION=$("$SRC_BIN" version 2>/dev/null | awk '{print $2}')
+# Version as the apps show it ("2026.12.0 Beta 5"); the old one only when this is an update
+label() { "$1" version 2>/dev/null | sed -e 's/^reefserver //' -e 's/ (API.*//'; }
+NEW_VERSION=$(label "$SRC_BIN")
+OLD_VERSION=$([[ -x "$OPT/reefserver" ]] && label "$OPT/reefserver" || true)
 systemctl --user stop "$UNIT" 2>/dev/null || true
 
 # Update: copy the database first (the new version may migrate it when it starts; it also copies before a migration itself).
+UPDATE=0; BACKUP_FILE=""
 if [[ -f "$DATA/reefvista.sqlite" ]]; then
-  "$SRC_BIN" backup --db "$DATA/reefvista.sqlite" --to "$DATA/backups" --prefix reefvista-before-update- --keep 10 \
-    || echo "Note: the database could not be copied before the update."
+  UPDATE=1
+  if out=$("$SRC_BIN" backup --db "$DATA/reefvista.sqlite" --to "$DATA/backups" --prefix reefvista-before-update- --keep 10); then
+    BACKUP_FILE=$(sed -n 's/^Backup: //p' <<<"$out" | tail -1)
+  else
+    echo "Note: the database could not be copied before the update."
+  fi
 fi
 
 mkdir -p "$OPT" "$UNIT_DIR"
@@ -100,7 +108,14 @@ fi
 sleep 1
 if systemctl --user is-active --quiet "$UNIT"; then
   echo "ReefVista server $NEW_VERSION runs on port $PORT (systemctl --user status $UNIT)."
-  echo "First start: open http://<this machine>:$PORT and create the user."
+  # First start only while the server has no user yet (also after an update of a server that was never set up);
+  # without an answer from the server a new database counts as a first start
+  setup=$(curl -fsS --retry 5 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$PORT/api/setup" 2>/dev/null || true)
+  if [[ "$setup" =~ \"needsSetup\"\ *:\ *true ]] || { [[ -z "$setup" ]] && (( ! UPDATE )); }; then
+    echo "First start: open http://<this machine>:$PORT and create the user."
+  elif (( UPDATE )); then
+    echo "Updated${OLD_VERSION:+ from $OLD_VERSION} to $NEW_VERSION: your data is kept${BACKUP_FILE:+ (backup before the update: $BACKUP_FILE)}."
+  fi
 else
   echo "The service did not start: journalctl --user -u $UNIT"
   exit 1
