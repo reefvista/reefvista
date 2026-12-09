@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.0-beta.6
+
+- **Version with its beta stage** in the settings of the app, e.g. “2026.12.0 Beta 6”.
+- **ICP analyses from ATI**: the report button leads to the analysis in your ATI account, also after you deleted the share link.
+  On the first start the add-on copies the database, then moves the links of ATI analyses imported earlier.
+- Release files are signed. For the add-on nothing changes: Home Assistant offers the update as before.
+
 ## 2026.12.0-beta.5
 
 - **ICP analyses from the ATI lab**: import by share link or from ATI's CSV export, like those of Fauna Marin and Tropic Marin.

@@ -278,7 +278,7 @@ tar -xzf reefvista-server-*-macos.tar.gz
 cd reefvista-server-*-macos && ./install.sh
 ```
 
-**Firma:** ogni file di una release ha anche una firma `.sig` (dalla release successiva a 2026.12.0 Beta 5). Se ReefVista è già installato, verifica un nuovo archivio prima di estrarlo; il programma installato conosce la chiave del progetto:
+**Firma:** ogni file di una release ha anche una firma `.sig` (da 2026.12.0 Beta 6). Se ReefVista è già installato, verifica un nuovo archivio prima di estrarlo; il programma installato conosce la chiave del progetto:
 
 ```bash
 ~/.local/opt/reefvista/reefserver verify reefvista-server-*-macos.tar.gz
@@ -543,7 +543,7 @@ cd reefvista-server-<versione>-linux-<arch>
 ./install.sh --port 8585
 ```
 
-**Firma:** ogni file di una release ha anche una firma `.sig` (dalla release successiva a 2026.12.0 Beta 5). Se ReefVista è già installato, verifica un nuovo archivio prima di estrarlo; il programma installato conosce la chiave del progetto:
+**Firma:** ogni file di una release ha anche una firma `.sig` (da 2026.12.0 Beta 6). Se ReefVista è già installato, verifica un nuovo archivio prima di estrarlo; il programma installato conosce la chiave del progetto:
 
 ```bash
 ~/.local/opt/reefvista/reefserver verify reefvista-server-*-linux-*.tar.gz
