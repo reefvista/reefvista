@@ -300,6 +300,9 @@ den LaunchAgent `com.reefvista.server` ein (Port 8585, `--port` und `--host` än
 - **Aktualisieren:** das Archiv der neuen Version entpacken und `./install.sh` noch einmal ausführen. Das Skript sichert die Datenbank
   vorher (`reefvista-before-update-…`), die Daten bleiben. Port und Adresse bleiben wie installiert, außer du gibst `--port`/`--host`
   erneut an. Startet die neue Version nicht, kommt die vorherige mit der Datenbank von vor dem Update zurück.
+- **Aktualisieren aus der App:** Mit eingeschalteter Update-Prüfung (Einstellungen → Daten) zeigt ein so installierter Server bei
+  einer neuen Version **Jetzt installieren**. Er lädt das Archiv von der Release-Seite, prüft die Signatur und führt dessen
+  `install.sh` aus wie oben.
 - **Entfernen:** `./install.sh --uninstall`. Die Datenbank bleibt.
 - `Ops/deploy.sh` (3.2) nutzt dieselben Ordner und denselben Dienstnamen; ein Mac nutzt entweder den einen oder den anderen Weg.
 
@@ -550,7 +553,9 @@ Nur bei einem unveränderten ReefVista-Release meldet es „Signature valid“.
 Es installiert wie Schritt 2 unten und setzt zusätzlich `loginctl enable-linger` (der Server läuft ab dem Start ohne Anmeldung;
 abschalten mit `--no-linger`). Das `install.sh` eines neueren Archivs aktualisiert: Programm, Web-App und Kataloge werden ersetzt,
 die Datenbank bleibt und wird vorher nach `~/.local/share/ReefVista/backups` kopiert; Port und Adresse bleiben wie installiert, und
-startet die neue Version nicht, kommt die vorherige mit der Datenbank von vor dem Update zurück. Gebaut wird das Archiv mit
+startet die neue Version nicht, kommt die vorherige mit der Datenbank von vor dem Update zurück. **Jetzt installieren** unter
+Einstellungen → Daten macht dasselbe aus der App (mit eingeschalteter Update-Prüfung): laden, Signatur prüfen, dann das
+`install.sh` des Archivs. Gebaut wird das Archiv mit
 `Linux/package-server.sh` auf der ältesten Distribution, auf der es laufen soll (es nutzt die Bibliotheken dieses Systems).
 
 **Aus dem Quellcode:**

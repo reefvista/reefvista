@@ -294,6 +294,8 @@ the LaunchAgent `com.reefvista.server` (port 8585, change it with `--port` and `
 - **Update:** unpack the archive of the new version and run `./install.sh` again. The script backs up the database first
   (`reefvista-before-update-…`), the data stays. Port and address stay as installed unless you give `--port`/`--host` again. If the
   new version does not start, the previous one comes back with the database from before the update.
+- **Update from the app:** with the update check on (Settings → Data), a server installed this way shows **Install now** for a new
+  version. It downloads the archive from the release page, checks its signature, and runs its `install.sh` as above.
 - **Remove:** `./install.sh --uninstall`. The database stays.
 - `Ops/deploy.sh` (3.2) uses the same folders and service name; a Mac uses one way or the other.
 
@@ -542,7 +544,8 @@ It says “Signature valid” only for an unchanged ReefVista release.
 It installs like step 2 below and also sets `loginctl enable-linger` (server runs from boot without a login; skip with
 `--no-linger`). Running a newer archive's `install.sh` updates: program, web app and catalogues are replaced, the database stays
 and is copied to `~/.local/share/ReefVista/backups` first; port and address stay as installed, and if the new version does not start,
-the previous one comes back with the database from before the update. The archive is built with `Linux/package-server.sh`
+the previous one comes back with the database from before the update. **Install now** under Settings → Data does the same from
+the app (with the update check on): download, signature check, then the archive's `install.sh`. The archive is built with `Linux/package-server.sh`
 on the oldest distribution it should run on (it links against that system's libraries).
 
 **From source:**

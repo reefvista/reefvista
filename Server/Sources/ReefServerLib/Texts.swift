@@ -210,6 +210,30 @@ let serverTexts: [String: (de: String, it: String, en: String)] = [
         "Gerade erst geprüft. Versuch es in einer Minute wieder.",
         "Appena controllato. Riprova tra un minuto.",
         "Just checked. Try again in a minute."),
+    "update.installNotPossible": (
+        "Dieser Server kann sich nicht selbst aktualisieren: Das geht nur bei einer Installation mit install.sh aus dem Release-Archiv und wenn eine neuere Version gefunden wurde.",
+        "Questo server non può aggiornarsi da solo: funziona solo con un'installazione fatta con install.sh dall'archivio della release e se è stata trovata una versione più recente.",
+        "This server cannot update itself: that works only for an installation made with install.sh from the release archive and when a newer version was found."),
+    "update.installRunning": (
+        "Ein Update läuft bereits.",
+        "Un aggiornamento è già in corso.",
+        "An update is already running."),
+    "update.downloadFailed": (
+        "Das Archiv konnte nicht von GitHub geladen werden. Versuch es später noch einmal.",
+        "Non è stato possibile scaricare l'archivio da GitHub. Riprova più tardi.",
+        "The archive could not be downloaded from GitHub. Try again later."),
+    "update.signatureInvalid": (
+        "Die Signatur des Archivs passt nicht: Es wird nicht installiert.",
+        "La firma dell'archivio non corrisponde: non viene installato.",
+        "The archive's signature does not match: it is not installed."),
+    "update.archiveInvalid": (
+        "Das Archiv ist nicht vollständig oder enthält nicht die erwartete Version: Es wird nicht installiert.",
+        "L'archivio non è completo o non contiene la versione attesa: non viene installato.",
+        "The archive is incomplete or does not contain the expected version: it is not installed."),
+    "update.startFailed": (
+        "Das Update konnte nicht gestartet werden. Die bisherige Version läuft weiter.",
+        "Non è stato possibile avviare l'aggiornamento. La versione attuale continua a funzionare.",
+        "The update could not be started. The current version keeps running."),
     "icp.linkMeasurementNotFound": (
         "Diese Messung gibt es in diesem Becken nicht.",
         "Questa misurazione non esiste in questa vasca.",

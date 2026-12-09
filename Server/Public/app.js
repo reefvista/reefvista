@@ -723,12 +723,19 @@ function updateSettingsHtml(u) {
   if (!u.supported) return `<p class="muted small">${T('update.addon')}</p>`;
   const status = !u.enabled ? '' : !u.checkedAt ? T('update.notYet')
     : u.failed ? T('update.failed', { date: dateTime(u.checkedAt) })
-    : u.newer ? `<strong>${T('update.newer', { version: `<span class="version">${esc(u.latest.label)}</span>` })}</strong> <a href="${esc(webUrl(u.latest.url) || '')}" target="_blank" rel="noopener">${T('update.releasePage')}</a><br>${T('update.steps.' + (['docker', 'macos', 'linux'].includes(u.installation) ? u.installation : 'linux'), { tag: u.latest.stage ? 'beta' : 'latest' })}`
+    : u.newer ? `<strong>${T('update.newer', { version: `<span class="version">${esc(u.latest.label)}</span>` })}</strong> <a href="${esc(webUrl(u.latest.url) || '')}" target="_blank" rel="noopener">${T('update.releasePage')}</a><br>${u.canInstall ? T('update.installHint') : T('update.steps.' + (['docker', 'macos', 'linux'].includes(u.installation) ? u.installation : 'linux'), { tag: u.latest.stage ? 'beta' : 'latest' })}`
     : T('update.upToDate', { version: esc(u.current), date: dateTime(u.checkedAt) });
+  const i = u.install;
+  const install = !i ? '' : `<p class="small" id="e-update-install">${i.state === 'running' ? T('update.installRunning', { version: esc(i.label) })
+    : i.state === 'installed' ? T('update.installed', { version: esc(i.label), date: dateTime(i.finishedAt) })
+    : `<strong>${T('update.installFailed', { version: esc(i.label), date: dateTime(i.finishedAt) })}</strong>${i.log ? ' ' + T('update.installLog', { path: `<code>${esc(i.log)}</code>` }) : ''}`}</p>`;
+  const buttons = [u.enabled ? `<button type="button" class="button" id="e-update-check">${T('update.checkNow')}</button>` : '',
+    u.canInstall && i?.state !== 'running' ? `<button type="button" class="button primary" id="e-update-install-now">${T('update.installNow')}</button>` : ''].join('');
   return `<label class="switch field wide"><input type="checkbox" id="e-update-on" ${u.enabled ? 'checked' : ''}> ${T('update.enable')}</label>
     <p class="muted small">${T('update.enableHint')}</p>
     <label class="switch field wide"><input type="checkbox" id="e-update-betas" ${u.includeBetas ? 'checked' : ''} ${u.enabled ? '' : 'disabled'}> ${T('update.betas')}</label>
-    ${u.enabled ? `<p class="small" id="e-update-status">${status}</p><div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="e-update-check">${T('update.checkNow')}</button></div>` : ''}
+    ${u.enabled ? `<p class="small" id="e-update-status">${status}</p>` : ''}${install}
+    ${buttons ? `<div class="actions" style="justify-content:flex-start">${buttons}</div>` : ''}
     <div id="e-update-message"></div>`;
 }
 function updateSettingsEvents() {
@@ -739,6 +746,28 @@ function updateSettingsEvents() {
   $('#e-update-on')?.addEventListener('change', ev => api('update', { method: 'PUT', body: { enabled: ev.target.checked } }).then(show).catch(fail));
   $('#e-update-betas')?.addEventListener('change', ev => api('update', { method: 'PUT', body: { includeBetas: ev.target.checked } }).then(show).catch(fail));
   $('#e-update-check')?.addEventListener('click', ev => { ev.target.disabled = true; api('update/check', { method: 'POST' }).then(show).catch(e => { ev.target.disabled = false; fail(e); }); });
+  $('#e-update-install-now')?.addEventListener('click', ev => {
+    const u = S.update;
+    if (!confirm(T('update.installConfirm', { version: u.latest.label }))) return;
+    const note = text => { const m = $('#e-update-message'); if (m) m.innerHTML = messages([{ level: 'info', text }]); };
+    box.querySelectorAll('button, input').forEach(b => { b.disabled = true; });
+    note(T('update.installLoading'));
+    api('update/install', { method: 'POST' }).then(state => {
+      S.update = state;
+      note(T('update.installStarted', { version: state.install?.label || u.latest.label }));
+      waitForUpdate();
+    }).catch(e => { show(S.update); fail(e); });
+  });
+}
+/** After the start of an update: the server stops, install.sh swaps the files and starts it again. Asks until the update has
+ *  ended (the next start settles it as installed or failed), then reloads the page for the new web app. */
+function waitForUpdate() {
+  const until = Date.now() + 10 * 60_000;
+  const ask = () => api('update').then(u => {
+    if (u.install && u.install.state !== 'running') return location.reload();
+    if (Date.now() < until) setTimeout(ask, 3000);
+  }).catch(() => { if (Date.now() < until) setTimeout(ask, 3000); });
+  setTimeout(ask, 5000);
 }
 
 function overviewView(main) {

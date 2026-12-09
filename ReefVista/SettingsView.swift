@@ -1456,6 +1456,8 @@ struct UpdateCheckSection: View {
     @Environment(DataStore.self) private var dataStore
     @State private var busy = false
     @State private var failure: String?
+    @State private var asking = false
+    @State private var progress: String?
     private struct Switches: Encodable { var enabled: Bool?; var includeBetas: Bool? }
 
     var body: some View {
@@ -1472,6 +1474,16 @@ struct UpdateCheckSection: View {
                     status(u)
                     Button(tr("update.checkNow")) { check() }.disabled(busy || dataStore.offline)
                 }
+                if let i = u.install { installStatus(i) }
+                if u.canInstall == true, u.install?.state != "running", let r = u.latest {
+                    Button(tr("update.installNow")) { asking = true }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(busy || dataStore.offline)
+                        .confirmationDialog(tr("update.installConfirm", ["version": r.label]), isPresented: $asking) {
+                            Button(tr("update.installNow")) { install() }
+                        }
+                }
+                if let progress { Text(progress).foregroundStyle(.secondary) }
                 if let failure { Text(failure).foregroundStyle(.red) }
             }
         }
@@ -1485,10 +1497,52 @@ struct UpdateCheckSection: View {
         } else if u.newer, let r = u.latest {
             Text(accented(tr("update.newer", ["version": r.label]), [r.label])).fontWeight(.semibold)
             if let link = webURL(r.url) { Button(tr("update.releasePage")) { NSWorkspace.shared.open(link) } }
-            Text(tr("update.steps." + (["docker", "macos", "linux"].contains(u.installation) ? u.installation : "linux"), ["tag": r.stage == nil ? "latest" : "beta"]))
+            Text(u.canInstall == true ? tr("update.installHint")
+                 : tr("update.steps." + (["docker", "macos", "linux"].contains(u.installation) ? u.installation : "linux"), ["tag": r.stage == nil ? "latest" : "beta"]))
                 .scaledFont(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         } else {
             Text(tr("update.upToDate", ["version": u.current, "date": dateTimeText(u.checkedAt ?? 0)])).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private func installStatus(_ i: UpdateState.Install) -> some View {
+        switch i.state {
+        case "running": Text(tr("update.installRunning", ["version": i.label])).foregroundStyle(.secondary)
+        case "installed": Text(tr("update.installed", ["version": i.label, "date": dateTimeText(i.finishedAt ?? 0)])).foregroundStyle(.secondary)
+        default:
+            Text(tr("update.installFailed", ["version": i.label, "date": dateTimeText(i.finishedAt ?? 0)])).fontWeight(.semibold)
+            if let log = i.log { Text(tr("update.installLog", ["path": log])).scaledFont(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
+        }
+    }
+
+    /// Starts the update on the server, then asks until the server's next start has settled it (installed or failed) and loads
+    /// everything again from the new server (like `waitForUpdate` in app.js).
+    private func install() {
+        busy = true
+        progress = tr("update.installLoading")
+        Task {
+            defer { busy = false }
+            do {
+                let state: UpdateState = try await dataStore.api.send("update/install", method: "POST", Switches())
+                dataStore.updateState = state
+                failure = nil
+                progress = tr("update.installStarted", ["version": state.install?.label ?? state.latest?.label ?? ""])
+            } catch {
+                progress = nil
+                failure = error.localizedDescription
+                return
+            }
+            let until = Date().addingTimeInterval(10 * 60)
+            try? await Task.sleep(for: .seconds(5))
+            while Date() < until {
+                if let u: UpdateState = try? await dataStore.api.get("update"), let i = u.install, i.state != "running" {
+                    progress = nil
+                    await dataStore.load(reconnect: true)
+                    return
+                }
+                try? await Task.sleep(for: .seconds(3))
+            }
+            progress = nil
         }
     }
 
