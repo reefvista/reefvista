@@ -101,6 +101,10 @@ Un nuovo server non ha né utenti né indirizzi. La prima volta che si apre la w
 - **Utente e password** (almeno 10 caratteri) – l'account per l'accesso, nella rete di casa come tramite l'indirizzo internet.
 - **Indirizzo nella rete di casa** – precompilato con l'indirizzo in uso.
 - **Indirizzo internet** (facoltativo) – solo se il server è raggiungibile dall'esterno tramite un proxy HTTPS (3.4).
+- **Statistiche d'uso anonime** (facoltative, solo se spuntate) – una volta alla settimana un identificativo casuale, versione, tipo di
+  installazione, lingua dell'app, processore e sì o no per ogni area usata vanno a `stats.reefvista.com`, mai valori o nomi
+  ([informativa sulla privacy](https://reefvista.com/privacy.html#usage-statistics), in inglese). Impostazioni → «Statistiche d'uso anonime» mostra il messaggio esatto e le disattiva;
+  un server configurato prima chiede una volta nella panoramica.
 
 La configurazione è possibile una sola volta e solo direttamente da una rete privata (ad es. `192.168.x.x`, `10.x.x.x`,
 `172.16–31.x.x`, il server stesso, un indirizzo Tailscale `100.x.y.z`, indirizzi IPv6 locali), mai tramite il proxy. Dopo, il

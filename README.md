@@ -80,7 +80,9 @@ the free version, which stays free under the GPL for good.
 
 ## Support
 
-ReefVista is free, without ads and without tracking. If it helps you with your reef, you can support its development on
+ReefVista is free, without ads and without tracking. The anonymous usage statistics are off by default and are sent only if you
+switch them on: once a week a random ID, the version, the kind of installation, language, processor and yes/no per area in use,
+never your values ([what is stored](https://reefvista.com/privacy.html#usage-statistics)). If ReefVista helps you with your reef, you can support its development on
 [Ko-fi](https://ko-fi.com/reefvista) – thank you!
 
 ## License

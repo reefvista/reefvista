@@ -79,7 +79,9 @@ App für Apple-Geräte neben der freien Variante, die für immer frei unter der 
 
 ## Unterstützen
 
-ReefVista ist kostenlos, ohne Werbung und ohne Tracking. Wenn dir die App bei deinem Riff hilft, kannst du die Entwicklung auf
+ReefVista ist kostenlos, ohne Werbung und ohne Tracking. Die anonyme Nutzungsstatistik ist ab Werk aus und wird nur gesendet, wenn du
+sie einschaltest: einmal pro Woche eine Zufallskennung, die Version, die Installationsart, Sprache, Prozessor und je Bereich ja oder
+nein, nie deine Werte ([was gespeichert wird](https://reefvista.com/privacy.html#usage-statistics), englisch). Wenn dir die App bei deinem Riff hilft, kannst du die Entwicklung auf
 [Ko-fi](https://ko-fi.com/reefvista) unterstützen – danke!
 
 ## Lizenz

@@ -84,8 +84,10 @@ per i dispositivi Apple accanto alla versione libera, che resta per sempre liber
 
 ## Sostieni il progetto
 
-ReefVista è gratuito, senza pubblicità e senza tracciamento. Se ti aiuta con il tuo acquario di barriera, puoi sostenerne lo
-sviluppo su [Ko-fi](https://ko-fi.com/reefvista) – grazie!
+ReefVista è gratuito, senza pubblicità e senza tracciamento. Le statistiche d'uso anonime sono disattivate di fabbrica e vengono
+inviate solo se le attivi: una volta alla settimana un identificativo casuale, la versione, il tipo di installazione, lingua,
+processore e sì o no per ogni area usata, mai i tuoi valori ([cosa viene salvato](https://reefvista.com/privacy.html#usage-statistics), in inglese). Se ti aiuta con il tuo
+acquario di barriera, puoi sostenerne lo sviluppo su [Ko-fi](https://ko-fi.com/reefvista) – grazie!
 
 ## Licenza
 
