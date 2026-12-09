@@ -203,9 +203,9 @@ let serverTexts: [String: (de: String, it: String, en: String)] = [
         "Link di condivisione non valido. Atteso ad es. https://lab.tropic-marin.com/de/share/analysis/1234567, https://lab.faunamarin.de/de/share/analysis/2345678 oppure https://lab.atiaquaristik.com/share/5a6b7c8d9e.",
         "Not a valid share link. Expected e.g. https://lab.tropic-marin.com/de/share/analysis/1234567, https://lab.faunamarin.de/de/share/analysis/2345678 or https://lab.atiaquaristik.com/share/5a6b7c8d9e."),
     "update.notSupported": (
-        "In dieser Installation gibt es keine Update-Prüfung: Updates des Add-ons bietet Home Assistant selbst an.",
-        "In questa installazione non c'è il controllo degli aggiornamenti: gli aggiornamenti del componente aggiuntivo li offre Home Assistant stesso.",
-        "This installation has no update check: Home Assistant offers updates of the add-on itself."),
+        "In dieser Installation gibt es keine Update-Prüfung: Updates der App bietet Home Assistant selbst an.",
+        "In questa installazione non c'è il controllo degli aggiornamenti: gli aggiornamenti dell'app li offre Home Assistant stesso.",
+        "This installation has no update check: Home Assistant offers updates of the app itself."),
     "update.tooOften": (
         "Gerade erst geprüft. Versuch es in einer Minute wieder.",
         "Appena controllato. Riprova tra un minuto.",

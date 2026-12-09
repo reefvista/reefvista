@@ -1,5 +1,5 @@
-# Home Assistant add-on repository of ReefVista: published as https://github.com/reefvista/home-assistant-addon (Home Assistant needs
+# Home Assistant app repository of ReefVista (formerly called add-on): published as https://github.com/reefvista/home-assistant-addon (Home Assistant needs
 # this file at the top of a repository). The files are kept here and copied there with homeassistant/publish.sh at every release.
-name: ReefVista add-on
+name: ReefVista
 url: https://github.com/reefvista/home-assistant-addon
 maintainer: ReefVista
