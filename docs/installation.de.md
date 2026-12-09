@@ -629,7 +629,7 @@ wieder (`restart: unless-stopped`).
 
 Unter Home Assistant OS (oder Supervised) läuft ReefVista als App und öffnet sich in der Seitenleiste von Home Assistant, ohne zweite
 Anmeldung (Ingress). Installiert wird es aus dem App-Repository `https://github.com/reefvista/home-assistant-addon`: unter
-**Einstellungen → Apps → App-Store → ⋮ → Repositorys** eintragen (oder [diesen Link](https://my.home-assistant.io/redirect/supervisor_app/?app=4d7c3219_reefvista&repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon) öffnen, der das in deinem Home
+**Einstellungen → Apps → App installieren → ⋮ → Repositorys** eintragen (oder [diesen Link](https://my.home-assistant.io/redirect/supervisor_app/?app=4d7c3219_reefvista&repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon) öffnen, der das in deinem Home
 Assistant erledigt), dann **ReefVista** installieren. Die App-Dateien liegen hier in `homeassistant/` und werden mit jedem Release
 dorthin kopiert (`reefvista/DOCS.md` ist die Doku, die Home Assistant anzeigt).
 

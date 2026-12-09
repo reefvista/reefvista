@@ -14,7 +14,7 @@ accesso. I dati restano sul tuo computer Home Assistant e fanno parte dei suoi b
 ## Installazione
 
 1. Clicca il pulsante in alto – oppure aggiungi `https://github.com/reefvista/home-assistant-addon` in
-   **Impostazioni → App → App store → ⋮ → Repository**.
+   **Impostazioni → Applicazioni → Installa app → ⋮ → Archivi digitali**.
 2. Installa **ReefVista**, avvialo e attiva **Mostra nella barra laterale**.
 3. Apri ReefVista dalla barra laterale e crea l'utente al primo avvio.
 

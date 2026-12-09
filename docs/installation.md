@@ -617,7 +617,7 @@ zone (`TZ`, for dates and the daily backup at 03:00) and the volume; restart aft
 
 On Home Assistant OS (or Supervised) ReefVista runs as an app and opens in the Home Assistant sidebar, without a second login
 (ingress). Install it from the app repository `https://github.com/reefvista/home-assistant-addon`: add it under **Settings →
-Apps → App store → ⋮ → Repositories** (or open [this link](https://my.home-assistant.io/redirect/supervisor_app/?app=4d7c3219_reefvista&repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), which does it in your Home Assistant), then install
+Apps → Install app → ⋮ → Repositories** (or open [this link](https://my.home-assistant.io/redirect/supervisor_app/?app=4d7c3219_reefvista&repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), which does it in your Home Assistant), then install
 **ReefVista**. The app files are kept in `homeassistant/` here and copied there with each release (`reefvista/DOCS.md` is the
 documentation shown in Home Assistant).
 

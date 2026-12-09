@@ -5,7 +5,7 @@ with its web app inside Home Assistant. Interface in English, German and Italian
 
 ## Installation
 
-1. Add the repository `https://github.com/reefvista/home-assistant-addon` in Home Assistant: **Settings → Apps → App store →
+1. Add the repository `https://github.com/reefvista/home-assistant-addon` in Home Assistant: **Settings → Apps → Install app →
    ⋮ → Repositories** – or open [this link](https://my.home-assistant.io/redirect/supervisor_app/?app=4d7c3219_reefvista&repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), which does it in your Home Assistant.
 2. Install **ReefVista**, start it and turn on **Show in sidebar**.
 3. Open ReefVista from the sidebar. On the first start it asks for a user name and password: they are only needed when you open

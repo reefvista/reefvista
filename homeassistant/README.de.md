@@ -14,7 +14,7 @@ bleiben auf deinem Home-Assistant-Rechner und sind Teil seiner Sicherungen. Ober
 ## Installieren
 
 1. Klick auf den Knopf oben – oder trag `https://github.com/reefvista/home-assistant-addon` unter
-   **Einstellungen → Apps → App-Store → ⋮ → Repositorys** ein.
+   **Einstellungen → Apps → App installieren → ⋮ → Repositorys** ein.
 2. Installiere **ReefVista**, starte es und schalte **In Seitenleiste anzeigen** ein.
 3. Öffne ReefVista aus der Seitenleiste und lege beim ersten Start den Benutzer an.
 

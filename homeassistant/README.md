@@ -14,7 +14,7 @@ Assistant machine and is part of its backups. Interface in English, German and I
 ## Install
 
 1. Click the button above – or add `https://github.com/reefvista/home-assistant-addon` under
-   **Settings → Apps → App store → ⋮ → Repositories**.
+   **Settings → Apps → Install app → ⋮ → Repositories**.
 2. Install **ReefVista**, start it and turn on **Show in sidebar**.
 3. Open ReefVista from the sidebar and create the user on the first start.
 

@@ -630,7 +630,7 @@ container: `docker compose exec reefvista /opt/reefvista/reefserver user NOME`. 
 
 Su Home Assistant OS (o Supervised) ReefVista funziona come app e si apre nella barra laterale di Home Assistant, senza un secondo
 accesso (ingress). Si installa dal repository di app `https://github.com/reefvista/home-assistant-addon`: aggiungilo in
-**Impostazioni → App → App store → ⋮ → Repository** (oppure apri [questo link](https://my.home-assistant.io/redirect/supervisor_app/?app=4d7c3219_reefvista&repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), che lo
+**Impostazioni → Applicazioni → Installa app → ⋮ → Archivi digitali** (oppure apri [questo link](https://my.home-assistant.io/redirect/supervisor_app/?app=4d7c3219_reefvista&repository_url=https%3A%2F%2Fgithub.com%2Freefvista%2Fhome-assistant-addon), che lo
 fa nel tuo Home Assistant), poi installa **ReefVista**. I file dell'app stanno qui in `homeassistant/` e vengono copiati là a ogni
 rilascio (`reefvista/DOCS.md` è la documentazione mostrata da Home Assistant).
 
