@@ -8,6 +8,8 @@
 #   - from the repository: Linux/install-server.sh builds first (Swift 6.2 or later, development packages of SQLite and zlib).
 # Options: [--port 8585] [--host 0.0.0.0] [--no-linger]     Remove: --uninstall
 # Running it again updates: program, web app and catalogues are replaced, the database stays (copied before).
+# An update keeps port and address unless given again; if the new version does not start, the previous one comes back with
+# the database copied before the update.
 # The service backs up the database daily at 03:00 into ~/.local/share/ReefVista/backups (30 kept; reefserver serve --backup-dir).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -16,8 +18,8 @@ OPT="$HOME/.local/opt/reefvista"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}/ReefVista"
 UNIT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 UNIT=reefvista-server.service
-PORT=8585
-HOST=0.0.0.0
+PORT=""
+HOST=""
 LINGER=1
 
 while [[ $# -gt 0 ]]; do
@@ -34,6 +36,12 @@ while [[ $# -gt 0 ]]; do
     *) echo "Unknown option: $1"; exit 1 ;;
   esac
 done
+# An update keeps the port and address of the installed server unless given again.
+if [[ -f "$UNIT_DIR/$UNIT" ]]; then
+  [[ -n "$PORT" ]] || PORT=$(grep -o -- '--port [0-9]*' "$UNIT_DIR/$UNIT" | head -1 | awk '{print $2}' || true)
+  [[ -n "$HOST" ]] || HOST=$(grep -o -- '--host [0-9A-Fa-f.:]*' "$UNIT_DIR/$UNIT" | head -1 | awk '{print $2}' || true)
+fi
+PORT=${PORT:-8585}; HOST=${HOST:-0.0.0.0}
 [[ "$PORT" =~ ^[0-9]+$ ]] || { echo "--port needs a number"; exit 1; }
 command -v systemctl >/dev/null || { echo "systemd not found: start $OPT/reefserver serve yourself (see docs/installation.md)."; exit 1; }
 
@@ -86,6 +94,12 @@ if [[ -f "$DATA/reefvista.sqlite" ]]; then
 fi
 
 mkdir -p "$OPT" "$UNIT_DIR"
+# Keep the installed version until the new one runs: if it does not start, it comes back (with the database from before).
+rm -rf "$OPT/previous"
+if (( UPDATE )) && [[ -x "$OPT/reefserver" ]]; then
+  mkdir -p "$OPT/previous"
+  for f in reefserver Public Data; do [[ -e "$OPT/$f" ]] && mv "$OPT/$f" "$OPT/previous/$f"; done
+fi
 install -m 755 "$SRC_BIN" "$OPT/reefserver.new" && mv -f "$OPT/reefserver.new" "$OPT/reefserver"
 rm -rf "$OPT/Public" "$OPT/Data"
 cp -R "$SRC_PUBLIC" "$OPT/Public"
@@ -93,8 +107,44 @@ cp -R "$SRC_DATA" "$OPT/Data"
 sed -e "s|@OPT@|$OPT|" -e "s|@HOST@|$HOST|" -e "s|@PORT@|$PORT|" -e "s|@BACKUPS@|$DATA/backups|" "$TEMPLATE" > "$UNIT_DIR/$UNIT"
 # Write everything to disk now: a reboot shortly after installing otherwise leaves empty files (seen on ext4 in a VM).
 sync
+
+# Address for the checks: the loopback address when the server listens on all addresses, else the one it listens on
+case "$HOST" in 0.0.0.0|::|127.*|::1) CHECK=127.0.0.1 ;; *:*) CHECK="[$HOST]" ;; *) CHECK=$HOST ;; esac
+HAVE_CURL=0; command -v curl >/dev/null && HAVE_CURL=1
+running() {
+  if (( HAVE_CURL )); then
+    for _ in $(seq 1 30); do
+      curl -fsS -o /dev/null "http://$CHECK:$PORT/api/health" 2>/dev/null && return 0
+      sleep 0.5
+    done
+    return 1
+  fi
+  sleep 3; systemctl --user is-active --quiet "$UNIT"
+}
+
 systemctl --user daemon-reload
-systemctl --user enable --now "$UNIT"
+systemctl --user enable "$UNIT"
+systemctl --user restart "$UNIT" || true
+if ! running; then
+  echo "The service did not start: journalctl --user -u $UNIT"
+  if [[ -x "$OPT/previous/reefserver" ]]; then
+    echo "Going back to ${OLD_VERSION:-the version installed before} …"
+    systemctl --user stop "$UNIT" 2>/dev/null || true
+    rm -rf "$OPT/reefserver" "$OPT/Public" "$OPT/Data"
+    for f in reefserver Public Data; do [[ -e "$OPT/previous/$f" ]] && mv "$OPT/previous/$f" "$OPT/$f"; done
+    rm -rf "$OPT/previous"
+    # the new version may have migrated the database before it failed: back to the copy from before the update
+    if [[ -n "$BACKUP_FILE" && -f "$BACKUP_FILE" ]]; then
+      cp -f "$BACKUP_FILE" "$DATA/reefvista.sqlite" && rm -f "$DATA/reefvista.sqlite-wal" "$DATA/reefvista.sqlite-shm"
+    fi
+    sync
+    systemctl --user restart "$UNIT" || true
+    if running; then echo "${OLD_VERSION:-The previous version} runs again; nothing was changed."
+    else echo "The previous version does not start either: journalctl --user -u $UNIT"; fi
+  fi
+  exit 1
+fi
+rm -rf "$OPT/previous"
 
 # A user service stops when the user logs out; "linger" keeps it running from boot without a login.
 if (( LINGER )) && [[ "$(loginctl show-user "$(id -un)" -p Linger --value 2>/dev/null)" != yes ]]; then
@@ -105,18 +155,12 @@ if (( LINGER )) && [[ "$(loginctl show-user "$(id -un)" -p Linger --value 2>/dev
   fi
 fi
 
-sleep 1
-if systemctl --user is-active --quiet "$UNIT"; then
-  echo "ReefVista server $NEW_VERSION runs on port $PORT (systemctl --user status $UNIT)."
-  # First start only while the server has no user yet (also after an update of a server that was never set up);
-  # without an answer from the server a new database counts as a first start
-  setup=$(curl -fsS --retry 5 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$PORT/api/setup" 2>/dev/null || true)
-  if [[ "$setup" =~ \"needsSetup\"\ *:\ *true ]] || { [[ -z "$setup" ]] && (( ! UPDATE )); }; then
-    echo "First start: open http://<this machine>:$PORT and create the user."
-  elif (( UPDATE )); then
-    echo "Updated${OLD_VERSION:+ from $OLD_VERSION} to $NEW_VERSION: your data is kept${BACKUP_FILE:+ (backup before the update: $BACKUP_FILE)}."
-  fi
-else
-  echo "The service did not start: journalctl --user -u $UNIT"
-  exit 1
+echo "ReefVista server $NEW_VERSION runs on port $PORT (systemctl --user status $UNIT)."
+# First start only while the server has no user yet (also after an update of a server that was never set up);
+# without an answer from the server a new database counts as a first start
+setup=$( (( HAVE_CURL )) && curl -fsS "http://$CHECK:$PORT/api/setup" 2>/dev/null || true)
+if [[ "$setup" =~ \"needsSetup\"\ *:\ *true ]] || { [[ -z "$setup" ]] && (( ! UPDATE )); }; then
+  echo "First start: open http://<this machine>:$PORT and create the user."
+elif (( UPDATE )); then
+  echo "Updated${OLD_VERSION:+ from $OLD_VERSION} to $NEW_VERSION: your data is kept${BACKUP_FILE:+ (backup before the update: $BACKUP_FILE)}."
 fi

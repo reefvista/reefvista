@@ -15,6 +15,13 @@
         <string>umask 077; L="$HOME/Library/Logs/ReefVista"; mkdir -p "$L"; for f in "$L"/server.log "$L"/server.err.log; do [ "$(stat -f%z "$f" 2&gt;/dev/null || echo 0)" -gt 10485760 ] &amp;&amp; mv -f "$f" "$f.1"; done; exec "$HOME/.local/opt/reefvista/reefserver" serve --host @HOST@ --port @PORT@ --backup-dir "$HOME/Library/Application Support/ReefVista/backups" &gt;&gt;"$L/server.log" 2&gt;&gt;"$L/server.err.log"</string>
     </array>
 
+    <!-- Installed by install.sh from the archive: only then may the server update itself with a newer signed archive. -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>REEFVISTA_INSTALLED_BY</key>
+        <string>install.sh</string>
+    </dict>
+
     <key>RunAtLoad</key>
     <true/>
     <key>KeepAlive</key>

@@ -4,6 +4,8 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
+# Installed by install.sh from the archive: only then may the server update itself with a newer signed archive.
+Environment=REEFVISTA_INSTALLED_BY=install.sh
 ExecStart=@OPT@/reefserver serve --host @HOST@ --port @PORT@ --backup-dir "@BACKUPS@"
 Restart=on-failure
 RestartSec=5
