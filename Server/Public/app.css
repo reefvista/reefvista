@@ -660,7 +660,9 @@ table.additional .kit a:hover { color: var(--accent); text-decoration-color: cur
   .dos-row .dos-remove { grid-column: 4; grid-row: 1; }
   .dos-row .dos-rhythm { grid-column: 3 / 5; }
 }
-dl.dosinglist dt .remark { display: block; font-size: .8rem; margin-top: 1px; white-space: pre-line; }
+/* Product names (and “Water change”) in the accent color and semibold, so they stand out of the gray lines below them (DESIGN.md) */
+dl.dosinglist dt:not(.dos-sub) { color: var(--accent); font-weight: 600; }
+dl.dosinglist dt .remark { display: block; font-size: .8rem; margin-top: 1px; white-space: pre-line; color: var(--muted); font-weight: 400; }
 /* Amounts keep their width (“60 ml per day” on one line); names and remarks wrap.
    On narrow screens the amount column may take at most about half and then wraps at word boundaries. */
 dl.dosinglist { grid-template-columns: minmax(0, 1fr) auto; }
