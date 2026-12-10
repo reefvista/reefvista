@@ -20,6 +20,10 @@ let serverTexts: [String: (de: String, it: String, en: String)] = [
         "Du hast gerade erst gesichert. Bitte warte eine Minute.",
         "Hai appena fatto un backup. Aspetta un minuto.",
         "You just made a backup. Please wait a minute."),
+    "backup.keepRange": (
+        "Die Anzahl muss zwischen {min} und {max} liegen.",
+        "Il numero deve essere tra {min} e {max}.",
+        "The number must be between {min} and {max}."),
     // MARK: Dosing calculator
     "dosing.unknownAgent": (
         "Unbekanntes Mittel „{agent}“.",

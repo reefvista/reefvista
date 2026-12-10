@@ -191,7 +191,7 @@ and keeps the last 30 snapshots (`reefvista-YYYY-MM-DD_HHMM.sqlite`). Backups by
 `deploy.sh` removes both. To restore: stop the service, copy a snapshot back as `reefvista.sqlite`, start the service.
 
 **Backups by the server itself** (all systems, also Docker and Linux): `reefserver serve --backup-dir <folder>` makes a backup every
-day at 03:00 local time (`--backup-at HH:MM`, time zone from `TZ`) and keeps the last 30 (`--backup-keep N`). `reefserver backup
+day at 03:00 local time (`--backup-at HH:MM`, time zone from `TZ`) and keeps the last 30 (`--backup-keep N`; a number set in the app under Settings → Backup, at least 7, takes its place). `reefserver backup
 [--to <folder>] [--keep 30] [--prefix reefvista-]` makes one right away, also while the server runs (e.g. before an update or from a
 cron job); without `--to` it writes into `backups` next to the database. Before a database of an older version is migrated, the server
 copies it to `reefvista-before-v<version>-….sqlite` in that folder (the last 10 are kept); the migration runs in one transaction, so a

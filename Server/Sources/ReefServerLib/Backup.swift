@@ -11,6 +11,11 @@ public enum Backup {
     public static let keepBeforeMigration = 10
     /// Backups by hand kept (as the backup script of the macOS deployment).
     public static let keepManual = 20
+    /// Counts chosen in the app (since 2026-12-10, maintainer decision): at least a week stays, because lowering the count removes older
+    /// backups at the next backup and whoever holds a session must not be able to remove the backups (lower counts only with --backup-keep).
+    public static let keepMinimumInApp = 7
+    public static let keepDailyMaximum = 3650
+    public static let keepManualMaximum = 100
     public static let dailyPrefix = "reefvista-"
     public static let manualPrefix = "reefvista-manual-"
 
@@ -76,6 +81,10 @@ public enum Backup {
 }
 
 extension Store {
+    /// Counts of backups chosen in the app (nil fields: the start option or the default).
+    public func backupKeep() throws -> BackupKeep { try readSetting("backupKeep", as: BackupKeep.self) ?? BackupKeep() }
+    func setBackupKeep(_ keep: BackupKeep) throws { try saveSetting("backupKeep", keep) }
+
     /// Backup through the open connection of the server (daily backup in `reefserver serve`).
     @discardableResult
     public func backup(to folder: String, prefix: String = Backup.dailyPrefix, keep: Int = Backup.keepDaily, date: Date = Date()) throws -> String {
@@ -110,7 +119,19 @@ public struct BackupOverview: Codable, Sendable, ResponseEncodable {
     public var at: String?
     public var keep: Int?
     public var keepManual: Int
+    /// Limits of the counts that can be set in the app (since 2026-12-10)
+    public var keepMinimum: Int = Backup.keepMinimumInApp
+    public var keepMaximum: Int = Backup.keepDailyMaximum
+    public var keepManualMaximum: Int = Backup.keepManualMaximum
     public var backups: [BackupFile]
+}
+
+/// Counts of backups kept, chosen in the app (setting 'backupKeep', since 2026-12-10); nil = the start option or the default.
+/// Stored in the database, so they stay through updates of the server.
+public struct BackupKeep: Codable, Sendable, Equatable {
+    public var daily: Int?
+    public var manual: Int?
+    public init(daily: Int? = nil, manual: Int? = nil) { self.daily = daily; self.manual = manual }
 }
 
 extension Backup {
@@ -188,17 +209,40 @@ enum BackupAPI {
     static let manualInterval: TimeInterval = 60
 
     static func add(to api: RouterGroup<ReefRequestContext>, store: Store, settings: BackupSettings) {
-        api.get("backups") { _, _ -> BackupOverview in
-            BackupOverview(folder: settings.folder, daily: settings.daily, at: settings.daily ? settings.at : nil,
-                           keep: settings.daily ? settings.keep : nil, keepManual: Backup.keepManual,
-                           backups: Backup.list(folder: settings.folder))
+        @Sendable func overview() async throws -> BackupOverview {
+            let k = try await store.backupKeep()
+            return BackupOverview(folder: settings.folder, daily: settings.daily, at: settings.daily ? settings.at : nil,
+                                  keep: settings.daily ? (k.daily ?? settings.keep) : nil, keepManual: k.manual ?? Backup.keepManual,
+                                  backups: Backup.list(folder: settings.folder))
+        }
+        api.get("backups") { _, _ -> BackupOverview in try await overview() }
+        // Counts kept (since 2026-12-10): only within the limits, so at least a week stays; nothing is removed now, older backups go
+        // at the next backup of that kind
+        api.put("backups") { req, ctx -> BackupOverview in
+            let wanted = try await req.decode(as: BackupKeep.self, context: ctx)
+            var k = try await store.backupKeep()
+            if let d = wanted.daily {
+                guard (Backup.keepMinimumInApp...Backup.keepDailyMaximum).contains(d) else {
+                    throw HTTPError(.badRequest, message: T("backup.keepRange", ["min": "\(Backup.keepMinimumInApp)", "max": "\(Backup.keepDailyMaximum)"]))
+                }
+                k.daily = d
+            }
+            if let m = wanted.manual {
+                guard (Backup.keepMinimumInApp...Backup.keepManualMaximum).contains(m) else {
+                    throw HTTPError(.badRequest, message: T("backup.keepRange", ["min": "\(Backup.keepMinimumInApp)", "max": "\(Backup.keepManualMaximum)"]))
+                }
+                k.manual = m
+            }
+            try await store.setBackupKeep(k)
+            return try await overview()
         }
         api.post("backups") { _, _ -> EditedResponse<BackupFile> in
             if let last = Backup.list(folder: settings.folder).first(where: { $0.kind == "manual" }),
                Date().timeIntervalSince1970 - last.time < manualInterval {
                 throw HTTPError(.tooManyRequests, message: T("backup.tooSoon"))
             }
-            let path = try await store.backup(to: settings.folder, prefix: Backup.manualPrefix, keep: Backup.keepManual)
+            let keep = try await store.backupKeep().manual ?? Backup.keepManual
+            let path = try await store.backup(to: settings.folder, prefix: Backup.manualPrefix, keep: keep)
             let name = (path as NSString).lastPathComponent
             guard let file = Backup.list(folder: settings.folder).first(where: { $0.name == name }) else { throw HTTPError(.internalServerError) }
             return EditedResponse(status: .created, response: file)

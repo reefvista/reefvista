@@ -18,6 +18,10 @@ nonisolated struct BackupOverview: Decodable, Sendable {
     var at: String?
     var keep: Int?
     var keepManual: Int
+    // limits of the counts that can be set here (since 2026-12-10; an older server sends none, then no fields)
+    var keepMinimum: Int?
+    var keepMaximum: Int?
+    var keepManualMaximum: Int?
     var backups: [BackupFile]
 }
 
@@ -38,6 +42,14 @@ struct BackupSection: View {
                 HStack(spacing: 6) {
                     Text(tr("backup.folder")).foregroundStyle(.secondary)
                     Text(o.folder).monospaced().textSelection(.enabled)
+                }
+                if let minimum = o.keepMinimum {
+                    if o.daily, let keep = o.keep {
+                        keepRow(tr("backup.keepDailyField"), keep, minimum...(o.keepMaximum ?? 3650)) { await saveKeep(["daily": $0]) }
+                    }
+                    keepRow(tr("backup.keepManualField"), o.keepManual, minimum...(o.keepManualMaximum ?? 100)) { await saveKeep(["manual": $0]) }
+                    Text(tr("backup.keepHint", ["min": "\(minimum)"])).scaledFont(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             HStack {
@@ -83,6 +95,33 @@ struct BackupSection: View {
         case "update": tr("backup.kindUpdate")
         default: tr("backup.kindDaily")
         }
+    }
+
+    /// Count kept (since 2026-12-10): field and stepper, saved at once; outside the limits the server is not asked.
+    private func keepRow(_ label: String, _ value: Int, _ range: ClosedRange<Int>, save: @escaping (Int) async -> Void) -> some View {
+        let binding = Binding<Int>(get: { value }, set: { new in
+            guard new != value else { return }
+            guard range.contains(new) else {
+                failure = tr("backup.keepRangeHint", ["min": "\(range.lowerBound)", "max": "\(range.upperBound)"]); return
+            }
+            Task { await save(new) }
+        })
+        return Row(label) {
+            HStack(spacing: 6) {
+                TextField("", value: binding, format: .number.grouping(.never))
+                    .multilineTextAlignment(.trailing).scaledFrame(64, nil).labelsHidden()
+                Stepper("", value: binding, in: range).labelsHidden()
+            }
+            .disabled(dataStore.offline)
+        }
+    }
+
+    private func saveKeep(_ body: [String: Int]) async {
+        message = nil; failure = nil
+        do {
+            overview = try await dataStore.api.send("backups", method: "PUT", body, as: BackupOverview.self)
+            message = tr("backup.keepSaved")
+        } catch { failure = error.localizedDescription }
     }
 
     private func reload() async {

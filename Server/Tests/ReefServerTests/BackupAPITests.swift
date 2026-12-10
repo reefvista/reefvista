@@ -89,6 +89,42 @@ struct BackupAPITests {
         }
     }
 
+    /// Counts set in the app (since 2026-12-10): at least 7, stored in the database, used by the next backup by hand; nothing is
+    /// removed when the count is changed.
+    @Test func countsSetInTheAppKeepAtLeastAWeek() async throws {
+        let folder = try temporaryFolder()
+        let store = try Store(pathname: folder + "/db.sqlite")
+        let settings = BackupSettings(folder: folder + "/backups", daily: true, at: "03:00", keep: 30)
+        for day in 1...9 {   // nine older backups by hand (dated back, so "back up now" is not refused as too soon)
+            let date = Date(timeIntervalSince1970: 1_700_000_000 + Double(day) * 86_400)
+            let path = try await store.backup(to: settings.folder, prefix: Backup.manualPrefix, keep: 100, date: date)
+            try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: path)
+        }
+        let app = Application(router: API.router(store: store, publicDir: nil, access: .noLogin, backups: settings))
+        try await app.test(.router) { client in
+            func put(_ body: String) async throws -> HTTPResponse.Status {
+                try await client.execute(uri: "/api/backups", method: .put, headers: [.contentType: "application/json"],
+                                         body: ByteBuffer(string: body)) { $0.status }
+            }
+            #expect(try await put(#"{"daily": 6}"#) == .badRequest)
+            #expect(try await put(#"{"manual": 0}"#) == .badRequest)
+            #expect(try await put(#"{"manual": 101}"#) == .badRequest)
+            #expect(try await put(#"{"daily": 3651}"#) == .badRequest)
+            #expect(try await put(#"{"daily": 7, "manual": 7}"#) == .ok)
+            try await client.execute(uri: "/api/backups", method: .get) { r in
+                let o = try JSONDecoder().decode(BackupOverview.self, from: Data(buffer: r.body))
+                #expect(o.keep == 7 && o.keepManual == 7 && o.keepMinimum == 7)
+                #expect(o.backups.count == 9)   // changing the count removes nothing
+            }
+            try await client.execute(uri: "/api/backups", method: .post) { r in #expect(r.status == .created) }
+            try await client.execute(uri: "/api/backups", method: .get) { r in
+                let o = try JSONDecoder().decode(BackupOverview.self, from: Data(buffer: r.body))
+                #expect(o.backups.filter { $0.kind == "manual" }.count == 7)
+            }
+        }
+        #expect(try await store.backupKeep() == BackupKeep(daily: 7, manual: 7))
+    }
+
     /// Without --backup-dir the card shows no daily backup and lists the folder next to the database.
     @Test func withoutDailyBackup() async throws {
         let folder = try temporaryFolder()

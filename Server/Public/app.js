@@ -2596,6 +2596,27 @@ async function backupCard(all = false) {
   if (!state.isConnected) return;   // the settings page was left meanwhile
   state.innerHTML = [o.daily ? T('backup.daily', { time: o.at, keep: o.keep }) : T('backup.noDaily'),
     T('backup.manualKeep', { keep: o.keepManual }), `${T('backup.folder')} <code>${esc(o.folder)}</code>`].join(' ');
+  // Counts kept (since 2026-12-10): saved on change, at least 7 (the server checks it too); not while a field has the focus
+  const keepBox = $('#b-keep');
+  if (keepBox && !keepBox.contains(document.activeElement)) {
+    keepBox.innerHTML = `<div class="fields">${o.daily ? field('b-keep-daily', T('backup.keepDailyField'), o.keep, '', { decimals: 0 }) : ''}
+      ${field('b-keep-manual', T('backup.keepManualField'), o.keepManual, '', { decimals: 0 })}</div>
+      <p class="muted small">${T('backup.keepHint', { min: o.keepMinimum })}</p><p class="small" id="b-keep-message"></p>`;
+    for (const [id, key, max] of [['b-keep-daily', 'daily', o.keepMaximum], ['b-keep-manual', 'manual', o.keepManualMaximum]]) {
+      const input = $('#' + id); if (!input) continue;
+      input.addEventListener('change', async () => {
+        const v = read(input.value), message = $('#b-keep-message');
+        message.textContent = '';
+        if (v == null || !Number.isInteger(v) || v < o.keepMinimum || v > max) {
+          message.textContent = T('backup.keepRangeHint', { min: o.keepMinimum, max });
+          input.value = inputText(key === 'daily' ? o.keep : o.keepManual, 0);
+          return;
+        }
+        try { await api('backups', { method: 'PUT', body: { [key]: v } }); input.blur(); await backupCard(all); $('#b-keep-message').textContent = T('backup.keepSaved'); }
+        catch (err) { message.textContent = err.message; input.value = inputText(key === 'daily' ? o.keep : o.keepManual, 0); }
+      });
+    }
+  }
   const kinds = { daily: T('backup.kindDaily'), manual: T('backup.kindManual'), update: T('backup.kindUpdate') };
   const shown = all ? o.backups : o.backups.slice(0, 5);
   list.innerHTML = !o.backups.length ? `<p class="muted small">${T('backup.none')}</p>` : `<ul class="backup-list">${shown.map(b =>
@@ -2994,6 +3015,7 @@ function settingsView(main) {
       <div id="mcp-created"></div></div>
     <div class="card" id="e-backup"><h2>${T('backup.title')}</h2>
       <p class="muted small" id="b-state"></p>
+      <div id="b-keep"></div>
       <div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="b-now">${T('backup.now')}</button><span id="b-message" class="muted small"></span></div>
       <div id="b-list"></div>
       <p class="muted small">${T('backup.downloadHint')}</p>
