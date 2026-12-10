@@ -701,11 +701,22 @@ dl.dosinglist dd { white-space: nowrap; }
   font: inherit; font-size: .9rem; cursor: pointer; }
 .sections button[aria-current="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 #e-nav ~ * .card, #e-nav ~ .card { scroll-margin-top: 64px; }
+/* Collapsible settings sections: the heading toggles, the chevron sits at the right and turns when closed */
+.card.collapsible > h2 { cursor: pointer; user-select: none; position: relative; padding-right: 44px; }
+.card.collapsed > :not(h2) { display: none !important; }
+.card.collapsed > h2 { margin-bottom: 0; }
+.collapse-toggle { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--surface); color: var(--muted); font-size: 1rem; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.collapse-toggle span { transition: transform .15s; }
+.card.collapsed .collapse-toggle span { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) { .collapse-toggle span { transition: none; } }
+.sections .sections-all { flex: none; background: transparent; border-style: dashed; color: var(--muted); }
 @media (min-width: 900px) { .sections { flex-wrap: wrap; } }
 .sections .sections-pick { display: none; }
 @media (max-width: 599px) {   /* iPhone: a select instead of the scrolling row of buttons */
   .sections button { display: none; }
-  .sections .sections-pick { display: block; flex: 1 1 100%; margin: 0; }
+  .sections .sections-pick { display: block; flex: 1 1 auto; min-width: 0; margin: 0; }
+  .sections button.sections-all { display: block; }
 }
 
 /* Help icon and help popup */

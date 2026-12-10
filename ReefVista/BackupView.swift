@@ -73,7 +73,7 @@ struct BackupSection: View {
         } header: {
             Text(tr("backup.title"))
         }
-        .id("backup")
+        .settingsSection("backup")
         .task { await reload() }
     }
 

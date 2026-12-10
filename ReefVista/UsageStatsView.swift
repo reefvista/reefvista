@@ -68,7 +68,7 @@ struct UsageStatsSection: View {
             } header: {
                 Text(tr("usage.title"))
             }
-            .id("usage")
+            .settingsSection("usage")
         }
     }
 
