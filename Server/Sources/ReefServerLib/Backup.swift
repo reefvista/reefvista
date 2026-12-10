@@ -81,9 +81,20 @@ public enum Backup {
 }
 
 extension Store {
-    /// Counts of backups chosen in the app (nil fields: the start option or the default).
-    public func backupKeep() throws -> BackupKeep { try readSetting("backupKeep", as: BackupKeep.self) ?? BackupKeep() }
-    func setBackupKeep(_ keep: BackupKeep) throws { try saveSetting("backupKeep", keep) }
+    /// Counts of backups chosen in the app (nil fields: the start option or the default). A stored value outside the limits (only
+    /// possible by editing the database) counts as not set, so a backup never prunes below a week.
+    public func backupKeep() throws -> BackupKeep {
+        let k = try readSetting("backupKeep", as: BackupKeep.self) ?? BackupKeep()
+        return BackupKeep(daily: k.daily.flatMap { (Backup.keepMinimumInApp...Backup.keepDailyMaximum).contains($0) ? $0 : nil },
+                          manual: k.manual.flatMap { (Backup.keepMinimumInApp...Backup.keepManualMaximum).contains($0) ? $0 : nil })
+    }
+    /// Changes the given counts in one step on the actor, so two changes sent at once do not overwrite each other.
+    func changeBackupKeep(daily: Int?, manual: Int?) throws {
+        var k = try backupKeep()
+        if let daily { k.daily = daily }
+        if let manual { k.manual = manual }
+        try saveSetting("backupKeep", k)
+    }
 
     /// Backup through the open connection of the server (daily backup in `reefserver serve`).
     @discardableResult
@@ -220,20 +231,13 @@ enum BackupAPI {
         // at the next backup of that kind
         api.put("backups") { req, ctx -> BackupOverview in
             let wanted = try await req.decode(as: BackupKeep.self, context: ctx)
-            var k = try await store.backupKeep()
-            if let d = wanted.daily {
-                guard (Backup.keepMinimumInApp...Backup.keepDailyMaximum).contains(d) else {
-                    throw HTTPError(.badRequest, message: T("backup.keepRange", ["min": "\(Backup.keepMinimumInApp)", "max": "\(Backup.keepDailyMaximum)"]))
-                }
-                k.daily = d
+            if let d = wanted.daily, !(Backup.keepMinimumInApp...Backup.keepDailyMaximum).contains(d) {
+                throw HTTPError(.badRequest, message: T("backup.keepRange", ["min": "\(Backup.keepMinimumInApp)", "max": "\(Backup.keepDailyMaximum)"]))
             }
-            if let m = wanted.manual {
-                guard (Backup.keepMinimumInApp...Backup.keepManualMaximum).contains(m) else {
-                    throw HTTPError(.badRequest, message: T("backup.keepRange", ["min": "\(Backup.keepMinimumInApp)", "max": "\(Backup.keepManualMaximum)"]))
-                }
-                k.manual = m
+            if let m = wanted.manual, !(Backup.keepMinimumInApp...Backup.keepManualMaximum).contains(m) {
+                throw HTTPError(.badRequest, message: T("backup.keepRange", ["min": "\(Backup.keepMinimumInApp)", "max": "\(Backup.keepManualMaximum)"]))
             }
-            try await store.setBackupKeep(k)
+            try await store.changeBackupKeep(daily: wanted.daily, manual: wanted.manual)
             return try await overview()
         }
         api.post("backups") { _, _ -> EditedResponse<BackupFile> in
