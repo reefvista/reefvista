@@ -79,8 +79,9 @@ System font (SF on Apple devices); numbers in gauges with the rounded system fon
 - **Pictograms** of water tests and mixing recipes are drawn in code (SVG on the web, Canvas on the Mac) and look the same on both.
 - **Links** to sources are recognizable: accent color, underlined (web `linkify`, Mac `linkRun`/`linkedText`).
 - **Product names in the current dosing** of the overview are in the accent color and semibold, so each product stands out of its gray
-  form, remark and component lines (also “Water change”; web `dl.dosinglist`, Mac `OverviewView`).
-- **Help headings** are the other use of the accent color for text that is not a link: section and subheadings in the accent color, sections
+  form, remark and component lines (also “Water change”; web `dl.dosinglist`, Mac `OverviewView`). They are links into the settings
+  (web `#settings/dosing-<n>` marks the product there, `#settings/water`), underlined only on hover.
+- **Help headings** are the one use of the accent color for text that is not a link: section and subheadings in the accent color, sections
   with a hairline above, the page title larger in the text color (web `.help-page`, Mac `HelpView`); commands and configuration as code
   blocks that scroll sideways inside their box.
 

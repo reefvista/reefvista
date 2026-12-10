@@ -5,6 +5,12 @@ import Charts
 /// Start page: tiles per value (gauge with target zone, trend, history of the last 6 months) and ongoing dosing.
 struct OverviewView: View {
     @Environment(DataStore.self) private var dataStore
+
+    /// Opens the settings at a section (the names in the current dosing lead there, since 2026-12-10).
+    private func openSettings(_ section: String) {
+        dataStore.settingsJump = section
+        dataStore.area = .settings
+    }
     @Environment(\.fontFactor) private var fontFactor
 
     var body: some View {
@@ -42,7 +48,10 @@ struct OverviewView: View {
                                 let p = dataStore.product(d.product), f = p.flatMap { p in p.forms.first { $0.id == d.form } ?? p.forms.first }
                                 GridRow {
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(p?.name ?? d.agent).fontWeight(.semibold).foregroundStyle(Color.accentColor)
+                                        Button { openSettings("dosing") } label: {
+                                            Text(p?.name ?? d.agent).fontWeight(.semibold).foregroundStyle(Color.accentColor)
+                                        }
+                                        .buttonStyle(.plain).help(tr("overview.editInSettings"))
                                         if let f { Text(f.label).scaledFont(.caption).foregroundStyle(.secondary) }
                                         if let b = d.remarkShown, !b.isEmpty { Text(b).scaledFont(.caption).foregroundStyle(.secondary) }
                                     }
@@ -61,7 +70,10 @@ struct OverviewView: View {
                             }
                             GridRow {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(tr("common.waterChange")).fontWeight(.semibold).foregroundStyle(Color.accentColor)
+                                    Button { openSettings("waterChange") } label: {
+                                        Text(tr("common.waterChange")).fontWeight(.semibold).foregroundStyle(Color.accentColor)
+                                    }
+                                    .buttonStyle(.plain).help(tr("overview.editInSettings"))
                                     if let a = e.waterChangeShare {
                                         let week = (e.waterChangeIntervalDays ?? 0) > 0 ? ", " + tr("common.percentPerWeek", ["p": fmt(a * 7 / (e.waterChangeIntervalDays ?? 1), 1)]) : ""
                                         Text(tr("overview.percentOfEffective", ["p": fmt(a, 1)]) + week).scaledFont(.caption).foregroundStyle(.secondary)

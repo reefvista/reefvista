@@ -134,6 +134,7 @@ const TEXTS = {
   'overview.shareOfEffectiveVolume': ["{p} % des wirksamen Volumens", "{p} % del volume effettivo", "{p}% of the effective volume"],
   'overview.mixedBatchLitres': ["Ansatzmenge {v}", "quantità preparata {v}", "mixed batch {v}"],
   'overview.asPerSettings': ["laut Einstellungen", "secondo le impostazioni", "as per settings"],
+  'overview.editInSettings': ["In den Einstellungen anpassen", "Modifica nelle impostazioni", "Change in the settings"],
   'overview.withinTargetRange': ["im Zielbereich", "nell'intervallo obiettivo", "within target range"],
   'overview.belowTargetRange': ["unter Zielbereich", "sotto l'intervallo obiettivo", "below target range"],
   'overview.aboveTargetRange': ["über Zielbereich", "sopra l'intervallo obiettivo", "above target range"],

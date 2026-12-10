@@ -662,6 +662,12 @@ table.additional .kit a:hover { color: var(--accent); text-decoration-color: cur
 }
 /* Product names (and “Water change”) in the accent color and semibold, so they stand out of the gray lines below them (DESIGN.md) */
 dl.dosinglist dt:not(.dos-sub) { color: var(--accent); font-weight: 600; }
+/* The names lead to the settings (since 2026-12-10): no underline in the list, underlined on hover */
+dl.dosinglist a.dos-link { color: inherit; text-decoration: none; }
+dl.dosinglist a.dos-link:hover, dl.dosinglist a.dos-link:focus-visible { text-decoration: underline; }
+/* Dosing block reached from the overview: a short accent outline */
+.dos-block.flash { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; transition: outline-color 1.2s; }
+@media (prefers-reduced-motion: reduce) { .dos-block.flash { transition: none; } }
 dl.dosinglist dt .remark { display: block; font-size: .8rem; margin-top: 1px; white-space: pre-line; color: var(--muted); font-weight: 400; }
 /* Amounts keep their width (“60 ml per day” on one line); names and remarks wrap.
    On narrow screens the amount column may take at most about half and then wraps at word boundaries. */

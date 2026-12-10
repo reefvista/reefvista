@@ -833,8 +833,8 @@ function overviewView(main) {
     <div class="tiles${arranging ? ' arrange' : ''}" id="tiles">${tiles}</div>
     ${latest?.note ? `<div class="card"><h2>${T('overview.noteLatestMeasurement')}</h2><div class="note clamp" id="ov-note">${esc(latest.note)}</div><button type="button" class="more-link note-more" id="ov-note-more" aria-expanded="false" aria-controls="ov-note" hidden>${T('overview.showMore')}</button></div>` : ''}
     <div class="card"><h2>${T('common.currentDosing')} <small>${T('overview.asPerSettings')}</small></h2>
-      <dl class="list dosinglist">${(e.dosings || []).map(d => `<dt>${esc(agentName(d))}${dosingForm(d) ? `<span class="remark">${esc(dosingForm(d).label)}</span>` : ''}${remarkShown(d) ? `<span class="remark">${esc(remarkShown(d))}</span>` : ''}</dt>${dosingPartsHtml(d)}`).join('')}
-      <dt>${T('common.waterChange')}${(a => a != null ? `<span class="remark">${T('overview.shareOfEffectiveVolume', { p: fmt(a, 1) })}${e.waterChangeIntervalDays > 0 ? `, ${T('common.sharePerWeek', { p: fmt(a * 7 / e.waterChangeIntervalDays, 1) })}` : ''}</span>` : '')(waterChangeShare(e))}</dt><dd>${waterVolume(e.waterChangeLiters)} ${intervalText(e.waterChangeIntervalDays)}, ${T('overview.mixedBatchLitres', { v: waterVolume(e.batchLiters) })}</dd></dl></div>`;
+      <dl class="list dosinglist">${(e.dosings || []).map((d, i) => `<dt><a class="dos-link" href="#settings/dosing-${i}" title="${esc(T('overview.editInSettings'))}">${esc(agentName(d))}</a>${dosingForm(d) ? `<span class="remark">${esc(dosingForm(d).label)}</span>` : ''}${remarkShown(d) ? `<span class="remark">${esc(remarkShown(d))}</span>` : ''}</dt>${dosingPartsHtml(d)}`).join('')}
+      <dt><a class="dos-link" href="#settings/water" title="${esc(T('overview.editInSettings'))}">${T('common.waterChange')}</a>${(a => a != null ? `<span class="remark">${T('overview.shareOfEffectiveVolume', { p: fmt(a, 1) })}${e.waterChangeIntervalDays > 0 ? `, ${T('common.sharePerWeek', { p: fmt(a * 7 / e.waterChangeIntervalDays, 1) })}` : ''}</span>` : '')(waterChangeShare(e))}</dt><dd>${waterVolume(e.waterChangeLiters)} ${intervalText(e.waterChangeIntervalDays)}, ${T('overview.mixedBatchLitres', { v: waterVolume(e.batchLiters) })}</dd></dl></div>`;
   noteWithMore($('#ov-note'), $('#ov-note-more'));
   usageQuestionEvents();
   if (arranging) enableTileArranging(main); else $('#k-arrange').addEventListener('click', () => { arrangingTiles = true; overviewView(main); });
@@ -2791,6 +2791,19 @@ function sectionNavigation(main) {
   highlight();
 }
 
+/** Jump from the overview (`#settings/dosing-2`, `#settings/water`): opens the section, scrolls to it and marks the dosing block
+ *  briefly; the address goes back to `#settings`, so a reload does not jump again. */
+function settingsTarget(main) {
+  const arg = location.hash.split('/')[1]; if (!arg) return;
+  history.replaceState(null, '', '#settings');
+  const [section, index] = arg.split('-');
+  const id = { dosing: '#e-dosing', water: '#e-water' }[section], card = id && $(id, main); if (!card) return;
+  if (card.classList.contains('collapsed')) setCollapsed(card, false, $('#e-nav'));
+  const block = index != null ? $(`#dos-list .dos-block[data-i="${+index}"]`, main) : null;
+  (block || card).scrollIntoView({ block: block ? 'center' : 'start' });
+  if (block) { block.classList.add('flash'); setTimeout(() => block.classList.remove('flash'), 1600); }
+}
+
 /** Collapsible settings sections: the heading (or the chevron in it) opens and closes a card; which cards are closed is kept per
  *  device in localStorage by the card's id. All open at first. */
 const COLLAPSED_KEY = 'reefvista.settingsCollapsed';
@@ -3046,6 +3059,7 @@ function settingsView(main) {
   $('#e-timerVolume').addEventListener('change', preview);
   $('#e-timerPlay').addEventListener('click', preview);
   api('me').then(i => { if (i.user) { $('#e-login').hidden = false; sectionNavigation(main); $('#e-me').textContent = T('settings.signedInAs', { name: i.user }); $('#e-pw-name').value = i.user; } }).catch(() => { });
+  setTimeout(() => settingsTarget(main));   // after the rest of the page is built
   // Change password (only with a session, i.e. via the internet address)
   const pwClose = () => { $('#e-pw').hidden = true; $('#e-pw').reset(); $('#e-pw-message').innerHTML = ''; $('#e-pw-show').hidden = false; };
   $('#e-pw-show').addEventListener('click', () => { $('#e-pw').hidden = false; $('#e-pw-show').hidden = true; $('#e-pw-old').focus(); });
