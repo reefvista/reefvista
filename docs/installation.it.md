@@ -195,7 +195,7 @@ conservati a parte (gli ultimi 20), così non sostituiscono quelli giornalieri. 
 `<LABEL>-backup` con uno script; `deploy.sh` li rimuove. Ripristino: ferma il servizio, ricopia un salvataggio come `reefvista.sqlite`, avvia il servizio.
 
 **Backup del server stesso** (tutti i sistemi, anche Docker e Linux): `reefserver serve --backup-dir <cartella>` salva ogni giorno alle
-03:00 ora locale (`--backup-at HH:MM`, fuso orario da `TZ`) e conserva gli ultimi 30 (`--backup-keep N`). `reefserver backup
+03:00 ora locale (`--backup-at HH:MM`, fuso orario da `TZ`) e conserva gli ultimi 30 (`--backup-keep N`; un numero scelto nell'app in Impostazioni → Backup, almeno 7, lo sostituisce). `reefserver backup
 [--to <cartella>] [--keep 30] [--prefix reefvista-]` salva subito, anche mentre il server è in funzione (ad es. prima di un aggiornamento
 o da un cron job); senza `--to` nella cartella `backups` accanto al database. Prima di aggiornare un database di una versione precedente
 il server lo copia lì in `reefvista-before-v<versione>-….sqlite` (restano gli ultimi 10); l'aggiornamento avviene in un'unica

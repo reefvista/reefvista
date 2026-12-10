@@ -114,7 +114,9 @@ case "serve":
                 var next = Calendar.current.date(bySettingHour: at[0], minute: at[1], second: 0, of: now) ?? now.addingTimeInterval(86_400)
                 if next <= now { next = Calendar.current.date(byAdding: .day, value: 1, to: next) ?? now.addingTimeInterval(86_400) }
                 try? await Task.sleep(for: .seconds(next.timeIntervalSince(now)))
-                do { output("Backup: \(try await store.backup(to: backupDir, keep: keep))") }
+                // the count chosen in the app wins over --backup-keep (since 2026-12-10)
+                let kept = (try? await store.backupKeep())?.daily ?? keep
+                do { output("Backup: \(try await store.backup(to: backupDir, keep: kept))") }
                 catch { output("Backup failed: \(error)") }
             }
         }

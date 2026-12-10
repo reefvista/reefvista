@@ -196,7 +196,7 @@ werden getrennt aufgehoben (die letzten 20), damit sie keine täglichen verdrän
 `<LABEL>-backup` mit einem Skript; `deploy.sh` entfernt beide. Wiederherstellen: Dienst stoppen, Sicherung als `reefvista.sqlite` zurückkopieren, Dienst starten.
 
 **Sicherung durch den Server selbst** (alle Systeme, auch Docker und Linux): `reefserver serve --backup-dir <Ordner>` sichert jeden Tag
-um 03:00 Ortszeit (`--backup-at HH:MM`, Zeitzone aus `TZ`) und behält die letzten 30 (`--backup-keep N`). `reefserver backup
+um 03:00 Ortszeit (`--backup-at HH:MM`, Zeitzone aus `TZ`) und behält die letzten 30 (`--backup-keep N`; eine in der App unter Einstellungen → Sicherung gewählte Anzahl, mindestens 7, tritt an ihre Stelle). `reefserver backup
 [--to <Ordner>] [--keep 30] [--prefix reefvista-]` sichert sofort, auch während der Server läuft (z. B. vor einem Update oder aus einem
 Cron-Job); ohne `--to` in den Ordner `backups` neben der Datenbank. Bevor eine Datenbank einer älteren Version umgestellt wird, kopiert
 der Server sie dort nach `reefvista-before-v<Version>-….sqlite` (die letzten 10 bleiben); die Umstellung läuft in einer Transaktion,
