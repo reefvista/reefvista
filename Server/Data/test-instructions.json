@@ -7232,10 +7232,7 @@
     "durationSeconds": 180
    },
    {
-    "text": "Diesen Testzylinder offen über den weißen Kreisen in den Komparatorblock setzen."
-   },
-   {
-    "text": "Im Komparator ablesen: Komparatorblock bei Tageslicht über die Farbkarte schieben, bis die beiden offenen Testzylinder von oben gesehen möglichst gleich gefärbt sind; den Wert in mg/l ablesen, Zwischenwerte schätzen. Variante bei Farbe so dunkel wie das dunkelste Feld oder dunkler: Messung mit dem AquaTest PO4 in Standard-Auflösung wiederholen."
+    "text": "Diesen Testzylinder offen über den weißen Kreisen in den Komparatorblock setzen und im Komparator ablesen: Block bei Tageslicht über die Farbkarte schieben, bis die beiden offenen Testzylinder von oben gesehen möglichst gleich gefärbt sind; den Wert in mg/l ablesen, Zwischenwerte schätzen. Variante bei Farbe so dunkel wie das dunkelste Feld oder dunkler: Messung mit dem AquaTest PO4 in Standard-Auflösung wiederholen."
    }
   ],
   "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Elos nennt den Bereich „0,008–0,14 mg/l P bzw. PO4“, ohne zu sagen, ob die Farbkarte Phosphor (P) oder Phosphat (PO4) zeigt oder beides; die App speichert PO4. Zeigt die eigene Karte nur P, den abgelesenen Wert mit 3,066 malnehmen (PO4 = P × 3,066). Die Werte und Farben der Farbkarte stehen nur auf der gedruckten Karte. Nicht ganz klar, ob die 3 Minuten ab der Zugabe oder nach dem Lösen des Pulvers zählen (hier: danach).",
@@ -7256,8 +7253,7 @@
      "Aggiungi 1 misurino raso (0,4 ml) di reagente B (polvere).",
      "Chiudi la provetta e agitala finché la polvere si è sciolta.",
      "Attendi 3 minuti.",
-     "Inserisci questa provetta aperta nel blocco comparatore, sopra i cerchi bianchi.",
-     "Leggi nel comparatore: fai scorrere il blocco sulla scala alla luce del giorno finché le due provette aperte, viste dall'alto, hanno il colore più simile possibile; leggi il valore in mg/l, stima i valori intermedi. Variante con colore scuro come il campo più scuro o più scuro: ripeti la misura con l'AquaTest PO4 a risoluzione standard."
+     "Inserisci questa provetta aperta nel blocco comparatore, sopra i cerchi bianchi, e leggi nel comparatore: fai scorrere il blocco sulla scala alla luce del giorno finché le due provette aperte, viste dall'alto, hanno il colore più simile possibile; leggi il valore in mg/l, stima i valori intermedi. Variante con colore scuro come il campo più scuro o più scuro: ripeti la misura con l'AquaTest PO4 a risoluzione standard."
     ]
    },
    "en": {
@@ -7274,8 +7270,7 @@
      "Add 1 level spoon (0.4 ml) of reagent B (powder).",
      "Close the vial and shake until the powder has dissolved.",
      "Wait 3 minutes.",
-     "Put this vial, open, into the comparator block above the white circles.",
-     "Read in the comparator: slide the block over the chart in daylight until the two open vials, seen from above, match in colour as closely as possible; read the value in mg/l, estimate intermediate values. Variant if the colour is as dark as the darkest field or darker: repeat the measurement with the standard-resolution AquaTest PO4."
+     "Put this vial, open, into the comparator block above the white circles and read in the comparator: slide the block over the chart in daylight until the two open vials, seen from above, match in colour as closely as possible; read the value in mg/l, estimate intermediate values. Variant if the colour is as dark as the darkest field or darker: repeat the measurement with the standard-resolution AquaTest PO4."
     ]
    }
   }
