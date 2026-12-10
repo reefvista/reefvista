@@ -42,7 +42,7 @@ struct OverviewView: View {
                                 let p = dataStore.product(d.product), f = p.flatMap { p in p.forms.first { $0.id == d.form } ?? p.forms.first }
                                 GridRow {
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(p?.name ?? d.agent)
+                                        Text(p?.name ?? d.agent).fontWeight(.semibold).foregroundStyle(Color.accentColor)
                                         if let f { Text(f.label).scaledFont(.caption).foregroundStyle(.secondary) }
                                         if let b = d.remarkShown, !b.isEmpty { Text(b).scaledFont(.caption).foregroundStyle(.secondary) }
                                     }
@@ -61,7 +61,7 @@ struct OverviewView: View {
                             }
                             GridRow {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(tr("common.waterChange"))
+                                    Text(tr("common.waterChange")).fontWeight(.semibold).foregroundStyle(Color.accentColor)
                                     if let a = e.waterChangeShare {
                                         let week = (e.waterChangeIntervalDays ?? 0) > 0 ? ", " + tr("common.percentPerWeek", ["p": fmt(a * 7 / (e.waterChangeIntervalDays ?? 1), 1)]) : ""
                                         Text(tr("overview.percentOfEffective", ["p": fmt(a, 1)]) + week).scaledFont(.caption).foregroundStyle(.secondary)
