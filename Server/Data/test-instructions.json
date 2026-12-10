@@ -6358,5 +6358,921 @@
     ]
    }
   }
+ },
+ {
+  "id": "elos-ca",
+  "manufacturer": "Elos",
+  "name": "AquaTest Calcium",
+  "parameter": "calcium",
+  "measuringRange": "Schnelltest: 50 mg/l je Tropfen Reagenz C\nPräzisionstest: 10 mg/l je Tropfen Reagenz D (5 ml Probe)\nkeine Grenzen angegeben",
+  "source": "https://www.elos.eu/p/manuali/test-0701.pdf",
+  "steps": [
+   {
+    "text": "Alle Reagenzflaschen vor Beginn gut schütteln."
+   },
+   {
+    "text": "Testzylinder mit Aquarienwasser vorspülen."
+   },
+   {
+    "text": "Erste Messung (Schnelltest): 5 ml Aquarienwasser mit der 5-ml-Spritze abmessen und in den Testzylinder geben."
+   },
+   {
+    "text": "7 Tropfen Reagenz A zugeben, Flasche schließen, Testzylinder mit dem Deckel verschließen und kurz schütteln."
+   },
+   {
+    "text": "Deckel abnehmen und 1 gestrichenen Messlöffel (0,15 ml) Pulver Reagenz B zugeben, Pulverdose wieder schließen."
+   },
+   {
+    "text": "Testzylinder verschließen und 30 Sekunden schütteln; dass nicht alles Pulver gelöst ist, ist normal. Danach den Deckel abnehmen.",
+    "durationSeconds": 30,
+    "sample": "start"
+   },
+   {
+    "text": "Reagenz C tropfenweise zugeben, nach jedem Tropfen schütteln und die Tropfen zählen, bis die Farbe von Rosa-Violett nach Blau umschlägt und mindestens 30 Sekunden blau bleibt. Wird sie wieder violett, weiter tropfen, bis sie blau bleibt.",
+    "sample": "end"
+   },
+   {
+    "text": "Anzahl der Tropfen Reagenz C notieren (Schnellwert: Tropfen × 50 = Calcium in mg/l, z. B. 9 Tropfen = 450 mg/l)."
+   },
+   {
+    "text": "Zweite Messung (Präzisionstest): Testzylinder leeren und mit Aquarienwasser vorspülen."
+   },
+   {
+    "text": "Wieder 5 ml frisches Aquarienwasser mit der 5-ml-Spritze abmessen und in den Testzylinder geben.",
+    "sample": "colorless"
+   },
+   {
+    "text": "7 Tropfen Reagenz A zugeben, Testzylinder verschließen und kurz schütteln."
+   },
+   {
+    "text": "Deckel abnehmen und 1 gestrichenen Messlöffel (0,15 ml) Pulver Reagenz B zugeben."
+   },
+   {
+    "text": "Testzylinder verschließen und 30 Sekunden schütteln, danach den Deckel abnehmen.",
+    "durationSeconds": 30,
+    "sample": "start"
+   },
+   {
+    "text": "Reagenz C auf einmal zugeben: 1 Tropfen weniger als bei der ersten Messung (z. B. 8 statt 9 Tropfen).",
+    "sample": "same"
+   },
+   {
+    "text": "Testzylinder verschließen und 30 Sekunden schütteln, danach den Deckel abnehmen.",
+    "durationSeconds": 30,
+    "sample": "same"
+   },
+   {
+    "text": "Reagenz D tropfenweise zugeben, nach jedem Tropfen schütteln und die Tropfen zählen, bis die Farbe von Rosa-Violett nach Blau umschlägt und mindestens 30 Sekunden blau bleibt. Wird sie wieder violett, weiter tropfen.",
+    "sample": "end"
+   },
+   {
+    "text": "Berechnen: Tropfen Reagenz C der zweiten Messung × 50 plus Tropfen Reagenz D × 10 = Calcium in mg/l (z. B. 8 und 5 Tropfen: 400 + 50 = 450 mg/l). Ergebnis eintragen."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Elos nennt keinen Messbereich, nur die Stufen 50 mg/l je Tropfen C und 10 mg/l je Tropfen D; die Tropfer sind laut Elos auf 0,05 ml kalibriert. Ergebnis laut Anleitung in mg/l, keine Umrechnung. Die Anleitung nennt die Flaschen „Kalzium A“ bis „Kalzium D“, die Inhaltsliste „Reagenz A“ bis „D“ (B ist ein Pulver). Ob der Tropfen, der den Umschlag auslöst, mitzählt, steht nicht ausdrücklich da (Annahme: ja). Elos schreibt „schütteln“ nach jedem Tropfen, das Piktogramm zeigt Schwenken. Die Farbtöne der App sind aus den Farbnamen der Anleitung abgeleitet.",
+  "startColor": "#b660a8",
+  "endColor": "#4f7fd6",
+  "safety": "Reagenz A ist gesundheitsschädlich beim Verschlucken und verursacht schwere Verätzungen der Haut und schwere Augenschäden: Schutzhandschuhe und Augen- bzw. Gesichtsschutz tragen. Gelangt es auf Haut oder Haar, benetzte Kleidung sofort ausziehen und die Haut mit Wasser abspülen; bei Kontakt mit den Augen einige Minuten behutsam mit Wasser spülen, Kontaktlinsen nach Möglichkeit herausnehmen und weiter spülen. Danach sofort Giftnotruf oder Arzt anrufen. Die übrigen Reagenzien sind nicht als gefährlich eingestuft. Außer Reichweite von Kindern aufbewahren, nur für die Aquaristik.",
+  "care": "Nach dem Test Testzylinder und Spritze ausspülen, am besten mit Osmosewasser, und den Testzylinder trocknen. Kühl und trocken lagern (ca. 20 °C, höchstens 60 % relative Luftfeuchte), vor Licht geschützt: so hat der Test laut Elos kein Verfallsdatum; das Herstellungsdatum steht auf dem Etikett der Schachtel. Nach dem Öffnen innerhalb von 6 Monaten verbrauchen.",
+  "translations": {
+   "it": {
+    "name": "AquaTest Calcium",
+    "measuringRange": "Test veloce: 50 mg/l per goccia di reagente C\nTest preciso: 10 mg/l per goccia di reagente D (campione da 5 ml)\nnessun limite indicato",
+    "steps": [
+     "Prima di iniziare agita bene tutti i flaconi dei reagenti.",
+     "Sciacqua la provetta con acqua dell'acquario.",
+     "Prima prova (test veloce): misura 5 ml di acqua dell'acquario con la siringa da 5 ml e versali nella provetta.",
+     "Aggiungi 7 gocce di reagente A, chiudi il flacone, tappa la provetta e agita brevemente.",
+     "Togli il tappo e aggiungi 1 misurino raso (0,15 ml) di polvere reagente B, poi richiudi il barattolo.",
+     "Tappa la provetta e agita per 30 secondi; è normale che la polvere non si sciolga tutta. Poi togli il tappo.",
+     "Aggiungi il reagente C goccia a goccia, agitando dopo ogni goccia e contando le gocce, finché il colore passa da rosa-violetto ad azzurro e resta azzurro per almeno 30 secondi. Se torna viola, continua finché resta azzurro.",
+     "Annota il numero di gocce di reagente C (valore rapido: gocce × 50 = calcio in mg/l, ad es. 9 gocce = 450 mg/l).",
+     "Seconda prova (test preciso): svuota la provetta e sciacquala con acqua dell'acquario.",
+     "Misura di nuovo 5 ml di acqua fresca dell'acquario con la siringa da 5 ml e versali nella provetta.",
+     "Aggiungi 7 gocce di reagente A, tappa la provetta e agita brevemente.",
+     "Togli il tappo e aggiungi 1 misurino raso (0,15 ml) di polvere reagente B.",
+     "Tappa la provetta e agita per 30 secondi, poi togli il tappo.",
+     "Aggiungi in una volta il reagente C: 1 goccia in meno rispetto alla prima prova (ad es. 8 invece di 9 gocce).",
+     "Tappa la provetta e agita per 30 secondi, poi togli il tappo.",
+     "Aggiungi il reagente D goccia a goccia, agitando dopo ogni goccia e contando le gocce, finché il colore passa da rosa-violetto ad azzurro e resta azzurro per almeno 30 secondi. Se torna viola, continua.",
+     "Calcola: gocce di reagente C della seconda prova × 50 più gocce di reagente D × 10 = calcio in mg/l (ad es. 8 e 5 gocce: 400 + 50 = 450 mg/l). Inserisci il risultato."
+    ],
+    "uncertain": "Confrontato con il manuale di Elos (2026-12-10). Elos non indica un campo di misura, solo i passi di 50 mg/l per goccia di C e 10 mg/l per goccia di D; secondo Elos i contagocce sono calibrati a 0,05 ml. Risultato in mg/l secondo le istruzioni, nessuna conversione. Le istruzioni chiamano i flaconi «Calcio A»–«Calcio D», l'elenco del contenuto «Reagente A»–«D» (B è una polvere). Non è detto esplicitamente se la goccia che provoca il viraggio vada contata (ipotesi: sì). Elos scrive «agitare» dopo ogni goccia, il pittogramma mostra un movimento rotatorio. Le tonalità dell'app sono ricavate dai nomi dei colori delle istruzioni.",
+    "safety": "Il reagente A è nocivo se ingerito e provoca gravi ustioni cutanee e gravi lesioni oculari: indossa guanti e protezione per occhi e viso. Se finisce su pelle o capelli, togli subito gli indumenti contaminati e sciacqua la pelle con acqua; in caso di contatto con gli occhi sciacqua con cautela per alcuni minuti, togli le lenti a contatto se puoi e continua a sciacquare. Poi chiama subito un centro antiveleni o un medico. Gli altri reagenti non sono classificati pericolosi. Tieni fuori dalla portata dei bambini, solo per uso acquariologico.",
+    "care": "Dopo il test sciacqua provetta e siringa, meglio con acqua di osmosi, e asciuga la provetta. Conserva in luogo fresco e asciutto (circa 20 °C, umidità relativa non oltre il 60 %), al riparo dalla luce: così secondo Elos il test non scade; la data di produzione è sull'etichetta della scatola. Una volta aperto, usalo entro 6 mesi."
+   },
+   "en": {
+    "name": "AquaTest Calcium",
+    "measuringRange": "Quick test: 50 mg/l per drop of reagent C\nPrecise test: 10 mg/l per drop of reagent D (5 ml sample)\nno limits given",
+    "steps": [
+     "Shake all reagent bottles well before you start.",
+     "Rinse the vial with aquarium water.",
+     "First run (quick test): measure 5 ml of aquarium water with the 5 ml syringe and put it into the vial.",
+     "Add 7 drops of reagent A, close the bottle, cap the vial and shake briefly.",
+     "Remove the cap and add 1 level measuring spoon (0.15 ml) of reagent B powder, then close the jar again.",
+     "Cap the vial and shake for 30 seconds; it is normal that not all of the powder dissolves. Then remove the cap.",
+     "Add reagent C drop by drop, shaking after each drop and counting the drops, until the colour changes from pink-violet to blue and stays blue for at least 30 seconds. If it turns violet again, keep adding drops until it stays blue.",
+     "Note the number of drops of reagent C (quick value: drops × 50 = calcium in mg/l, e.g. 9 drops = 450 mg/l).",
+     "Second run (precise test): empty the vial and rinse it with aquarium water.",
+     "Again measure 5 ml of fresh aquarium water with the 5 ml syringe and put it into the vial.",
+     "Add 7 drops of reagent A, cap the vial and shake briefly.",
+     "Remove the cap and add 1 level measuring spoon (0.15 ml) of reagent B powder.",
+     "Cap the vial and shake for 30 seconds, then remove the cap.",
+     "Add reagent C all at once: 1 drop fewer than in the first run (e.g. 8 instead of 9 drops).",
+     "Cap the vial and shake for 30 seconds, then remove the cap.",
+     "Add reagent D drop by drop, shaking after each drop and counting the drops, until the colour changes from pink-violet to blue and stays blue for at least 30 seconds. If it turns violet again, keep adding drops.",
+     "Calculate: drops of reagent C in the second run × 50 plus drops of reagent D × 10 = calcium in mg/l (e.g. 8 and 5 drops: 400 + 50 = 450 mg/l). Enter the result."
+    ],
+    "uncertain": "Checked against the Elos manual (2026-12-10). Elos gives no measuring range, only steps of 50 mg/l per drop of C and 10 mg/l per drop of D; according to Elos the droppers are calibrated to 0.05 ml. Result in mg/l according to the instructions, no conversion. The instructions call the bottles “Calcium A” to “Calcium D”, the contents list “Reagent A” to “D” (B is a powder). Whether the drop that triggers the colour change counts is not stated explicitly (assumption: yes). Elos says “shake” after each drop, the pictogram shows swirling. The app's colour shades are derived from the colour names in the instructions.",
+    "safety": "Reagent A is harmful if swallowed and causes severe skin burns and eye damage: wear protective gloves and eye or face protection. If it gets on skin or hair, take off contaminated clothing at once and rinse the skin with water; if it gets in the eyes, rinse carefully with water for several minutes, remove contact lenses if possible and keep rinsing. Then call a poison centre or doctor immediately. The other reagents are not classified as hazardous. Keep out of the reach of children, for aquarium use only.",
+    "care": "After the test, rinse the vial and syringe, preferably with reverse osmosis water, and dry the vial. Store cool and dry (about 20 °C, relative humidity no more than 60 %), protected from light: stored like this the test has no expiry date according to Elos; the production date is on the label of the box. Once opened, use within 6 months."
+   }
+  }
+ },
+ {
+  "id": "elos-mg",
+  "manufacturer": "Elos",
+  "name": "AquaTest Magnesium",
+  "parameter": "magnesium",
+  "measuringRange": "Auflösung 50 mg/l je Tropfen (3 ml Probe)\nMagnesium = (X − Y) × 50\nkeine Grenzen angegeben",
+  "source": "https://www.elos.eu/p/manuali/test-0720.pdf",
+  "steps": [
+   {
+    "text": "Alle Reagenzflaschen vor Beginn gut schütteln."
+   },
+   {
+    "text": "Testzylinder mit Aquarienwasser vorspülen."
+   },
+   {
+    "text": "Erste Messung (Zahl X): 3 ml Aquarienwasser mit der 5-ml-Spritze abmessen und in den Testzylinder geben."
+   },
+   {
+    "text": "Reagenz A tropfenweise zugeben, nach jedem Tropfen schütteln und die Tropfen zählen, bis die Farbe von Rot-Orange nach Grün umschlägt und mindestens 30 Sekunden grün bleibt. Flasche gleich danach schließen.",
+    "sample": "end",
+    "pictogram": "titrate"
+   },
+   {
+    "text": "Anzahl der Tropfen Reagenz A als X notieren.",
+    "pictogram": "read"
+   },
+   {
+    "text": "Zweite Messung (Zahl Y): Testzylinder leeren und mit Aquarienwasser vorspülen."
+   },
+   {
+    "text": "Wieder 3 ml frisches Aquarienwasser mit der 5-ml-Spritze abmessen und in den Testzylinder geben.",
+    "sample": "colorless"
+   },
+   {
+    "text": "5 Tropfen Reagenz B zugeben, Flasche schließen, Testzylinder mit dem Deckel verschließen und einige Sekunden schütteln."
+   },
+   {
+    "text": "Deckel abnehmen und 1 gestrichenen Messlöffel (0,15 ml) Pulver Reagenz C zugeben."
+   },
+   {
+    "text": "Testzylinder verschließen und 30 Sekunden schütteln; ungelöstes Pulver und trübes Wasser sind normal. Danach den Deckel abnehmen.",
+    "durationSeconds": 30,
+    "sample": "#b660a8"
+   },
+   {
+    "text": "Reagenz D tropfenweise zugeben, nach jedem Tropfen schütteln und die Tropfen zählen, bis die Farbe von Rosa-Violett nach Hellblau umschlägt und mindestens 30 Sekunden hellblau bleibt. Flasche gleich danach schließen.",
+    "sample": "#8ec8e8",
+    "pictogram": "titrate"
+   },
+   {
+    "text": "Anzahl der Tropfen Reagenz D als Y notieren.",
+    "pictogram": "read"
+   },
+   {
+    "text": "Berechnen: (X − Y) × 50 = Magnesium in mg/l (z. B. X = 30, Y = 8: 22 × 50 = 1.100 mg/l). Ergebnis eintragen."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Elos nennt keinen Messbereich; aus der Formel folgt eine Auflösung von 50 mg/l je Tropfen. Ergebnis laut Anleitung in mg/l, keine Umrechnung. Was die beiden Messungen einzeln erfassen, erklärt Elos nicht. Die Anleitung nennt die Flaschen „Magnesium A“ bis „Magnesium D“, die Inhaltsliste „Reagenz A“ bis „D“ (C ist ein Pulver). Ob der Tropfen, der den Umschlag auslöst, mitzählt, steht nicht ausdrücklich da (Annahme: ja). Die beiden Messungen haben verschiedene Farbumschläge (Rot-Orange → Grün, Rosa-Violett → Hellblau); die Farbtöne der App sind aus den Farbnamen abgeleitet. Elos nennt als Idealwert im Riffaquarium 1.300–1.350 mg/l.",
+  "startColor": "#d9603b",
+  "endColor": "#4f9a5a",
+  "safety": "Reagenz B ist gesundheitsschädlich beim Verschlucken und verursacht schwere Verätzungen der Haut und schwere Augenschäden: Schutzhandschuhe und Augen- bzw. Gesichtsschutz tragen. Gelangt es auf Haut oder Haar, benetzte Kleidung sofort ausziehen und die Haut mit Wasser abspülen; bei Kontakt mit den Augen einige Minuten behutsam mit Wasser spülen, Kontaktlinsen nach Möglichkeit herausnehmen und weiter spülen. Danach sofort Giftnotruf oder Arzt anrufen. Die übrigen Reagenzien sind nicht als gefährlich eingestuft. Außer Reichweite von Kindern aufbewahren, nur für die Aquaristik.",
+  "care": "Nach dem Test Testzylinder und Spritze ausspülen, am besten mit Osmosewasser, und den Testzylinder trocknen. Kühl und trocken lagern (ca. 20 °C, höchstens 60 % relative Luftfeuchte), vor Licht geschützt: so hat der Test laut Elos kein Verfallsdatum; das Herstellungsdatum steht auf dem Etikett der Schachtel. Nach dem Öffnen innerhalb von 6 Monaten verbrauchen.",
+  "translations": {
+   "it": {
+    "name": "AquaTest Magnesium",
+    "measuringRange": "Risoluzione 50 mg/l per goccia (campione da 3 ml)\nMagnesio = (X − Y) × 50\nnessun limite indicato",
+    "steps": [
+     "Prima di iniziare agita bene tutti i flaconi dei reagenti.",
+     "Sciacqua la provetta con acqua dell'acquario.",
+     "Prima prova (numero X): misura 3 ml di acqua dell'acquario con la siringa da 5 ml e versali nella provetta.",
+     "Aggiungi il reagente A goccia a goccia, agitando dopo ogni goccia e contando le gocce, finché il colore passa da rosso-arancio a verde e resta verde per almeno 30 secondi. Richiudi subito il flacone.",
+     "Annota il numero di gocce di reagente A come X.",
+     "Seconda prova (numero Y): svuota la provetta e sciacquala con acqua dell'acquario.",
+     "Misura di nuovo 3 ml di acqua fresca dell'acquario con la siringa da 5 ml e versali nella provetta.",
+     "Aggiungi 5 gocce di reagente B, chiudi il flacone, tappa la provetta e agita per qualche secondo.",
+     "Togli il tappo e aggiungi 1 misurino raso (0,15 ml) di polvere reagente C.",
+     "Tappa la provetta e agita per 30 secondi; polvere non sciolta e acqua torbida sono normali. Poi togli il tappo.",
+     "Aggiungi il reagente D goccia a goccia, agitando dopo ogni goccia e contando le gocce, finché il colore passa da rosa-violetto ad azzurro chiaro e resta così per almeno 30 secondi. Richiudi subito il flacone.",
+     "Annota il numero di gocce di reagente D come Y.",
+     "Calcola: (X − Y) × 50 = magnesio in mg/l (ad es. X = 30, Y = 8: 22 × 50 = 1.100 mg/l). Inserisci il risultato."
+    ],
+    "uncertain": "Confrontato con il manuale di Elos (2026-12-10). Elos non indica un campo di misura; dalla formula risulta una risoluzione di 50 mg/l per goccia. Risultato in mg/l secondo le istruzioni, nessuna conversione. Elos non spiega cosa misurano le due prove singolarmente. Le istruzioni chiamano i flaconi «Magnesio A»–«Magnesio D», l'elenco del contenuto «Reagente A»–«D» (C è una polvere). Non è detto esplicitamente se la goccia che provoca il viraggio vada contata (ipotesi: sì). Le due prove hanno viraggi diversi (rosso-arancio → verde, rosa-violetto → azzurro chiaro); le tonalità dell'app sono ricavate dai nomi dei colori. Elos indica come valore ideale in acquario di barriera 1.300–1.350 mg/l.",
+    "safety": "Il reagente B è nocivo se ingerito e provoca gravi ustioni cutanee e gravi lesioni oculari: indossa guanti e protezione per occhi e viso. Se finisce su pelle o capelli, togli subito gli indumenti contaminati e sciacqua la pelle con acqua; in caso di contatto con gli occhi sciacqua con cautela per alcuni minuti, togli le lenti a contatto se puoi e continua a sciacquare. Poi chiama subito un centro antiveleni o un medico. Gli altri reagenti non sono classificati pericolosi. Tieni fuori dalla portata dei bambini, solo per uso acquariologico.",
+    "care": "Dopo il test sciacqua provetta e siringa, meglio con acqua di osmosi, e asciuga la provetta. Conserva in luogo fresco e asciutto (circa 20 °C, umidità relativa non oltre il 60 %), al riparo dalla luce: così secondo Elos il test non scade; la data di produzione è sull'etichetta della scatola. Una volta aperto, usalo entro 6 mesi."
+   },
+   "en": {
+    "name": "AquaTest Magnesium",
+    "measuringRange": "Resolution 50 mg/l per drop (3 ml sample)\nMagnesium = (X − Y) × 50\nno limits given",
+    "steps": [
+     "Shake all reagent bottles well before you start.",
+     "Rinse the vial with aquarium water.",
+     "First run (number X): measure 3 ml of aquarium water with the 5 ml syringe and put it into the vial.",
+     "Add reagent A drop by drop, shaking after each drop and counting the drops, until the colour changes from red-orange to green and stays green for at least 30 seconds. Close the bottle right away.",
+     "Note the number of drops of reagent A as X.",
+     "Second run (number Y): empty the vial and rinse it with aquarium water.",
+     "Again measure 3 ml of fresh aquarium water with the 5 ml syringe and put it into the vial.",
+     "Add 5 drops of reagent B, close the bottle, cap the vial and shake for a few seconds.",
+     "Remove the cap and add 1 level measuring spoon (0.15 ml) of reagent C powder.",
+     "Cap the vial and shake for 30 seconds; undissolved powder and cloudy water are normal. Then remove the cap.",
+     "Add reagent D drop by drop, shaking after each drop and counting the drops, until the colour changes from pink-violet to light blue and stays light blue for at least 30 seconds. Close the bottle right away.",
+     "Note the number of drops of reagent D as Y.",
+     "Calculate: (X − Y) × 50 = magnesium in mg/l (e.g. X = 30, Y = 8: 22 × 50 = 1,100 mg/l). Enter the result."
+    ],
+    "uncertain": "Checked against the Elos manual (2026-12-10). Elos gives no measuring range; the formula gives a resolution of 50 mg/l per drop. Result in mg/l according to the instructions, no conversion. Elos does not explain what each of the two runs measures. The instructions call the bottles “Magnesium A” to “Magnesium D”, the contents list “Reagent A” to “D” (C is a powder). Whether the drop that triggers the colour change counts is not stated explicitly (assumption: yes). The two runs have different colour changes (red-orange → green, pink-violet → light blue); the app's colour shades are derived from the colour names. Elos gives 1,300–1,350 mg/l as the ideal value for reef aquariums.",
+    "safety": "Reagent B is harmful if swallowed and causes severe skin burns and eye damage: wear protective gloves and eye or face protection. If it gets on skin or hair, take off contaminated clothing at once and rinse the skin with water; if it gets in the eyes, rinse carefully with water for several minutes, remove contact lenses if possible and keep rinsing. Then call a poison centre or doctor immediately. The other reagents are not classified as hazardous. Keep out of the reach of children, for aquarium use only.",
+    "care": "After the test, rinse the vial and syringe, preferably with reverse osmosis water, and dry the vial. Store cool and dry (about 20 °C, relative humidity no more than 60 %), protected from light: stored like this the test has no expiry date according to Elos; the production date is on the label of the box. Once opened, use within 6 months."
+   }
+  }
+ },
+ {
+  "id": "elos-kh",
+  "manufacturer": "Elos",
+  "name": "AquaTest KH Alkalinity",
+  "parameter": "kh",
+  "measuringRange": "Auflösung 0,5 °dKH je Tropfen (5 ml Probe)\nkeine Grenzen angegeben",
+  "source": "https://www.elos.eu/p/manuali/test-0707.pdf",
+  "steps": [
+   {
+    "text": "Flasche KH-Reagenz vor Gebrauch gründlich schütteln."
+   },
+   {
+    "text": "Testzylinder mehrmals mit Aquarienwasser vorspülen."
+   },
+   {
+    "text": "5 ml Aquarienwasser mit der Dosierspritze abmessen und in den Testzylinder geben."
+   },
+   {
+    "text": "KH-Reagenz tropfenweise zugeben, nach jedem Tropfen schwenken und die Tropfen zählen, bis die Farbe von Cyan nach Gelb umschlägt. Flasche gleich danach schließen.",
+    "sample": "end"
+   },
+   {
+    "text": "30 Sekunden warten: Die Probe muss gelb bleiben, sonst weiter tropfen und mitzählen.",
+    "durationSeconds": 30,
+    "sample": "same"
+   },
+   {
+    "text": "Anzahl der Tropfen als Ergebnis eintragen; die App rechnet sie mit × 0,5 in °dKH um (z. B. 8 Tropfen = 4 °dKH)."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Elos nennt keinen Messbereich, nur 0,5 °dKH je Tropfen (laborkalibrierte Tropfer). Ob der Tropfen, der den Umschlag auslöst, mitzählt, steht nicht ausdrücklich da (Annahme: ja). Dass bei einem Rückschlag der Farbe weiter getropft wird, steht nicht ausdrücklich da, folgt aber aus „stabiler Farbumschlag“. Die italienische Fassung nennt den Umschlag „azzurro → giallo“, die übrigen Fassungen „Cyan → Gelb“; die Farbtöne der App sind aus den Farbnamen abgeleitet. Der Test ist für Süß- und Meerwasser; Elos empfiehlt im Meerwasser 7–10 °dKH.",
+  "startColor": "#3fb8d0",
+  "endColor": "#f5c23a",
+  "inputUnit": "Tropfen",
+  "inputFactor": 0.5,
+  "safety": "Laut Elos ist das Gemisch nach der CLP-Verordnung nicht als gefährlich eingestuft. Trotzdem außer Reichweite von Kindern aufbewahren; nur für die Aquaristik.",
+  "care": "Nach dem Test Testzylinder und Dosierspritze ausspülen, am besten mit Osmosewasser, und den Testzylinder trocknen. Kühl und trocken lagern (ca. 20 °C, höchstens 60 % relative Luftfeuchte), vor Licht geschützt: so hat der Test laut Elos kein Verfallsdatum; das Herstellungsdatum steht auf dem Etikett der Schachtel. Nach dem Öffnen innerhalb von 6 Monaten verbrauchen.",
+  "translations": {
+   "it": {
+    "name": "AquaTest KH Alkalinity",
+    "measuringRange": "Risoluzione 0,5 °dKH per goccia (campione da 5 ml)\nnessun limite indicato",
+    "steps": [
+     "Prima dell'uso agita bene il flacone del reagente KH.",
+     "Sciacqua più volte la provetta con acqua dell'acquario.",
+     "Misura 5 ml di acqua dell'acquario con la siringa di dosaggio e versali nella provetta.",
+     "Aggiungi il reagente KH goccia a goccia, facendo roteare dopo ogni goccia e contando le gocce, finché il colore passa da ciano a giallo. Richiudi subito il flacone.",
+     "Aspetta 30 secondi: il campione deve restare giallo, altrimenti continua ad aggiungere gocce contandole.",
+     "Inserisci il numero di gocce come risultato; l'app lo converte con × 0,5 in °dKH (ad es. 8 gocce = 4 °dKH)."
+    ],
+    "uncertain": "Confrontato con il manuale di Elos (2026-12-10). Elos non indica un campo di misura, solo 0,5 °dKH per goccia (contagocce calibrati in laboratorio). Non è detto esplicitamente se la goccia che provoca il viraggio vada contata (ipotesi: sì). Che si continui a gocciolare se il colore torna indietro non è scritto esplicitamente, ma deriva da «viraggio stabile». La versione italiana indica il viraggio «azzurro → giallo», le altre «ciano → giallo»; le tonalità dell'app sono ricavate dai nomi dei colori. Il test vale per acqua dolce e marina; Elos consiglia in acqua marina 7–10 °dKH.",
+    "safety": "Secondo Elos la miscela non è classificata pericolosa ai sensi del regolamento CLP. Tienila comunque fuori dalla portata dei bambini; solo per uso acquariologico.",
+    "care": "Dopo il test sciacqua provetta e siringa di dosaggio, meglio con acqua di osmosi, e asciuga la provetta. Conserva in luogo fresco e asciutto (circa 20 °C, umidità relativa non oltre il 60 %), al riparo dalla luce: così secondo Elos il test non scade; la data di produzione è sull'etichetta della scatola. Una volta aperto, usalo entro 6 mesi."
+   },
+   "en": {
+    "name": "AquaTest KH Alkalinity",
+    "measuringRange": "Resolution 0.5 °dKH per drop (5 ml sample)\nno limits given",
+    "steps": [
+     "Shake the KH reagent bottle thoroughly before use.",
+     "Rinse the vial several times with aquarium water.",
+     "Measure 5 ml of aquarium water with the measuring syringe and put it into the vial.",
+     "Add KH reagent drop by drop, swirling after each drop and counting the drops, until the colour changes from cyan to yellow. Close the bottle right away.",
+     "Wait 30 seconds: the sample must stay yellow, otherwise keep adding drops and counting them.",
+     "Enter the number of drops as the result; the app converts it with × 0.5 into °dKH (e.g. 8 drops = 4 °dKH)."
+    ],
+    "uncertain": "Checked against the Elos manual (2026-12-10). Elos gives no measuring range, only 0.5 °dKH per drop (lab-calibrated droppers). Whether the drop that triggers the colour change counts is not stated explicitly (assumption: yes). That you keep adding drops if the colour reverts is not stated explicitly but follows from “stable colour change”. The Italian version calls the change “light blue → yellow”, the others “cyan → yellow”; the app's colour shades are derived from the colour names. The test is for fresh and marine water; Elos recommends 7–10 °dKH in marine aquariums.",
+    "safety": "According to Elos the mixture is not classified as hazardous under the CLP regulation. Still keep it out of the reach of children; for aquarium use only.",
+    "care": "After the test, rinse the vial and the measuring syringe, preferably with reverse osmosis water, and dry the vial. Store cool and dry (about 20 °C, relative humidity no more than 60 %), protected from light: stored like this the test has no expiry date according to Elos; the production date is on the label of the box. Once opened, use within 6 months."
+   }
+  }
+ },
+ {
+  "id": "elos-k",
+  "manufacturer": "Elos",
+  "name": "AquaTest Potassium",
+  "parameter": "potassium",
+  "measuringRange": "0–400 mg/l",
+  "source": "https://www.elos.eu/p/manuali/test-0722.pdf",
+  "steps": [
+   {
+    "text": "Testzylinder mit Osmosewasser vorspülen und danach mit Papier gründlich trocknen."
+   },
+   {
+    "text": "0,5 ml Aquarienwasser mit der kleinen 1-ml-Spritze abmessen und in den Testzylinder geben."
+   },
+   {
+    "text": "10 ml Elos AquaDest (demineralisiertes Wasser) mit der 5-ml-Spritze zugeben, also zwei Füllungen.",
+    "pictogram": "fill",
+    "short": "10 ml"
+   },
+   {
+    "text": "Mit dem Messlöffel 0,15 ml Reagenzpulver zugeben."
+   },
+   {
+    "text": "Testzylinder verschließen und mindestens 30 Sekunden schütteln.",
+    "durationSeconds": 30
+   },
+   {
+    "text": "3 Minuten warten, bis sich die Trübung gebildet hat.",
+    "durationSeconds": 180,
+    "sample": "end"
+   },
+   {
+    "text": "Den zweiten, leeren Testzylinder bei Tageslicht auf den schwarzen Punkt der Ablesekarte stellen. Die Karte ist gefalzt: Die Hälfte mit dem Punkt liegt unten, die Hälfte mit der Skala steht senkrecht dahinter.",
+    "pictogram": "setUp"
+   },
+   {
+    "text": "Mit der 5-ml-Spritze die trübe Probe tropfenweise in den leeren Testzylinder geben und dabei von oben hineinsehen, bis der schwarze Punkt am Boden nicht mehr zu sehen ist.",
+    "pictogram": "fill",
+    "sample": "same"
+   },
+   {
+    "text": "Von der Seite an der Skala der Ablesekarte den Wert auf Höhe des Flüssigkeitsstands ablesen und als Kalium in mg/l eintragen."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Trübungsmessung mit Ablesekarte; die Werte der Skala stehen nur auf der gedruckten Karte, die Anleitung zeigt sie nicht. Ergebnis laut Anleitung in mg/l Kalium, keine Umrechnung. Messbereich laut Elos 0–400 mg/l; natürliches Meerwasser hat laut Elos 380–410 mg/l, Werte über 400 mg/l lassen sich mit der Karte also nicht unterscheiden. Die Anleitung heißt „K Potassium“ (Reihe ExpertLine); die Bezeichnung „High Res“ steht nicht darin. Das Reagenzpulver hat keinen eigenen Buchstaben. Wie viel Probe für die Ablesung übrig bleibt (10,5 ml angesetzt), sagt Elos nicht.",
+  "startColor": "#eef0ee",
+  "endColor": "#dcdfdc",
+  "safety": "Das Reagenz ist giftig beim Verschlucken. Nach dem Arbeiten die Hände gründlich waschen; unter Verschluss und außer Reichweite von Kindern aufbewahren. Bei Verschlucken den Mund ausspülen und sofort Giftnotruf oder Arzt anrufen. Reste und Behälter nach den örtlichen Vorschriften entsorgen. Nur für die Aquaristik.",
+  "care": "Nach dem Test Testzylinder und Dosierspritze ausspülen, am besten mit Osmosewasser, und den Testzylinder trocknen. Kühl und trocken lagern (ca. 20 °C, höchstens 60 % relative Luftfeuchte), vor Licht geschützt: so hat der Test laut Elos kein Verfallsdatum; das Herstellungsdatum steht auf dem Etikett der Schachtel. Nach dem Öffnen innerhalb von 6 Monaten verbrauchen.",
+  "translations": {
+   "it": {
+    "name": "AquaTest Potassium",
+    "measuringRange": "0–400 mg/l",
+    "steps": [
+     "Sciacqua la provetta con acqua di osmosi e poi asciugala bene con carta.",
+     "Misura 0,5 ml di acqua dell'acquario con la siringa piccola da 1 ml e versali nella provetta.",
+     "Aggiungi 10 ml di Elos AquaDest (acqua demineralizzata) con la siringa da 5 ml, cioè due riempimenti.",
+     "Aggiungi con il misurino 0,15 ml di reagente in polvere.",
+     "Tappa la provetta e agita per almeno 30 secondi.",
+     "Aspetta 3 minuti, finché si è formata la torbidità.",
+     "Appoggia la seconda provetta, vuota, sul bollino nero del cartoncino di lettura, con luce naturale. Il cartoncino è piegato: la metà con il bollino sta sotto, la metà con la scala sta in verticale dietro.",
+     "Con la siringa da 5 ml versa il campione torbido goccia a goccia nella provetta vuota, guardando dall'alto, finché il bollino nero sul fondo non si vede più.",
+     "Guardando di lato, leggi sulla scala del cartoncino il valore all'altezza del livello del liquido e inseriscilo come potassio in mg/l."
+    ],
+    "uncertain": "Confrontato con il manuale di Elos (2026-12-10). Misura di torbidità con cartoncino di lettura; i valori della scala sono solo sul cartoncino stampato, le istruzioni non li riportano. Risultato in mg/l di potassio secondo le istruzioni, nessuna conversione. Campo di misura secondo Elos 0–400 mg/l; l'acqua di mare naturale secondo Elos ha 380–410 mg/l, quindi valori sopra 400 mg/l non si distinguono con il cartoncino. Le istruzioni si chiamano «K Potassium» (linea ExpertLine); la dicitura «High Res» non compare. Il reagente in polvere non ha una lettera propria. Elos non dice quanto campione resta per la lettura (10,5 ml preparati).",
+    "safety": "Il reagente è tossico se ingerito. Dopo l'uso lavati bene le mani; conservalo sotto chiave e fuori dalla portata dei bambini. In caso di ingestione sciacqua la bocca e chiama subito un centro antiveleni o un medico. Smaltisci residui e contenitore secondo le norme locali. Solo per uso acquariologico.",
+    "care": "Dopo il test sciacqua provetta e siringa di dosaggio, meglio con acqua di osmosi, e asciuga la provetta. Conserva in luogo fresco e asciutto (circa 20 °C, umidità relativa non oltre il 60 %), al riparo dalla luce: così secondo Elos il test non scade; la data di produzione è sull'etichetta della scatola. Una volta aperto, usalo entro 6 mesi."
+   },
+   "en": {
+    "name": "AquaTest Potassium",
+    "measuringRange": "0–400 mg/l",
+    "steps": [
+     "Rinse the vial with reverse osmosis water and then dry it thoroughly with paper.",
+     "Measure 0.5 ml of aquarium water with the small 1 ml syringe and put it into the vial.",
+     "Add 10 ml of Elos AquaDest (demineralised water) with the 5 ml syringe, i.e. two fills.",
+     "Add 0.15 ml of reagent powder with the measuring spoon.",
+     "Cap the vial and shake for at least 30 seconds.",
+     "Wait 3 minutes until the turbidity has developed.",
+     "Place the second, empty vial on the black dot of the reading card in daylight. The card is folded: the half with the dot lies flat, the half with the scale stands upright behind it.",
+     "Using the 5 ml syringe, add the cloudy sample drop by drop to the empty vial while looking down into it, until the black dot at the bottom can no longer be seen.",
+     "Looking from the side, read the value on the card's scale at the height of the liquid level and enter it as potassium in mg/l."
+    ],
+    "uncertain": "Checked against the Elos manual (2026-12-10). Turbidity measurement with a reading card; the scale values are only on the printed card, the instructions do not show them. Result in mg/l potassium according to the instructions, no conversion. Measuring range according to Elos 0–400 mg/l; natural seawater has 380–410 mg/l according to Elos, so values above 400 mg/l cannot be told apart with the card. The instructions are titled “K Potassium” (ExpertLine range); the term “High Res” does not appear. The reagent powder has no letter of its own. Elos does not say how much sample is left for the reading (10.5 ml prepared).",
+    "safety": "The reagent is toxic if swallowed. Wash your hands thoroughly after handling; store locked up and out of the reach of children. If swallowed, rinse the mouth and call a poison centre or doctor immediately. Dispose of residues and container according to local regulations. For aquarium use only.",
+    "care": "After the test, rinse the vial and the measuring syringe, preferably with reverse osmosis water, and dry the vial. Store cool and dry (about 20 °C, relative humidity no more than 60 %), protected from light: stored like this the test has no expiry date according to Elos; the production date is on the label of the box. Once opened, use within 6 months."
+   }
+  }
+ },
+ {
+  "id": "elos-nh4",
+  "manufacturer": "Elos",
+  "name": "AquaTest NH3/NH4 Ammonium",
+  "parameter": "nh4",
+  "measuringRange": "Farbkarte in mg/l Ammonium (NH4+); Stufen nur auf der gedruckten Karte\n0,05 mg/l sind laut Elos im Test nicht nachweisbar",
+  "source": "https://www.elos.eu/p/manuali/test-0714.pdf",
+  "steps": [
+   {
+    "text": "Reagenzflaschen vor Gebrauch schütteln."
+   },
+   {
+    "text": "Testzylinder mehrmals mit Beckenwasser vorspülen, dann mit der Spritze 5 ml Beckenwasser abmessen und einfüllen."
+   },
+   {
+    "text": "10 Tropfen Reagenz A zugeben."
+   },
+   {
+    "text": "Testzylinder mit dem Kunststoffdeckel verschließen und schütteln."
+   },
+   {
+    "text": "1 gestrichenen Messlöffel (0,15 ml) Pulver Reagenz B zugeben."
+   },
+   {
+    "text": "Testzylinder wieder verschließen und gründlich schütteln."
+   },
+   {
+    "text": "5 Minuten warten.",
+    "durationSeconds": 300
+   },
+   {
+    "text": "10 Tropfen Reagenz C zugeben; die Reagenzflaschen gleich wieder zudrehen."
+   },
+   {
+    "text": "Testzylinder verschließen und schütteln."
+   },
+   {
+    "text": "5 Minuten warten, bis sich die Farbe entwickelt hat.",
+    "durationSeconds": 300
+   },
+   {
+    "text": "Deckel abnehmen, Testzylinder offen auf das weiße Feld der Farbkarte stellen und bei Tageslicht von oben hineinschauen; das passende Farbfeld zeigt Ammonium (NH4) in mg/l. Variante bei Ammoniak (NH3): mit dem gemessenen pH-Wert und der Temperatur in der Umrechnungstabelle der Anleitung nachschlagen – die App speichert nur den NH4-Wert."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Einen Messbereich nennt die Anleitung nicht; die Werte der Farbkarte stehen nur auf der gedruckten Karte (das Bild in der Anleitung ist schematisch, angedeutet sind 0,25/0,5/0,75). Laut Anleitung zeigt die Karte Ammonium (NH4+) in mg/l; die App übernimmt den Wert ohne Umrechnung. Den Anteil an giftigem Ammoniak (NH3) bestimmt die Anleitung danach mit pH und Temperatur aus einer Umrechnungstabelle (NH4+ 0,05/0,5/1 mg/l, 20/25/30 °C, pH 6,0–8,5); diese Tabelle steht nicht in der App. In der Tabelle steht bei 1 mg/l, 25 °C und pH 8,5 der Wert 1,153 – vermutlich ein Druckfehler für 0,153 (Nachbarwerte 0,112 und 0,203). Der Test ist für Süß- und Meerwasser; ob die Karte für Meerwasser eigens gilt, sagt die Anleitung nicht. Unklar, ob die 5 Minuten nach Pulver B ab dem Ende des Schüttelns zählen (hier: danach). Die Schüttelzeiten nennt die Anleitung nicht.",
+  "safety": "Reagenz A ist ätzend (Gefahr): es verursacht schwere Verätzungen der Haut und schwere Augenschäden. Reagenz B und Reagenz C reizen die Augen stark (Achtung). Bei Reagenz C steht zusätzlich: schädlich für Wasserlebewesen mit langer Wirkung – nicht in die Umwelt gelangen lassen. Schutzhandschuhe und Augen- bzw. Gesichtsschutz tragen. Kommt etwas auf Haut oder Haare, verschmutzte Kleidung sofort ausziehen und die Haut mit Wasser abspülen. Kommt etwas ins Auge, einige Minuten vorsichtig mit Wasser spülen, Kontaktlinsen wenn möglich herausnehmen, weiterspülen und sofort ein Giftinformationszentrum oder einen Arzt anrufen; hält die Reizung an, ärztlichen Rat einholen. Für Kinder unzugänglich aufbewahren. Nur für die Aquaristik; Sicherheitsdatenblatt bei Elos auf Anfrage.",
+  "care": "Nach dem Test Testzylinder und Spritze ausspülen, am besten mit Osmosewasser, und den Testzylinder abtrocknen. Kühl, trocken und dunkel lagern (etwa 20 °C, höchstens 60 % relative Luftfeuchte): so hat der Test laut Elos kein Verfallsdatum; das Herstellungsdatum steht auf dem Etikett der Schachtel. Geöffnet innerhalb von 6 Monaten aufbrauchen.",
+  "translations": {
+   "it": {
+    "name": "AquaTest NH3/NH4 Ammonio",
+    "measuringRange": "Scala colorimetrica in mg/l di ammonio (NH4+); gradini solo sulla scala stampata\nsecondo Elos 0,05 mg/l non sono rilevabili dal test",
+    "uncertain": "Confrontato con il manuale di Elos (2026-12-10). Il manuale non indica un campo di misura; i valori della scala colorimetrica sono solo sulla scala stampata (l'immagine nel manuale è schematica, si intravedono 0,25/0,5/0,75). Secondo il manuale la scala indica l'ammonio (NH4+) in mg/l; l'app prende il valore senza conversione. La quota di ammoniaca tossica (NH3) il manuale la ricava poi da pH e temperatura con una tabella di conversione (NH4+ 0,05/0,5/1 mg/l, 20/25/30 °C, pH 6,0–8,5); questa tabella non è nell'app. Nella tabella, a 1 mg/l, 25 °C e pH 8,5 compare il valore 1,153 – probabilmente un refuso per 0,153 (valori vicini 0,112 e 0,203). Il test è per acqua dolce e marina; il manuale non dice se la scala vale in modo specifico per l'acqua marina. Non è chiaro se i 5 minuti dopo la polvere B contino dalla fine dell'agitazione (qui: dopo). Il manuale non indica per quanto tempo agitare.",
+    "safety": "Il reagente A è corrosivo (pericolo): provoca gravi ustioni cutanee e gravi lesioni oculari. I reagenti B e C irritano gravemente gli occhi (attenzione). Per il reagente C è indicato inoltre: nocivo per gli organismi acquatici con effetti di lunga durata – non disperderlo nell'ambiente. Indossa guanti e protezione per occhi e viso. Se finisce su pelle o capelli, togli subito gli indumenti contaminati e sciacqua la pelle con acqua. Se finisce negli occhi, sciacqua con cautela per alcuni minuti, togli le lenti a contatto se possibile, continua a sciacquare e chiama subito un centro antiveleni o un medico; se l'irritazione persiste, consulta un medico. Tieni lontano dalla portata dei bambini. Solo per uso acquariologico; scheda di sicurezza su richiesta presso Elos.",
+    "care": "Dopo il test sciacqua provetta e siringa, meglio con acqua osmotica, e asciuga la provetta. Conserva in luogo fresco, asciutto e al buio (circa 20 °C, umidità relativa al massimo 60 %): così, secondo Elos, il test non ha scadenza; la data di produzione è sull'etichetta della scatola. Una volta aperto, usalo entro 6 mesi.",
+    "steps": [
+     "Agita i flaconi dei reagenti prima dell'uso.",
+     "Sciacqua più volte la provetta con l'acqua della vasca, poi misura con la siringa 5 ml di acqua della vasca e versali nella provetta.",
+     "Aggiungi 10 gocce di reagente A.",
+     "Chiudi la provetta con il tappo di plastica e agita.",
+     "Aggiungi 1 misurino raso (0,15 ml) di polvere reagente B.",
+     "Richiudi la provetta e agita bene.",
+     "Attendi 5 minuti.",
+     "Aggiungi 10 gocce di reagente C; richiudi subito i flaconi dei reagenti.",
+     "Chiudi la provetta e agita.",
+     "Attendi 5 minuti finché il colore si è sviluppato.",
+     "Togli il tappo, appoggia la provetta aperta sul campo bianco della scala colorimetrica e guarda dall'alto alla luce del giorno; il campo di colore corrispondente indica l'ammonio (NH4) in mg/l. Variante per l'ammoniaca (NH3): cerca il valore nella tabella di conversione del manuale con il pH e la temperatura misurati – l'app salva solo il valore di NH4."
+    ]
+   },
+   "en": {
+    "name": "AquaTest NH3/NH4 Ammonia",
+    "measuringRange": "Colour chart in mg/l ammonium (NH4+); steps only on the printed chart\naccording to Elos 0.05 mg/l is not detectable by the test",
+    "uncertain": "Checked against the Elos manual (2026-12-10). The manual gives no measuring range; the chart values are only on the printed chart (the picture in the manual is schematic, 0.25/0.5/0.75 are hinted). According to the manual the chart shows ammonium (NH4+) in mg/l; the app takes the value without conversion. The manual then determines the toxic ammonia (NH3) from pH and temperature with a conversion table (NH4+ 0.05/0.5/1 mg/l, 20/25/30 °C, pH 6.0–8.5); this table is not in the app. At 1 mg/l, 25 °C and pH 8.5 the table shows 1.153 – probably a misprint for 0.153 (neighbouring values 0.112 and 0.203). The test is for freshwater and marine water; the manual does not say whether the chart applies specifically to marine water. Unclear whether the 5 minutes after powder B count from the end of shaking (here: afterwards). The manual gives no shaking times.",
+    "safety": "Reagent A is corrosive (danger): it causes severe skin burns and eye damage. Reagents B and C cause serious eye irritation (warning). Reagent C is also listed as harmful to aquatic life with long-lasting effects – do not release it into the environment. Wear protective gloves and eye/face protection. If it gets on skin or hair, take off contaminated clothing at once and rinse the skin with water. If it gets into the eyes, rinse cautiously with water for several minutes, remove contact lenses if possible, keep rinsing and call a poison centre or doctor immediately; if irritation persists, get medical advice. Keep out of reach of children. For aquarium use only; safety data sheet available from Elos on request.",
+    "care": "After the test rinse the vial and syringe, preferably with RO water, and dry the vial. Store cool, dry and dark (about 20 °C, relative humidity at most 60 %): stored like this the test has no expiry date according to Elos; the production date is on the label of the box. Once opened, use within 6 months.",
+    "steps": [
+     "Shake the reagent bottles before use.",
+     "Pre-rinse the vial several times with tank water, then measure 5 ml of tank water with the syringe and fill it in.",
+     "Add 10 drops of reagent A.",
+     "Close the vial with the plastic cap and shake.",
+     "Add 1 level measuring spoon (0.15 ml) of powder reagent B.",
+     "Close the vial again and shake thoroughly.",
+     "Wait 5 minutes.",
+     "Add 10 drops of reagent C; close the reagent bottles again straight away.",
+     "Close the vial and shake.",
+     "Wait 5 minutes for the colour to develop.",
+     "Remove the cap, stand the open vial on the white field of the colour chart and look down into it in daylight; the matching colour field shows ammonium (NH4) in mg/l. Variant for ammonia (NH3): look it up in the manual's conversion table with the measured pH and temperature – the app stores only the NH4 value."
+    ]
+   }
+  }
+ },
+ {
+  "id": "elos-no2",
+  "manufacturer": "Elos",
+  "name": "AquaTest NO2 Nitrit",
+  "parameter": "no2",
+  "measuringRange": "0–2 mg/l NO2 (Farbkarte)",
+  "source": "https://www.elos.eu/p/manuali/test-0716.pdf",
+  "steps": [
+   {
+    "text": "Tropfflasche vor Gebrauch schütteln."
+   },
+   {
+    "text": "Testzylinder mehrmals mit Beckenwasser vorspülen, dann 10 ml Beckenwasser einfüllen (zweimal mit der 5-ml-Spritze abmessen)."
+   },
+   {
+    "text": "10 Tropfen NO2-Reagenz zugeben; Tropfflasche sofort wieder verschließen.",
+    "reagent": "NO2"
+   },
+   {
+    "text": "Testzylinder mit dem Kunststoffstopfen verschließen und 15 Sekunden schütteln.",
+    "durationSeconds": 15
+   },
+   {
+    "text": "5 Minuten warten, bis sich die Farbe entwickelt hat.",
+    "durationSeconds": 300
+   },
+   {
+    "text": "Stopfen abnehmen und bei Tageslicht von oben in den offenen Testzylinder schauen; Farbe mit den Feldern der Farbkarte vergleichen und den Wert als NO2 in mg/l eintragen."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Messbereich laut Anleitung 0–2 mg/l; die einzelnen Stufen stehen nur auf der gedruckten Farbkarte. Das schematische Kartenbild in der Anleitung zeigt 0,01/0,05/0,1/0,25/0,5/0,75/1,0 und einen Abstand von 5 cm zwischen Testzylinder und Karte, den der Text nicht erwähnt. Die Anleitung spricht vom „NO2-Wert“ in mg/l ohne Zusatz „als N“; die App nimmt ihn als NO2 ohne Umrechnung (falls die Karte NO2-N zeigt: × 3,28, abgeleitet aus 46,01/14,01 g/mol). Der Test ist für Süß- und Meerwasser; ob die Karte für Meerwasser eigens gilt, sagt die Anleitung nicht. Im Kit heißt das Reagenz „Reagenz NO2“, im deutschen Text „NO2-Testlösung“.",
+  "safety": "Das NO2-Reagenz ist entzündbar (Flüssigkeit und Dampf): von Hitze, heißen Flächen, Funken, offenen Flammen und anderen Zündquellen fernhalten, nicht rauchen. Es verätzt Haut und Augen schwer (Gefahr). Schutzhandschuhe und Augen- bzw. Gesichtsschutz tragen. Kommt etwas auf Haut oder Haare, verschmutzte Kleidung sofort ausziehen und die Haut mit Wasser abspülen. Kommt etwas ins Auge, einige Minuten vorsichtig mit Wasser spülen, Kontaktlinsen wenn möglich herausnehmen, weiterspülen und sofort ein Giftinformationszentrum oder einen Arzt anrufen. Für Kinder unzugänglich aufbewahren. Nur für die Aquaristik; Sicherheitsdatenblatt bei Elos auf Anfrage.",
+  "care": "Nach dem Test Testzylinder und Spritze ausspülen, am besten mit Osmosewasser, und den Testzylinder abtrocknen. Kühl, trocken und dunkel lagern (etwa 20 °C, höchstens 60 % relative Luftfeuchte): so hat der Test laut Elos kein Verfallsdatum; das Herstellungsdatum steht auf dem Etikett der Schachtel. Geöffnet innerhalb von 6 Monaten aufbrauchen.",
+  "translations": {
+   "it": {
+    "name": "AquaTest NO2 Nitriti",
+    "measuringRange": "0–2 mg/l NO2 (scala colorimetrica)",
+    "uncertain": "Confrontato con il manuale di Elos (2026-12-10). Campo di misura secondo il manuale 0–2 mg/l; i singoli gradini sono solo sulla scala colorimetrica stampata. L'immagine schematica della scala nel manuale mostra 0,01/0,05/0,1/0,25/0,5/0,75/1,0 e una distanza di 5 cm tra provetta e scala, che il testo non menziona. Il manuale parla del «valore NO2» in mg/l senza indicare «come N»; l'app lo prende come NO2 senza conversione (se la scala indica NO2-N: × 3,28, ricavato da 46,01/14,01 g/mol). Il test è per acqua dolce e marina; il manuale non dice se la scala vale in modo specifico per l'acqua marina. Nel kit il reagente si chiama «Reagente NO2».",
+    "safety": "Il reagente NO2 è infiammabile (liquido e vapori): tienilo lontano da calore, superfici calde, scintille, fiamme libere e altre fonti di accensione, non fumare. Provoca gravi ustioni a pelle e occhi (pericolo). Indossa guanti e protezione per occhi e viso. Se finisce su pelle o capelli, togli subito gli indumenti contaminati e sciacqua la pelle con acqua. Se finisce negli occhi, sciacqua con cautela per alcuni minuti, togli le lenti a contatto se possibile, continua a sciacquare e chiama subito un centro antiveleni o un medico. Tieni lontano dalla portata dei bambini. Solo per uso acquariologico; scheda di sicurezza su richiesta presso Elos.",
+    "care": "Dopo il test sciacqua provetta e siringa, meglio con acqua osmotica, e asciuga la provetta. Conserva in luogo fresco, asciutto e al buio (circa 20 °C, umidità relativa al massimo 60 %): così, secondo Elos, il test non ha scadenza; la data di produzione è sull'etichetta della scatola. Una volta aperto, usalo entro 6 mesi.",
+    "steps": [
+     "Agita il flacone contagocce prima dell'uso.",
+     "Sciacqua più volte la provetta con l'acqua della vasca, poi versaci 10 ml di acqua della vasca (misurali due volte con la siringa da 5 ml).",
+     "Aggiungi 10 gocce di reagente NO2; richiudi subito il flacone.",
+     "Chiudi la provetta con il tappo di plastica e agita per 15 secondi.",
+     "Attendi 5 minuti finché il colore si è sviluppato.",
+     "Togli il tappo e guarda dall'alto nella provetta aperta alla luce del giorno; confronta il colore con i campi della scala colorimetrica e inserisci il valore come NO2 in mg/l."
+    ]
+   },
+   "en": {
+    "name": "AquaTest NO2 Nitrite",
+    "measuringRange": "0–2 mg/l NO2 (colour chart)",
+    "uncertain": "Checked against the Elos manual (2026-12-10). Measuring range according to the manual 0–2 mg/l; the individual steps are only on the printed colour chart. The schematic chart picture in the manual shows 0.01/0.05/0.1/0.25/0.5/0.75/1.0 and a distance of 5 cm between vial and chart, which the text does not mention. The manual speaks of the “NO2 value” in mg/l without saying “as N”; the app takes it as NO2 without conversion (if the chart shows NO2-N: × 3.28, derived from 46.01/14.01 g/mol). The test is for freshwater and marine water; the manual does not say whether the chart applies specifically to marine water. In the kit the reagent is called “Reagent NO2”.",
+    "safety": "The NO2 reagent is flammable (liquid and vapour): keep away from heat, hot surfaces, sparks, open flames and other ignition sources, no smoking. It causes severe burns to skin and eyes (danger). Wear protective gloves and eye/face protection. If it gets on skin or hair, take off contaminated clothing at once and rinse the skin with water. If it gets into the eyes, rinse cautiously with water for several minutes, remove contact lenses if possible, keep rinsing and call a poison centre or doctor immediately. Keep out of reach of children. For aquarium use only; safety data sheet available from Elos on request.",
+    "care": "After the test rinse the vial and syringe, preferably with RO water, and dry the vial. Store cool, dry and dark (about 20 °C, relative humidity at most 60 %): stored like this the test has no expiry date according to Elos; the production date is on the label of the box. Once opened, use within 6 months.",
+    "steps": [
+     "Shake the dropper bottle before use.",
+     "Pre-rinse the vial several times with tank water, then fill in 10 ml of tank water (measure twice with the 5 ml syringe).",
+     "Add 10 drops of NO2 reagent; close the dropper bottle again straight away.",
+     "Close the vial with the plastic stopper and shake for 15 seconds.",
+     "Wait 5 minutes for the colour to develop.",
+     "Remove the stopper and look down into the open vial in daylight; compare the colour with the fields of the colour chart and enter the value as NO2 in mg/l."
+    ]
+   }
+  }
+ },
+ {
+  "id": "elos-no3",
+  "manufacturer": "Elos",
+  "name": "AquaTest NO3 Nitrat",
+  "parameter": "nitrate",
+  "measuringRange": "0–25 mg/l NO3 (Farbkarte)",
+  "source": "https://www.elos.eu/p/manuali/test-0615.pdf",
+  "steps": [
+   {
+    "text": "Reagenzflasche NO3 B und Pulverdose NO3 A vor Gebrauch schütteln."
+   },
+   {
+    "text": "Testzylinder mehrmals mit Beckenwasser vorspülen, dann mit der Spritze 5 ml Beckenwasser abmessen und einfüllen."
+   },
+   {
+    "text": "1 gestrichenen Messlöffel (0,15 ml) Pulver Reagenz NO3 A zugeben; Pulverdose sofort wieder verschließen.",
+    "reagent": "NO3 A"
+   },
+   {
+    "text": "Testzylinder mit dem Kunststoffstopfen verschließen und 15 Sekunden schütteln – das Pulver muss sich nicht ganz auflösen.",
+    "durationSeconds": 15
+   },
+   {
+    "text": "Stopfen abnehmen und 6 Tropfen Reagenz NO3 B zugeben; Tropfflasche sofort wieder verschließen.",
+    "reagent": "NO3 B"
+   },
+   {
+    "text": "Testzylinder wieder verschließen und 15 Sekunden schütteln.",
+    "durationSeconds": 15
+   },
+   {
+    "text": "5 Minuten warten, bis sich die Farbe entwickelt hat.",
+    "durationSeconds": 300
+   },
+   {
+    "text": "Stopfen abnehmen und bei Tageslicht von oben in den offenen Testzylinder schauen; Farbe mit den Feldern der Farbkarte vergleichen und den Wert als NO3 in mg/l eintragen."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Messbereich laut Anleitung 0–25 mg/l; die einzelnen Stufen stehen nur auf der gedruckten Farbkarte. Das schematische Kartenbild in der Anleitung trägt dieselben Zahlen wie beim Nitrit-Test (0,01–1,0) und passt nicht zum Bereich – vermutlich nur übernommen. Die Anleitung spricht vom „NO3-Wert“ in mg/l ohne Zusatz „als N“; die App nimmt ihn als NO3 ohne Umrechnung. Der Test ist für Süß- und Meerwasser; ob die Karte für Meerwasser eigens gilt, sagt die Anleitung nicht. Die Anleitung sagt „Reagenzien vor Gebrauch schütteln“; ob damit auch die Pulverdose gemeint ist, bleibt offen.",
+  "safety": "Reagenz NO3 B ist entzündbar (Flüssigkeit und Dampf): von Hitze, heißen Flächen, Funken, offenen Flammen und anderen Zündquellen fernhalten, nicht rauchen. Es verätzt Haut und Augen schwer (Gefahr). Schutzhandschuhe und Augen- bzw. Gesichtsschutz tragen. Kommt etwas auf Haut oder Haare, verschmutzte Kleidung sofort ausziehen und die Haut mit Wasser abspülen. Kommt etwas ins Auge, einige Minuten vorsichtig mit Wasser spülen, Kontaktlinsen wenn möglich herausnehmen, weiterspülen und sofort ein Giftinformationszentrum oder einen Arzt anrufen. Für Kinder unzugänglich aufbewahren. Nur für die Aquaristik; Sicherheitsdatenblatt bei Elos auf Anfrage. Das Pulver NO3 A ist laut Elos nicht als gefährlich eingestuft.",
+  "care": "Nach dem Test Testzylinder und Spritze ausspülen, am besten mit Osmosewasser, und den Testzylinder abtrocknen. Kühl, trocken und dunkel lagern (etwa 20 °C, höchstens 60 % relative Luftfeuchte): so hat der Test laut Elos kein Verfallsdatum; das Herstellungsdatum steht auf dem Etikett der Schachtel. Geöffnet innerhalb von 6 Monaten aufbrauchen.",
+  "translations": {
+   "it": {
+    "name": "AquaTest NO3 Nitrati",
+    "measuringRange": "0–25 mg/l NO3 (scala colorimetrica)",
+    "uncertain": "Confrontato con il manuale di Elos (2026-12-10). Campo di misura secondo il manuale 0–25 mg/l; i singoli gradini sono solo sulla scala colorimetrica stampata. L'immagine schematica della scala nel manuale riporta gli stessi numeri del test dei nitriti (0,01–1,0) e non corrisponde al campo – probabilmente solo ripresa. Il manuale parla del «valore NO3» in mg/l senza indicare «come N»; l'app lo prende come NO3 senza conversione. Il test è per acqua dolce e marina; il manuale non dice se la scala vale in modo specifico per l'acqua marina. Il manuale dice di agitare i reagenti prima dell'uso; non è chiaro se intenda anche il barattolo della polvere.",
+    "safety": "Il reagente NO3 B è infiammabile (liquido e vapori): tienilo lontano da calore, superfici calde, scintille, fiamme libere e altre fonti di accensione, non fumare. Provoca gravi ustioni a pelle e occhi (pericolo). Indossa guanti e protezione per occhi e viso. Se finisce su pelle o capelli, togli subito gli indumenti contaminati e sciacqua la pelle con acqua. Se finisce negli occhi, sciacqua con cautela per alcuni minuti, togli le lenti a contatto se possibile, continua a sciacquare e chiama subito un centro antiveleni o un medico. Tieni lontano dalla portata dei bambini. Solo per uso acquariologico; scheda di sicurezza su richiesta presso Elos. Secondo Elos la polvere NO3 A non è classificata come pericolosa.",
+    "care": "Dopo il test sciacqua provetta e siringa, meglio con acqua osmotica, e asciuga la provetta. Conserva in luogo fresco, asciutto e al buio (circa 20 °C, umidità relativa al massimo 60 %): così, secondo Elos, il test non ha scadenza; la data di produzione è sull'etichetta della scatola. Una volta aperto, usalo entro 6 mesi.",
+    "steps": [
+     "Agita il flacone NO3 B e il barattolo della polvere NO3 A prima dell'uso.",
+     "Sciacqua più volte la provetta con l'acqua della vasca, poi misura con la siringa 5 ml di acqua della vasca e versali nella provetta.",
+     "Aggiungi 1 misurino raso (0,15 ml) di polvere reagente NO3 A; richiudi subito il barattolo.",
+     "Chiudi la provetta con il tappo di plastica e agita per 15 secondi – non importa se la polvere non si scioglie del tutto.",
+     "Togli il tappo e aggiungi 6 gocce di reagente NO3 B; richiudi subito il flacone.",
+     "Richiudi la provetta e agita per 15 secondi.",
+     "Attendi 5 minuti finché il colore si è sviluppato.",
+     "Togli il tappo e guarda dall'alto nella provetta aperta alla luce del giorno; confronta il colore con i campi della scala colorimetrica e inserisci il valore come NO3 in mg/l."
+    ]
+   },
+   "en": {
+    "name": "AquaTest NO3 Nitrate",
+    "measuringRange": "0–25 mg/l NO3 (colour chart)",
+    "uncertain": "Checked against the Elos manual (2026-12-10). Measuring range according to the manual 0–25 mg/l; the individual steps are only on the printed colour chart. The schematic chart picture in the manual carries the same numbers as the nitrite test (0.01–1.0) and does not match the range – probably just copied. The manual speaks of the “NO3 value” in mg/l without saying “as N”; the app takes it as NO3 without conversion. The test is for freshwater and marine water; the manual does not say whether the chart applies specifically to marine water. The manual says to shake the reagents before use; whether this includes the powder jar is unclear.",
+    "safety": "Reagent NO3 B is flammable (liquid and vapour): keep away from heat, hot surfaces, sparks, open flames and other ignition sources, no smoking. It causes severe burns to skin and eyes (danger). Wear protective gloves and eye/face protection. If it gets on skin or hair, take off contaminated clothing at once and rinse the skin with water. If it gets into the eyes, rinse cautiously with water for several minutes, remove contact lenses if possible, keep rinsing and call a poison centre or doctor immediately. Keep out of reach of children. For aquarium use only; safety data sheet available from Elos on request. According to Elos the powder NO3 A is not classified as hazardous.",
+    "care": "After the test rinse the vial and syringe, preferably with RO water, and dry the vial. Store cool, dry and dark (about 20 °C, relative humidity at most 60 %): stored like this the test has no expiry date according to Elos; the production date is on the label of the box. Once opened, use within 6 months.",
+    "steps": [
+     "Shake the NO3 B bottle and the NO3 A powder jar before use.",
+     "Pre-rinse the vial several times with tank water, then measure 5 ml of tank water with the syringe and fill it in.",
+     "Add 1 level measuring spoon (0.15 ml) of powder reagent NO3 A; close the powder jar again straight away.",
+     "Close the vial with the plastic stopper and shake for 15 seconds – the powder does not have to dissolve completely.",
+     "Remove the stopper and add 6 drops of reagent NO3 B; close the dropper bottle again straight away.",
+     "Close the vial again and shake for 15 seconds.",
+     "Wait 5 minutes for the colour to develop.",
+     "Remove the stopper and look down into the open vial in daylight; compare the colour with the fields of the colour chart and enter the value as NO3 in mg/l."
+    ]
+   }
+  }
+ },
+ {
+  "id": "elos-ph",
+  "manufacturer": "Elos",
+  "name": "AquaTest pH Meerwasser",
+  "parameter": "ph",
+  "measuringRange": "pH 7,3–8,7 (Farbkarte)",
+  "source": "https://www.elos.eu/p/manuali/test-0705.pdf",
+  "steps": [
+   {
+    "text": "Tropfflasche vor Gebrauch schütteln."
+   },
+   {
+    "text": "Testzylinder mehrmals mit Beckenwasser vorspülen, dann 10 ml Beckenwasser einfüllen (zweimal mit der 5-ml-Spritze abmessen)."
+   },
+   {
+    "text": "5 Tropfen pH-Reagenz zugeben; Tropfflasche sofort wieder verschließen.",
+    "reagent": "pH"
+   },
+   {
+    "text": "Probe kurz schütteln."
+   },
+   {
+    "text": "1 Minute warten.",
+    "durationSeconds": 60
+   },
+   {
+    "text": "Bei Tageslicht von oben in den offenen Testzylinder schauen, Farbe mit den Feldern der Farbkarte vergleichen und den pH-Wert ohne Einheit eintragen."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Messbereich laut Anleitung pH 7,3–8,7; die einzelnen Stufen stehen nur auf der gedruckten Farbkarte. Die Anleitung erwähnt beim pH-Test keinen Deckel; ob zum Schütteln verschlossen wird, bleibt offen. Keine Angabe zur Temperatur und dazu, wie lange nach der einen Minute noch abgelesen werden darf. Der Test ist laut Elos speziell für Meerwasser.",
+  "safety": "Achtung – das pH-Reagenz ist entzündbar (Flüssigkeit und Dampf): von Hitze, heißen Flächen, Funken, offenen Flammen und anderen Zündquellen fernhalten, nicht rauchen. Für Kinder unzugänglich aufbewahren. Nur für die Aquaristik; Sicherheitsdatenblatt bei Elos auf Anfrage.",
+  "care": "Nach dem Test Testzylinder und Spritze ausspülen, am besten mit Osmosewasser, und den Testzylinder abtrocknen. Kühl, trocken und dunkel lagern (etwa 20 °C, höchstens 60 % relative Luftfeuchte): so hat der Test laut Elos kein Verfallsdatum; das Herstellungsdatum steht auf dem Etikett der Schachtel. Geöffnet innerhalb von 6 Monaten aufbrauchen.",
+  "translations": {
+   "it": {
+    "name": "AquaTest pH acqua marina",
+    "measuringRange": "pH 7,3–8,7 (scala colorimetrica)",
+    "uncertain": "Confrontato con il manuale di Elos (2026-12-10). Campo di misura secondo il manuale pH 7,3–8,7; i singoli gradini sono solo sulla scala colorimetrica stampata. Per il test del pH il manuale non menziona il tappo; non è chiaro se la provetta vada chiusa per agitarla. Nessuna indicazione sulla temperatura né su quanto tempo dopo il minuto si possa ancora leggere. Secondo Elos il test è specifico per l'acqua marina.",
+    "safety": "Attenzione – il reagente pH è infiammabile (liquido e vapori): tienilo lontano da calore, superfici calde, scintille, fiamme libere e altre fonti di accensione, non fumare. Tieni lontano dalla portata dei bambini. Solo per uso acquariologico; scheda di sicurezza su richiesta presso Elos.",
+    "care": "Dopo il test sciacqua provetta e siringa, meglio con acqua osmotica, e asciuga la provetta. Conserva in luogo fresco, asciutto e al buio (circa 20 °C, umidità relativa al massimo 60 %): così, secondo Elos, il test non ha scadenza; la data di produzione è sull'etichetta della scatola. Una volta aperto, usalo entro 6 mesi.",
+    "steps": [
+     "Agita il flacone contagocce prima dell'uso.",
+     "Sciacqua più volte la provetta con l'acqua della vasca, poi versaci 10 ml di acqua della vasca (misurali due volte con la siringa da 5 ml).",
+     "Aggiungi 5 gocce di reagente pH; richiudi subito il flacone.",
+     "Agita brevemente il campione.",
+     "Attendi 1 minuto.",
+     "Guarda dall'alto nella provetta aperta alla luce del giorno, confronta il colore con i campi della scala colorimetrica e inserisci il pH senza unità."
+    ]
+   },
+   "en": {
+    "name": "AquaTest pH Marine Water",
+    "measuringRange": "pH 7.3–8.7 (colour chart)",
+    "uncertain": "Checked against the Elos manual (2026-12-10). Measuring range according to the manual pH 7.3–8.7; the individual steps are only on the printed colour chart. For the pH test the manual does not mention the cap; it is unclear whether the vial should be closed for shaking. No information on temperature or on how long after the one minute the reading is still valid. According to Elos the test is made specifically for marine water.",
+    "safety": "Warning – the pH reagent is flammable (liquid and vapour): keep away from heat, hot surfaces, sparks, open flames and other ignition sources, no smoking. Keep out of reach of children. For aquarium use only; safety data sheet available from Elos on request.",
+    "care": "After the test rinse the vial and syringe, preferably with RO water, and dry the vial. Store cool, dry and dark (about 20 °C, relative humidity at most 60 %): stored like this the test has no expiry date according to Elos; the production date is on the label of the box. Once opened, use within 6 months.",
+    "steps": [
+     "Shake the dropper bottle before use.",
+     "Pre-rinse the vial several times with tank water, then fill in 10 ml of tank water (measure twice with the 5 ml syringe).",
+     "Add 5 drops of pH reagent; close the dropper bottle again straight away.",
+     "Briefly shake the sample.",
+     "Wait 1 minute.",
+     "Look down into the open vial in daylight, compare the colour with the fields of the colour chart and enter the pH value without a unit."
+    ]
+   }
+  }
+ },
+ {
+  "id": "elos-cu",
+  "manufacturer": "Elos",
+  "name": "AquaTest Cu Kupfer",
+  "parameter": "cu",
+  "measuringRange": "Farbskala bis ca. 0,8 mg/l Cu (Werte nur auf der gedruckten Skala)\ndarüber Probe 1 : 1 verdünnen (Ergebnis × 2)",
+  "source": "https://www.elos.eu/p/manuali/test-0718.pdf",
+  "inputUnit": "mg/l",
+  "inputFactor": 1000,
+  "steps": [
+   {
+    "text": "Testzylinder mehrmals mit Aquarienwasser vorspülen, dann 10 ml Aquarienwasser mit der Spritze abmessen und einfüllen."
+   },
+   {
+    "text": "Flasche Reagenz A 15 Sekunden lang aufschütteln.",
+    "durationSeconds": 15
+   },
+   {
+    "text": "5 Tropfen Reagenz A zugeben (Flasche senkrecht über den Testzylinder halten)."
+   },
+   {
+    "text": "Testzylinder mit dem Deckel verschließen und 15 Sekunden schütteln.",
+    "durationSeconds": 15
+   },
+   {
+    "text": "Flasche Reagenz B 15 Sekunden lang aufschütteln.",
+    "durationSeconds": 15
+   },
+   {
+    "text": "5 Tropfen Reagenz B zugeben."
+   },
+   {
+    "text": "Deckel wieder aufsetzen und 15 Sekunden schütteln.",
+    "durationSeconds": 15
+   },
+   {
+    "text": "10 Minuten warten, bis die Farbe voll entwickelt ist.",
+    "durationSeconds": 600
+   },
+   {
+    "text": "Farbkarte von oben ablesen: Deckel abnehmen, den Testzylinder bei Tageslicht etwa 5 mm über die Farbskala halten, von oben hineinschauen und den passenden Farbton suchen; den Wert als Kupfer in mg/l eintragen, die App rechnet ihn in µg/l um. Variante bei mehr als 0,8 mg/l: Probe 1 : 1 mit destilliertem Wasser verdünnen, Test wiederholen und das Ergebnis mit 2 malnehmen."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Einen Messbereich nennt das Handbuch nicht; „bis ca. 0,8 mg/l“ ist aus dem Hinweis abgeleitet, ab 0,8 mg/l zu verdünnen. Die Werte der Farbskala und die Farben (vorher/nachher) stehen nur auf der gedruckten Skala. Das Handbuch gibt Kupfer in mg/l an; die App speichert µg/l (× 1000). Laut Elos enthält natürliches Meerwasser ca. 0,003 mg/l Kupfer – weit unter dem, was die Farbskala auflöst. Das Gemisch ist laut Elos nicht als gefährlich eingestuft.",
+  "care": "Reagenzflaschen nach Gebrauch sofort fest verschließen. Testzylinder und Spritze nach dem Test ausspülen, am besten mit Osmosewasser, und den Testzylinder abtrocknen. Kühl und trocken lagern (ca. 20 °C, Luftfeuchte höchstens 60 %, vor Licht geschützt); dann hat der Test kein Verfallsdatum. Das Herstellungsdatum steht auf dem Etikett der Schachtel; nach dem Öffnen innerhalb von 6 Monaten aufbrauchen. Außer Reichweite von Kindern aufbewahren.",
+  "translations": {
+   "it": {
+    "name": "AquaTest Cu Rame",
+    "measuringRange": "Scala colorimetrica fino a ca. 0,8 mg/l di Cu (valori solo sulla scala stampata)\noltre, diluisci il campione 1 : 1 (risultato × 2)",
+    "uncertain": "Confrontato con il manuale Elos (2026-12-10). Il manuale non indica un campo di misura; «fino a ca. 0,8 mg/l» è ricavato dall'indicazione di diluire oltre 0,8 mg/l. I valori della scala e i colori (prima/dopo) sono solo sulla scala stampata. Il manuale indica il rame in mg/l; l'app salva µg/l (× 1000). Secondo Elos l'acqua marina naturale contiene ca. 0,003 mg/l di rame – molto meno di quanto la scala riesca a distinguere. Secondo Elos la miscela non è classificata pericolosa.",
+    "care": "Chiudi bene i flaconi dei reagenti subito dopo l'uso. Dopo il test sciacqua provetta e siringa, meglio con acqua di osmosi, e asciuga la provetta. Conserva in luogo fresco e asciutto (ca. 20 °C, umidità al massimo 60 %, al riparo dalla luce); così il test non ha scadenza. La data di produzione è sull'etichetta della scatola; una volta aperto, usalo entro 6 mesi. Tieni fuori dalla portata dei bambini.",
+    "steps": [
+     "Sciacqua più volte la provetta con l'acqua dell'acquario, poi misura con la siringa 10 ml di acqua dell'acquario e versali.",
+     "Agita il flacone del reagente A per 15 secondi.",
+     "Aggiungi 5 gocce di reagente A (tieni il flacone verticale sopra la provetta).",
+     "Chiudi la provetta con il tappo e agita per 15 secondi.",
+     "Agita il flacone del reagente B per 15 secondi.",
+     "Aggiungi 5 gocce di reagente B.",
+     "Rimetti il tappo e agita per 15 secondi.",
+     "Attendi 10 minuti finché il colore è completamente sviluppato.",
+     "Leggi la scala colorimetrica dall'alto: togli il tappo, tieni la provetta alla luce del giorno circa 5 mm sopra la scala, guarda dentro dall'alto e cerca la tonalità corrispondente; inserisci il valore come rame in mg/l, l'app lo converte in µg/l. Variante con più di 0,8 mg/l: diluisci il campione 1 : 1 con acqua distillata, ripeti il test e moltiplica il risultato per 2."
+    ]
+   },
+   "en": {
+    "name": "AquaTest Cu Copper",
+    "measuringRange": "Colour chart up to approx. 0.8 mg/l Cu (values only on the printed chart)\nabove that, dilute the sample 1 : 1 (result × 2)",
+    "uncertain": "Checked against the Elos manual (2026-12-10). The manual gives no measuring range; “up to approx. 0.8 mg/l” is derived from the advice to dilute above 0.8 mg/l. The chart values and the colours (before/after) are only on the printed chart. The manual gives copper in mg/l; the app stores µg/l (× 1000). According to Elos natural seawater contains approx. 0.003 mg/l copper – far below what the chart can resolve. According to Elos the mixture is not classified as hazardous.",
+    "care": "Close the reagent bottles tightly right after use. After the test rinse the vial and syringe, preferably with RO water, and dry the vial. Store cool and dry (approx. 20 °C, humidity at most 60 %, away from light); then the test has no expiry date. The production date is on the box label; once opened, use within 6 months. Keep out of reach of children.",
+    "steps": [
+     "Rinse the test vial several times with aquarium water, then measure 10 ml of aquarium water with the syringe and pour it in.",
+     "Shake the bottle of reagent A for 15 seconds.",
+     "Add 5 drops of reagent A (hold the bottle upright above the vial).",
+     "Close the vial with the cap and shake for 15 seconds.",
+     "Shake the bottle of reagent B for 15 seconds.",
+     "Add 5 drops of reagent B.",
+     "Put the cap back on and shake for 15 seconds.",
+     "Wait 10 minutes for the colour to develop fully.",
+     "Read the colour chart from above: remove the cap, hold the vial in daylight about 5 mm above the chart, look in from above and find the matching shade; enter the value as copper in mg/l, the app converts it to µg/l. Variant above 0.8 mg/l: dilute the sample 1 : 1 with distilled water, repeat the test and multiply the result by 2."
+    ]
+   }
+  }
+ },
+ {
+  "id": "elos-po4",
+  "manufacturer": "Elos",
+  "name": "AquaTest PO4 Phosphat",
+  "parameter": "phosphate",
+  "measuringRange": "0,01–1,0 mg/l PO4 (Farbskala: 0,01; 0,05; 0,1; 0,25; 0,5; 0,75; 1,0)",
+  "source": "https://www.elos.eu/p/manuali/test-0713.pdf",
+  "steps": [
+   {
+    "text": "Flaschen PO4 A und PO4 B vor Gebrauch aufschütteln."
+   },
+   {
+    "text": "Testzylinder mehrmals mit Aquarienwasser vorspülen, dann 10 ml Aquarienwasser mit der 5-ml-Spritze abmessen (2 × 5 ml) und einfüllen."
+   },
+   {
+    "text": "2 Tropfen PO4 A zugeben und die Flasche gleich wieder schließen."
+   },
+   {
+    "text": "2 Tropfen PO4 B zugeben und die Flasche gleich wieder schließen."
+   },
+   {
+    "text": "Testzylinder mit dem Plastikdeckel verschließen und 2 Minuten schütteln.",
+    "durationSeconds": 120
+   },
+   {
+    "text": "Farbkarte von oben ablesen: Deckel abnehmen, den offenen Testzylinder auf das weiße Feld der Farbkarte stellen und bei Tageslicht von oben den passenden Farbton suchen; der Wert des Farbfelds ist Phosphat in mg/l PO4."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Nach dem 2-minütigen Schütteln nennt das Handbuch keine weitere Wartezeit; es wird direkt abgelesen. Die Stufen der Farbskala (0,01; 0,05; 0,1; 0,25; 0,5; 0,75; 1,0 mg/l) sind aus dem Bild der Farbskala im Handbuch abgelesen; die Farben selbst nur auf der gedruckten Skala. Das Ergebnis gilt als PO4 (das Handbuch sagt „PO4-Wert“). Der Test ist für Süß- und Meerwasser gedacht; eine eigene Meerwasser-Skala erwähnt das Handbuch nicht. Für sehr niedrige Werte im Riffbecken bietet Elos den AquaTest PO4 Phosphat HR an.",
+  "safety": "Reagenz A ist ätzend: verursacht schwere Verätzungen der Haut und schwere Augenschäden. Handschuhe und Augen- bzw. Gesichtsschutz tragen. Bei Kontakt mit der Haut verschmutzte Kleidung sofort ausziehen und die Haut mit Wasser abspülen. Bei Kontakt mit den Augen einige Minuten behutsam mit Wasser spülen, Kontaktlinsen nach Möglichkeit herausnehmen und weiter spülen; sofort Giftinformationszentrum oder Arzt anrufen. Die übrigen Reagenzien sind laut Elos nicht als gefährlich eingestuft. Außer Reichweite von Kindern aufbewahren.",
+  "care": "Testzylinder und Spritze nach dem Test ausspülen, am besten mit Osmosewasser, und den Testzylinder abtrocknen. Kühl und trocken lagern (ca. 20 °C, Luftfeuchte höchstens 60 %, vor Licht geschützt); dann hat der Test kein Verfallsdatum. Das Herstellungsdatum steht auf dem Etikett der Schachtel; nach dem Öffnen innerhalb von 6 Monaten aufbrauchen.",
+  "translations": {
+   "it": {
+    "name": "AquaTest PO4 Fosfati",
+    "measuringRange": "0,01–1,0 mg/l di PO4 (scala colorimetrica: 0,01; 0,05; 0,1; 0,25; 0,5; 0,75; 1,0)",
+    "uncertain": "Confrontato con il manuale Elos (2026-12-10). Dopo i 2 minuti di agitazione il manuale non indica altri tempi di attesa; si legge subito. I gradini della scala (0,01; 0,05; 0,1; 0,25; 0,5; 0,75; 1,0 mg/l) sono letti dall'immagine della scala nel manuale; i colori stessi solo sulla scala stampata. Il risultato vale come PO4 (il manuale parla di «valore di PO4»). Il test è pensato per acqua dolce e marina; il manuale non menziona una scala separata per l'acqua marina. Per valori molto bassi in acquario di barriera Elos offre l'AquaTest PO4 Phosphate HR.",
+    "safety": "Il reagente A è corrosivo: provoca gravi ustioni cutanee e gravi lesioni oculari. Indossa guanti e protezione per occhi e viso. In caso di contatto con la pelle togli subito gli indumenti contaminati e sciacqua la pelle con acqua. In caso di contatto con gli occhi sciacqua con cautela con acqua per alcuni minuti, togli le lenti a contatto se possibile e continua a sciacquare; chiama subito un centro antiveleni o un medico. Secondo Elos gli altri reagenti non sono classificati pericolosi. Tieni fuori dalla portata dei bambini.",
+    "care": "Dopo il test sciacqua provetta e siringa, meglio con acqua di osmosi, e asciuga la provetta. Conserva in luogo fresco e asciutto (ca. 20 °C, umidità al massimo 60 %, al riparo dalla luce); così il test non ha scadenza. La data di produzione è sull'etichetta della scatola; una volta aperto, usalo entro 6 mesi.",
+    "steps": [
+     "Agita i flaconi PO4 A e PO4 B prima dell'uso.",
+     "Sciacqua più volte la provetta con l'acqua dell'acquario, poi misura 10 ml di acqua dell'acquario con la siringa da 5 ml (2 × 5 ml) e versali.",
+     "Aggiungi 2 gocce di PO4 A e richiudi subito il flacone.",
+     "Aggiungi 2 gocce di PO4 B e richiudi subito il flacone.",
+     "Chiudi la provetta con il tappo di plastica e agita per 2 minuti.",
+     "Leggi la scala colorimetrica dall'alto: togli il tappo, metti la provetta aperta sul campo bianco della scala e, alla luce del giorno, cerca dall'alto la tonalità corrispondente; il valore del campo è il fosfato in mg/l di PO4."
+    ]
+   },
+   "en": {
+    "name": "AquaTest PO4 Phosphate",
+    "measuringRange": "0.01–1.0 mg/l PO4 (colour chart: 0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 1.0)",
+    "uncertain": "Checked against the Elos manual (2026-12-10). After the 2 minutes of shaking the manual gives no further waiting time; the result is read straight away. The chart steps (0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 1.0 mg/l) were read from the picture of the chart in the manual; the colours themselves are only on the printed chart. The result counts as PO4 (the manual speaks of the “PO4 value”). The test is meant for fresh and marine water; the manual does not mention a separate marine scale. For very low values in reef tanks Elos offers the AquaTest PO4 Phosphate HR.",
+    "safety": "Reagent A is corrosive: it causes severe skin burns and eye damage. Wear gloves and eye or face protection. On skin contact take off contaminated clothing at once and rinse the skin with water. If in the eyes, rinse cautiously with water for several minutes, remove contact lenses if possible and keep rinsing; call a poison centre or doctor immediately. According to Elos the other reagents are not classified as hazardous. Keep out of reach of children.",
+    "care": "After the test rinse the vial and syringe, preferably with RO water, and dry the vial. Store cool and dry (approx. 20 °C, humidity at most 60 %, away from light); then the test has no expiry date. The production date is on the box label; once opened, use within 6 months.",
+    "steps": [
+     "Shake the bottles PO4 A and PO4 B before use.",
+     "Rinse the test vial several times with aquarium water, then measure 10 ml of aquarium water with the 5 ml syringe (2 × 5 ml) and pour it in.",
+     "Add 2 drops of PO4 A and close the bottle again at once.",
+     "Add 2 drops of PO4 B and close the bottle again at once.",
+     "Close the vial with the plastic cap and shake for 2 minutes.",
+     "Read the colour chart from above: remove the cap, set the open vial on the white field of the chart and, in daylight, find the matching shade from above; the value of the field is phosphate in mg/l PO4."
+    ]
+   }
+  }
+ },
+ {
+  "id": "elos-po4-hr",
+  "manufacturer": "Elos",
+  "name": "AquaTest PO4 Phosphat HR (High Res)",
+  "parameter": "phosphate",
+  "measuringRange": "0,008–0,14 mg/l (laut Elos „P bzw. PO4“)\nbei Farbe so dunkel wie das dunkelste Feld: AquaTest PO4 (Standard) verwenden",
+  "source": "https://www.elos.eu/p/manuali/test-0721.pdf",
+  "steps": [
+   {
+    "text": "Flasche Reagenz A vor Gebrauch aufschütteln."
+   },
+   {
+    "text": "Beide Testzylinder mehrmals mit Aquarienwasser vorspülen, dann in jeden 20 ml Aquarienwasser mit der 5-ml-Spritze abmessen (je 4 × 5 ml) und einfüllen."
+   },
+   {
+    "text": "Komparatorblock auf die Farbkarte stellen und einen der beiden Testzylinder ohne Reagenzien als Vergleichsprobe über den farbigen Kreisen einsetzen."
+   },
+   {
+    "text": "10 Tropfen Reagenz A in den anderen Testzylinder geben."
+   },
+   {
+    "text": "1 gestrichenen Messlöffel (0,4 ml) Reagenz B (Pulver) zugeben."
+   },
+   {
+    "text": "Testzylinder verschließen und schütteln, bis sich das Pulver gelöst hat."
+   },
+   {
+    "text": "3 Minuten warten.",
+    "durationSeconds": 180
+   },
+   {
+    "text": "Diesen Testzylinder offen über den weißen Kreisen in den Komparatorblock setzen und im Komparator ablesen: Block bei Tageslicht über die Farbkarte schieben, bis die beiden offenen Testzylinder von oben gesehen möglichst gleich gefärbt sind; den Wert in mg/l ablesen, Zwischenwerte schätzen. Variante bei Farbe so dunkel wie das dunkelste Feld oder dunkler: Messung mit dem AquaTest PO4 in Standard-Auflösung wiederholen."
+   }
+  ],
+  "uncertain": "Mit dem Handbuch von Elos abgeglichen (2026-12-10). Elos nennt den Bereich „0,008–0,14 mg/l P bzw. PO4“, ohne zu sagen, ob die Farbkarte Phosphor (P) oder Phosphat (PO4) zeigt oder beides; die App speichert PO4. Zeigt die eigene Karte nur P, den abgelesenen Wert mit 3,066 malnehmen (PO4 = P × 3,066). Die Werte und Farben der Farbkarte stehen nur auf der gedruckten Karte. Nicht ganz klar, ob die 3 Minuten ab der Zugabe oder nach dem Lösen des Pulvers zählen (hier: danach).",
+  "safety": "Reagenz A ist ätzend: verursacht schwere Verätzungen der Haut und schwere Augenschäden. Handschuhe und Augen- bzw. Gesichtsschutz tragen. Bei Kontakt mit der Haut verschmutzte Kleidung sofort ausziehen und die Haut mit Wasser abspülen. Bei Kontakt mit den Augen einige Minuten behutsam mit Wasser spülen, Kontaktlinsen nach Möglichkeit herausnehmen und weiter spülen; sofort Giftinformationszentrum oder Arzt anrufen. Die übrigen Reagenzien sind laut Elos nicht als gefährlich eingestuft. Außer Reichweite von Kindern aufbewahren.",
+  "care": "Reagenzflaschen nach Gebrauch sofort verschließen. Testzylinder und Spritze nach dem Test ausspülen, am besten mit Osmosewasser, und die Testzylinder abtrocknen. Kühl und trocken lagern (ca. 20 °C, Luftfeuchte höchstens 60 %, vor Licht geschützt); dann hat der Test kein Verfallsdatum. Das Herstellungsdatum steht auf dem Etikett der Schachtel; nach dem Öffnen innerhalb von 6 Monaten aufbrauchen.",
+  "translations": {
+   "it": {
+    "name": "AquaTest PO4 Phosphate HR (High Res)",
+    "measuringRange": "0,008–0,14 mg/l (secondo Elos «P o PO4»)\ncon colore scuro come il campo più scuro: usa AquaTest PO4 (standard)",
+    "uncertain": "Confrontato con il manuale Elos (2026-12-10). Elos indica il campo «0,008–0,14 mg/l di P o PO4» senza dire se la scala mostra fosforo (P), fosfato (PO4) o entrambi; l'app salva PO4. Se la tua scala mostra solo P, moltiplica il valore letto per 3,066 (PO4 = P × 3,066). Valori e colori della scala sono solo sulla scala stampata. Non è del tutto chiaro se i 3 minuti decorrano dall'aggiunta o dopo lo scioglimento della polvere (qui: dopo).",
+    "safety": "Il reagente A è corrosivo: provoca gravi ustioni cutanee e gravi lesioni oculari. Indossa guanti e protezione per occhi e viso. In caso di contatto con la pelle togli subito gli indumenti contaminati e sciacqua la pelle con acqua. In caso di contatto con gli occhi sciacqua con cautela con acqua per alcuni minuti, togli le lenti a contatto se possibile e continua a sciacquare; chiama subito un centro antiveleni o un medico. Secondo Elos gli altri reagenti non sono classificati pericolosi. Tieni fuori dalla portata dei bambini.",
+    "care": "Chiudi i flaconi dei reagenti subito dopo l'uso. Dopo il test sciacqua provette e siringa, meglio con acqua di osmosi, e asciuga le provette. Conserva in luogo fresco e asciutto (ca. 20 °C, umidità al massimo 60 %, al riparo dalla luce); così il test non ha scadenza. La data di produzione è sull'etichetta della scatola; una volta aperto, usalo entro 6 mesi.",
+    "steps": [
+     "Agita il flacone del reagente A prima dell'uso.",
+     "Sciacqua più volte entrambe le provette con l'acqua dell'acquario, poi misura in ciascuna 20 ml di acqua dell'acquario con la siringa da 5 ml (4 × 5 ml ciascuna) e versali.",
+     "Metti il blocco comparatore sulla scala colorimetrica e inserisci una delle due provette, senza reagenti, come riferimento sopra i cerchi colorati.",
+     "Aggiungi 10 gocce di reagente A nell'altra provetta.",
+     "Aggiungi 1 misurino raso (0,4 ml) di reagente B (polvere).",
+     "Chiudi la provetta e agitala finché la polvere si è sciolta.",
+     "Attendi 3 minuti.",
+     "Inserisci questa provetta aperta nel blocco comparatore, sopra i cerchi bianchi, e leggi nel comparatore: fai scorrere il blocco sulla scala alla luce del giorno finché le due provette aperte, viste dall'alto, hanno il colore più simile possibile; leggi il valore in mg/l, stima i valori intermedi. Variante con colore scuro come il campo più scuro o più scuro: ripeti la misura con l'AquaTest PO4 a risoluzione standard."
+    ]
+   },
+   "en": {
+    "name": "AquaTest PO4 Phosphate HR (High Res)",
+    "measuringRange": "0.008–0.14 mg/l (according to Elos “P or PO4”)\nif the colour is as dark as the darkest field: use AquaTest PO4 (standard)",
+    "uncertain": "Checked against the Elos manual (2026-12-10). Elos states the range “0.008–0.14 mg/l of P or PO4” without saying whether the chart shows phosphorus (P), phosphate (PO4) or both; the app stores PO4. If your chart shows P only, multiply the reading by 3.066 (PO4 = P × 3.066). Values and colours of the chart are only on the printed chart. It is not entirely clear whether the 3 minutes count from the addition or after the powder has dissolved (here: after).",
+    "safety": "Reagent A is corrosive: it causes severe skin burns and eye damage. Wear gloves and eye or face protection. On skin contact take off contaminated clothing at once and rinse the skin with water. If in the eyes, rinse cautiously with water for several minutes, remove contact lenses if possible and keep rinsing; call a poison centre or doctor immediately. According to Elos the other reagents are not classified as hazardous. Keep out of reach of children.",
+    "care": "Close the reagent bottles right after use. After the test rinse the vials and syringe, preferably with RO water, and dry the vials. Store cool and dry (approx. 20 °C, humidity at most 60 %, away from light); then the test has no expiry date. The production date is on the box label; once opened, use within 6 months.",
+    "steps": [
+     "Shake the bottle of reagent A before use.",
+     "Rinse both test vials several times with aquarium water, then measure 20 ml of aquarium water into each with the 5 ml syringe (4 × 5 ml each) and pour it in.",
+     "Place the comparator block on the colour chart and insert one of the two vials, without reagents, as the reference above the coloured circles.",
+     "Add 10 drops of reagent A to the other vial.",
+     "Add 1 level spoon (0.4 ml) of reagent B (powder).",
+     "Close the vial and shake until the powder has dissolved.",
+     "Wait 3 minutes.",
+     "Put this vial, open, into the comparator block above the white circles and read in the comparator: slide the block over the chart in daylight until the two open vials, seen from above, match in colour as closely as possible; read the value in mg/l, estimate intermediate values. Variant if the colour is as dark as the darkest field or darker: repeat the measurement with the standard-resolution AquaTest PO4."
+    ]
+   }
+  }
  }
 ]
