@@ -304,6 +304,7 @@ nonisolated let texts: [String: [String]] = [
     "overview.percentOfEffective": ["{p} % des wirksamen Volumens", "{p} % del volume effettivo", "{p} % of the effective volume"],
     "overview.mixingVolumeLitres": ["Ansatzmenge {v}", "quantità preparata {v}", "mixing volume {v}"],
     "overview.asPerSettings": ["laut Einstellungen", "secondo le impostazioni", "as per settings"],
+    "overview.editInSettings": ["In den Einstellungen anpassen", "Modifica nelle impostazioni", "Change in the settings"],
     "overview.diffSince": ["{diff} seit {date}", "{diff} dal {date}", "{diff} since {date}"],
     "overview.previouslyValue": ["vorher {value} am {date}", "prima {value} il {date}", "previously {value} on {date}"],
 
