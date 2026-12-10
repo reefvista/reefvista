@@ -65,7 +65,7 @@ struct MCPSection: View {
         } header: {
             Text(tr("mcp.title"))
         }
-        .id("mcp")
+        .settingsSection("mcp")
         .task { await reload() }
         .alert(tr("mcp.newKey"), isPresented: $askName) {
             TextField(tr("mcp.keyName"), text: $newName)

@@ -35,6 +35,7 @@ struct SettingsView: View {
     @State private var loadedTank: Int?
     @State private var newTankShown = false
     @State private var deleteTankAsked = false
+    @AppStorage(CollapsedSections.key) private var collapsedRaw = ""
 
     /// Sections for the jump bar.
     private static var sections: [(String, String)] {
@@ -57,7 +58,12 @@ struct SettingsView: View {
                 ToolbarElement {
                     Menu {
                         ForEach(Self.sections, id: \.0) { z, name in
-                            Button(name) { withAnimation { proxy.scrollTo(z, anchor: .top) } }
+                            Button(name) { CollapsedSections.set(z, closed: false); withAnimation { proxy.scrollTo(z, anchor: .top) } }
+                        }
+                        Divider()
+                        let anyClosed = !CollapsedSections.ids(collapsedRaw).isEmpty
+                        Button(tr(anyClosed ? "settings.expandAll" : "settings.collapseAll")) {
+                            CollapsedSections.setAll(Self.sections.map(\.0) + ["data"], closed: !anyClosed)
                         }
                     } label: { Label(tr("settings.section"), systemImage: "list.bullet.indent").labelStyle(.titleAndIcon) }
                     .help(tr("settings.jumpToSection"))
@@ -69,12 +75,14 @@ struct SettingsView: View {
                 // (`--args -startSection testParameters`)
                 if let z = dataStore.settingsJump ?? UserDefaults.standard.string(forKey: "startSection") {
                     dataStore.settingsJump = nil
+                    CollapsedSections.set(z, closed: false)
                     Task { try? await Task.sleep(for: .milliseconds(300)); withAnimation { proxy.scrollTo(z, anchor: .top) } }
                 }
             }
             .onChange(of: dataStore.settingsJump) {
                 guard ready, let z = dataStore.settingsJump else { return }
                 dataStore.settingsJump = nil
+                CollapsedSections.set(z, closed: false)
                 withAnimation { proxy.scrollTo(z, anchor: .top) }
             }
         }
@@ -204,7 +212,7 @@ struct SettingsView: View {
                 RemovedSalts()
                 Text(tr("settings.saltsEditInCalculator")).scaledFont(.caption).foregroundStyle(.secondary)
             } header: { Text(tr("settings.saltProfiles")) }
-            .id("salts")
+            .settingsSection("salts")
             authSection
             ExchangeSection()
             MCPSection()
@@ -239,6 +247,7 @@ struct SettingsView: View {
                     .buttonStyle(.borderedProminent)
                 }
             }
+            .settingsSection("data")
           }
           .padding(20)
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -294,7 +303,7 @@ struct SettingsView: View {
         } footer: {
             Text(tr("tanks.scopeHint"))
         }
-        .id("tanks")
+        .settingsSection("tanks")
     }
 
     // MARK: Tank
@@ -354,7 +363,7 @@ struct SettingsView: View {
         } footer: {
             Text(tr("settings.partsHelp"))
         }
-        .id("tank")
+        .settingsSection("tank")
     }
 
     // MARK: Ongoing dosing
@@ -393,7 +402,7 @@ struct SettingsView: View {
         } footer: {
             Text(tr("settings.dosingHelp"))
         }
-        .id("dosing")
+        .settingsSection("dosing")
     }
 
     // MARK: Water change
@@ -419,7 +428,7 @@ struct SettingsView: View {
         } header: {
             tankHeading(tr("common.waterChange"))
         }
-        .id("waterChange")
+        .settingsSection("waterChange")
     }
 
     // MARK: Test parameters
@@ -479,7 +488,7 @@ struct SettingsView: View {
         } footer: {
             Text(tr("settings.testParametersHelp"))
         }
-        .id("testParameters")
+        .settingsSection("testParameters")
     }
 
     // MARK: Products and limits
@@ -504,7 +513,7 @@ struct SettingsView: View {
         } footer: {
             Text(tr("settings.ownAdditivesHint"))
         }
-        .id("ownAdditives")
+        .settingsSection("ownAdditives")
     }
 
     private func agentSection(_ eb: Binding<FullSettings>) -> some View {
@@ -526,7 +535,7 @@ struct SettingsView: View {
         } header: {
             Text(tr("common.product"))
         }
-        .id("agents")
+        .settingsSection("agents")
     }
 
     private func limitsSection(_ eb: Binding<FullSettings>) -> some View {
@@ -540,7 +549,7 @@ struct SettingsView: View {
         } footer: {
             Text(tr("settings.limitsHelp"))
         }
-        .id("limits")
+        .settingsSection("limits")
     }
 
     // MARK: Login
@@ -568,31 +577,80 @@ struct SettingsView: View {
                 Text(tr("settings.passwordHelp"))
             }
         }
-        .id("login")
+        .settingsSection("login")
     }
 }
 
 // MARK: - Building blocks
 
 /// Card with heading, content and footnote (like the cards of the web app).
+/// A card marked with `.settingsSection(id)` can be collapsed: a click on the heading (or its chevron) closes and opens it.
 struct Card<InnerContent: View, HeaderContent: View, FooterContent: View>: View {
     let innerContent: InnerContent
     let headerContent: HeaderContent
     let footerContent: FooterContent
+    @Environment(\.settingsSection) private var section
+    @AppStorage(CollapsedSections.key) private var collapsedRaw = ""
     init(@ViewBuilder content: () -> InnerContent, @ViewBuilder header: () -> HeaderContent, @ViewBuilder footer: () -> FooterContent) {
         innerContent = content(); headerContent = header(); footerContent = footer()
     }
     var body: some View {
+        let closed = section.map { CollapsedSections.ids(collapsedRaw).contains($0) } ?? false
         VStack(alignment: .leading, spacing: 8) {
-            headerContent.scaledFont(.title3, .bold)
-            VStack(alignment: .leading, spacing: 12) { innerContent }
-                .padding(16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 10))
-                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.separator))
-            footerContent.scaledFont(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if let section {
+                let text = tr(closed ? "settings.expandSection" : "settings.collapseSection")
+                HStack(alignment: .firstTextBaseline) {
+                    headerContent.scaledFont(.title3, .bold)
+                    Spacer(minLength: 8)
+                    Button { CollapsedSections.set(section, closed: !closed) } label: {
+                        Image(systemName: "chevron.down").rotationEffect(.degrees(closed ? -90 : 0))
+                    }
+                    .buttonStyle(.borderless)
+                    .help(text).accessibilityLabel(text)
+                }
+                .contentShape(Rectangle())
+                .onTapGesture { CollapsedSections.set(section, closed: !closed) }
+            } else {
+                headerContent.scaledFont(.title3, .bold)
+            }
+            if !closed {
+                VStack(alignment: .leading, spacing: 12) { innerContent }
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.separator))
+                footerContent.scaledFont(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
         }
+        .environment(\.settingsSection, nil)   // cards inside a section are not collapsible themselves
     }
+}
+
+/// Settings sections the user closed (since 2026-12-10, like the web app): their ids in UserDefaults, per Mac; all open at first.
+enum CollapsedSections {
+    static let key = "settings.collapsedSections"
+    static func ids(_ raw: String) -> Set<String> { Set(raw.split(separator: ",").map(String.init)) }
+    static func set(_ id: String, closed: Bool) {
+        var all = ids(UserDefaults.standard.string(forKey: key) ?? "")
+        if closed { all.insert(id) } else { all.remove(id) }
+        UserDefaults.standard.set(all.sorted().joined(separator: ","), forKey: key)
+    }
+    static func setAll(_ all: [String], closed: Bool) {
+        UserDefaults.standard.set(closed ? all.sorted().joined(separator: ",") : "", forKey: key)
+    }
+}
+
+private struct SettingsSectionKey: EnvironmentKey { static let defaultValue: String? = nil }
+extension EnvironmentValues {
+    var settingsSection: String? {
+        get { self[SettingsSectionKey.self] }
+        set { self[SettingsSectionKey.self] = newValue }
+    }
+}
+
+extension View {
+    /// Section of the settings: id for the jump menu, and the card in it becomes collapsible.
+    func settingsSection(_ id: String) -> some View { environment(\.settingsSection, id).id(id) }
 }
 
 extension Card where FooterContent == EmptyView {

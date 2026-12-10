@@ -2746,13 +2746,26 @@ function sectionNavigation(main) {
   const title = k => k.querySelector(':scope > h2').firstChild.textContent.trim();
   cards.forEach(k => { if (!k.id) k.id = 'section-' + title(k).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-'); });
   const label = k => esc(SECTION_SHORT[title(k)] || title(k));
+  collapsibleCards(cards, nav);
   // buttons on iPad and desktop (one tap); on the phone a select instead of a row that has to be scrolled sideways (CSS by width)
   nav.innerHTML = cards.map(k => `<button type="button" data-target="${k.id}">${label(k)}</button>`).join('')
-    + `<div class="field sections-pick"><select class="sections-select" aria-label="${esc(T('settings.settingsSections'))}">${cards.map(k => `<option value="${k.id}">${label(k)}</option>`).join('')}</select></div>`;
+    + `<div class="field sections-pick"><select class="sections-select" aria-label="${esc(T('settings.settingsSections'))}">${cards.map(k => `<option value="${k.id}">${label(k)}</option>`).join('')}</select></div>`
+    + `<button type="button" class="sections-all"></button>`;
+  updateCollapseAll(nav);
   if (nav.dataset.ready) return;
   nav.dataset.ready = '1';
-  const jump = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // A jump opens a collapsed section first
+  const jump = id => {
+    const k = document.getElementById(id); if (!k) return;
+    if (k.classList.contains('collapsed')) setCollapsed(k, false, nav);
+    k.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   nav.addEventListener('click', ev => {
+    if (ev.target.closest('.sections-all')) {
+      const all = $$('.card.collapsible', main).filter(k => !k.hidden), close = !all.some(k => k.classList.contains('collapsed'));
+      all.forEach(k => setCollapsed(k, close, nav));
+      return;
+    }
     const b = ev.target.closest('button[data-target]'); if (!b) return;
     jump(b.dataset.target);
   });
@@ -2760,7 +2773,7 @@ function sectionNavigation(main) {
   // Highlight the current section: last card whose top edge has reached the bar
   const highlight = () => {
     if (!document.body.contains(nav)) { window.removeEventListener('scroll', onScroll); return; }
-    const limit = nav.getBoundingClientRect().bottom + 40, buttons = $$('button', nav);
+    const limit = nav.getBoundingClientRect().bottom + 40, buttons = $$('button[data-target]', nav);
     let active = buttons[0];
     for (const b of buttons) { const k = document.getElementById(b.dataset.target); if (k && k.getBoundingClientRect().top <= limit) active = b; }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = buttons[buttons.length - 1];
@@ -2776,6 +2789,45 @@ function sectionNavigation(main) {
   const onScroll = () => highlight();   // directly: few cards, cheap; rAF is paused in background tabs
   window.addEventListener('scroll', onScroll, { passive: true });
   highlight();
+}
+
+/** Collapsible settings sections: the heading (or the chevron in it) opens and closes a card; which cards are closed is kept per
+ *  device in localStorage by the card's id. All open at first. */
+const COLLAPSED_KEY = 'reefvista.settingsCollapsed';
+function collapsedSections() {
+  try { const v = JSON.parse(localStorage.getItem(COLLAPSED_KEY)); return new Set(Array.isArray(v) ? v : []); } catch { return new Set(); }
+}
+function setCollapsed(card, closed, nav) {
+  card.classList.toggle('collapsed', closed);
+  const b = card.querySelector(':scope > h2 > .collapse-toggle');
+  if (b) {
+    b.setAttribute('aria-expanded', String(!closed));
+    const text = T(closed ? 'settings.expandSection' : 'settings.collapseSection');
+    b.title = text; b.setAttribute('aria-label', text);
+  }
+  const set = collapsedSections();
+  if (closed) set.add(card.id); else set.delete(card.id);
+  try { localStorage.setItem(COLLAPSED_KEY, JSON.stringify([...set])); } catch { }
+  if (nav) updateCollapseAll(nav);
+}
+function updateCollapseAll(nav) {
+  const b = nav.querySelector('.sections-all'); if (!b) return;
+  const anyClosed = $$('.card.collapsible').some(k => !k.hidden && k.classList.contains('collapsed'));
+  b.textContent = T(anyClosed ? 'settings.expandAll' : 'settings.collapseAll');
+}
+function collapsibleCards(cards, nav) {
+  const closed = collapsedSections();
+  for (const k of cards) {
+    if (k.classList.contains('collapsible')) continue;
+    k.classList.add('collapsible');
+    const h = k.querySelector(':scope > h2');
+    h.insertAdjacentHTML('beforeend', `<button type="button" class="collapse-toggle" aria-controls="${k.id}"><span aria-hidden="true">▾</span></button>`);
+    h.addEventListener('click', ev => {
+      if (ev.target.closest('a, input, select') || (ev.target.closest('button') && !ev.target.closest('.collapse-toggle'))) return;
+      setCollapsed(k, !k.classList.contains('collapsed'), nav);
+    });
+    setCollapsed(k, closed.has(k.id), null);
+  }
 }
 
 /** Phone width (under 600 px), for texts that are shortened there; one listener for the whole app (not one per settings view). */
@@ -2802,7 +2854,7 @@ function settingsView(main) {
   const m = e.agent, g = e.limits;
   main.innerHTML = `<h1>${T('common.settings')} ${helpLink('settings')}</h1><p class="subtitle">${T('settings.changesSavedImmediately')}</p>
     <nav class="sections" id="e-nav" aria-label="${T('settings.settingsSections')}"></nav>
-    <div class="card"><h2>${T('settings.languageAndDisplay')}</h2><div class="fields spread device-fields">
+    <div class="card" id="e-device"><h2>${T('settings.languageAndDisplay')}</h2><div class="fields spread device-fields">
       <div class="field"><label for="e-language">${T('settings.appLanguage')}</label><select id="e-language">${[['auto', T('settings.automaticLanguage')], ...Object.entries(LANGUAGES).map(([k, s]) => [k, s.name])].map(([k, n]) => `<option value="${k}" ${k === LANGUAGE_CHOICE ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
         <p class="muted small">${T('settings.ownEntriesUntranslated')}</p></div>
       <div class="field"><label for="e-units">${T('settings.units')}</label><select id="e-units">${['metric', 'imperial'].map(k => `<option value="${k}" ${(k === 'imperial') === IMPERIAL ? 'selected' : ''}>${T('settings.units.' + k)}</option>`).join('')}</select>
@@ -2812,7 +2864,7 @@ function settingsView(main) {
       ${UI_SCALE_SUPPORTED ? `<div class="field"><label for="e-uiScale">${T('settings.displaySize')}</label><select id="e-uiScale">${UI_SCALES.map(f => `<option value="${f}" ${f === uiScale() ? 'selected' : ''}>${fmt(f * 100, 0)} %${f === 1 ? ` (${T('settings.displaySizeStandard')})` : ''}</option>`).join('')}</select>
         <p class="muted small">${T('settings.displaySizeHelp')}</p></div>` : `<div class="field text-only"><span class="title">${T('settings.displaySize')}</span><p class="muted small">${T('settings.displaySizeComputer')}</p></div>`}</div>
       <p class="muted small">${T('settings.appliesToDevice')}</p></div>
-    <div class="card"><h2>${T('settings.timer')}</h2><div class="fields spread timer-fields">
+    <div class="card" id="e-timer"><h2>${T('settings.timer')}</h2><div class="fields spread timer-fields">
       <div class="field"><label for="e-timerSound">${T('settings.alarmSound')}</label><select id="e-timerSound">${TIMER_SOUND_IDS.map(k => `<option value="${k}" ${k === timerSound() ? 'selected' : ''}>${T('sound.' + k)}</option>`).join('')}</select></div>
       <div class="field"><label for="e-timerVolume">${T('settings.soundVolume')} <span id="e-timerVolumeValue">${fmt(timerVolume(), 0)} %</span></label><input type="range" id="e-timerVolume" min="0" max="100" step="5" value="${timerVolume()}"></div>
       <div class="field"><label class="spacer">&nbsp;</label><button type="button" class="button" id="e-timerPlay">${icon('sound')}${T('settings.playSound')}</button></div></div>
@@ -2830,7 +2882,7 @@ function settingsView(main) {
         <div class="actions"><button type="button" class="button" id="t-cancel">${T('common.cancel')}</button><button type="button" class="button primary" id="t-create">${T('tanks.create')}</button></div></div>
       <p class="muted small">${T('tanks.scopeHint')}</p></div>
     <form id="settings" autocomplete="off">
-    <div class="card"><h2>${T('settings.tank')}${S.tanks.length > 1 ? ` <small>${esc(e.tankName)}</small>` : ''}</h2><div class="fields spread tank-fields">
+    <div class="card" id="e-tank"><h2>${T('settings.tank')}${S.tanks.length > 1 ? ` <small>${esc(e.tankName)}</small>` : ''}</h2><div class="fields spread tank-fields">
       <div class="field"><label for="e-tankName">${T('common.name')}</label><div class="input"><input id="e-tankName" value="${esc(e.tankName)}" maxlength="${MAXLEN.tank}"></div></div>
       <div class="field"><label for="e-volumeKind">${T('settings.totalVolume')}</label><select id="e-volumeKind"><option value="calculated" ${e.volumeCalculated !== false ? 'selected' : ''}>${T('settings.calculatedFromParts')}</option><option value="manual" ${e.volumeCalculated === false ? 'selected' : ''}>${T('settings.enteredManually')}</option></select></div>
       ${field('e-volume', T('settings.effectiveVolume'), toShown(e.volume, 'volume'), VOLUME_UNIT, { decimals: volumeDecimals(1), info: '<span id="e-volume-info"></span>' })}
@@ -2841,38 +2893,38 @@ function settingsView(main) {
       <datalist id="part-names">${[T('settings.displayTank'), T('settings.mainTank'), T('settings.sump'), T('settings.pumpChamber'), T('settings.filterChamber'), T('settings.topOffChamber'), T('settings.refugium'), T('settings.algaeRefugium'), T('settings.roReservoir')].map(x => `<option value="${esc(x)}">`).join('')}</datalist>
       <div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="part-new">${T('settings.addPart')}</button></div>
       <p class="muted small">${T('settings.partsHint')}</p></div>
-    <div class="card"><h2>${T('common.currentDosing')}${S.tanks.length > 1 ? ` <small>${esc(e.tankName)}</small>` : ''}</h2>
+    <div class="card" id="e-dosing"><h2>${T('common.currentDosing')}${S.tanks.length > 1 ? ` <small>${esc(e.tankName)}</small>` : ''}</h2>
       <div id="dos-list"></div>
       <datalist id="dos-units">${['ml', 'g', T('common.drops'), T('settings.scoops'), T('settings.capsules')].map(x => `<option value="${esc(x)}">`).join('')}</datalist>
       <div class="actions dos-actions" style="justify-content:flex-start"><button type="button" class="button" id="dos-new" aria-haspopup="true">${T('settings.addFromCatalogue')}</button><button type="button" class="button" id="dos-new-free">${T('settings.addOwnProduct')}</button><button type="button" class="button" id="dos-note" title="${esc(T('settings.recordDosingNoteHint'))}">${T('settings.recordDosingNote')}</button></div>
       <p class="muted small">${T('settings.dosingHint')}</p></div>
-    <div class="card"><h2>${T('common.waterChange')}${S.tanks.length > 1 ? ` <small>${esc(e.tankName)}</small>` : ''}</h2><div class="fields spread water-fields">
+    <div class="card" id="e-water"><h2>${T('common.waterChange')}${S.tanks.length > 1 ? ` <small>${esc(e.tankName)}</small>` : ''}</h2><div class="fields spread water-fields">
       ${field('e-waterChangeLiters', T('common.waterChangeVolume'), toShown(e.waterChangeLiters, 'volume'), VOLUME_UNIT, { decimals: volumeDecimals(1), info: '<span id="wc-share"></span>' })}
       ${field('e-waterChangeIntervalDays', T('settings.interval'), e.waterChangeIntervalDays, T('common.days'), { decimals: 0, info: '<span id="wc-week"></span>' })}
       ${field('e-batchLiters', T('settings.mixedBatch'), toShown(e.batchLiters, 'volume'), VOLUME_UNIT, { decimals: volumeDecimals(1) })}
       ${field('e-targetSalinity', T('common.targetSalinity'), e.targetSalinity, '‰', { decimals: 2 })}
       <div class="field wide"><label for="e-defaultSalt">${T('common.salt')}</label><select id="e-defaultSalt">${S.salts.map(s => `<option value="${esc(s.id)}" ${s.id === e.defaultSalt ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div></div></div>
-    <div class="card"><h2>${T('settings.testParameters')} <small>${T('settings.testParametersSubtitle')}</small></h2>
+    <div class="card" id="e-params"><h2>${T('settings.testParameters')} <small>${T('settings.testParametersSubtitle')}</small></h2>
       <p class="muted small">${T('settings.testParametersHint')}</p>
       <div class="field wide"><label>${T('settings.icpRangeSource')}</label>${seg('e-icpRangeSource', [['lab', T('settings.icpRangeLab'), T('settings.icpRangeLabShort')], ['target', T('settings.icpRangeTarget'), T('settings.icpRangeTargetShort')]], e.icpRangeSource || 'lab')}</div>
       <p class="muted small">${T('settings.icpRangeHint')}</p>
       <table class="targets additional"><thead><tr><th>${T('common.value')}</th><th>${T('settings.targetFrom')}</th><th>${T('settings.to')}</th><th>${T('settings.scaleFrom')}</th><th>${T('settings.to')}</th></tr></thead><tbody id="tp-list"></tbody></table>
       <p class="muted small">${T('settings.scaleHint')}</p></div>
-    <div class="card"><h2>${T('common.product')}</h2>
+    <div class="card" id="e-product"><h2>${T('common.product')}</h2>
       <h3 class="subhead">${T('settings.groupAllProducts')}</h3><div class="fields agent-fields">
       <div class="field"><label for="e-doseStepMl">${T('settings.doseStep')}</label><select id="e-doseStepMl">${[0.1, 0.5, 1].map(v => `<option value="${v}" ${v === (m.doseStepMl || 0.1) ? 'selected' : ''}>${fmt(v, v < 1 ? 1 : 0)} ml</option>`).join('')}</select><div class="info">${T('settings.doseStepHint')}</div></div>
       ${field('e-purityPercent', T('settings.chemicalPurity'), m.purityPercent, '%', { decimals: 1 })}</div>
       <p class="muted small">${T('settings.ballingInCalculator')}</p>
       <h3 class="subhead">${T('settings.removedProducts')}</h3><div id="s-removed-products"><p class="muted small">${T('common.loading')}</p></div>
       <p class="muted small">${T('settings.productsDeleteInCalculator')}</p></div>
-    <div class="card"><h2>${T('additive.groupOwn')}</h2><p class="muted small">${T('settings.ownAdditivesHint')}</p>
+    <div class="card" id="e-own"><h2>${T('additive.groupOwn')}</h2><p class="muted small">${T('settings.ownAdditivesHint')}</p>
       <div id="own-list"></div><div class="actions"><button type="button" class="button" id="own-add">${T('settings.addOwnAdditive')}</button></div></div>
-    <div class="card"><h2>${T('settings.maxRisePerDay')} <small>${T('settings.whereNoManufacturerLimit')}</small></h2><div class="fields">
+    <div class="card" id="e-limits"><h2>${T('settings.maxRisePerDay')} <small>${T('settings.whereNoManufacturerLimit')}</small></h2><div class="fields">
       ${field('e-gCalcium', T('common.calcium'), g.calcium, 'mg/l', { decimals: 1 })}${field('e-gMagnesium', T('common.magnesium'), g.magnesium, 'mg/l', { decimals: 1 })}
       ${field('e-gKh', 'KH', g.kh, '°dKH', { decimals: 2 })}${field('e-maxSalinityPerDay', T('common.salinity'), e.maxSalinityPerDay, '‰', { decimals: 2 })}</div>
       <p class="muted small">${T('settings.limitsHint')}</p></div>
     </form>
-    <div class="card"><h2>${T('settings.saltProfiles')}</h2>
+    <div class="card" id="e-salts"><h2>${T('settings.saltProfiles')}</h2>
       <div class="row" style="margin:0 0 4px">${seg('e-saltDataSet', DATA_SETS(), e.saltDataSet || 'manufacturer')}</div>
       <p class="muted small">${T('settings.saltDataSetHint')}</p>
       <h3 class="subhead">${T('settings.removedSalts')}</h3><div id="s-removed"><p class="muted small">${T('common.loading')}</p></div>
@@ -2934,7 +2986,7 @@ function settingsView(main) {
       <p class="muted small">${T('backup.downloadHint')}</p>
       <p class="muted small">${T('backup.restoreHint')}</p></div>
     ${S.usage ? `<div class="card" id="e-usage"><h2>${T('usage.title')}</h2><div id="e-usage-body">${usageSettingsHtml(S.usage)}</div></div>` : ''}
-    <div class="card"><h2>${T('settings.data')}</h2><p class="muted small">${T('settings.databaseHint')} <a href="api/measurements">/api/measurements</a> · <a href="api/salts">/api/salts</a> · <a href="api/target-ranges">/api/target-ranges</a></p><p class="muted small" id="e-version"></p>
+    <div class="card" id="e-data"><h2>${T('settings.data')}</h2><p class="muted small">${T('settings.databaseHint')} <a href="api/measurements">/api/measurements</a> · <a href="api/salts">/api/salts</a> · <a href="api/target-ranges">/api/target-ranges</a></p><p class="muted small" id="e-version"></p>
       <div id="e-update">${updateSettingsHtml(S.update)}</div>
       <p class="muted small">${T('settings.support')}</p>
       <div class="actions" style="justify-content:flex-start"><a class="button primary support-button" href="${SUPPORT_URL}" target="_blank" rel="noopener"><img class="kofi-cup" src="kofi-cup.svg" alt="">${T('settings.supportButton').replace('Ko-fi', 'Ko\u2011fi')}</a></div></div>`;

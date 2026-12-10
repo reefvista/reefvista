@@ -157,7 +157,7 @@ struct ExchangeSection: View {
         } header: {
             Text(tr("exchange.title"))
         }
-        .id("exchange")
+        .settingsSection("exchange")
         .sheet(item: $pending) { p in ExchangeImportSheet(file: p).environment(dataStore) }
     }
 
