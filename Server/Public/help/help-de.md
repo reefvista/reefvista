@@ -129,6 +129,12 @@ Der Verlauf zeigt einen Wert über die Zeit.
 - Auf dem iPhone heißen die Schalter kurz **Trend**, **ICP**, **Graph** und bei Phosphat bzw. Silikat **ΣPO₄** bzw. **SiO₄**; eingeschaltete sind farbig hinterlegt. Passen sie nicht in eine Zeile, zeigen sie nur noch ihr Symbol (◆ ICP-Analysen, ◇ Laborreihe); der Name steht dann im Tooltip.
 - Unter dem Diagramm stehen die Messwerte als Liste.
 
+## Zwei Werte vergleichen
+Unter **Zwei Werte vergleichen** zeigst du zwei Werte in einem Diagramm: feste Paare wie **Calcium · Magnesium**, **KH · Calcium**, **Nitrat · Phosphat**, **Salinität · Temperatur** und **KH · pH**, oder mit **Freie Auswahl** zwei beliebige Werte.
+- **Achsen:** Jeder Wert hat seine eigene Achse, der linke links, der rechte rechts (gestrichelt, eckige Punkte). Sein Zielbereich erscheint als Band in seiner Farbe. Mit **Zielbereiche** blendest du die Bänder aus; die Achsen bleiben dabei gleich.
+- **Lage im Zielbereich:** Beide Werte als Lage in ihrem Zielbereich – 0 % ist die Untergrenze, 100 % die Obergrenze. So siehst du auf einen Blick, ob beide im Ziel liegen. Die echten Werte stehen im Tooltip und in der Liste.
+- **Einzelwert** führt zurück zum Verlauf eines Werts.
+
 ## Phosphat und Silikat aus dem ICP
 Das Labor misst den Phosphor, also das gesamte Phosphat einschließlich organischem; Heimtests messen nur das gelöste Orthophosphat. Deshalb zeigt der Phosphat-Verlauf das Gesamtphosphat als eigene Reihe mit hohlen Rauten (**Gesamtphosphat (ICP)**). Beim Silikat ebenso: Das Silicium des Labors wird in Silikat umgerechnet (Si × 3,42) und als eigene Reihe gezeigt.
 

@@ -17,6 +17,10 @@ struct HistoryView: View {
     @AppStorage("reefvista.siInHistory") private var siliconOn = true
 
     var body: some View {
+        if let pair = dataStore.historyPair { HistoryPairView(pair: pair) } else { single }
+    }
+
+    @ViewBuilder private var single: some View {
         @Bindable var dataStore = dataStore
         let values = dataStore.historyValues
         let id = values.contains(dataStore.historyValue) ? dataStore.historyValue : (values.first ?? "calcium")
@@ -49,6 +53,7 @@ struct HistoryView: View {
                                 .tint(x == id ? .accentColor : .secondary)
                         }
                     }
+                    HistoryPairPicker(current: nil, single: id)
                     GroupBox {
                         HistoryChart(points: points, name: w.name, unit: w.unit, decimals: w.decimals,
                                         min: w.min, max: w.max, since: since > 0 ? since : nil, until: end, icpLine: icpOn && icpLine, trend: trendOn)

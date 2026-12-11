@@ -127,6 +127,12 @@ The history shows one value over time.
 - On the iPhone the switches are called **Trend**, **ICP**, **Graph** and, for phosphate or silicate, **ΣPO₄** or **SiO₄** for short; switched-on ones have a coloured background. If they do not fit in one row, they show only their symbol (◆ ICP analyses, ◇ lab series); the name is in the tooltip.
 - Below the chart the readings are listed.
 
+## Compare two values
+**Compare two values** shows two values in one chart: fixed pairs such as **Calcium · Magnesium**, **KH · Calcium**, **Nitrate · Phosphate**, **Salinity · Temperature** and **KH · pH**, or any two values with **Free choice**.
+- **Axes:** each value has its own axis, the left one on the left, the right one on the right (dashed, square points). Its target range appears as a band in its colour. **Target ranges** hides the bands; the axes stay the same.
+- **Position in target range:** both values as their position in their target range – 0 % is the lower limit, 100 % the upper limit. You see at a glance whether both are on target. The real values are in the tooltip and the list.
+- **Single value** goes back to the history of one value.
+
 ## Phosphate and silicate from the ICP
 The lab measures phosphorus, that is all phosphate including organic phosphate; home tests measure only dissolved orthophosphate. That is why the phosphate history shows total phosphate as a separate series with hollow diamonds (**Total phosphate (ICP)**). The same for silicate: the lab's silicon is converted to silicate (Si × 3.42) and shown as a separate series.
 
