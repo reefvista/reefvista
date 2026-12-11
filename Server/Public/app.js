@@ -1433,9 +1433,12 @@ function saltDataInfo(r) {
   const borrowed = r.borrowed?.length ? `<br>${T(r.set === 'manufacturer' ? 'salt.borrowedFromMeasured' : 'salt.borrowedFromManufacturer', { values: r.borrowed.map(saltFieldName).join(', ') })}` : '';
   return `${head}${origin}${d.remark ? ' · ' + esc(d.remark) : ''}${r.fallback ? `<br>${r.set === 'measured' ? T('salt.fallbackToMeasured') : T('salt.fallbackToManufacturer')}` : ''}${borrowed}`;
 }
+/** Value of the water-change salt at the target salinity, for the fresh water in the dosing calculator: one decimal (since 2026-12-11),
+ *  as a test would show it – 10,787 °dKH is no value anyone measures. */
 function saltValue(param) {
   const r = saltData(S.salts.find(x => x.id === S.settings.defaultSalt));
-  return r ? r[param] * saltFactor(S.settings.targetSalinity) : null;
+  const v = r ? r[param] * saltFactor(S.settings.targetSalinity) : null;
+  return v != null && Number.isFinite(v) ? Math.round(v * 10) / 10 : null;
 }
 function dosingPrefill(D) {
   const p = D.parameter, st = S.overview.latestPerValue[p];
@@ -1616,6 +1619,14 @@ function dosingView(main) {
   // Last inputs per value (since 2026-12-02): switching product, form or value keeps them; measured values come only the first time
   // and with „Aus Messungen übernehmen“
   D.memo = D.memo || {};
+  // The fresh-water values come from the water-change salt (since 2026-12-11): after another salt, target salinity or salt data set
+  // they are taken from the new salt again, here and in the remembered inputs of every value
+  const freshKey = [S.settings.defaultSalt, S.settings.targetSalinity, S.settings.saltDataSet].join('|');
+  if (D.freshKey !== freshKey) {
+    D.waterChangeFresh = saltValue(D.parameter);
+    for (const [p, m] of Object.entries(D.memo)) if ('waterChangeFresh' in m) m.waterChangeFresh = saltValue(p);
+    D.freshKey = freshKey;
+  }
   const remember = () => { if (D.parameter) D.memo[D.parameter] = { ...D.memo[D.parameter], actual: D.actual, target: D.target, w1: D.w1, w2: D.w2, days: D.days, waterChangeFresh: D.waterChangeFresh }; };
   const showValues = () => {
     const m = D.memo[D.parameter], liters = D.waterChangeLiters;
