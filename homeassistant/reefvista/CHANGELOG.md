@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.0-beta.7
+
+- **Anonymous usage statistics** (off by default): the app asks once whether you want to take part. If you say yes, ReefVista
+  sends once a week a random ID, version, kind of installation, app language, processor and yes/no per area in use – never values
+  or names. The settings show the exact report first, and you can switch it off at any time.
+- **Settings in sections that fold**, with “Collapse all”; each device remembers which sections are closed.
+- **Ongoing dosing in the overview:** the products stand out and lead to their place in the settings.
+- **Number of backups kept** set in the settings (at least 7).
+- Water test instructions for the eleven marine test kits of Elos.
+- The texts say “app” instead of “add-on”, as Home Assistant does since 2026.12.
+
 ## 2026.12.0-beta.6
 
 - **Version with its beta stage** in the settings of the app, e.g. “2026.12.0 Beta 6”.
