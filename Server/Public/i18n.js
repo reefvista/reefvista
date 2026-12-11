@@ -679,6 +679,7 @@ const TEXTS = {
   'tanks.reactivated': ["Becken „{name}“ wieder aktiv", "Vasca «{name}» di nuovo attiva", "Tank “{name}” back in use"],
   'tanks.dissolvedOn': ["aufgelöst am {date}", "dismessa il {date}", "dissolved on {date}"],
   'tanks.dissolvedShort': ["aufgelöst", "dismessa", "dissolved"],
+  'tanks.dissolvedSettings': ["Dieses Becken ist aufgelöst: Becken, laufende Dosierung und Wasserwechsel lassen sich nicht ändern. Wieder aktivieren kannst du es oben unter „Becken verwalten“.", "Questa vasca è dismessa: vasca, dosaggio in corso e cambio d'acqua non si possono modificare. Puoi riattivarla sopra in «Gestione vasche».", "This tank is dissolved: tank, ongoing dosing and water change cannot be changed. You can put it back in use above under “Manage tanks”."],
   'tanks.dissolvedNotice': ["Dieses Becken ist seit dem {date} aufgelöst und nur noch lesbar. Wieder aktivieren kannst du es unter Einstellungen → Becken verwalten.", "Questa vasca è dismessa dal {date} ed è solo in lettura. Puoi riattivarla in Impostazioni → Gestione vasche.", "This tank has been dissolved since {date} and is read-only. You can put it back in use under Settings → Manage tanks."],
   'tanks.deleteTank': ["„{name}“ löschen", "Elimina «{name}»", "Delete “{name}”"],
   'tanks.create': ["Becken anlegen", "Crea vasca", "Create tank"],

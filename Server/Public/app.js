@@ -3295,6 +3295,18 @@ function settingsView(main) {
       <p class="muted small">${T('settings.support')}</p>
       <div class="actions" style="justify-content:flex-start"><a class="button primary support-button" href="${SUPPORT_URL}" target="_blank" rel="noopener"><img class="kofi-cup" src="kofi-cup.svg" alt="">${T('settings.supportButton').replace('Ko-fi', 'Ko\u2011fi')}</a></div></div>`;
 
+  // a dissolved tank (since 2026-12-11): its own settings (tank, ongoing dosing, water change) are read-only, like in the server;
+  // the headings still fold, and putting the tank back in use stays possible under „Manage tanks“
+  if (currentTank()?.dissolvedOn) {
+    for (const id of ['e-tank', 'e-dosing', 'e-water']) {
+      const card = $('#' + id); if (!card) continue;
+      const box = document.createElement('fieldset');
+      box.className = 'locked'; box.disabled = true;
+      box.append(...[...card.children].filter(x => x.tagName !== 'H2'));
+      card.append(box);
+    }
+    $('#e-tank')?.insertAdjacentHTML('beforebegin', `<div class="message info" id="e-dissolved">${T('tanks.dissolvedSettings')}</div>`);
+  }
   sectionNavigation(main);
   $('#i-files').addEventListener('change', ev => { const f = [...ev.target.files]; ev.target.value = ''; importAquaCalculator(f); });
   $('#x-format').onchange = exchangeFormatChanged;
