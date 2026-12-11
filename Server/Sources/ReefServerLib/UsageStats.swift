@@ -168,7 +168,11 @@ public enum UsageAPI {
         api.get("usage-stats") { _, _ in try await store.usageState(config) }
         api.put("usage-stats") { req, ctx -> UsageState in
             let r = try await req.decode(as: Switch.self, context: ctx)
+            let wasOn = try await store.usageSettings().enabled
             try await store.setUsageStats(enabled: r.enabled, language: Language.current.rawValue)
+            // switched on: the first report goes out right away (since 2026-12-11) instead of at the next look up to 6 hours later;
+            // in the background, so a slow receiver does not hold up the answer
+            if r.enabled, !wasOn, config.send != nil { Task.detached { try? await store.sendUsageReport(config) } }
             return try await store.usageState(config)
         }
     }
