@@ -373,3 +373,37 @@ Yes. It shows the last state, the calculators keep working, and new measurements
 
 ## A text is translated wrongly.
 Italian and English are partly machine-translated. Please report the mistake and where it appears.
+
+# What's new {#news}
+
+What changed from version to version, the newest first. After an update the app points you to this page once.
+
+## 2026.12.0 Beta 7
+
+- **Tidier settings:** every section can be opened and closed.
+- **Ongoing dosing:** the products stand out in the overview; a click opens the dosing in the settings.
+- **Backups:** how many daily and manual backups are kept is now set in the app (at least 7).
+- **Water tests:** eleven Elos test kits added; six Salifert instructions checked against the printed leaflets.
+- **Voluntary anonymous usage statistics:** off by default; when switched on, the server reports about once a week only which areas are used – never measured values, names or addresses.
+- **Home Assistant:** the add-on is now called an “app” there and installs with one click.
+
+## 2026.12.0 Beta 6
+
+- **New versions:** a voluntary update check (off by default) tells you when a newer version is out.
+- **Install now:** a server installed with `install.sh` updates right from the app; it backs up the database first and goes back when the new version does not start.
+- **Signed releases:** every file of a release is signed; the server checks the signature before an update.
+- The version shows its beta stage in the web app and the Mac app.
+- ATI analyses link to your account page instead of the share link.
+
+## 2026.12.0 Beta 5
+
+- **ICP analyses in the measurement list:** analyses appear between the measurements and can be compared with your home tests.
+- ICP analyses can be linked to one of your measurements by hand.
+- **ATI lab:** analyses from ATI can be imported.
+- The Home Assistant app has its own repository and announces itself to the ReefVista integration.
+
+## 2026.12.0 Beta 4
+
+The first public beta: water values with history and target ranges, ICP analyses, dosing calculator for calcium, magnesium and KH, additives, salt calculator, water tests step by step, export and import, help and MCP access for AI agents – as a web app, Mac app, Docker image and Home Assistant app.
+
+Older versions and all technical changes are in the [list of releases on GitHub](https://github.com/reefvista/reefvista/releases).

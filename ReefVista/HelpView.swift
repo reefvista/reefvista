@@ -145,6 +145,38 @@ struct HelpButton: View {
     }
 }
 
+/// Notice under the connection after the server was updated (since 2026-12-11): opens the help page „What's new“; ✕ closes it.
+struct NewsNotice: View {
+    let version: String
+    @Environment(DataStore.self) private var dataStore
+    @Environment(\.openWindow) private var openWindow
+    var body: some View {
+        HStack(spacing: 4) {
+            Button(tr("news.updatedShort", ["version": version])) {
+                dataStore.markVersionSeen()
+                HelpNavigator.shared.page = "news"
+                openWindow(id: "help")
+            }
+            .buttonStyle(.link).scaledFont(.caption).multilineTextAlignment(.leading)
+            .help(tr("news.show"))
+            Button { dataStore.markVersionSeen() } label: { Image(systemName: "xmark").imageScale(.small) }
+                .buttonStyle(.plain).foregroundStyle(.secondary)
+                .help(tr("news.dismiss"))
+        }
+    }
+}
+
+/// „What's new“ next to the version (Settings → Data, since 2026-12-11): the help page of the changes.
+struct NewsLink: View {
+    @Environment(\.openWindow) private var openWindow
+    var body: some View {
+        Button(tr("news.show")) {
+            HelpNavigator.shared.page = "news"
+            openWindow(id: "help")
+        }
+    }
+}
+
 /// Menu Help → ReefVista Help (⌘?).
 struct HelpMenuButton: View {
     @Environment(\.openWindow) private var openWindow

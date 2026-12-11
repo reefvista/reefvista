@@ -366,6 +366,8 @@ struct ContentView: View {
                 .help(dataStore.serverTooOld ? tr("app.serverTooOldHelp") : "")
             Spacer()
         }
+        // the server was updated since the last visit (since 2026-12-11): once a link to „What's new“ in the help
+        if let v = dataStore.updatedTo { NewsNotice(version: v) }
         // the voluntary update check found a later version (since 2026-12-08): link to its release page
         if let u = dataStore.updateState, u.newer, let r = u.latest, let link = webURL(r.url) {
             Button(tr("update.overview", ["version": r.label])) { NSWorkspace.shared.open(link) }

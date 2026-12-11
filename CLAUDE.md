@@ -160,6 +160,11 @@ Large files: find the place with `grep -n` and read with an offset and limit, ne
   `Config/ReefVista.xcconfig` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`), `VERSION` in `Linux/client/reefvista.py` and `version` in
   `homeassistant/reefvista/config.yaml` (with a `CHANGELOG.md` entry); the test `versionMatchesXcconfig` keeps Version.swift, the xcconfig and the
   add-on equal (a pre-release carries its stage there, e.g. `2026.12.0-beta.4`: the image tag). Raise `apiVersion` when an app needs a newer server.
+- Every release, betas included, gets a section at the top of the help page „What's new“ (`# … {#news}` at the end of
+  `Server/Public/help/help-{de,it,en}.md`): the changes users notice since the previous version, in German, Italian and English. After an
+  update the apps point to it once. At the final release the beta sections of that version are folded into one section of the release,
+  which starts with a short list „since the last beta“; the page keeps about the last six releases and ends with a link to the full list
+  of releases on GitHub.
 - After a release, once its images exist: `homeassistant/publish.sh --push` copies the add-on into https://github.com/reefvista/home-assistant-addon,
   which Home Assistant reads; only then does it offer the update.
 
