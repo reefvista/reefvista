@@ -229,10 +229,12 @@ struct SettingsView: View {
                                                        "server": dataStore.serverVersion.map { "\($0.label ?? $0.version) (API \($0.apiVersion))" } ?? "–"]),
                               [app, server].compactMap { $0 }))
                     .foregroundStyle(.secondary).textSelection(.enabled)
+                NewsLink()
                 if dataStore.serverTooOld {
                     Text(tr("app.serverTooOldHelp")).foregroundStyle(.orange)
                 }
                 UpdateCheckSection()
+                WebsiteLinks()
                 if dataStore.appOutdated, let u = URL(string: AppVersion.releasesURL) {
                     Text(tr("app.newAppHelp", ["server": dataStore.serverVersion.map { $0.label ?? $0.version } ?? "", "app": AppVersion.label]))
                     Button(tr("app.openReleases")) { NSWorkspace.shared.open(u) }
