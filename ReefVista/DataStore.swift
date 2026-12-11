@@ -70,9 +70,18 @@ final class DataStore {
     var serverVersion: ServerVersion?
     /// Result of the server's voluntary check for new versions (`/api/update`), nil on older servers.
     var updateState: UpdateState?
+    @ObservationIgnored private var updateStateFetched: Date?
     /// Voluntary anonymous usage statistics (since 2026-12-09); older servers have none
     var usageState: UsageStatsState?
-    /// The server is older than this app needs (lower API version, or too old to report one).
+    /// Fetches only the update state (since 2026-12-11): every few hours and when the app comes to the front, so an app left open
+    /// learns of a new version without a full reload. At most every 10 minutes; nothing while offline or not loaded.
+    func refreshUpdateState() async {
+        guard loadState == .ready, !offline else { return }
+        if let t = updateStateFetched, Date().timeIntervalSince(t) < 600 { return }
+        updateStateFetched = Date()
+        if let state: UpdateState = try? await api.get("update") { updateState = state }
+    }
+        /// The server is older than this app needs (lower API version, or too old to report one).
     var serverTooOld: Bool { loadState == .ready && !offline && (serverVersion?.apiVersion ?? 0) < AppVersion.apiVersion }
     /// The server has a later version than this app (since 2026-12-02): a new Mac app is on the release page. Asks only the own server.
     /// Betas of one version are compared by their stage; a server before 2026-12-08 does not send its stage, then only the number counts.
@@ -180,6 +189,7 @@ final class DataStore {
             apply(state)
             serverVersion = try? await api.get("version")
             updateState = try? await api.get("update")   // voluntary update check (since 2026-12-08); older servers have none
+            updateStateFetched = Date()
             usageState = try? await api.get("usage-stats")
             // No internet address on this Mac: take the one the server knows (set up in the web or Mac app)
             if ConnectionSetting.externalDefault.isEmpty, (UserDefaults.standard.string(forKey: ConnectionSetting.external) ?? "").isEmpty,
