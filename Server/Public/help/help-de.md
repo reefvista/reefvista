@@ -30,11 +30,13 @@ Unter **Einstellungen → Laufende Dosierung** trägst du ein, was du regelmäß
 - Die Suche oben in der Hilfe findet Seiten, die alle eingegebenen Wörter enthalten.
 - Antworten auf typische Fragen stehen unter [Häufige Fragen](#help/faq).
 
+Mehr über ReefVista, Neuigkeiten und Installation findest du auf [reefvista.com](https://reefvista.com/de/).
+
 # Dosierrechner {#dosing}
 Der Dosierrechner sagt dir, wie viel eines Mittels du für dein Becken brauchst. Er rechnet mit dem wirksamen Volumen des gewählten Beckens und hält die Höchstmengen der Hersteller ein.
 
 ## Mittel und Form
-- **Mittel:** Öffne die Auswahl und wähle das Produkt. Oben im Menü schaltest du zwischen **Nach Hersteller** und **Nach Kategorie** um.
+- **Mittel:** Öffne die Auswahl und wähle das Produkt. Oben im Menü schaltest du zwischen **Nach Hersteller** und **Nach Kategorie** um. Mit dem Stern ☆ neben dem Feld markierst du das gewählte Mittel als Favorit; deine Favoriten stehen dann ganz oben im Menü, auf allen Geräten.
 - **Form:** was du dosierst – *Lösung (fertig)*, *Lösung aus Pulver* oder *Pulver direkt*. Für Lösungen aus Pulver erscheint unter dem Ergebnis die Karte **Lösung ansetzen**.
 - **Komponenten:** Bei mehrteiligen Systemen rechnet der Rechner mit dem Teil, der den gewählten Wert hebt (Calcium, KH oder Magnesium).
 - Produkte aus dem Katalog löschst du mit dem Papierkorb neben der Auswahl. Unter **Einstellungen → Mittel → Gelöschte Katalogmittel** holst du sie zurück.
@@ -381,3 +383,37 @@ Ja. Sie zeigt den letzten Stand, die Rechner gehen weiter, und neue Messungen sc
 
 ## Ein Text ist falsch übersetzt.
 Italienisch und Englisch sind teils maschinell übersetzt. Melde den Fehler gern, mit der Stelle, an der er steht.
+
+# Neuigkeiten {#news}
+
+Was sich von Version zu Version geändert hat, die neueste oben. Nach einem Update weist dich die App einmal auf diese Seite hin.
+
+## 2026.12.0 Beta 7
+
+- **Einstellungen übersichtlicher:** Jeder Abschnitt lässt sich auf- und zuklappen.
+- **Laufende Dosierung:** Die Mittel sind in der Übersicht hervorgehoben; ein Klick darauf öffnet die Dosierung in den Einstellungen.
+- **Sicherungen:** Wie viele tägliche und manuelle Sicherungen bleiben, stellst du jetzt in der App ein (mindestens 7).
+- **Wassertests:** Elf Testkits von Elos sind dazugekommen; sechs Salifert-Anleitungen sind mit den gedruckten Beipackzetteln abgeglichen.
+- **Freiwillige anonyme Nutzungsstatistik:** ab Werk aus; eingeschaltet meldet der Server etwa einmal pro Woche nur, welche Bereiche genutzt werden – nie Messwerte, Namen oder Adressen.
+- **Home Assistant:** Das Add-on heißt dort jetzt „App“ und lässt sich mit einem Klick installieren.
+
+## 2026.12.0 Beta 6
+
+- **Neue Versionen:** Eine freiwillige Update-Prüfung (ab Werk aus) sagt dir, wenn eine neuere Version erschienen ist.
+- **Jetzt installieren:** Ein mit `install.sh` installierter Server lässt sich direkt aus der App aktualisieren; er sichert vorher die Datenbank und kehrt zurück, wenn die neue Version nicht startet.
+- **Signierte Releases:** Jede Datei eines Releases ist signiert; der Server prüft die Signatur vor dem Update.
+- Die Version steht mit ihrer Beta-Stufe in Web- und Mac-App.
+- ATI-Analysen verweisen auf die Seite deines Kontos statt auf den Freigabelink.
+
+## 2026.12.0 Beta 5
+
+- **ICP-Analysen in der Messungsliste:** Analysen erscheinen zwischen den Messungen und lassen sich mit den eigenen Heimtests vergleichen.
+- ICP-Analysen lassen sich von Hand mit einer eigenen Messung verknüpfen.
+- **ATI-Labor:** Analysen von ATI lassen sich importieren.
+- Die Home-Assistant-App liegt in einem eigenen Repository und meldet sich bei der ReefVista-Integration.
+
+## 2026.12.0 Beta 4
+
+Die erste öffentliche Beta: Wasserwerte mit Verlauf und Zielbereichen, ICP-Analysen, Dosierrechner für Calcium, Magnesium und KH, Zusatzmittel, Salzrechner, Wassertests Schritt für Schritt, Export und Import, Hilfe und ein MCP-Zugang für KI-Agenten – als Web-App, Mac-App, Docker-Image und Home-Assistant-App.
+
+Ältere Versionen und alle technischen Änderungen findest du in der [Liste der Releases auf GitHub](https://github.com/reefvista/reefvista/releases).

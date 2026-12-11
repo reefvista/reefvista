@@ -21,6 +21,12 @@ const webUrl = u => { const t = String(u ?? '').trim(); return /^https?:\/\/[^\s
 /** Numbered source links („1, 2“) from a space-separated list; other entries are skipped. */
 // Ko-fi page of the project (like AppVersion.supportURL in ReefCore); only a link, nothing is loaded from Ko-fi
 const SUPPORT_URL = 'https://ko-fi.com/reefvista/tip';
+/** The project's website in the app language and the source code (since 2026-12-11), under Settings → Data. Only links. */
+const WEBSITE_URL = { de: 'https://reefvista.com/de/', it: 'https://reefvista.com/it/' }[LANGUAGE] || 'https://reefvista.com/';
+const REPOSITORY_URL = 'https://github.com/reefvista/reefvista';
+/** GitHub mark (Octicons „mark-github“, MIT license; trademark of GitHub, used only to link to the project there), inline so it takes
+ *  the text color in light and dark mode. */
+const GITHUB_MARK = '<svg class="github-mark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>';
 const sourceLinks = s => s.split(/\s+/).map(webUrl).filter(Boolean).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`).join(', ');
 /** A colour from a test instruction (#rgb … #rrggbbaa), otherwise `fallback`: the values go into style attributes and SVG. */
 const hexColor = (c, fallback) => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : fallback;
@@ -533,6 +539,8 @@ async function loadAll() {
   S.update = await api('update').catch(() => null);
   // voluntary anonymous usage statistics (since 2026-12-09): the report as it would be sent; an older server has no route
   S.usage = await api('usage-stats').catch(() => null);
+  // version of the server, for the notice after an update (since 2026-12-11)
+  S.version = await api('version').catch(() => null);
 }
 /** After a measurement, test result or ICP analysis was saved or deleted (since 2026-12-06): only overview, measurements and ICP analyses
  *  again, not the catalogs (agents, products, test instructions …), which a measurement does not change. */
@@ -625,7 +633,7 @@ async function show() {
     if (S.setup.needsSetup) { setupPage(main); return; }
     if (!S.overview) await loadAll();
     if (TEST_VIEWS.has(part)) await loadTests();
-    tankBar();
+    tankBar(); newsBar();
     main.innerHTML = '';
     await f(main, arg);
   } catch (e) {
@@ -657,6 +665,22 @@ document.addEventListener('visibilitychange', async () => {
 // ---------- Tanks ----------
 /** Switcher above the content when there is more than one tank. Measurements, ICP analyses, overview, calculators and the
  *  tank settings belong to the selected tank; test parameters, salts, products, limits and test instructions apply to all. */
+/** Notice after an update (since 2026-12-11): once per device when the server runs another version than at the last visit, with a link
+ *  to the help page „What's new“; the first visit only remembers the version. Closed by the link or ✕. */
+const versionLabel = () => S.version?.label || S.version?.version || '';
+function newsBar() {
+  const bar = $('#newsbar'); if (!bar) return;
+  const v = versionLabel(), seen = loadLocal('seenVersion');
+  if (v && seen == null) save('seenVersion', v);
+  bar.hidden = !v || seen == null || seen === v;
+  bar.innerHTML = bar.hidden ? '' : `<div class="tankbar-inner"><div class="newsbar-card"><span>${T('news.updated', { version: `<span class="version">${esc(v)}</span>` })}</span>
+    <a href="#help/news" class="news-open">${T('news.show')}</a><button type="button" class="news-close" ${iconLabel(T('news.dismiss'))}>✕</button></div></div>`;
+}
+$('#newsbar')?.addEventListener('click', ev => {
+  if (!ev.target.closest('.news-open, .news-close')) return;
+  save('seenVersion', versionLabel()); $('#newsbar').hidden = true;
+});
+
 function tankBar() {
   const bar = $('#tankbar'); if (!bar) return;
   bar.hidden = S.tanks.length < 2;
@@ -1612,7 +1636,8 @@ function productOfAgent(agentId) {
 }
 /** Entries of the picker: one per product, with its forms (and „combined“) as small tags. */
 const productItems = () => (S.products || []).map(p => ({ id: p.id, name: p.name, group: p.group, category: p.category, categoryRank: p.categoryRank ?? 0,
-  tags: (p.combi ? `<span class="agent-tag combi">${T('dosing.combi')}</span>` : '') + (p.forms.length > 1 ? p.forms.map(f => `<span class="agent-tag">${esc(f.label)}</span>`).join('') : '') }));
+  // only the name (since 2026-12-11): no „Kombi“ and no forms in the list, the forms are chosen below the product
+  favorite: (S.settings?.favoriteProducts || []).includes(p.id) }));
 /** Salt of Balling Part B (since 2026-12-03): the select shows only the formula, the label the name of the chosen salt (and the tooltip),
  *  so it fits a field of the usual width. */
 const SALT_B_FORMULA = { sodiumBicarbonate: 'NaHCO₃', sodiumCarbonate: 'Na₂CO₃' };
@@ -1703,18 +1728,43 @@ function openAgentMenu(anchor, current, onPick, list = productItems(), { fullWid
   const groupOf = x => mode === 'category' ? x.category : x.group;
   const sorted = () => mode === 'category' ? list.map((x, i) => [x, i]).sort((a, b) => (a[0].categoryRank - b[0].categoryRank) || (a[1] - b[1])).map(([x]) => x) : list;
   let groups, open;
-  const regroup = () => { groups = [...new Set(sorted().map(groupOf))]; open = (c => c ? groupOf(c) : null)(list.find(x => x.id === current)); };
+  // Favourites (since 2026-12-11): own folder at the top, closed like the others (open only when the chosen product is a favourite);
+  // the products stay in their groups as well
+  // key of the folder: no control character, the HTML parser would replace it in data-group and the folder would no longer open
+  const FAVORITES = '\u2605favorites', favorites = list.filter(x => x.favorite).sort((a, b) => a.name.localeCompare(b.name, LOCALE));
+  const regroup = () => {
+    groups = [...(favorites.length ? [FAVORITES] : []), ...new Set(sorted().map(groupOf))];
+    open = favorites.some(x => x.id === current) ? FAVORITES : (c => c ? groupOf(c) : null)(list.find(x => x.id === current));
+  };
   regroup();
   const flat = groups.every(g => g == null);   // entries without groups (salts): one list, no group headers
   const panel = document.createElement('div');
   panel.className = 'agent-menu';
-  const itemHtml = x => `<button type="button" class="agent-item${x.id === current ? ' selected' : ''}" data-id="${esc(x.id)}" aria-current="${x.id === current}"><span class="agent-check" aria-hidden="true">${x.id === current ? '✓' : ''}</span><span class="agent-name">${esc(x.name)}${x.checkNotes?.length ? ` (${T('dosing.check')})` : ''}${x.tags ? `<span class="agent-tags">${x.tags}</span>` : ''}</span>${x.values ? `<span class="agent-values">${x.values}</span>` : ''}</button>`;
+  const itemHtml = x => `<button type="button" class="agent-item${x.id === current ? ' selected' : ''}" data-id="${esc(x.id)}" aria-current="${x.id === current}"><span class="agent-check" aria-hidden="true">${x.id === current ? '✓' : ''}</span><span class="agent-name">${esc(x.name)}${x.checkNotes?.length ? ` (${T('dosing.check')})` : ''}</span>${x.values ? `<span class="agent-values">${x.values}</span>` : ''}</button>`;
+  // Search (since 2026-12-11): from 11 entries a field at the top; while it holds text, one list of the matches instead of the groups
+  // (every word in the name or group, without case and accents). The head stays at the top while the list scrolls.
+  const searchable = list.length > 10;
+  let query = '';
+  const fold = t => String(t ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const matches = () => {
+    const words = fold(query).split(/\s+/).filter(Boolean);
+    return sorted().filter(x => { const t = fold(`${x.name} ${x.group ?? ''}`); return words.every(w => t.includes(w)); });
+  };
+  panel.innerHTML = `<div class="agent-head">${canCategorize ? '<div class="agent-mode"></div>' : ''}${searchable
+    ? `<input type="search" class="agent-search" placeholder="${esc(T('dosing.searchProduct'))}" aria-label="${esc(T('dosing.searchProduct'))}" autocomplete="off" spellcheck="false">` : ''}</div><div class="agent-list"></div>`;
+  const modeBox = panel.querySelector('.agent-mode'), listBox = panel.querySelector('.agent-list'), search = panel.querySelector('.agent-search');
+  if (!modeBox && !search) panel.querySelector('.agent-head').remove();
   const render = () => {
-    panel.innerHTML = (canCategorize ? `<div class="agent-mode">${seg('agent-mode', [['manufacturer', T('dosing.byManufacturer')], ['category', T('dosing.byCategory')]], mode)}</div>` : '')
-      + groups.map(g => {
-      const items = sorted().filter(x => groupOf(x) === g);
+    if (modeBox) modeBox.innerHTML = seg('agent-mode', [['manufacturer', T('dosing.byManufacturer')], ['category', T('dosing.byCategory')]], mode);
+    if (query.trim()) {
+      const found = matches();
+      listBox.innerHTML = found.length ? found.map(itemHtml).join('') : `<p class="agent-none">${esc(T('dosing.searchNone'))}</p>`;
+      return;
+    }
+    listBox.innerHTML = groups.map(g => {
+      const items = g === FAVORITES ? favorites : sorted().filter(x => groupOf(x) === g);
       if (flat) return items.map(itemHtml).join('');
-      return `<button type="button" class="agent-group" data-group="${esc(g)}" aria-expanded="${open === g}"><span>${esc(g)}</span><span class="agent-count">${items.length}</span><span class="agent-chevron" aria-hidden="true">${open === g ? '▴' : '▾'}</span></button>`
+      return `<button type="button" class="agent-group" data-group="${esc(g)}" aria-expanded="${open === g}"><span>${esc(g === FAVORITES ? '★ ' + T('tests.favourites') : g)}</span><span class="agent-count">${items.length}</span><span class="agent-chevron" aria-hidden="true">${open === g ? '▴' : '▾'}</span></button>`
         + (open === g ? items.map(itemHtml).join('') : '');
     }).join('');
   };
@@ -1730,6 +1780,12 @@ function openAgentMenu(anchor, current, onPick, list = productItems(), { fullWid
   panel.style.maxHeight = `${Math.max(240, Math.min(560, bottom - r.bottom - 12))}px`;
   (panel.querySelector('.agent-item.selected') || panel.querySelector('.agent-group'))?.focus({ preventScroll: true });
   panel.querySelector('.agent-item.selected')?.scrollIntoView({ block: 'nearest' });
+  // with a keyboard straight into the search; on touch devices only on a tap, so the keyboard does not cover the menu
+  if (search && !matchMedia('(pointer: coarse)').matches) search.focus({ preventScroll: true });
+  search?.addEventListener('input', () => { query = search.value; render(); panel.scrollTop = 0; });
+  search?.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') { const first = listBox.querySelector('.agent-item'); if (first) { ev.preventDefault(); first.click(); } }
+  });
   panel.addEventListener('click', ev => {
     const g = ev.target.closest('.agent-group'), i = ev.target.closest('.agent-item');
     const m = ev.target.closest('#agent-mode button');
@@ -1743,7 +1799,12 @@ function openAgentMenu(anchor, current, onPick, list = productItems(), { fullWid
     } else if (i) { closeAgentMenu(); anchor.focus(); onPick(i.dataset.id); }
   });
   const outside = ev => { if (!panel.contains(ev.target) && !anchor.contains(ev.target)) closeAgentMenu(); };
-  const key = ev => { if (ev.key === 'Escape') { closeAgentMenu(); anchor.focus(); } };
+  // Escape empties the search first, then closes
+  const key = ev => {
+    if (ev.key !== 'Escape') return;
+    if (query) { query = search.value = ''; render(); search.focus(); return; }
+    closeAgentMenu(); anchor.focus();
+  };
   document.addEventListener('pointerdown', outside, true);
   document.addEventListener('keydown', key);
   addEventListener('resize', closeAgentMenu);
@@ -1783,6 +1844,9 @@ function dosingView(main) {
   if (!productById(D.product)) { const [p, f] = productOfAgent(D.agent); D.product = p?.id ?? 'tropic-marin-all-for-reef'; D.form = f?.id; }
   const product = () => productById(D.product) || S.products[0];
   /** Delete button next to the product picker, only for products of the dosing catalog (since 2026-12-02). */
+  /** Star next to the product picker (since 2026-12-11): marks the chosen product as favourite, group at the top of the menu. */
+  const productStar = pr => { const on = (S.settings.favoriteProducts || []).includes(pr.id), label = T(on ? 'tests.removeFromFavourites' : 'tests.markAsFavourite');
+    return `<button type="button" class="star${on ? ' on' : ''}" id="d-product-star" aria-pressed="${on}" title="${label}" aria-label="${label}">${on ? '★' : '☆'}</button>`; };
   const productDelete = pr => pr.catalog ? `<button type="button" class="button icon-only" id="d-product-delete" ${iconLabel(T('dosing.deleteProduct'))}>${icon('trash')}</button>` : '';
   const form = () => product().forms.find(f => f.id === D.form) || product().forms[0];
   const params = () => PARAM_ORDER.filter(p => form().agents[p]);
@@ -1903,7 +1967,7 @@ function dosingView(main) {
       : D.amode === 'guideline' ? guidelineFields(a, f, u) : '';
     main.innerHTML = `<h1>${T('dosing.dosingCalculator')} ${helpLink('dosing')}</h1><p class="subtitle">${esc(S.settings.tankName)} · ${T('common.litresEffective', { v: waterVolume(S.settings.volume) })}</p>
       <div class="card">
-        <div class="product-pick"><div class="field"><label for="d-agent">${T('common.product')}</label><div class="product-choice"><button type="button" class="agent-pick" id="d-agent" aria-haspopup="true" title="${esc(pr.name)}"><span>${esc(pr.name)}</span><span class="agent-chevron" aria-hidden="true">▾</span></button>${productDelete(pr)}</div></div>
+        <div class="product-pick"><div class="field"><label for="d-agent">${T('common.product')}</label><div class="product-choice"><button type="button" class="agent-pick" id="d-agent" aria-haspopup="true" title="${esc(pr.name)}"><span>${esc(pr.name)}</span><span class="agent-chevron" aria-hidden="true">▾</span></button>${productStar(pr)}${productDelete(pr)}</div></div>
           <div class="field form-pick"><label>${T('dosing.form')}</label>${formPick(pr, f)}</div></div>
         ${a.hint ? `<p class="muted small recipe">${esc(a.hint)}</p>` : ''}
         ${f.ownRecipe && recipeFields(f) ? `<div class="fields own-recipe">${recipeFields(f)}</div>${recipeFields(f).includes('scoop-row') ? '' : `<p class="muted small">${T('dosing.ownRecipeHint')}</p>`}` : ''}
@@ -1934,7 +1998,7 @@ function dosingView(main) {
         + (D.withTarget ? field('d-target', T('dosing.nameTarget', { name: P.name }), D.target, P.unit, { decimals: st }) : '');
     main.innerHTML = `<h1>${T('dosing.dosingCalculator')} ${helpLink('dosing')}</h1><p class="subtitle">${esc(S.settings.tankName)} · ${T('common.litresEffective', { v: waterVolume(S.settings.volume) })}</p>
       <div class="card">
-        <div class="product-pick"><div class="field"><label for="d-agent">${T('common.product')}</label><div class="product-choice"><button type="button" class="agent-pick" id="d-agent" aria-haspopup="true" title="${esc(pr.name)}"><span>${esc(pr.name)}${mi.checkNotes?.length ? ` (${T('dosing.check')})` : ''}</span><span class="agent-chevron" aria-hidden="true">▾</span></button>${productDelete(pr)}</div></div>
+        <div class="product-pick"><div class="field"><label for="d-agent">${T('common.product')}</label><div class="product-choice"><button type="button" class="agent-pick" id="d-agent" aria-haspopup="true" title="${esc(pr.name)}"><span>${esc(pr.name)}${mi.checkNotes?.length ? ` (${T('dosing.check')})` : ''}</span><span class="agent-chevron" aria-hidden="true">▾</span></button>${productStar(pr)}${productDelete(pr)}</div></div>
           <div class="field form-pick"><label>${T('dosing.form')}</label>${formPick(pr, f)}</div></div>
         ${f.recipe ? `<p class="muted small recipe">${esc(f.recipe)}</p>` : ''}
         ${f.ownRecipe && recipeFields(f) ? `<div class="fields own-recipe">${recipeFields(f)}</div>${recipeFields(f).includes('scoop-row') ? '' : `<p class="muted small">${T('dosing.ownRecipeHint')}</p>`}` : ''}
@@ -2119,6 +2183,17 @@ function dosingView(main) {
     const b = ev.target.closest('.scoop-toggle'); if (!b) return;
     const row = b.closest('.scoop-row'), open = row.classList.toggle('open');
     b.setAttribute('aria-expanded', open); save('scoopWeightsOpen', open);
+  });
+  // Favourite products: saved in the settings (all tanks and devices)
+  main.addEventListener('click', async ev => {
+    const b = ev.target.closest('#d-product-star'); if (!b) return;
+    const id = product().id, e = structuredClone(S.settings), list = e.favoriteProducts || [];
+    e.favoriteProducts = list.includes(id) ? list.filter(x => x !== id) : [...list, id];
+    b.disabled = true;
+    try {
+      S.settings = await putSettings(e); if (S.overview) S.overview.settings = S.settings;
+      hint(T(e.favoriteProducts.includes(id) ? 'tests.addedToFavourites' : 'tests.removedFromFavourites')); refresh();
+    } catch (err) { b.disabled = false; hint(err.message); }
   });
   // Delete a catalog product with all its forms (it can be restored in Settings → Product); refused while a running dosing uses it
   main.addEventListener('click', async ev => {
@@ -3211,6 +3286,8 @@ function settingsView(main) {
     ${S.usage ? `<div class="card" id="e-usage"><h2>${T('usage.title')}</h2><div id="e-usage-body">${usageSettingsHtml(S.usage)}</div></div>` : ''}
     <div class="card" id="e-data"><h2>${T('settings.data')}</h2><p class="muted small">${T('settings.databaseHint')} <a href="api/measurements">/api/measurements</a> · <a href="api/salts">/api/salts</a> · <a href="api/target-ranges">/api/target-ranges</a></p><p class="muted small" id="e-version"></p>
       <div id="e-update">${updateSettingsHtml(S.update)}</div>
+      <div class="actions link-buttons" style="justify-content:flex-start"><a class="button" href="${WEBSITE_URL}" target="_blank" rel="noopener"><img class="site-icon" src="icon-192.png" alt="">${T('app.website')}</a>
+        <a class="button" href="${REPOSITORY_URL}" target="_blank" rel="noopener">${GITHUB_MARK}${T('app.sourceCode')}</a></div>
       <p class="muted small">${T('settings.support')}</p>
       <div class="actions" style="justify-content:flex-start"><a class="button primary support-button" href="${SUPPORT_URL}" target="_blank" rel="noopener"><img class="kofi-cup" src="kofi-cup.svg" alt="">${T('settings.supportButton').replace('Ko-fi', 'Ko\u2011fi')}</a></div></div>`;
 
@@ -3232,7 +3309,7 @@ function settingsView(main) {
     };
   }).catch(() => {});
   // the version in the accent color (since 2026-12-08), so it stands out of the sentence
-  api('version').then(v => { const el = $('#e-version'); if (el) el.innerHTML = T('settings.versionWeb', { version: `<span class="version">${esc(v.label || v.version)}</span>`, api: esc(String(v.apiVersion)) }); }).catch(() => {});
+  api('version').then(v => { const el = $('#e-version'); if (el) el.innerHTML = T('settings.versionWeb', { version: `<span class="version">${esc(v.label || v.version)}</span>`, api: esc(String(v.apiVersion)) }) + ` · <a href="#help/news">${T('news.show')}</a>`; }).catch(() => {});
   updateSettingsEvents();
   usageSettingsEvents();
   // Tanks: show another one, create (then its settings open), delete the shown one

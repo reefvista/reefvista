@@ -63,6 +63,27 @@ struct TankTests {
         }
     }
 
+    /// Favourite dosing products (since 2026-12-11) are saved and apply to every tank, like the favourite tests.
+    @Test func favoriteProductsForAllTanks() async throws {
+        let store = try Store(pathname: temporaryDB())
+        let app = Application(router: API.router(store: store, publicDir: nil, access: .noLogin))
+        try await app.test(.router) { client in
+            let tank2 = try await client.execute(uri: "/api/tanks", method: .post, body: ByteBuffer(string: #"{"name":"Zweitbecken","volume":80}"#)) { r in
+                try JSONDecoder().decode(Tank.self, from: Data(buffer: r.body)).id
+            }
+            var e = try await store.settings()
+            e.favoriteProducts = ["tropic-marin-all-for-reef", "tropic-marin-bio-magnesium"]
+            try await client.execute(uri: "/api/settings", method: .put, body: ByteBuffer(bytes: try JSONEncoder().encode(e))) { r in
+                #expect(r.status == .ok)
+            }
+            let header: HTTPFields = [HTTPField.Name("X-Tank")!: "\(tank2)"]
+            try await client.execute(uri: "/api/settings", method: .get, headers: header) { r in
+                let s = try JSONDecoder().decode(AppSettings.self, from: Data(buffer: r.body))
+                #expect(s.favoriteProducts == ["tropic-marin-all-for-reef", "tropic-marin-bio-magnesium"])
+            }
+        }
+    }
+
     /// Writing to a tank deleted elsewhere is refused instead of landing in the first tank (code review 16); reading still falls back.
     @Test func writesToADeletedTankAreRefused() async throws {
         let store = try Store(pathname: temporaryDB())
