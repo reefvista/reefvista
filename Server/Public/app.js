@@ -1466,8 +1466,8 @@ function productOfAgent(agentId) {
 }
 /** Entries of the picker: one per product, with its forms (and „combined“) as small tags. */
 const productItems = () => (S.products || []).map(p => ({ id: p.id, name: p.name, group: p.group, category: p.category, categoryRank: p.categoryRank ?? 0,
-  favorite: (S.settings?.favoriteProducts || []).includes(p.id),
-  tags: (p.combi ? `<span class="agent-tag combi">${T('dosing.combi')}</span>` : '') + (p.forms.length > 1 ? p.forms.map(f => `<span class="agent-tag">${esc(f.label)}</span>`).join('') : '') }));
+  // only the name (since 2026-12-11): no „Kombi“ and no forms in the list, the forms are chosen below the product
+  favorite: (S.settings?.favoriteProducts || []).includes(p.id) }));
 /** Salt of Balling Part B (since 2026-12-03): the select shows only the formula, the label the name of the chosen salt (and the tooltip),
  *  so it fits a field of the usual width. */
 const SALT_B_FORMULA = { sodiumBicarbonate: 'NaHCO₃', sodiumCarbonate: 'Na₂CO₃' };
@@ -1570,10 +1570,28 @@ function openAgentMenu(anchor, current, onPick, list = productItems(), { fullWid
   const flat = groups.every(g => g == null);   // entries without groups (salts): one list, no group headers
   const panel = document.createElement('div');
   panel.className = 'agent-menu';
-  const itemHtml = x => `<button type="button" class="agent-item${x.id === current ? ' selected' : ''}" data-id="${esc(x.id)}" aria-current="${x.id === current}"><span class="agent-check" aria-hidden="true">${x.id === current ? '✓' : ''}</span><span class="agent-name">${esc(x.name)}${x.checkNotes?.length ? ` (${T('dosing.check')})` : ''}${x.tags ? `<span class="agent-tags">${x.tags}</span>` : ''}</span>${x.values ? `<span class="agent-values">${x.values}</span>` : ''}</button>`;
+  const itemHtml = x => `<button type="button" class="agent-item${x.id === current ? ' selected' : ''}" data-id="${esc(x.id)}" aria-current="${x.id === current}"><span class="agent-check" aria-hidden="true">${x.id === current ? '✓' : ''}</span><span class="agent-name">${esc(x.name)}${x.checkNotes?.length ? ` (${T('dosing.check')})` : ''}</span>${x.values ? `<span class="agent-values">${x.values}</span>` : ''}</button>`;
+  // Search (since 2026-12-11): from 11 entries a field at the top; while it holds text, one list of the matches instead of the groups
+  // (every word in the name or group, without case and accents). The head stays at the top while the list scrolls.
+  const searchable = list.length > 10;
+  let query = '';
+  const fold = t => String(t ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const matches = () => {
+    const words = fold(query).split(/\s+/).filter(Boolean);
+    return sorted().filter(x => { const t = fold(`${x.name} ${x.group ?? ''}`); return words.every(w => t.includes(w)); });
+  };
+  panel.innerHTML = `<div class="agent-head">${canCategorize ? '<div class="agent-mode"></div>' : ''}${searchable
+    ? `<input type="search" class="agent-search" placeholder="${esc(T('dosing.searchProduct'))}" aria-label="${esc(T('dosing.searchProduct'))}" autocomplete="off" spellcheck="false">` : ''}</div><div class="agent-list"></div>`;
+  const modeBox = panel.querySelector('.agent-mode'), listBox = panel.querySelector('.agent-list'), search = panel.querySelector('.agent-search');
+  if (!modeBox && !search) panel.querySelector('.agent-head').remove();
   const render = () => {
-    panel.innerHTML = (canCategorize ? `<div class="agent-mode">${seg('agent-mode', [['manufacturer', T('dosing.byManufacturer')], ['category', T('dosing.byCategory')]], mode)}</div>` : '')
-      + groups.map(g => {
+    if (modeBox) modeBox.innerHTML = seg('agent-mode', [['manufacturer', T('dosing.byManufacturer')], ['category', T('dosing.byCategory')]], mode);
+    if (query.trim()) {
+      const found = matches();
+      listBox.innerHTML = found.length ? found.map(itemHtml).join('') : `<p class="agent-none">${esc(T('dosing.searchNone'))}</p>`;
+      return;
+    }
+    listBox.innerHTML = groups.map(g => {
       const items = g === FAVORITES ? favorites : sorted().filter(x => groupOf(x) === g);
       if (flat) return items.map(itemHtml).join('');
       return `<button type="button" class="agent-group" data-group="${esc(g)}" aria-expanded="${open === g}"><span>${esc(g === FAVORITES ? '★ ' + T('tests.favourites') : g)}</span><span class="agent-count">${items.length}</span><span class="agent-chevron" aria-hidden="true">${open === g ? '▴' : '▾'}</span></button>`
@@ -1592,6 +1610,12 @@ function openAgentMenu(anchor, current, onPick, list = productItems(), { fullWid
   panel.style.maxHeight = `${Math.max(240, Math.min(560, bottom - r.bottom - 12))}px`;
   (panel.querySelector('.agent-item.selected') || panel.querySelector('.agent-group'))?.focus({ preventScroll: true });
   panel.querySelector('.agent-item.selected')?.scrollIntoView({ block: 'nearest' });
+  // with a keyboard straight into the search; on touch devices only on a tap, so the keyboard does not cover the menu
+  if (search && !matchMedia('(pointer: coarse)').matches) search.focus({ preventScroll: true });
+  search?.addEventListener('input', () => { query = search.value; render(); panel.scrollTop = 0; });
+  search?.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') { const first = listBox.querySelector('.agent-item'); if (first) { ev.preventDefault(); first.click(); } }
+  });
   panel.addEventListener('click', ev => {
     const g = ev.target.closest('.agent-group'), i = ev.target.closest('.agent-item');
     const m = ev.target.closest('#agent-mode button');
@@ -1605,7 +1629,12 @@ function openAgentMenu(anchor, current, onPick, list = productItems(), { fullWid
     } else if (i) { closeAgentMenu(); anchor.focus(); onPick(i.dataset.id); }
   });
   const outside = ev => { if (!panel.contains(ev.target) && !anchor.contains(ev.target)) closeAgentMenu(); };
-  const key = ev => { if (ev.key === 'Escape') { closeAgentMenu(); anchor.focus(); } };
+  // Escape empties the search first, then closes
+  const key = ev => {
+    if (ev.key !== 'Escape') return;
+    if (query) { query = search.value = ''; render(); search.focus(); return; }
+    closeAgentMenu(); anchor.focus();
+  };
   document.addEventListener('pointerdown', outside, true);
   document.addEventListener('keydown', key);
   addEventListener('resize', closeAgentMenu);
