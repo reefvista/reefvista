@@ -1539,7 +1539,8 @@ function openAgentMenu(anchor, current, onPick, list = productItems(), { fullWid
   let groups, open;
   // Favourites (since 2026-12-11): own folder at the top, closed like the others (open only when the chosen product is a favourite);
   // the products stay in their groups as well
-  const FAVORITES = '\u0000favorites', favorites = list.filter(x => x.favorite).sort((a, b) => a.name.localeCompare(b.name, LOCALE));
+  // key of the folder: no control character, the HTML parser would replace it in data-group and the folder would no longer open
+  const FAVORITES = '\u2605favorites', favorites = list.filter(x => x.favorite).sort((a, b) => a.name.localeCompare(b.name, LOCALE));
   const regroup = () => {
     groups = [...(favorites.length ? [FAVORITES] : []), ...new Set(sorted().map(groupOf))];
     open = favorites.some(x => x.id === current) ? FAVORITES : (c => c ? groupOf(c) : null)(list.find(x => x.id === current));
