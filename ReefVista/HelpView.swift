@@ -166,6 +166,24 @@ struct NewsNotice: View {
     }
 }
 
+/// Website and source code (Settings → Data, since 2026-12-11) as buttons with the app icon and the GitHub mark, like the Ko-fi button.
+struct WebsiteLinks: View {
+    var body: some View {
+        HStack(spacing: 10) {
+            if let u = URL(string: AppVersion.websiteURL(Language.current)) {
+                Button { NSWorkspace.shared.open(u) } label: {
+                    Label { Text(tr("app.website")) } icon: { Image(nsImage: NSApp.applicationIconImage).resizable().scaledToFit().scaledFrame(20, 20) }
+                }
+            }
+            if let u = URL(string: AppVersion.repositoryURL) {
+                Button { NSWorkspace.shared.open(u) } label: {
+                    Label { Text(tr("app.sourceCode")) } icon: { Image("GitHubMark").resizable().scaledToFit().scaledFrame(16, 16) }
+                }
+            }
+        }
+    }
+}
+
 /// „What's new“ next to the version (Settings → Data, since 2026-12-11): the help page of the changes.
 struct NewsLink: View {
     @Environment(\.openWindow) private var openWindow

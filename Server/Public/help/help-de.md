@@ -30,6 +30,8 @@ Unter **Einstellungen → Laufende Dosierung** trägst du ein, was du regelmäß
 - Die Suche oben in der Hilfe findet Seiten, die alle eingegebenen Wörter enthalten.
 - Antworten auf typische Fragen stehen unter [Häufige Fragen](#help/faq).
 
+Mehr über ReefVista, Neuigkeiten und Installation findest du auf [reefvista.com](https://reefvista.com/de/).
+
 # Dosierrechner {#dosing}
 Der Dosierrechner sagt dir, wie viel eines Mittels du für dein Becken brauchst. Er rechnet mit dem wirksamen Volumen des gewählten Beckens und hält die Höchstmengen der Hersteller ein.
 

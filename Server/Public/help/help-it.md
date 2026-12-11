@@ -28,6 +28,8 @@ In **Impostazioni → Dosaggio in corso** inserisci ciò che dosi regolarmente. 
 - La ricerca in alto nella guida trova le pagine che contengono tutte le parole inserite.
 - Le risposte alle domande tipiche sono in [Domande frequenti](#help/faq).
 
+Altre informazioni su ReefVista, novità e installazione sono su [reefvista.com](https://reefvista.com/it/).
+
 # Calcolatore di dosaggio {#dosing}
 Il calcolatore di dosaggio ti dice quanto prodotto ti serve per la tua vasca. Calcola con il volume effettivo della vasca scelta e rispetta le dosi massime dei produttori.
 

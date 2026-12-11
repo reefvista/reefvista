@@ -25,6 +25,16 @@ public enum AppVersion {
     /// Ko-fi tip page of the project (the page itself is in .github/FUNDING.yml and the READMEs); a button under Settings → Data
     /// and a link in the Mac app's About panel. Only a link: the apps load nothing from Ko-fi.
     public static let supportURL = "https://ko-fi.com/reefvista/tip"
+    /// The project's website in the app language (since 2026-12-11): German and Italian pages, English at the root. Only a link.
+    public static func websiteURL(_ language: Language) -> String {
+        switch language {
+        case .de: "https://reefvista.com/de/"
+        case .it: "https://reefvista.com/it/"
+        case .en: "https://reefvista.com/"
+        }
+    }
+    /// The source code on GitHub (since 2026-12-11), next to the website under Settings → Data.
+    public static let repositoryURL = "https://github.com/reefvista/reefvista"
 
     /// `a` is a later version than `b`, compared number by number („2026.12.1“ > „2026.12.0“, „2027.1.0“ > „2026.12.3“).
     /// Parts that are not numbers count as 0.
