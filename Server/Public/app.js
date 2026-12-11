@@ -627,6 +627,24 @@ async function show() {
 }
 window.addEventListener('hashchange', show);
 
+/** Values entered on another device (since 2026-12-11): back in the app after at least a minute away (home screen app, browser tab), the
+ *  readings are fetched again and a view that only shows them is drawn anew at the same scroll position. Forms, tests, calculators and
+ *  settings stay as they are, so nothing typed gets lost. */
+const RETURN_REFRESH_MS = 60_000;
+const READING_VIEWS = new Set(['overview', 'measurements', 'icp', 'history', 'icp-history']);
+let hiddenSince = 0;
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState === 'hidden') { hiddenSince = Date.now(); return; }
+  if (!hiddenSince || Date.now() - hiddenSince < RETURN_REFRESH_MS || !S.overview) return;
+  hiddenSince = 0;
+  try { await loadReadings(); } catch { return; }   // not reachable or signed out: the next action shows it
+  const part = (location.hash.slice(1) || 'overview').split('/')[0];
+  if (!READING_VIEWS.has(part) || arrangingTiles) return;
+  const y = window.scrollY;
+  await show();
+  window.scrollTo(0, y);
+});
+
 // ---------- Tanks ----------
 /** Switcher above the content when there is more than one tank. Measurements, ICP analyses, overview, calculators and the
  *  tank settings belong to the selected tank; test parameters, salts, products, limits and test instructions apply to all. */
