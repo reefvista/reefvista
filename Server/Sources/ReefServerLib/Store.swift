@@ -726,8 +726,20 @@ public actor Store {
             let own = z["settings"]?.string.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] }
             return Tank(id: z["id"]?.int ?? 0, name: z["name"]?.string ?? "", sortOrder: z["sortOrder"]?.int ?? 0,
                         volume: own?["volume"] as? Double ?? 0, measurementCount: z["measurementCount"]?.int ?? 0,
-                        icpCount: z["icpCount"]?.int ?? 0)
+                        icpCount: z["icpCount"]?.int ?? 0, dissolvedOn: own?["dissolvedOn"] as? String)
         }
+        // dissolved tanks after the ones in use (since 2026-12-11), otherwise in their order
+        .enumerated().sorted { ($0.element.dissolvedOn != nil ? 1 : 0, $0.offset) < ($1.element.dissolvedOn != nil ? 1 : 0, $1.offset) }.map(\.element)
+    }
+
+    /// The tank was dissolved (since 2026-12-11): it is read-only until it is in use again.
+    public func tankDissolved(_ id: Int) throws -> Bool {
+        try tanks().first { $0.id == id }?.dissolvedOn != nil
+    }
+
+    /// Tank of an ICP analysis (nil when there is none with this ID).
+    public func icpTankId(_ id: String) throws -> Int? {
+        try db.query("SELECT tankId FROM icp WHERE id = ?", [.text(id)]).first?["tankId"]?.int
     }
 
     /// Creates a tank with the given settings (the tank fields of `e` are used) and returns its ID.

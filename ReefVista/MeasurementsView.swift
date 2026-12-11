@@ -67,6 +67,7 @@ struct MeasurementsView: View {
             ToolbarElement(placement: .primaryAction) {
                 Button { dataStore.entryForm = MeasurementRecord(time: Date().timeIntervalSince1970) } label: { Label(tr("common.newMeasurement"), systemImage: "plus") }
                     .help(tr("common.newMeasurement"))
+                    .disabled(dataStore.tankDissolved)
             }
         }
     }

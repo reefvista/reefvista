@@ -163,6 +163,25 @@ final class DataStore {
     }
 
     /// Deletes the tank shown with its measurements and ICP analyses, then shows the first remaining tank.
+    /// The tank shown, and whether it was dissolved (since 2026-12-11): then it is read-only.
+    var currentTank: TankInfo? { tanks.first { $0.id == tankId } }
+    var tankDissolved: Bool { currentTank?.dissolvedOn != nil }
+    /// End of the time axis of the history: now, for a dissolved tank the end of the dissolution day („3 months“ = the three months
+    /// before it; like the web app).
+    var historyEnd: Double {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"   // local day, ends at 23:59:59 here
+        guard let d = currentTank?.dissolvedOn, let day = f.date(from: d) else { return Date().timeIntervalSince1970 }
+        return day.timeIntervalSince1970 + 86_399
+    }
+    /// Dissolves the tank shown on `day` (ISO) or, with nil, puts it back in use; then everything is loaded again (list, read-only state).
+    func setTankDissolved(_ day: String?) async throws {
+        _ = try await api.changeSettings(tank: tankId) { json in
+            if let day { json["dissolvedOn"] = day } else { json.removeValue(forKey: "dissolvedOn") }
+        }
+        await load()
+    }
+
     func deleteTank() async throws {
         guard let id = tankId, let other = tanks.first(where: { $0.id != id }) else { return }
         try await api.performDelete("tanks/\(id)")

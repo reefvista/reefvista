@@ -211,7 +211,7 @@ Die Einstellungen sind in Abschnitte geteilt; oben springst du direkt zu jedem A
 In der Mac-App stehen diese Dinge im Einstellungsfenster (⌘,), zusammen mit der Verbindung zum Server.
 
 ## Je Becken
-- **Becken verwalten:** Becken anlegen, anzeigen und löschen. Ein Becken löscht seine Messungen und ICP-Analysen mit.
+- **Becken verwalten:** Becken anlegen, anzeigen und löschen. Ein Becken löscht seine Messungen und ICP-Analysen mit. Ein Becken, das es nicht mehr gibt, kannst du stattdessen **auflösen** (mit dem Tag der Auflösung): Es bleibt mit allen Daten erhalten, steht in der Auswahl hinten mit „(aufgelöst)“ und ist nur noch lesbar. Verlauf und Diagramme enden am Tag der Auflösung; „3 Monate“ sind dann die drei Monate davor. Mit „wieder aktivieren“ kannst du es wieder ändern.
 - **Becken:** Name, Beckenart, Datum der Einrichtung und das Volumen aus seinen Teilen. Je Teil trägst du das Volumen ein oder rechnest es **aus Maßen**: Länge, Breite und Wasserstand, innen oder außen gemessen, Glasstärke, Trennscheiben und ein **Abzug** für Gestein, Bodengrund und Technik (das ⓘ nennt Richtwerte).
 - **Laufende Dosierung:** was du regelmäßig dosierst. **+ Aus Katalog** wählt ein Produkt mit Form und Komponenten, **+ Eigenes Produkt** einen freien Eintrag. Je Komponente gibst du Menge und Rhythmus an (je Tag oder je Woche); mit ↑ ↓ ordnest du die Liste. **Als Notiz festhalten** schreibt die Dosierung und die Änderungen seit dem letzten Mal als Notiz zu den Messungen.
 - **Wasserwechsel:** Menge, Abstand, Ansatzmenge, Ziel-Salinität und Salz. Die App zeigt den Anteil pro Woche.

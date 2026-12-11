@@ -35,6 +35,9 @@ struct SettingsView: View {
     @State private var loadedTank: Int?
     @State private var newTankShown = false
     @State private var deleteTankAsked = false
+    /// Dissolving the tank shown (since 2026-12-11): popover with the day, today by default
+    @State private var dissolveShown = false
+    @State private var dissolveDay = Date()
     @AppStorage(CollapsedSections.key) private var collapsedRaw = ""
 
     /// Sections for the jump bar.
@@ -270,7 +273,8 @@ struct SettingsView: View {
             ForEach(dataStore.tanks) { t in
                 HStack(spacing: 12) {
                     Text(t.name).fontWeight(.semibold).scaledFrame(160, nil, alignment: .leading)
-                    Text([tr("common.litresEffective", ["v": Units.volumeText(t.volume)]), tr("tanks.measurementCount", ["n": "\(t.measurementCount)"]),
+                    Text([t.dissolvedOn.map { tr("tanks.dissolvedOn", ["date": isoDateText($0) ?? $0]) },
+                          tr("common.litresEffective", ["v": Units.volumeText(t.volume)]), tr("tanks.measurementCount", ["n": "\(t.measurementCount)"]),
                           t.icpCount > 0 ? tr("tanks.icpCount", ["n": "\(t.icpCount)"]) : nil].compactMap { $0 }.joined(separator: " · "))
                         .scaledFont(.caption).foregroundStyle(.secondary)
                     Spacer()
@@ -284,6 +288,37 @@ struct SettingsView: View {
             }
             HStack {
                 Button(tr("tanks.newTank")) { newTankShown = true }
+                if let current {
+                    if current.dissolvedOn != nil {
+                        Button(tr("tanks.reactivate", ["name": current.name])) {
+                            Task { do { try await dataStore.setTankDissolved(nil) } catch { statusMessage = error.localizedDescription } }
+                        }
+                        .disabled(dataStore.offline)
+                    } else {
+                        Button(tr("tanks.dissolve", ["name": current.name])) { dissolveDay = Date(); dissolveShown = true }
+                            .disabled(dataStore.offline)
+                            .popover(isPresented: $dissolveShown, arrowEdge: .bottom) {
+                                VStack(alignment: .leading, spacing: 10) {
+                                    Text(tr("tanks.dissolveHint")).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                                    DatePicker(tr("tanks.dissolvedOnLabel"), selection: $dissolveDay, displayedComponents: .date)
+                                    HStack {
+                                        Spacer()
+                                        Button(tr("common.cancel")) { dissolveShown = false }
+                                        Button(tr("tanks.dissolveConfirm")) {
+                                            let f = DateFormatter()
+                                            f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+                                            let day = f.string(from: dissolveDay)
+                                            dissolveShown = false
+                                            Task { do { try await dataStore.setTankDissolved(day) } catch { statusMessage = error.localizedDescription } }
+                                        }
+                                        .keyboardShortcut(.defaultAction)
+                                    }
+                                }
+                                .padding(14)
+                                .scaledFrame(340, nil)
+                            }
+                    }
+                }
                 if dataStore.tanks.count > 1, let current {
                     Button(tr("tanks.deleteTank", ["name": current.name]), role: .destructive) { deleteTankAsked = true }
                         .confirmationDialog(tr("tanks.deleteTitle", ["name": current.name]), isPresented: $deleteTankAsked) {

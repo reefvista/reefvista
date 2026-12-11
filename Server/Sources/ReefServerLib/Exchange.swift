@@ -1221,7 +1221,8 @@ enum ExchangeAPI {
                 }
                 options = parsed
             }
-            let current = try await API.writeTankId(store, req)
+            // imports may fill a dissolved tank with its history (since 2026-12-11)
+            let current = try await API.writeTankId(store, req, allowDissolved: true)
             do { return try await store.exchangeImport(file, options: options, current: current) } catch ExchangeError.tooManyTanks { throw httpError(ExchangeError.tooManyTanks) }
         }
     }

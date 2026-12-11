@@ -33,6 +33,14 @@ const approxGrams = g => T('dosing.approxAmount', { amount: fmt(g, g < 10 && Mat
 /** Number of decimals of a stored value: as many as it really has, at most `max` (0.5 instead of 0.500; 0.172 stays). */
 const decimalsOf = (x, max) => { if (x == null || !Number.isFinite(x)) return max; for (let d = 0; d < max; d++) if (Math.abs(x - Number(x.toFixed(d))) < 1e-9) return d; return max; };
 const date = t => new Date(t * 1000).toLocaleDateString(NUMBER_LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric' });
+/** ISO day („2026-11-30“) in the region format; noon, so no time zone moves it to another day. */
+const isoDate = s => date(Date.parse(s + 'T12:00:00') / 1000);
+/** Dissolved tanks (since 2026-12-11): marked in lists, read-only until they are in use again. */
+const currentTank = () => S.tanks.find(t => t.id === TANK);
+/** End of the time axis (since 2026-12-11): now, for a dissolved tank the end of its dissolution day – „3 months“ are then the last
+ *  three months before it, and the charts stop there. */
+const historyEnd = () => { const d = currentTank()?.dissolvedOn; return d ? Date.parse(d + 'T23:59:59') / 1000 : Date.now() / 1000; };
+const tankLabel = t => t.dissolvedOn ? `${t.name} (${T('tanks.dissolvedShort')})` : t.name;
 const dateTime = t => new Date(t * 1000).toLocaleString(NUMBER_LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric', hour: HOUR, minute: '2-digit' });
 /** Waits until typing pauses; `.now()` runs at once (switches, choices and redraws need no pause; since 2026-12-06). */
 const debounce = (fn, ms = 250) => {
@@ -652,8 +660,8 @@ function tankBar() {
   const bar = $('#tankbar'); if (!bar) return;
   bar.hidden = S.tanks.length < 2;
   if (bar.hidden) { bar.innerHTML = ''; return; }
-  bar.innerHTML = `<div class="tankbar-inner"><label class="tankbar-label" for="tank-select">${T('tanks.tank')}</label>${seg('tank-seg', S.tanks.map(t => [String(t.id), t.name]), String(TANK))}
-    <div class="field tank-select"><select id="tank-select">${S.tanks.map(t => `<option value="${t.id}" ${t.id === TANK ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></div></div>`;
+  bar.innerHTML = `<div class="tankbar-inner"><label class="tankbar-label" for="tank-select">${T('tanks.tank')}</label>${seg('tank-seg', S.tanks.map(t => [String(t.id), tankLabel(t)]), String(TANK))}
+    <div class="field tank-select"><select id="tank-select">${S.tanks.map(t => `<option value="${t.id}" ${t.id === TANK ? 'selected' : ''}>${esc(tankLabel(t))}</option>`).join('')}</select></div></div>`;
   fitTankBar();
 }
 /** Buttons while all tanks fit in one row next to the label, otherwise a select box (any width, since 2026-11-27). */
@@ -843,10 +851,11 @@ function overviewView(main) {
       : `<a class="tile" data-id="${id}" href="#history/${id}">${innerContent}</a>`;
   }).join('');
   main.innerHTML = `${updateNotice()}${usageQuestion()}
+    ${currentTank()?.dissolvedOn ? `<div class="message info">${T('tanks.dissolvedNotice', { date: isoDate(currentTank().dissolvedOn) })}</div>` : ''}
     <div class="head"><div><h1>${esc(e.tankName)} ${helpLink('overview')}</h1><p class="subtitle">${T('common.litresEffective', { v: waterVolume(e.volume) })} · ${T('overview.measurementCount', { n: u.measurementCount })}${latest ? ` · ${T('overview.latestOn', { time: dateTime(latest.time) })}` : ''}</p></div>
     <div class="row" style="margin:0">${arranging
       ? `<button type="button" class="button" id="k-default">${T('overview.default')}</button><button type="button" class="button primary" id="k-done">${T('overview.done')}</button>`
-      : `<button type="button" class="button" id="k-arrange">${T('overview.arrange')}</button><a class="button primary icon-only" href="#measurement/new" ${iconLabel(T('measurementForm.newMeasurement'))}>${icon('plus')}</a>`}</div></div>
+      : `<button type="button" class="button" id="k-arrange">${T('overview.arrange')}</button>${currentTank()?.dissolvedOn ? '' : `<a class="button primary icon-only" href="#measurement/new" ${iconLabel(T('measurementForm.newMeasurement'))}>${icon('plus')}</a>`}`}</div></div>
     ${arranging ? `<p class="muted small">${T('overview.arrangeHint')}</p>` : ''}
     <div class="tiles${arranging ? ' arrange' : ''}" id="tiles">${tiles}</div>
     ${latest?.note ? `<div class="card"><h2>${T('overview.noteLatestMeasurement')}</h2><div class="note clamp" id="ov-note">${esc(latest.note)}</div><button type="button" class="more-link note-more" id="ov-note-more" aria-expanded="false" aria-controls="ov-note" hidden>${T('overview.showMore')}</button></div>` : ''}
@@ -973,8 +982,8 @@ function sparkPoints(id) {
     if (r && !(m && valueFor(m, id) != null)) p.push({ t: a.date, v: r.v });
   }
   p.sort((x, y) => x.t - y.t);
-  const since = Date.now() / 1000 - 180 * DAY;
-  return p.filter((x, i) => x.t >= since || i >= p.length - 5);
+  const end = historyEnd(), since = end - 180 * DAY;
+  return p.filter(x => x.t <= end).filter((x, i, all) => x.t >= since || i >= all.length - 5);
 }
 function sparkline(id) {
   const p = sparkPoints(id);
@@ -1112,14 +1121,15 @@ function historyView(main, id = 'calcium') {
     <div class="card"><h2>${T('history.measuredValues')}</h2><div id="valuelist"></div></div>`;
   const render = () => {
     const days = Number(loadLocal('period') || '365');
-    const seit = days ? Date.now() / 1000 - days * DAY : 0;
+    // up to the end of the time axis: now, or the day a dissolved tank was dissolved (since 2026-12-11)
+    const end = historyEnd(), seit = days ? end - days * DAY : 0, inRange = t => t >= seit && t <= end;
     // Own measurements; measurements from ICP analyses are added only via the switch (marked)
-    const custom = S.measurements.filter(m => m.time >= seit && m.source !== 'icp').map(m => ({ t: m.time, v: valueFor(m, id), m })).filter(x => x.v != null);
-    const p = custom.concat(icpOn ? icpAll.filter(x => x.t >= seit) : []).sort((a, b) => a.t - b.t)
+    const custom = S.measurements.filter(m => inRange(m.time) && m.source !== 'icp').map(m => ({ t: m.time, v: valueFor(m, id), m })).filter(x => x.v != null);
+    const p = custom.concat(icpOn ? icpAll.filter(x => inRange(x.t)) : []).sort((a, b) => a.t - b.t)
       .map(x => ({ ...x, r: rangeFor(id, x.icp?.values ? x.icp : icpOf(x.m), x.v) }))
-      .concat(totalOn ? totalAll.filter(x => x.t >= seit) : []).sort((a, b) => a.t - b.t);
+      .concat(totalOn ? totalAll.filter(x => inRange(x.t)) : []).sort((a, b) => a.t - b.t);
     if ($('#total-hint')) $('#total-hint').hidden = !totalOn;
-    chart($('#chart'), p, w, seit || null, { trend: trendOn, icpLine });
+    chart($('#chart'), p, w, seit || null, { trend: trendOn, icpLine, until: end });
     const icpText = a => `<span class="icp-badge ${labClass(a.lab)}" title="${esc(a.lab)}${a.number ? ' · ' + T('common.analysisNumber', { number: esc(a.number) }) : ''}">ICP · ${esc(a.lab)}</span>`;
     const dt = x => (x.icp ? (x.icp.id ? `<a href="#icp/${encodeURIComponent(x.icp.id)}">${date(x.t)}</a> ${icpText(x.icp)}` : `${date(x.t)} ${icpText(x.icp)}`) : dateTime(x.t))
       + (x.total ? ` <span class="muted small">${T('history.' + x.total + 'Short')}</span>` : '');
@@ -1182,7 +1192,7 @@ function chart(target, p, w, seit, opt = {}) {
   const tp = p.filter(x => !x.total), trend = opt.trend && tp.length ? trendLine(tp) : null;
   // Digits of the slope: ICP by magnitude (icpStellen), otherwise like the value
   const trendDecimals = trend ? (w.id?.startsWith('icp-') ? icpDecimals(Math.abs(trend.span < 180 * DAY ? trend.perMonth : trend.perYear)) : w.decimals ?? 1) : 0;
-  const t0 = seit ?? p[0].t, t1 = Math.max(p[p.length - 1].t, Date.now() / 1000);
+  const t0 = seit ?? p[0].t, t1 = Math.max(p[p.length - 1].t, opt.until ?? historyEnd());
   const X = t => L + ((t - t0) / (t1 - t0 || 1)) * (W - L - R), Y = v => O + (1 - (v - lo) / (hi - lo)) * (H - O - U);
   const yt = niceSteps(lo, hi);
   const yd = Math.max(0, -Math.floor(Math.log10(yt.step)));
@@ -1269,7 +1279,7 @@ function measurementsView(main, arg, restoreY = 0) {
     return `<a class="measrow" href="${target}"><div class="date"><span class="date-text">${date(m.time)}${marker}</span> <span>${new Date(m.time * 1000).toLocaleTimeString(NUMBER_LOCALE, { hour: HOUR, minute: '2-digit' })}</span></div>
       ${chips || sal ? `<div class="${gauges ? 'mgauges' : 'bars'}">${chips}${sal}</div>` : ''}${m.note && notesOn ? `<div class="note clamp short" id="mnote-${i}">${esc(m.note)}</div><button type="button" class="more-link note-more" data-note="mnote-${i}" aria-expanded="false" aria-controls="mnote-${i}" hidden>${T('overview.showMore')}</button>` : ''}</a>`;
   };
-  main.innerHTML = `<div class="head"><div><h1>${T('common.measurements')} ${helpLink('measurements')}</h1><p class="subtitle">${T('measurements.countNewestFirst', { n: shown.length })}</p></div><div class="row" style="margin:0"><button type="button" class="button icon-only toggle" id="meas-notes" aria-pressed="${notesOn}" ${iconLabel(T('measurements.showNotes'))}>${icon('notes')}</button>${seg('meas-view', [['bars', T('measurements.bars')], ['gauges', T('measurements.gauges')]], gauges ? 'gauges' : 'bars')}<a class="button icon-only" href="#icp" ${iconLabel(`${T('common.icpAnalyses')} (${S.icp.length})`)}>${icon('icp')}</a><button type="button" class="button icon-only" id="meas-import" ${iconLabel(T('exchange.importFromFile'))}>${icon('import')}</button><a class="button primary icon-only" href="#measurement/new" ${iconLabel(T('measurementForm.newMeasurement'))}>${icon('plus')}</a></div></div>
+  main.innerHTML = `<div class="head"><div><h1>${T('common.measurements')} ${helpLink('measurements')}</h1><p class="subtitle">${T('measurements.countNewestFirst', { n: shown.length })}</p></div><div class="row" style="margin:0"><button type="button" class="button icon-only toggle" id="meas-notes" aria-pressed="${notesOn}" ${iconLabel(T('measurements.showNotes'))}>${icon('notes')}</button>${seg('meas-view', [['bars', T('measurements.bars')], ['gauges', T('measurements.gauges')]], gauges ? 'gauges' : 'bars')}<a class="button icon-only" href="#icp" ${iconLabel(`${T('common.icpAnalyses')} (${S.icp.length})`)}>${icon('icp')}</a><button type="button" class="button icon-only" id="meas-import" ${iconLabel(T('exchange.importFromFile'))}>${icon('import')}</button>${currentTank()?.dissolvedOn ? '' : `<a class="button primary icon-only" href="#measurement/new" ${iconLabel(T('measurementForm.newMeasurement'))}>${icon('plus')}</a>`}</div></div>
     <div id="meas-import-status"></div>
     <div id="meas-list">${entries.length ? '' : `<p class="muted">${T('measurements.noMeasurementsYet')}</p>`}</div><div id="meas-more" aria-hidden="true"></div>`;
   $('#meas-view').setAttribute('aria-label', T('measurements.measurementView'));
@@ -2942,10 +2952,15 @@ function settingsView(main) {
       <p class="muted small">${T('settings.timerSoundHelp')}</p></div>
     <div class="card" id="e-tanks"><h2>${T('tanks.title')} <small>${S.tanks.length}</small></h2>
       <div class="tanklist">${S.tanks.map(t => `<div class="tankrow${t.id === TANK ? ' current' : ''}"><span class="tankrow-name">${esc(t.name)}</span>
-        <span class="muted small">${T('common.litresEffective', { v: waterVolume(t.volume) })} · ${T('overview.measurementCount', { n: t.measurementCount })}${t.icpCount ? ` · ${T('tanks.icpCount', { n: t.icpCount })}` : ''}</span>
+        <span class="muted small">${t.dissolvedOn ? `${T('tanks.dissolvedOn', { date: isoDate(t.dissolvedOn) })} · ` : ''}${T('common.litresEffective', { v: waterVolume(t.volume) })} · ${T('overview.measurementCount', { n: t.measurementCount })}${t.icpCount ? ` · ${T('tanks.icpCount', { n: t.icpCount })}` : ''}</span>
         ${t.id === TANK ? `<span class="badge">${T('tanks.shown')}</span>` : `<button type="button" class="button" data-tank="${t.id}">${T('tanks.show')}</button>`}</div>`).join('')}</div>
       <div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="t-new">${T('tanks.newTank')}</button>
+        ${e.dissolvedOn ? `<button type="button" class="button" id="t-reactivate">${T('tanks.reactivate', { name: esc(e.tankName) })}</button>`
+          : `<button type="button" class="button" id="t-dissolve">${T('tanks.dissolve', { name: esc(e.tankName) })}</button>`}
         ${S.tanks.length > 1 ? `<button type="button" class="button destructive" id="t-delete">${T('tanks.deleteTank', { name: esc(e.tankName) })}</button>` : ''}</div>
+      <div id="t-dissolve-form" hidden><p class="muted small">${T('tanks.dissolveHint')}</p><div class="fields spread">
+        <div class="field"><label for="t-dissolved-on">${T('tanks.dissolvedOnLabel')}</label><div class="input"><input type="date" id="t-dissolved-on" value="${new Date().toLocaleDateString('sv')}"></div></div></div>
+        <div class="actions" style="justify-content:flex-start"><button type="button" class="button primary" id="t-dissolve-save">${T('tanks.dissolveConfirm')}</button><button type="button" class="button" id="t-dissolve-cancel">${T('common.cancel')}</button></div></div>
       <div id="t-form" hidden><div class="fields spread">
         <div class="field"><label for="t-name">${T('common.name')}</label><div class="input"><input id="t-name" autocomplete="off" maxlength="${MAXLEN.tank}"></div></div>
         ${field('t-volume', T('settings.effectiveVolume'), null, VOLUME_UNIT, { decimals: volumeDecimals(1) })}</div>
@@ -3091,6 +3106,20 @@ function settingsView(main) {
     const form = $('#t-form');
     if (ev.target.id === 't-new') { form.hidden = false; $('#t-new').hidden = true; $('#t-name').focus(); }
     else if (ev.target.id === 't-cancel') { form.hidden = true; $('#t-new').hidden = false; $('#t-message').innerHTML = ''; }
+    else if (ev.target.id === 't-dissolve') { $('#t-dissolve-form').hidden = false; ev.target.hidden = true; }
+    else if (ev.target.id === 't-dissolve-cancel') { $('#t-dissolve-form').hidden = true; $('#t-dissolve').hidden = false; }
+    else if (ev.target.id === 't-dissolve-save' || ev.target.id === 't-reactivate') {
+      // dissolve on the chosen day or put back in use (since 2026-12-11); the tank list and the switcher follow after reloading
+      const on = ev.target.id === 't-dissolve-save' ? $('#t-dissolved-on').value : null;
+      if (ev.target.id === 't-dissolve-save' && !on) return;
+      ev.target.disabled = true;
+      try {
+        const body = { ...S.settings }; if (on) body.dissolvedOn = on; else delete body.dissolvedOn;
+        await putSettings(body, S.settings);
+        hint(T(on ? 'tanks.dissolved' : 'tanks.reactivated', { name: S.settings.tankName }));
+        switchTank(TANK, '#settings');
+      } catch (err) { ev.target.disabled = false; hint(err.message); }
+    }
     else if (ev.target.id === 't-create') {
       ev.target.disabled = true;
       try {

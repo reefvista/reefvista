@@ -75,6 +75,10 @@ let serverTexts: [String: (de: String, it: String, en: String)] = [
         "Dieses Becken gibt es nicht mehr (auf einem anderen Gerät gelöscht). Bitte die Seite neu laden; nichts wurde gespeichert.",
         "Questa vasca non esiste più (eliminata su un altro dispositivo). Ricarica la pagina; non è stato salvato nulla.",
         "This tank no longer exists (deleted on another device). Please reload; nothing was saved."),
+    "tank.dissolved": (
+        "Dieses Becken ist aufgelöst und nur noch lesbar. Aktiviere es unter Einstellungen → Becken verwalten wieder, um etwas zu ändern.",
+        "Questa vasca è dismessa ed è solo in lettura. Riattivala in Impostazioni → Gestione vasche per modificare qualcosa.",
+        "This tank is dissolved and read-only. Put it back in use under Settings → Manage tanks to change anything."),
     "tank.nameMissing": (
         "Bitte einen Namen für das Becken eingeben.",
         "Inserire un nome per la vasca.",
