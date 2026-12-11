@@ -121,6 +121,8 @@ final class DataStore {
     // Navigation
     var area: Area? = .overview
     var historyValue = "calcium"
+    /// Two values shown together in the history (since 2026-12-11); nil = one value (`historyValue`).
+    var historyPair: [String]?
     var icpPath: [ICPDestination] = []
     var testPath: [String] = []
     /// The two paths as bound by the navigation stacks (see `Page`).
@@ -143,7 +145,10 @@ final class DataStore {
     init() {
         let d = UserDefaults.standard
         if let b = d.string(forKey: "start").flatMap(Area.init(rawValue:)) { area = b }
-        if let w = d.string(forKey: "startParameter") { historyValue = w }
+        if let w = d.string(forKey: "startParameter") {
+            // „nitrate+phosphate“ opens the history of two values (since 2026-12-11)
+            if w.contains("+") { historyPair = w.split(separator: "+").map(String.init) } else { historyValue = w }
+        }
         if let z = d.string(forKey: "startICP") { icpPath = [z.hasPrefix("el:") ? .element(String(z.dropFirst(3))) : .analysis(z)] }
         if let t = d.string(forKey: "startTest") { testPath = [t] }
     }

@@ -129,6 +129,12 @@ L'andamento mostra un valore nel tempo.
 - Sull'iPhone gli interruttori si chiamano in breve **Trend**, **ICP**, **Grafico** e per fosfato o silicato **ΣPO₄** o **SiO₄**; quelli attivi hanno lo sfondo colorato. Se non entrano in una riga, mostrano solo il simbolo (◆ analisi ICP, ◇ serie di laboratorio); il nome è nel tooltip.
 - Sotto il grafico i valori misurati sono elencati.
 
+## Confrontare due valori
+Con **Confronta due valori** mostri due valori in un grafico: coppie fisse come **Calcio · Magnesio**, **KH · Calcio**, **Nitrati · Fosfati**, **Salinità · Temperatura** e **KH · pH**, oppure due valori qualsiasi con **Scelta libera**.
+- **Assi:** ogni valore ha il proprio asse, quello di sinistra a sinistra, quello di destra a destra (tratteggiato, punti quadrati). Il suo intervallo obiettivo compare come fascia nel suo colore. Con **Intervalli obiettivo** nascondi le fasce; gli assi restano uguali.
+- **Posizione nell'intervallo:** entrambi i valori come posizione nel loro intervallo obiettivo – 0 % è il limite inferiore, 100 % quello superiore. Così vedi a colpo d'occhio se sono entrambi nell'obiettivo. I valori reali sono nel tooltip e nell'elenco.
+- **Valore singolo** riporta all'andamento di un solo valore.
+
 ## Fosfati e silicati dall'ICP
 Il laboratorio misura il fosforo, cioè tutti i fosfati compresi quelli organici; i test casalinghi misurano solo l'ortofosfato disciolto. Per questo l'andamento dei fosfati mostra i fosfati totali come serie a parte con rombi vuoti (**Fosfati totali (ICP)**). Lo stesso per i silicati: il silicio del laboratorio viene convertito in silicato (Si × 3,42) e mostrato come serie a parte.
 

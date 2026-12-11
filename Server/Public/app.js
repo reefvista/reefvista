@@ -489,6 +489,7 @@ const ICONS = {
   copy: 'M9 8h10v13H9z M5 16V3h10',   // doc.on.doc
   trash: 'M4 6h16 M9 6V4h6v2 M6 6l1 14h10l1-14 M10 10v7 M14 10v7',   // trash
   help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.5 M12 16.8v.2',   // questionmark.circle
+  band: 'M3 8h18v8H3z M3 12h18',   // target band (two-value history)
   trend: 'M4 18L20 6 M14 6h6v6',   // straight line with arrow (trend line)
   diamond: 'M12 4l7 8-7 8-7-8z',   // ICP point in the charts
   graph: 'M3 17l5-7 4 4 4-8 5 6',   // line through the points (ICP graph)
@@ -1118,7 +1119,8 @@ function valuePickerHtml(items, label, placeholder) {
 document.addEventListener('change', ev => { if (ev.target.matches?.('.value-select select')) location.hash = ev.target.value; });
 
 function historyView(main, id = 'calcium') {
-  const values = MAIN_VALUES.concat(['density'], additionalActive()).filter(isEnabled);
+  if (String(id).includes('+')) return historyPairView(main, String(id).split('+'));   // two values (since 2026-12-11)
+  const values = historyValues();
   if (!values.includes(id)) id = values[0] || 'calcium';
   const w = S.parameters[id];
   const period = loadLocal('period') || '365';
@@ -1135,12 +1137,11 @@ function historyView(main, id = 'calcium') {
   // Remembered per device (localStorage reefvista.po4gesInHistory / reefvista.siInHistory), default on
   let totalOn = series ? loadLocal(series.store) !== false : false;
   let trendOn = loadLocal('historyTrend') === true;   // Trend line remembered per device (localStorage reefvista.historyTrend), default off
-  const valuePicker = valuePickerHtml(values.map(x => ({ href: `#history/${x}`, name: S.parameters[x].name, current: x === id })), T('history.chooseValue'));
   main.innerHTML = `
     <div class="head"><div><h1>${esc(w.name)} ${helpLink('history')}</h1><p class="subtitle">${w.min != null && w.max != null ? T('history.targetRangeFromTo', { from: withUnit(w.min, w.decimals, ''), to: withUnit(w.max, w.decimals, w.unit) }) : w.max != null ? T('history.targetAtMost', { value: withUnit(w.max, w.decimals, w.unit) }) : w.min != null ? T('history.targetAtLeast', { value: withUnit(w.min, w.decimals, w.unit) }) : T('history.noTargetRange')}</p></div>
     <div class="history-options"><div class="chips">${chipToggle('history-trend', 'trend', T('common.trendLine'), T('history.trendShort'), { checked: trendOn })}${icpAll.length ? chipToggle('icp-on', 'diamond', T('common.icpAnalyses'), 'ICP', { filled: true, checked: icpOn, count: icpAll.length }) : ''}${icpAll.length > 1 ? chipToggle('icp-line', 'graph', T('history.icpGraph'), T('history.icpGraphShort'), { checked: icpLine, disabled: !icpOn }) : ''}${totalAll.length ? chipToggle('total-on', 'diamond', T('history.' + series.text), T('history.' + series.text + 'Chip'), { checked: totalOn, count: totalAll.length }) : ''}</div>
     ${seg('period', [['90', T('history.threeMonths')], ['180', T('history.sixMonths')], ['365', T('history.oneYear')], ['0', T('history.allPeriod')]], period)}</div></div>
-    ${valuePicker}
+    ${historyPickerHtml(values, id, null)}
     <div class="card"><div class="chart" id="chart"></div>${totalAll.length ? `<p class="muted small" id="total-hint">${T('history.' + series.text + 'Hint')}</p>` : ''}</div>
     <div class="card"><h2>${T('history.measuredValues')}</h2><div id="valuelist"></div></div>`;
   const render = () => {
@@ -1171,6 +1172,141 @@ function historyView(main, id = 'calcium') {
   });
   render();
   fitChips();
+}
+
+// ---------- History of two values (since 2026-12-11) ----------
+/** Fixed pairs of the history (one value per axis, so each keeps a scale of its own); any two values through the free choice. */
+const HISTORY_PAIRS = [['calcium', 'magnesium'], ['kh', 'calcium'], ['nitrate', 'phosphate'], ['salinity', 'temperature'], ['kh', 'ph']];
+const historyValues = () => MAIN_VALUES.concat(['density'], additionalActive()).filter(isEnabled);
+const pairName = (a, b) => `${S.parameters[a]?.name ?? a} · ${S.parameters[b]?.name ?? b}`;
+/** Row „Compare two values“: the fixed pairs whose values are switched on, the free choice, and in the pair view the single value. */
+function pairPickerHtml(values, current, single) {
+  const pairs = HISTORY_PAIRS.filter(([a, b]) => values.includes(a) && values.includes(b));
+  const fixed = current && pairs.some(([a, b]) => a === current[0] && b === current[1]);
+  const freeHref = current ? current.join('+') : `${single}+${values.find(v => v !== single)}`;
+  return `<nav class="valuepicker pairpicker" aria-label="${esc(T('history.compareTwo'))}"><span class="pairpicker-label">${T('history.compareTwo')}</span>
+    ${current ? `<a href="#history/${current[0]}">${T('history.singleValue')}</a>` : ''}
+    ${pairs.map(([a, b]) => `<a href="#history/${a}+${b}" aria-current="${!!current && a === current[0] && b === current[1]}">${esc(pairName(a, b))}</a>`).join('')}
+    <a href="#history/${freeHref}" aria-current="${!!current && !fixed}">${T('history.freeChoice')}</a></nav>`;
+}
+
+/** Choice of the history (since 2026-12-11): from 600 px the value buttons (single view) and the row of pairs; on the phone one select
+ *  box with both, „Single value“ and „Compare two values“ (the pairs and the free choice). */
+function historyPickerHtml(values, single, pair) {
+  const pairs = HISTORY_PAIRS.filter(([a, b]) => values.includes(a) && values.includes(b));
+  const fixed = pair && pairs.some(([a, b]) => a === pair[0] && b === pair[1]);
+  const freeHref = pair ? pair.join('+') : `${single}+${values.find(v => v !== single)}`;
+  const option = (href, name, selected) => `<option value="${href}" ${selected ? 'selected' : ''}>${esc(name)}</option>`;
+  return `<div class="history-picker">
+    ${pair ? '' : `<nav class="valuepicker" aria-label="${esc(T('history.chooseValue'))}">${values.map(x => `<a href="#history/${x}" aria-current="${x === single}">${esc(S.parameters[x].name)}</a>`).join('')}</nav>`}
+    ${pairPickerHtml(values, pair, single)}
+    <div class="field value-select"><select aria-label="${esc(T('history.chooseValue'))}">
+      <optgroup label="${esc(T('history.singleValue'))}">${values.map(x => option(`#history/${x}`, S.parameters[x].name, !pair && x === single)).join('')}</optgroup>
+      <optgroup label="${esc(T('history.compareTwo').replace(/:$/, ''))}">${pairs.map(([a, b]) => option(`#history/${a}+${b}`, pairName(a, b), fixed && a === pair[0] && b === pair[1])).join('')}
+        ${option(`#history/${freeHref}`, T('history.freeChoice'), pair && !fixed)}</optgroup></select></div></div>`;
+}
+
+function historyPairView(main, pair) {
+  const values = historyValues();
+  let [a, b] = pair;
+  if (!values.includes(a)) a = values[0];
+  if (!values.includes(b) || b === a) b = values.find(v => v !== a);
+  const wa = S.parameters[a], wb = S.parameters[b];
+  const period = loadLocal('period') || '365';
+  // Axes of their own, or both as position in their target range (0 % lower, 100 % upper limit); remembered per device
+  let mode = loadLocal('historyPairMode') === 'range' ? 'range' : 'axes';
+  // target bands in the axes view, can be switched off (per device, default on)
+  let bands = loadLocal('historyPairBands') !== false;
+  const ranges = [wa, wb].every(w => w.min != null && w.max != null);
+  const options = x => values.map(v => `<option value="${v}" ${v === x ? 'selected' : ''}>${esc(S.parameters[v].name)}</option>`).join('');
+  main.innerHTML = `
+    <div class="head"><div><h1>${esc(pairName(a, b))} ${helpLink('history')}</h1><p class="subtitle" id="pair-sub"></p></div>
+    <div class="history-options"><div class="chips">${chipToggle('pair-bands', 'band', T('history.targetBands'), T('history.targetBandsShort'), { checked: bands, disabled: mode === 'range' && ranges })}</div>
+    ${ranges ? seg('pair-mode', [['axes', T('history.axes')], ['range', T('history.inTargetRange'), T('history.inTargetRangeShort')]], mode) : ''}
+    ${seg('period', [['90', T('history.threeMonths')], ['180', T('history.sixMonths')], ['365', T('history.oneYear')], ['0', T('history.allPeriod')]], period)}</div></div>
+    ${historyPickerHtml(values, a, [a, b])}
+    <div class="fields pair-fields"><div class="field"><label for="pair-a">${T('history.leftValue')}</label><select id="pair-a">${options(a)}</select></div>
+      <div class="field"><label for="pair-b">${T('history.rightValue')}</label><select id="pair-b">${options(b)}</select></div></div>
+    <div class="card"><div class="chart" id="chart"></div></div>
+    <div class="card"><h2>${T('history.measuredValues')}</h2><div id="valuelist"></div></div>`;
+  const render = () => {
+    const days = Number(loadLocal('period') || '365');
+    const end = historyEnd(), seit = days ? end - days * DAY : 0;
+    const rows = S.measurements.filter(m => m.time >= seit && m.time <= end && m.source !== 'icp' && (valueFor(m, a) != null || valueFor(m, b) != null));
+    const series = [a, b].map((id, i) => ({ id, w: S.parameters[id], i, p: rows.map(m => ({ t: m.time, v: valueFor(m, id) })).filter(x => x.v != null).sort((x, y) => x.t - y.t) }));
+    $('#pair-sub').textContent = mode === 'range' && ranges ? T('history.inTargetRangeHint') : T('history.axesHint');
+    pairChart($('#chart'), series, seit || null, end, mode === 'range' && ranges, bands);
+    const cell = (s, m) => { const v = valueFor(m, s.id); return v == null ? '<td class="muted">–</td>' : `<td class="${offClass(v, valueInfo(s.id)).trim()}">${withUnit(v, s.w.decimals, s.w.unit)}</td>`; };
+    $('#valuelist').innerHTML = rows.length ? `<table class="pair-table"><thead><tr><th>${T('settings.dataDate')}</th>${series.map(s => `<th><span class="pair-key s${s.i}"></span>${esc(s.w.name)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.slice().sort((x, y) => y.time - x.time).map(m => `<tr><td>${dateTime(m.time)}</td>${series.map(s => cell(s, m)).join('')}</tr>`).join('')}</tbody></table>` : `<p class="muted">${T('history.noValuesInPeriod')}</p>`;
+  };
+  $('#pair-mode')?.addEventListener('click', ev => {
+    const x = ev.target.closest('button'); if (!x) return;
+    mode = x.dataset.v; save('historyPairMode', mode); $('#pair-bands').disabled = mode === 'range';
+    $$('#pair-mode button').forEach(y => y.setAttribute('aria-pressed', y === x));
+    render();
+  });
+  $('#period').addEventListener('click', ev => {
+    const x = ev.target.closest('button'); if (!x) return;
+    save('period', x.dataset.v);
+    $$('#period button').forEach(y => y.setAttribute('aria-pressed', y === x));
+    render();
+  });
+  // choosing on one side the value of the other side swaps the two
+  $('#pair-bands').addEventListener('change', ev => { bands = ev.target.checked; save('historyPairBands', bands); render(); });
+  main.addEventListener('change', ev => {
+    const v = ev.target.value;
+    if (ev.target.id === 'pair-a') location.hash = `#history/${v}+${v === b ? a : b}`;
+    if (ev.target.id === 'pair-b') location.hash = `#history/${v === a ? b : a}+${v}`;
+  });
+  render();
+}
+
+/** Chart of two values: with `ranged` both as position in their target range (0–100 % = the band, one scale), otherwise each on
+ *  an axis of its own (left, right) with its target range as a band in its color. The right series is dashed with square points. */
+function pairChart(target, series, seit, until, ranged, showBands = true) {
+  const all = series.flatMap(s => s.p);
+  if (!all.length) { target.innerHTML = `<p class="muted">${T('history.noValuesInPeriod')}</p>`; return; }
+  const W = 720, H = 300, L = 56, R = 56, O = 12, U = 28;
+  const t0 = seit ?? Math.min(...all.map(x => x.t)), t1 = Math.max(...all.map(x => x.t), until);
+  const X = t => L + ((t - t0) / (t1 - t0 || 1)) * (W - L - R);
+  const pos = (s, v) => ranged ? (v - s.w.min) / (s.w.max - s.w.min) * 100 : v;
+  const span = vs => { let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .08 || Math.abs(hi) * .02 || 1; return { lo: lo - pad, hi: hi + pad }; };
+  const shared = ranged ? span(series.flatMap(s => s.p.map(x => pos(s, x.v))).concat([0, 100])) : null;
+  // the axes always include the target range, so switching the bands off does not change them
+  const sc = series.map(s => shared || span(s.p.map(x => x.v).concat([s.w.min, s.w.max].filter(v => v != null))));
+  const Y = (i, v) => O + (1 - (v - sc[i].lo) / (sc[i].hi - sc[i].lo)) * (H - O - U);
+  const xt = []; const d = new Date(t0 * 1000); d.setDate(1); d.setHours(0, 0, 0, 0); d.setMonth(d.getMonth() + 1);
+  const months = (t1 - t0) / (30 * DAY), every = months > 24 ? 6 : months > 12 ? 3 : months > 6 ? 2 : 1;
+  while (d.getTime() / 1000 <= t1) { if (d.getMonth() % every === 0) xt.push(d.getTime() / 1000); d.setMonth(d.getMonth() + 1); }
+  const ticks = sc.map(s => niceSteps(s.lo, s.hi)), digits = t => Math.max(0, -Math.floor(Math.log10(t.step)));
+  const bands = ranged ? `<rect class="band" x="${L}" width="${W - L - R}" y="${Y(0, 100)}" height="${Y(0, 0) - Y(0, 100)}"/>`
+    : series.filter(s => showBands && s.w.min != null && s.w.max != null).map(s => `<rect class="pair-band s${s.i}" x="${L}" width="${W - L - R}" y="${Y(s.i, s.w.max)}" height="${Y(s.i, s.w.min) - Y(s.i, s.w.max)}"/>`
+      + [s.w.min, s.w.max].map(v => `<line class="pair-bandline s${s.i}" x1="${L}" x2="${W - R}" y1="${Y(s.i, v)}" y2="${Y(s.i, v)}"/>`).join('')).join('');
+  const axes = ranged ? ticks[0].values.map(v => `<text x="${L - 6}" y="${Y(0, v) + 4}" text-anchor="end">${fmt(v, 0)} %</text>`).join('')
+    : ticks[0].values.map(v => `<text class="pair-axis s0" x="${L - 6}" y="${Y(0, v) + 4}" text-anchor="end">${fmt(v, digits(ticks[0]))}</text>`).join('')
+      + ticks[1].values.map(v => `<text class="pair-axis s1" x="${W - R + 6}" y="${Y(1, v) + 4}">${fmt(v, digits(ticks[1]))}</text>`).join('');
+  const mark = (s, x) => { const cx = X(x.t).toFixed(1), cy = Y(s.i, pos(s, x.v)).toFixed(1); return s.i ? `<rect class="pair-dot s1" x="${cx - 3.5}" y="${cy - 3.5}" width="7" height="7"/>` : `<circle class="pair-dot s0" r="3.5" cx="${cx}" cy="${cy}"/>`; };
+  target.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map(s => s.w.name).join(' · '))}">
+    <g class="grid">${ticks[0].values.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(0, v)}" y2="${Y(0, v)}"/>`).join('')}</g>
+    ${bands}<g class="axis">${axes}${xt.map(t => `<text x="${X(t)}" y="${H - 8}" text-anchor="middle">${new Date(t * 1000).toLocaleDateString(LOCALE, { month: 'short', year: '2-digit' })}</text>`).join('')}</g>
+    ${series.map(s => `<polyline class="pair-line s${s.i}" points="${s.p.map(x => `${X(x.t).toFixed(1)},${Y(s.i, pos(s, x.v)).toFixed(1)}`).join(' ')}"/>${s.p.map(x => mark(s, x)).join('')}`).join('')}
+    <line class="mark-line" id="brand" y1="${O}" y2="${H - U}" visibility="hidden"/>
+  </svg><div class="tooltip" hidden></div><div class="legend pair-legend">${series.map(s => `<span><span class="pair-key s${s.i}"></span>${esc(s.w.name)}<span class="pair-legend-detail">${ranged ? '' : ` (${T(s.i ? 'history.rightAxis' : 'history.leftAxis')})`}${s.w.min != null && s.w.max != null ? ` · ${T('history.targetRangeFromTo', { from: withUnit(s.w.min, s.w.decimals, ''), to: withUnit(s.w.max, s.w.decimals, s.w.unit) })}` : ''}</span></span>`).join('')}</div>`;
+  const svg = $('svg', target), tooltip = $('.tooltip', target), marker = $('#brand', target);
+  const showTooltip = ev => {
+    const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * W;
+    let best = all[0]; for (const q of all) if (Math.abs(X(q.t) - x) < Math.abs(X(best.t) - x)) best = q;
+    marker.setAttribute('x1', X(best.t)); marker.setAttribute('x2', X(best.t)); marker.setAttribute('visibility', 'visible');
+    // both values of that day (within 12 hours), the other one as „–“ when it was not measured then
+    const at = s => s.p.find(q => Math.abs(q.t - best.t) < DAY / 2);
+    tooltip.hidden = false;
+    tooltip.textContent = `${date(best.t)}: ${series.map(s => `${s.w.name} ${at(s) ? withUnit(at(s).v, s.w.decimals, s.w.unit) : '–'}`).join(' · ')}`;
+    tooltip.style.left = `${X(best.t) / W * r.width}px`; tooltip.style.top = `${O / H * r.height}px`;
+  };
+  svg.addEventListener('pointermove', showTooltip);
+  svg.addEventListener('pointerdown', showTooltip);
+  svg.addEventListener('pointerleave', () => { tooltip.hidden = true; marker.setAttribute('visibility', 'hidden'); });
 }
 
 function niceSteps(lo, hi, count = 5) {
