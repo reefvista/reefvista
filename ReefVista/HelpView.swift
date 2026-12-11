@@ -145,23 +145,30 @@ struct HelpButton: View {
     }
 }
 
-/// Notice under the connection after the server was updated (since 2026-12-11): opens the help page „What's new“; ✕ closes it.
-struct NewsNotice: View {
-    let version: String
+/// Bar at the top of the window after the server was updated (since 2026-12-11, at the top since 2026-12-12 – in the sidebar it was
+/// easy to miss), like the card of the web app: „What's new“ opens the help page, ✕ closes it; both mark the version as seen.
+struct NewsBar: View {
     @Environment(DataStore.self) private var dataStore
     @Environment(\.openWindow) private var openWindow
     var body: some View {
-        HStack(spacing: 4) {
-            Button(tr("news.updatedShort", ["version": version])) {
-                dataStore.markVersionSeen()
-                HelpNavigator.shared.page = "news"
-                openWindow(id: "help")
+        if let version = dataStore.updatedTo {
+            HStack(spacing: 10) {
+                Image(systemName: "sparkles").foregroundStyle(Color.accentColor)
+                Text(accented(tr("news.updated", ["version": version]), [version]))
+                Button(tr("news.show")) {
+                    dataStore.markVersionSeen()
+                    HelpNavigator.shared.page = "news"
+                    openWindow(id: "help")
+                }
+                .buttonStyle(.link)
+                Spacer()
+                Button { dataStore.markVersionSeen() } label: { Image(systemName: "xmark") }
+                    .buttonStyle(.plain).foregroundStyle(.secondary)
+                    .help(tr("news.dismiss"))
             }
-            .buttonStyle(.link).scaledFont(.caption).multilineTextAlignment(.leading)
-            .help(tr("news.show"))
-            Button { dataStore.markVersionSeen() } label: { Image(systemName: "xmark").imageScale(.small) }
-                .buttonStyle(.plain).foregroundStyle(.secondary)
-                .help(tr("news.dismiss"))
+            .padding(.horizontal, 16).padding(.vertical, 8)
+            .background(Color.accentColor.opacity(0.10))
+            .overlay(alignment: .bottom) { Divider() }
         }
     }
 }
