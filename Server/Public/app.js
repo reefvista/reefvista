@@ -1954,8 +1954,16 @@ function dosingView(main) {
   const refresh = () => { entryForm(); calculate.now(); loadMix.now(); };
   // A change that could not be saved does not stay in the browser as if it were saved (code review 50): back to the server's state
   const undoUnsaved = () => { S.settings = structuredClone(S.settingsBase); refresh(); };
+  /** Form when a product is chosen again (since 2026-12-11): the one last chosen for it, otherwise the one of the ongoing dosing,
+   *  otherwise the first. */
+  const preferredForm = id => {
+    const forms = productById(id)?.forms || [], has = f => f && forms.some(x => x.id === f);
+    const last = D.formByProduct?.[id], dosed = (S.settings.dosings || []).find(z => z.product === id)?.form;
+    return has(last) ? last : has(dosed) ? dosed : null;
+  };
   const chooseAgent = id => {
-    readAll(); D.product = id; D.form = null; sync();
+    readAll(); (D.formByProduct ??= {})[D.product] = D.form;
+    D.product = id; D.form = preferredForm(id); sync();
     fromDosing(); save(dKey, D); refresh();
   };
   main.addEventListener('click', ev => { const b = ev.target.closest('#d-agent'); if (b) openAgentMenu(b, D.agent, chooseAgent); });
@@ -2072,7 +2080,7 @@ function dosingView(main) {
     if (ev.target.matches('input.num')) { readAll(); calculate(); }
   });
   /** Form of the product chosen (segments, or the select box on the phone). */
-  const chooseForm = v => { readAll(); D.form = v; sync(); fromDosing(); save(dKey, D); refresh(); };
+  const chooseForm = v => { readAll(); D.form = v; (D.formByProduct ??= {})[D.product] = v; sync(); fromDosing(); save(dKey, D); refresh(); };
   main.addEventListener('change', ev => {
     const t = ev.target;
     if (t.id === 'd-form-select') chooseForm(t.value);
