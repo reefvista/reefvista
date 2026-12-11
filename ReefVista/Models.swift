@@ -213,7 +213,7 @@ nonisolated struct CurrentDosing: Codable, Sendable, Hashable {
 
 /// The settings as far as the Mac app needs them (changes only via `ReefAPI.changeSettings`).
 nonisolated struct BasicSettings: Codable, Sendable {
-    enum CodingKeys: String, CodingKey { case tankName, volume, defaultSalt, saltDataSet, waterChangeLiters, batchLiters, waterChangeIntervalDays, targetSalinity, maxSalinityPerDay, favoriteTests, tileOrder, dosings, icpRangeSource, logTestResults }
+    enum CodingKeys: String, CodingKey { case tankName, volume, defaultSalt, saltDataSet, waterChangeLiters, batchLiters, waterChangeIntervalDays, targetSalinity, maxSalinityPerDay, favoriteTests, favoriteProducts, tileOrder, dosings, icpRangeSource, logTestResults }
     var tankName: String
     var volume: Double
     var defaultSalt: String
@@ -225,6 +225,8 @@ nonisolated struct BasicSettings: Codable, Sendable {
     var targetSalinity: Double
     var maxSalinityPerDay: Double
     var favoriteTests: [String]?
+    /// Dosing products marked as favourites (since 2026-12-11), group at the top of the product menu.
+    var favoriteProducts: [String]?
     var tileOrder: [String]?
     var dosings: [CurrentDosing]?
     /// Range that rates ICP values (missing in older settings = the lab's).

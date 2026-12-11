@@ -462,7 +462,7 @@ public struct CurrentDosing: Codable, Sendable, Equatable {
 
 /// App settings (one JSON document in the table `setting`).
 public struct AppSettings: Codable, Sendable, Equatable {
-    enum CodingKeys: String, CodingKey { case tankName, volume, agent, limits, maxSalinityPerDay, defaultSalt, saltDataSet, waterChangeLiters, batchLiters, waterChangeIntervalDays, targetSalinity, favoriteTests, tileOrder, dosings, tankParts, volumeCalculated, icpRangeSource, logTestResults, tankType, setupDate }
+    enum CodingKeys: String, CodingKey { case tankName, volume, agent, limits, maxSalinityPerDay, defaultSalt, saltDataSet, waterChangeLiters, batchLiters, waterChangeIntervalDays, targetSalinity, favoriteTests, favoriteProducts, tileOrder, dosings, tankParts, volumeCalculated, icpRangeSource, logTestResults, tankType, setupDate }
     /// Neutral defaults of a new installation (no personal values in the code): one tank with 100 l, weekly 10 l water
     /// change, no ongoing dosing. Not calculation constants; everything is changed in the settings.
     public var tankName = T("tank.defaultName")
@@ -483,6 +483,8 @@ public struct AppSettings: Codable, Sendable, Equatable {
     public var targetSalinity = 35.0
     /// IDs of the test instructions marked as favourites (in this order at the top of the list).
     public var favoriteTests: [String] = []
+    /// IDs of the dosing products marked as favourites (since 2026-12-11): group „Favourites“ at the top of the product menu; for all tanks.
+    public var favoriteProducts: [String] = []
     /// Order of the tiles in the overview (value IDs); empty = default. Values not listed follow after.
     public var tileOrder: [String] = []
     /// Ongoing dosing (any number of agents). If the field is missing (older settings), `CurrentDosing.defaults` applies.
@@ -588,6 +590,7 @@ public struct AppSettings: Codable, Sendable, Equatable {
         waterChangeIntervalDays = try c.decodeIfPresent(Double.self, forKey: .waterChangeIntervalDays) ?? v.waterChangeIntervalDays
         targetSalinity = try c.decodeIfPresent(Double.self, forKey: .targetSalinity) ?? v.targetSalinity
         favoriteTests = try c.decodeIfPresent([String].self, forKey: .favoriteTests) ?? v.favoriteTests
+        favoriteProducts = try c.decodeIfPresent([String].self, forKey: .favoriteProducts) ?? v.favoriteProducts
         tileOrder = try c.decodeIfPresent([String].self, forKey: .tileOrder) ?? v.tileOrder
         dosings = try c.decodeIfPresent([CurrentDosing].self, forKey: .dosings)
             ?? CurrentDosing.defaults

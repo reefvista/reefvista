@@ -32,7 +32,7 @@ In **Impostazioni → Dosaggio in corso** inserisci ciò che dosi regolarmente. 
 Il calcolatore di dosaggio ti dice quanto prodotto ti serve per la tua vasca. Calcola con il volume effettivo della vasca scelta e rispetta le dosi massime dei produttori.
 
 ## Prodotto e forma
-- **Prodotto:** apri la scelta e seleziona il prodotto. In alto nel menu passi da **Per produttore** a **Per categoria**.
+- **Prodotto:** apri la scelta e seleziona il prodotto. In alto nel menu passi da **Per produttore** a **Per categoria**. Con la stella ☆ accanto al campo segni il prodotto scelto come preferito; i tuoi preferiti compaiono poi in cima al menu, su tutti i dispositivi.
 - **Forma:** ciò che dosi – *Soluzione (pronta)*, *Soluzione da polvere* o *Polvere diretta*. Per le soluzioni da polvere sotto il risultato compare la scheda **Preparare la soluzione**.
 - **Componenti:** nei sistemi in più parti il calcolatore usa la parte che aumenta il valore scelto (calcio, KH o magnesio).
 - I prodotti del catalogo si eliminano con il cestino accanto alla scelta. In **Impostazioni → Prodotto → Prodotti del catalogo eliminati** li recuperi.
