@@ -208,7 +208,6 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.segmented)
                 Text(tr("settings.saltDataSetHint")).scaledFont(.caption).foregroundStyle(.secondary)
-                Row(tr("settings.waterChangeSalt")) { Text(dataStore.salts.first { $0.id == e?.defaultSalt }?.name ?? "–") }
                 RemovedSalts()
                 Text(tr("settings.saltsEditInCalculator")).scaledFont(.caption).foregroundStyle(.secondary)
             } header: { Text(tr("settings.saltProfiles")) }
