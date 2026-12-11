@@ -36,6 +36,8 @@ struct DosingView: View {
     /// time, after a newer measurement and with „Aus Messungen übernehmen“.
     private struct Entered: Codable, Equatable { var actual, target, w1, w2, days, wcFresh: Double? }
     @State private var entered: [String: Entered] = [:]
+    /// Water-change salt, target salinity and data set the fresh-water values were taken from (since 2026-12-11).
+    @State private var freshKey: String?
     /// Value whose inputs the additive fields show.
     @State private var additiveShownKey: String?
     /// Time of the newest measurement when the measured values were last filled in.
@@ -51,6 +53,7 @@ struct DosingView: View {
         var additiveKey: String?
         var entered: [String: Entered] = [:]
         var prefilledAt: Double = 0
+        var freshKey: String?
         /// Value the fields belong to (the value chosen is the same for all tanks; nil in inputs saved before 2026-12-06).
         var parameter: String?
     }
@@ -191,6 +194,7 @@ struct DosingView: View {
             fromDosing()
         }
         .onChange(of: savedInputs) { saveInputs() }
+        .onChange(of: currentFreshKey) { if prefilled { followSalt() } }
         .onChange(of: DataKey(tank: dataStore.tankId, newest: newestMeasurement)) { old, new in
             if old.tank != new.tank { loadInputs(); fromDosing() } else if new.newest > prefilledAt { fillFromMeasurements() }
         }
@@ -967,7 +971,7 @@ struct DosingView: View {
     private var savedInputs: SavedInputs {
         SavedInputs(actual: actual, target: target, w1: w1, w2: w2, days: days, wcLiters: wcLiters, wcFresh: wcFresh,
                     additiveActual: additiveActual, additiveTarget: additiveTarget, withWaterChange: withWaterChange, withTarget: withTarget,
-                    additiveKey: additiveShownKey, entered: entered, prefilledAt: prefilledAt, parameter: parameter.rawValue)
+                    additiveKey: additiveShownKey, entered: entered, prefilledAt: prefilledAt, freshKey: freshKey, parameter: parameter.rawValue)
     }
     private func saveInputs() {
         guard prefilled, let data = try? JSONEncoder().encode(savedInputs) else { return }
@@ -980,7 +984,7 @@ struct DosingView: View {
         actual = s.actual; target = s.target; w1 = s.w1; w2 = s.w2; days = s.days; wcLiters = s.wcLiters; wcFresh = s.wcFresh
         additiveActual = s.additiveActual; additiveTarget = s.additiveTarget; additiveShownKey = s.additiveKey
         withWaterChange = s.withWaterChange; withTarget = s.withTarget
-        entered = s.entered; prefilledAt = s.prefilledAt
+        entered = s.entered; prefilledAt = s.prefilledAt; freshKey = s.freshKey
         // the fields were saved for another value than the one chosen now (on another tank): keep them as that value's inputs and
         // show the inputs of the current value
         if let p = s.parameter, p != parameter.rawValue {
@@ -988,6 +992,7 @@ struct DosingView: View {
             showValues()
         }
         adjustParameter()
+        followSalt()
     }
     /// Measured values for all fields, the remembered inputs forgotten (first use, newer measurement, another tank without saved inputs).
     private func fillFromMeasurements() {
@@ -997,6 +1002,27 @@ struct DosingView: View {
         if adjustParameter() { skipEnteredOnce = true }
         prefill()
         prefilledAt = newestMeasurement
+        freshKey = currentFreshKey
+    }
+
+    /// The fresh-water values come from the water-change salt: after another salt, target salinity or salt data set they are taken from
+    /// the new salt again, for the value shown and in the remembered inputs of every value (a remembered value kept the old salt).
+    private var currentFreshKey: String? {
+        dataStore.basicSettings.map { "\($0.defaultSalt)|\($0.targetSalinity)|\(dataStore.saltDataSet)" }
+    }
+    private func freshDefault(_ p: Parameter) -> Double? {
+        guard let e = dataStore.basicSettings,
+              let d = dataStore.salts.first(where: { $0.id == e.defaultSalt })?.resolved(dataStore.saltDataSet)?.data else { return nil }
+        // one decimal, as a test would show it (since 2026-12-11; like the web app)
+        return d[p].map { ($0 * SaltCalculator.factor(salinity: e.targetSalinity) * 10).rounded() / 10 }
+    }
+    private func followSalt() {
+        guard let key = currentFreshKey, key != freshKey else { return }
+        wcFresh = freshDefault(parameter)
+        for (k, e) in entered where e.wcFresh != nil {
+            if let p = Parameter(rawValue: k) { entered[k]?.wcFresh = freshDefault(p) }
+        }
+        freshKey = key
     }
 
     /// The last inputs for the current value, otherwise the measured values (the water change amount stays as entered).
@@ -1023,9 +1049,7 @@ struct DosingView: View {
         }
         if let e = dataStore.basicSettings {
             wcLiters = e.waterChangeLiters
-            if let d = dataStore.salts.first(where: { $0.id == e.defaultSalt })?.resolved(dataStore.saltDataSet)?.data {
-                wcFresh = d[parameter].map { $0 * SaltCalculator.factor(salinity: e.targetSalinity) }
-            }
+            wcFresh = freshDefault(parameter)
         }
     }
 }
