@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.12.0-beta.8
+
+- **Dosing calculator:** mark products as favourites, search in the product picker, the form last chosen for a product comes back,
+  and the fresh water follows the water-change salt.
+- **Dissolve a tank** with its date: readable, but no longer changed; the history ends on that day.
+- **Compare two values** in the history, each on its own axis or as position in the target range.
+- **What's new** in the help, with a notice after an update; links to reefvista.com and the source code.
+- Values entered on another device appear when you come back to the app.
+
 ## 2026.12.0-beta.7
 
 - **Anonymous usage statistics** (off by default): the app asks once whether you want to take part. If you say yes, ReefVista

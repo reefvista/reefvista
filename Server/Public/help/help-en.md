@@ -386,6 +386,16 @@ Italian and English are partly machine-translated. Please report the mistake and
 
 What changed from version to version, the newest first. After an update the app points you to this page once.
 
+## 2026.12.0 Beta 8
+
+- **Favourites in the dosing calculator:** the star next to the product marks favourites; they appear as a folder at the top of the picker, on every device.
+- **Search in the product picker:** a search field in the web app's menu, “Search …” or ⌘F in the Mac app.
+- The calculator remembers the **form per product**, and the **fresh water** values follow the water-change salt (one decimal). Product names come without the form.
+- **Dissolve a tank:** a tank that no longer exists is marked with the day it was dissolved. It stays readable, comes last in the picker and no longer changes; history and charts end on that day.
+- **Compare two values in the history:** fixed pairs or free choice, each value on its own axis with its target range, or both as position in their target range.
+- **What's new** like this page, with a notice after every update, and links to reefvista.com and the source code.
+- Values you enter on another device appear as soon as you come back to the app.
+
 ## 2026.12.0 Beta 7
 
 - **Tidier settings:** every section can be opened and closed.

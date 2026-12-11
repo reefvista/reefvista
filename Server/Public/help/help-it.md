@@ -386,6 +386,16 @@ Italiano e inglese sono in parte tradotti automaticamente. Segnala pure l'errore
 
 Cosa è cambiato da una versione all'altra, la più recente in alto. Dopo un aggiornamento l'app ti segnala una volta questa pagina.
 
+## 2026.12.0 Beta 8
+
+- **Preferiti nel calcolatore di dosaggio:** con la stella accanto al prodotto segni i preferiti; compaiono come cartella in cima alla scelta, su tutti i dispositivi.
+- **Ricerca nella scelta del prodotto:** nell'app web un campo di ricerca nel menu, nell'app per Mac «Cerca …» o ⌘F.
+- Il calcolatore ricorda la **forma per prodotto** e i valori dell'**acqua nuova** seguono il sale del cambio d'acqua (un decimale). I nomi dei prodotti sono senza la forma.
+- **Dismettere una vasca:** una vasca che non esiste più si segna con il giorno della dismissione. Resta consultabile, va in fondo alla scelta e non si modifica più; andamento e grafici finiscono quel giorno.
+- **Confrontare due valori nell'andamento:** coppie fisse o scelta libera, ogni valore con il proprio asse e intervallo obiettivo, oppure entrambi come posizione nell'intervallo.
+- **Novità** come questa pagina, con un avviso dopo ogni aggiornamento, e link a reefvista.com e al codice sorgente.
+- I valori inseriti su un altro dispositivo compaiono appena torni all'app.
+
 ## 2026.12.0 Beta 7
 
 - **Impostazioni più ordinate:** ogni sezione si può aprire e chiudere.

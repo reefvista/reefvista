@@ -388,6 +388,16 @@ Italienisch und Englisch sind teils maschinell übersetzt. Melde den Fehler gern
 
 Was sich von Version zu Version geändert hat, die neueste oben. Nach einem Update weist dich die App einmal auf diese Seite hin.
 
+## 2026.12.0 Beta 8
+
+- **Favoriten im Dosierrechner:** Mit dem Stern neben dem Mittel markierst du Favoriten; sie stehen als Ordner oben in der Auswahl, auf allen Geräten.
+- **Suche in der Mittelauswahl:** In der Web-App ein Suchfeld im Menü, in der Mac-App „Suchen …“ oder ⌘F.
+- Der Dosierrechner merkt sich die **Form je Mittel**, und die Werte im **Frischwasser** folgen dem Wasserwechsel-Salz (eine Nachkommastelle). Die Mittelnamen kommen ohne Form aus.
+- **Becken auflösen:** Ein Becken, das es nicht mehr gibt, markierst du mit dem Tag der Auflösung. Es bleibt lesbar, steht in der Auswahl hinten und lässt sich nicht mehr ändern; Verlauf und Diagramme enden an diesem Tag.
+- **Zwei Werte im Verlauf vergleichen:** feste Paare oder freie Auswahl, jeder Wert mit eigener Achse und Zielbereich, oder beide als Lage im Zielbereich.
+- **Neuigkeiten** wie diese Seite, mit einem Hinweis nach jedem Update, und Links zu reefvista.com und zum Quellcode.
+- Werte, die du auf einem anderen Gerät einträgst, erscheinen, sobald du zur App zurückkehrst.
+
 ## 2026.12.0 Beta 7
 
 - **Einstellungen übersichtlicher:** Jeder Abschnitt lässt sich auf- und zuklappen.
