@@ -38,6 +38,16 @@ the tag `beta`). The final 2026.12.0 follows at the end of December.
   place in the settings.
 - **Number of backups kept** set in the app (daily and by hand, at least 7); it stays through updates.
 - Water test instructions for the eleven marine test kits of Elos.
+- **Dosing calculator:** mark products as favourites (a folder at the top of the product menu, on every device), search in the
+  product picker (“Search …” and ⌘F on the Mac), the form last chosen for a product comes back, and the values of the fresh water
+  follow the water-change salt (one decimal). Product names without the form.
+- **Dissolve a tank** with its date: it stays readable and comes last in the tank picker, but no longer changes; history and charts
+  end on that day.
+- **Compare two values** in the history: fixed pairs or any two values, each on its own axis with its target range, or both as
+  position in their target range.
+- **What's new** in the help: after an update the apps point to it once. A newer version shows at the top of the app, with
+  “Install now” where the server installs it itself. Links to reefvista.com and the source code.
+- Values entered on another device appear when you come back to the app; a Mac app left open learns of new versions on its own.
 - Numbers and dates in the device's region format; imperial units on request (°F, US gallons, inches, pounds).
 - **ICP analyses** from Fauna Marin, Tropic Marin and ATI (share link or the labs' CSV export). Every imported analysis is a row
   of its own in the measurement list; linked to your own measurement of the same sample, it shows your home tests beside the lab

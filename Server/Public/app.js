@@ -670,6 +670,19 @@ document.addEventListener('visibilitychange', async () => {
 const versionLabel = () => S.version?.label || S.version?.version || '';
 function newsBar() {
   const bar = $('#newsbar'); if (!bar) return;
+  // a later version found by the update check (since 2026-12-12): at the top of every view, with „Install now“ where the server
+  // can install it itself, otherwise the way to update; ✕ hides it until the next version
+  const u = S.update, later = u?.newer && u.latest && loadLocal('updateDismissed') !== u.latest.label ? u.latest : null;
+  if (later) {
+    const running = u.install?.state === 'running';
+    bar.hidden = false;
+    bar.innerHTML = `<div class="tankbar-inner"><div class="newsbar-card update-card"><span id="update-bar-text">${running ? T('update.installRunning', { version: esc(u.install.label) })
+      : T('update.overview', { version: `<span class="version">${esc(later.label)}</span>` })}</span>
+      ${running ? '' : u.canInstall ? `<button type="button" class="button primary" id="update-bar-install">${T('update.installNow')}</button>` : `<a href="#settings">${T('update.howTo')}</a>`}
+      ${webUrl(later.url) ? `<a href="${esc(webUrl(later.url))}" target="_blank" rel="noopener">${T('update.releasePage')}</a>` : ''}
+      <button type="button" class="news-close" id="update-bar-close" ${iconLabel(T('news.dismiss'))}>✕</button></div></div>`;
+    return;
+  }
   const v = versionLabel(), seen = loadLocal('seenVersion');
   if (v && seen == null) save('seenVersion', v);
   bar.hidden = !v || seen == null || seen === v;
@@ -677,6 +690,12 @@ function newsBar() {
     <a href="#help/news" class="news-open">${T('news.show')}</a><button type="button" class="news-close" ${iconLabel(T('news.dismiss'))}>✕</button></div></div>`;
 }
 $('#newsbar')?.addEventListener('click', ev => {
+  if (ev.target.closest('#update-bar-install')) {
+    const note = text => { const t = $('#update-bar-text'); if (t) t.textContent = text; };
+    if (installUpdate(note, e => { note(e.message); ev.target.disabled = false; })) ev.target.disabled = true;
+    return;
+  }
+  if (ev.target.closest('#update-bar-close')) { save('updateDismissed', S.update?.latest?.label); newsBar(); return; }
   if (!ev.target.closest('.news-open, .news-close')) return;
   save('seenVersion', versionLabel()); $('#newsbar').hidden = true;
 });
@@ -765,11 +784,17 @@ let arrangingTiles = false;   // Arrange mode of the overview
 window.addEventListener('hashchange', () => { if (!['', '#', '#overview'].includes(location.hash)) arrangingTiles = false; });
 
 // ---------- Update check (since 2026-12-08, voluntary) ----------
-/** Notice above the overview when the check found a later version. */
-function updateNotice() {
+/** Starts the update on the server after a question; `note` shows the progress (Settings → Data or the bar at the top). */
+function installUpdate(note, onFail) {
   const u = S.update;
-  if (!u?.newer || !u.latest) return '';
-  return `<div class="message info update-notice">${T('update.overview', { version: esc(u.latest.label) })} <a href="${esc(webUrl(u.latest.url) || '#settings')}" target="_blank" rel="noopener">${T('update.releasePage')}</a> · <a href="#settings">${T('update.howTo')}</a></div>`;
+  if (!confirm(T('update.installConfirm', { version: u.latest.label }))) return false;
+  note(T('update.installLoading'));
+  api('update/install', { method: 'POST' }).then(state => {
+    S.update = state;
+    note(T('update.installStarted', { version: state.install?.label || u.latest.label }));
+    waitForUpdate();
+  }).catch(onFail);
+  return true;
 }
 /** Switches and state under Settings → Data; in the Home Assistant add-on only the hint that Home Assistant offers updates. */
 function updateSettingsHtml(u) {
@@ -800,17 +825,9 @@ function updateSettingsEvents() {
   $('#e-update-on')?.addEventListener('change', ev => api('update', { method: 'PUT', body: { enabled: ev.target.checked } }).then(show).catch(fail));
   $('#e-update-betas')?.addEventListener('change', ev => api('update', { method: 'PUT', body: { includeBetas: ev.target.checked } }).then(show).catch(fail));
   $('#e-update-check')?.addEventListener('click', ev => { ev.target.disabled = true; api('update/check', { method: 'POST' }).then(show).catch(e => { ev.target.disabled = false; fail(e); }); });
-  $('#e-update-install-now')?.addEventListener('click', ev => {
-    const u = S.update;
-    if (!confirm(T('update.installConfirm', { version: u.latest.label }))) return;
+  $('#e-update-install-now')?.addEventListener('click', () => {
     const note = text => { const m = $('#e-update-message'); if (m) m.innerHTML = messages([{ level: 'info', text }]); };
-    box.querySelectorAll('button, input').forEach(b => { b.disabled = true; });
-    note(T('update.installLoading'));
-    api('update/install', { method: 'POST' }).then(state => {
-      S.update = state;
-      note(T('update.installStarted', { version: state.install?.label || u.latest.label }));
-      waitForUpdate();
-    }).catch(e => { show(S.update); fail(e); });
+    if (installUpdate(note, e => { show(S.update); fail(e); })) box.querySelectorAll('button, input').forEach(b => { b.disabled = true; });
   });
 }
 /** After the start of an update: the server stops, install.sh swaps the files and starts it again. Asks until the update has
@@ -875,7 +892,7 @@ function overviewView(main) {
       ? `<div class="tile" data-id="${id}">${innerContent}<span class="tile-handle"><button type="button" class="arrow" data-r="-1" aria-label="${T('overview.moveForward', { name: esc(w.name) })}" title="${T('overview.moveForward', { name: esc(w.name) })}">‹</button><span class="handle" title="${T('overview.dragMove')}" aria-hidden="true">⠿</span><button type="button" class="arrow" data-r="1" aria-label="${T('overview.moveBack', { name: esc(w.name) })}" title="${T('overview.moveBack', { name: esc(w.name) })}">›</button></span></div>`
       : `<a class="tile" data-id="${id}" href="#history/${id}">${innerContent}</a>`;
   }).join('');
-  main.innerHTML = `${updateNotice()}${usageQuestion()}
+  main.innerHTML = `${usageQuestion()}
     ${currentTank()?.dissolvedOn ? `<div class="message info">${T('tanks.dissolvedNotice', { date: isoDate(currentTank().dissolvedOn) })}</div>` : ''}
     <div class="head"><div><h1>${esc(e.tankName)} ${helpLink('overview')}</h1><p class="subtitle">${T('common.litresEffective', { v: waterVolume(e.volume) })} · ${T('overview.measurementCount', { n: u.measurementCount })}${latest ? ` · ${T('overview.latestOn', { time: dateTime(latest.time) })}` : ''}</p></div>
     <div class="row" style="margin:0">${arranging

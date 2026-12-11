@@ -1559,7 +1559,6 @@ struct UpdateCheckSection: View {
     @State private var busy = false
     @State private var failure: String?
     @State private var asking = false
-    @State private var progress: String?
     private struct Switches: Encodable { var enabled: Bool?; var includeBetas: Bool? }
 
     var body: some View {
@@ -1585,7 +1584,7 @@ struct UpdateCheckSection: View {
                             Button(tr("update.installNow")) { install() }
                         }
                 }
-                if let progress { Text(progress).foregroundStyle(.secondary) }
+                if let progress = dataStore.updateProgress { Text(progress).foregroundStyle(.secondary) }
                 if let failure { Text(failure).foregroundStyle(.red) }
             }
         }
@@ -1617,34 +1616,12 @@ struct UpdateCheckSection: View {
         }
     }
 
-    /// Starts the update on the server, then asks until the server's next start has settled it (installed or failed) and loads
-    /// everything again from the new server (like `waitForUpdate` in app.js).
+    /// Starts the update on the server (`DataStore.installUpdate`, also used by the bar at the top).
     private func install() {
         busy = true
-        progress = tr("update.installLoading")
         Task {
             defer { busy = false }
-            do {
-                let state: UpdateState = try await dataStore.api.send("update/install", method: "POST", Switches())
-                dataStore.updateState = state
-                failure = nil
-                progress = tr("update.installStarted", ["version": state.install?.label ?? state.latest?.label ?? ""])
-            } catch {
-                progress = nil
-                failure = error.localizedDescription
-                return
-            }
-            let until = Date().addingTimeInterval(10 * 60)
-            try? await Task.sleep(for: .seconds(5))
-            while Date() < until {
-                if let u: UpdateState = try? await dataStore.api.get("update"), let i = u.install, i.state != "running" {
-                    progress = nil
-                    await dataStore.load(reconnect: true)
-                    return
-                }
-                try? await Task.sleep(for: .seconds(3))
-            }
-            progress = nil
+            do { try await dataStore.installUpdate(); failure = nil } catch { failure = error.localizedDescription }
         }
     }
 
