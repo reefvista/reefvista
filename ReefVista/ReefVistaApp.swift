@@ -299,7 +299,13 @@ struct ContentView: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            Task { await dataStore.refreshUpdateState() }
+            Task {
+                await dataStore.appBecameActive()   // readings entered on another device meanwhile
+                await dataStore.refreshUpdateState()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
+            dataStore.appResigned()
         }
         .sheet(isPresented: $setupShown) { SetupView().environment(dataStore) }
         .sheet(item: $dataStore.entryForm) { m in
