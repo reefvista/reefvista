@@ -42,7 +42,7 @@ struct SettingsView: View {
         [("tanks", tr("tanks.title")), ("tank", tr("common.tank")), ("dosing", tr("settings.dosing")), ("waterChange", tr("common.waterChange")),
          ("testParameters", tr("settings.testParameters")), ("agents", tr("common.product")), ("ownAdditives", tr("additive.groupOwn")),
          ("limits", tr("settings.limits")),
-         ("salts", tr("settings.salts")), ("login", tr("settings.loginSection")), ("exchange", tr("exchange.title")), ("mcp", tr("mcp.title")), ("backup", tr("backup.title")), ("usage", tr("usage.title"))]
+         ("salts", tr("settings.salts")), ("login", tr("settings.loginSection")), ("exchange", tr("exchange.title")), ("mcp", tr("mcp.title")), ("backup", tr("backup.title")), ("usage", tr("usage.title")), ("data", tr("settings.data"))]
     }
 
     var body: some View {
@@ -63,7 +63,7 @@ struct SettingsView: View {
                         Divider()
                         let anyClosed = !CollapsedSections.ids(collapsedRaw).isEmpty
                         Button(tr(anyClosed ? "settings.expandAll" : "settings.collapseAll")) {
-                            CollapsedSections.setAll(Self.sections.map(\.0) + ["data"], closed: !anyClosed)
+                            CollapsedSections.setAll(Self.sections.map(\.0), closed: !anyClosed)
                         }
                     } label: { Label(tr("settings.section"), systemImage: "list.bullet.indent").labelStyle(.titleAndIcon) }
                     .help(tr("settings.jumpToSection"))

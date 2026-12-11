@@ -291,6 +291,16 @@ struct ContentView: View {
             }
             await dataStore.load()
         }
+        // the server checks for new versions about once a day: look at its result every 3 hours and when the app comes to the front
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(3 * 3600))
+                await dataStore.refreshUpdateState()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { await dataStore.refreshUpdateState() }
+        }
         .sheet(isPresented: $setupShown) { SetupView().environment(dataStore) }
         .sheet(item: $dataStore.entryForm) { m in
             MeasurementForm(measurement: m)
