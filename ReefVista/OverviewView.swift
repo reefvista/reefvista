@@ -19,6 +19,11 @@ struct OverviewView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     UsageQuestion()
+                    // dissolved tank (since 2026-12-11): read-only until it is in use again
+                    if let d = dataStore.currentTank?.dissolvedOn {
+                        Label(tr("tanks.dissolvedNotice", ["date": isoDateText(d) ?? d]), systemImage: "archivebox")
+                            .foregroundStyle(.secondary)
+                    }
                     Text(tr("common.litresEffective", ["v": Units.volumeText(e.volume)]) + " · " + tr("overview.measurementCount", ["n": "\(dataStore.measurements.count)"])
                          + (dataStore.latestMeasurement.map { " · " + tr("overview.latestOn", ["date": dateTimeText($0.time)]) } ?? ""))
                         .foregroundStyle(.secondary)
@@ -100,6 +105,7 @@ struct OverviewView: View {
                 ToolbarElement(placement: .primaryAction) {
                     Button { dataStore.entryForm = MeasurementRecord(time: Date().timeIntervalSince1970) } label: { Label(tr("common.newMeasurement"), systemImage: "plus") }
                         .help(tr("common.newMeasurement"))
+                        .disabled(dataStore.tankDissolved)
                 }
             }
         }

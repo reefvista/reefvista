@@ -462,7 +462,7 @@ public struct CurrentDosing: Codable, Sendable, Equatable {
 
 /// App settings (one JSON document in the table `setting`).
 public struct AppSettings: Codable, Sendable, Equatable {
-    enum CodingKeys: String, CodingKey { case tankName, volume, agent, limits, maxSalinityPerDay, defaultSalt, saltDataSet, waterChangeLiters, batchLiters, waterChangeIntervalDays, targetSalinity, favoriteTests, favoriteProducts, tileOrder, dosings, tankParts, volumeCalculated, icpRangeSource, logTestResults, tankType, setupDate }
+    enum CodingKeys: String, CodingKey { case tankName, volume, agent, limits, maxSalinityPerDay, defaultSalt, saltDataSet, waterChangeLiters, batchLiters, waterChangeIntervalDays, targetSalinity, favoriteTests, favoriteProducts, tileOrder, dosings, tankParts, volumeCalculated, icpRangeSource, logTestResults, tankType, setupDate, dissolvedOn }
     /// Neutral defaults of a new installation (no personal values in the code): one tank with 100 l, weekly 10 l water
     /// change, no ongoing dosing. Not calculation constants; everything is changed in the settings.
     public var tankName = T("tank.defaultName")
@@ -504,6 +504,9 @@ public struct AppSettings: Codable, Sendable, Equatable {
     /// the tank was set up (ISO date, for tables by tank age). Per tank, since 2026-11-29.
     public var tankType: String?
     public var setupDate: String?
+    /// Day the tank was dissolved (ISO date, per tank, since 2026-12-11); nil = in use. A dissolved tank stays visible but read-only
+    /// until this is removed again.
+    public var dissolvedOn: String?
 
     public init() { dosings = CurrentDosing.defaults }
 
@@ -523,7 +526,7 @@ public struct AppSettings: Codable, Sendable, Equatable {
     /// Fields that belong to one tank (stored in `tank.settings`); all others apply to every tank (`setting` 'app').
     public static let tankKeys = ["tankName", "volume", "tankParts", "volumeCalculated", "dosings",
                                   "waterChangeLiters", "batchLiters", "waterChangeIntervalDays", "targetSalinity", "defaultSalt",
-                                  "tankType", "setupDate"]
+                                  "tankType", "setupDate", "dissolvedOn"]
 
     /// Settings of a new tank: one part with the given volume, no ongoing dosing; water change, target salinity
     /// and salt as in `template` (the tank selected so far), so a new tank starts with the usual habits.
@@ -534,6 +537,7 @@ public struct AppSettings: Codable, Sendable, Equatable {
         e.volumeCalculated = true
         e.dosings = []
         e.setupDate = nil   // the new tank's own date; the tank type stays like the template
+        e.dissolvedOn = nil
         e.reconcile()
         return e
     }
@@ -602,6 +606,7 @@ public struct AppSettings: Codable, Sendable, Equatable {
         logTestResults = try c.decodeIfPresent(Bool.self, forKey: .logTestResults) ?? v.logTestResults
         tankType = (try c.decodeIfPresent(String.self, forKey: .tankType)).flatMap { Additive.TankType(rawValue: $0)?.rawValue }
         setupDate = (try c.decodeIfPresent(String.self, forKey: .setupDate)).flatMap { ISO8601DateFormatter.dateOnly.date(from: String($0.prefix(10))) != nil ? String($0.prefix(10)) : nil }
+        dissolvedOn = (try c.decodeIfPresent(String.self, forKey: .dissolvedOn)).flatMap { ISO8601DateFormatter.dateOnly.date(from: String($0.prefix(10))) != nil ? String($0.prefix(10)) : nil }
     }
 }
 
@@ -634,7 +639,7 @@ public struct Seed: Codable, Sendable {
 
 /// A tank in the list of tanks (`GET /api/tanks`, `tanks` in the overview).
 public struct Tank: Codable, Sendable, Equatable {
-    enum CodingKeys: String, CodingKey { case id, name, sortOrder, volume, measurementCount, icpCount }
+    enum CodingKeys: String, CodingKey { case id, name, sortOrder, volume, measurementCount, icpCount, dissolvedOn }
     public var id: Int
     public var name: String
     public var sortOrder: Int
@@ -642,6 +647,8 @@ public struct Tank: Codable, Sendable, Equatable {
     public var volume: Double
     public var measurementCount: Int
     public var icpCount: Int
+    /// ISO date the tank was dissolved (since 2026-12-11); nil = in use.
+    public var dissolvedOn: String? = nil
 }
 
 extension CodingUserInfoKey {

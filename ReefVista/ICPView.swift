@@ -452,7 +452,7 @@ struct ICPElementHistory: View {
                         }
                         .toggleStyle(.checkbox)
                         HistoryChart(points: points, name: e.name, unit: e.unit, decimals: decimals,
-                                        min: latest?.idealMin, max: latest?.idealMax, since: nil,
+                                        min: latest?.idealMin, max: latest?.idealMax, since: nil, until: dataStore.historyEnd,
                                         icpLine: line, trend: trend,
                                         trendDecimals: linearTrend(points.map { ($0.time, $0.value) }).map { g in
                                             // Decimal places by magnitude of the displayed slope (per month if < 180 days, otherwise per year)

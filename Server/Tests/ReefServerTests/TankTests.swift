@@ -12,6 +12,57 @@ private func temporaryDB() -> String {
 
 @Suite("Tanks")
 struct TankTests {
+    /// A dissolved tank (since 2026-12-11) stays readable, comes last in the list and refuses changes until it is in use again.
+    @Test func dissolvedTankIsReadOnly() async throws {
+        let store = try Store(pathname: temporaryDB())
+        let app = Application(router: API.router(store: store, publicDir: nil, access: .noLogin))
+        try await app.test(.router) { client in
+            let old = try await client.execute(uri: "/api/tanks", method: .post, body: ByteBuffer(string: #"{"name":"Altbecken","volume":80}"#)) { r in
+                try JSONDecoder().decode(Tank.self, from: Data(buffer: r.body)).id
+            }
+            let header: HTTPFields = [HTTPField.Name("X-Tank")!: "\(old)"]
+            let measured = try await client.execute(uri: "/api/measurements", method: .post, headers: header,
+                                                    body: ByteBuffer(string: #"{"time":1700000000,"kh":7.5}"#)) { r in
+                try JSONDecoder().decode(MeasurementRecord.self, from: Data(buffer: r.body)).id!
+            }
+            var e = try await store.settings(tank: old)
+            e.dissolvedOn = "2026-11-30"
+            try await client.execute(uri: "/api/settings", method: .put, headers: header, body: ByteBuffer(bytes: try JSONEncoder().encode(e))) { r in
+                #expect(r.status == .ok)
+            }
+            try await client.execute(uri: "/api/tanks", method: .get) { r in
+                let tanks = try JSONDecoder().decode([Tank].self, from: Data(buffer: r.body))
+                #expect(tanks.last?.id == old && tanks.last?.dissolvedOn == "2026-11-30" && tanks.first?.dissolvedOn == nil)
+            }
+            // readable, but no new or changed measurements, no notes and no tank changes
+            try await client.execute(uri: "/api/measurements", method: .get, headers: header) { r in #expect(r.status == .ok) }
+            try await client.execute(uri: "/api/measurements", method: .post, headers: header, body: ByteBuffer(string: #"{"time":1700100000,"kh":7.8}"#)) { r in
+                #expect(r.status == .conflict)
+            }
+            try await client.execute(uri: "/api/measurements/\(measured)", method: .delete) { r in #expect(r.status == .conflict) }
+            var renamed = e
+            renamed.tankName = "Neuer Name"
+            try await client.execute(uri: "/api/settings", method: .put, headers: header, body: ByteBuffer(bytes: try JSONEncoder().encode(renamed))) { r in
+                #expect(r.status == .conflict)
+            }
+            // the settings of all tanks still change while it is shown
+            var global = e
+            global.favoriteTests = ["salifert-kh"]
+            try await client.execute(uri: "/api/settings", method: .put, headers: header, body: ByteBuffer(bytes: try JSONEncoder().encode(global))) { r in
+                #expect(r.status == .ok)
+            }
+            // back in use: writable again
+            var active = global
+            active.dissolvedOn = nil
+            try await client.execute(uri: "/api/settings", method: .put, headers: header, body: ByteBuffer(bytes: try JSONEncoder().encode(active))) { r in
+                #expect(r.status == .ok)
+            }
+            try await client.execute(uri: "/api/measurements", method: .post, headers: header, body: ByteBuffer(string: #"{"time":1700100000,"kh":7.8}"#)) { r in
+                #expect(r.status == .created)
+            }
+        }
+    }
+
     /// Favourite dosing products (since 2026-12-11) are saved and apply to every tank, like the favourite tests.
     @Test func favoriteProductsForAllTanks() async throws {
         let store = try Store(pathname: temporaryDB())

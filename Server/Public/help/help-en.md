@@ -211,7 +211,7 @@ The settings are divided into sections; at the top you jump straight to each one
 In the Mac app these are in the settings window (⌘,), together with the connection to the server.
 
 ## Per tank
-- **Manage tanks:** add, show and delete tanks. Deleting a tank also deletes its measurements and ICP analyses.
+- **Manage tanks:** add, show and delete tanks. Deleting a tank also deletes its measurements and ICP analyses. A tank that no longer exists can be **dissolved** instead (with the day it was dissolved): it keeps all its data, appears last in the tank picker with “(dissolved)” and is read-only. History and charts end on the day it was dissolved; “3 months” are then the three months before. “Put back in use” makes it editable again.
 - **Tank:** name, tank type, set-up date and the volume from its parts. For each part you enter the volume or calculate it **from dimensions**: length, width and water level, measured inside or outside, glass thickness, baffles and a **Deduction** for rock, substrate and equipment (the ⓘ gives guide values).
 - **Current dosing:** what you dose regularly. **+ From catalogue** picks a product with form and components, **+ Own product** a free entry. For each component you give amount and rhythm (per day or per week); ↑ ↓ orders the list. **Record as note** writes the dosing and the changes since last time as a note with the measurements.
 - **Water change:** amount, interval, mixed batch, target salinity and salt. The app shows the share per week.

@@ -211,7 +211,7 @@ Le impostazioni sono divise in sezioni; in alto salti direttamente a ciascuna. L
 Nell'app per Mac queste cose si trovano nella finestra delle impostazioni (⌘,), insieme alla connessione al server.
 
 ## Per vasca
-- **Gestione vasche:** creare, mostrare ed eliminare vasche. Eliminando una vasca si eliminano anche le sue misurazioni e analisi ICP.
+- **Gestione vasche:** creare, mostrare ed eliminare vasche. Eliminando una vasca si eliminano anche le sue misurazioni e analisi ICP. Una vasca che non esiste più puoi invece **dismetterla** (con il giorno della dismissione): resta con tutti i dati, compare in fondo alla scelta con «(dismessa)» ed è solo in lettura. Andamento e grafici finiscono il giorno della dismissione; «3 mesi» sono allora i tre mesi prima. Con «Riattiva» puoi modificarla di nuovo.
 - **Vasca:** nome, tipo di vasca, data di allestimento e il volume dalle sue parti. Per ogni parte inserisci il volume o lo calcoli **dalle misure**: lunghezza, larghezza e livello dell'acqua, misurati all'interno o all'esterno, spessore del vetro, separatori e una **detrazione** per rocce, fondo e tecnica (la ⓘ indica valori orientativi).
 - **Dosaggio in corso:** ciò che dosi regolarmente. **+ Dal catalogo** sceglie un prodotto con forma e componenti, **+ Prodotto proprio** una voce libera. Per ogni componente indichi quantità e ritmo (al giorno o alla settimana); con ↑ ↓ ordini l'elenco. **Salva come nota** scrive il dosaggio e le modifiche dall'ultima volta come nota tra le misurazioni.
 - **Cambio d'acqua:** quantità, intervallo, quantità preparata, salinità obiettivo e sale. L'app mostra la quota settimanale.

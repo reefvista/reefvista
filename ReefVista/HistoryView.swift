@@ -21,19 +21,22 @@ struct HistoryView: View {
         let values = dataStore.historyValues
         let id = values.contains(dataStore.historyValue) ? dataStore.historyValue : (values.first ?? "calcium")
         if let w = dataStore.parameters[id] {
-            let since = period > 0 ? Date().timeIntervalSince1970 - Double(period) * 86400 : 0
+            // up to now, or to the day a dissolved tank was dissolved (since 2026-12-11)
+            let end = dataStore.historyEnd
+            let since = period > 0 ? end - Double(period) * 86400 : 0
+            let inRange = { (t: Double) in t >= since && t <= end }
             let icpAll = dataStore.icpPoints(id)
             // Own measurements; measurements from ICP analyses are added (marked) only via the toggle
-            let own = dataStore.measurements.filter { $0.time >= since && $0.source != "icp" }
+            let own = dataStore.measurements.filter { inRange($0.time) && $0.source != "icp" }
                 .compactMap { m in m.value(id).map { DataStore.Point(time: m.time, value: $0, measurement: m) } }
             // Phosphate and silicate: a lab value as a series of its own (DataStore.labSeries), for comparison with the home tests
             let totalAll = dataStore.labSeriesPoints(id)
             let seriesText = DataStore.labSeries[id]?.text ?? ""
             let totalOnBinding = id == "sio4" ? $siliconOn : $totalPhosphateOn
             let totalOn = totalOnBinding.wrappedValue
-            let points = ((own + (icpOn ? icpAll.filter { $0.time >= since } : []))
+            let points = ((own + (icpOn ? icpAll.filter { inRange($0.time) } : []))
                 .map { p in var p = p; p.range = dataStore.range(id, p.icp ?? dataStore.icpAnalysis(of: p.measurement), p.value); return p }
-                + (totalOn ? totalAll.filter { $0.time >= since } : [])).sorted { $0.time < $1.time }
+                + (totalOn ? totalAll.filter { inRange($0.time) } : [])).sorted { $0.time < $1.time }
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
@@ -48,7 +51,7 @@ struct HistoryView: View {
                     }
                     GroupBox {
                         HistoryChart(points: points, name: w.name, unit: w.unit, decimals: w.decimals,
-                                        min: w.min, max: w.max, since: since > 0 ? since : nil, icpLine: icpOn && icpLine, trend: trendOn)
+                                        min: w.min, max: w.max, since: since > 0 ? since : nil, until: end, icpLine: icpOn && icpLine, trend: trendOn)
                             .scaledFrame(nil, 320)
                             .padding(6)
                     }
@@ -142,6 +145,8 @@ struct HistoryChart: View {
     let max: Double?
     /// Start of the period (Unix time); `nil` = from the first point.
     let since: Double?
+    /// End of the time axis (since 2026-12-11): the day a dissolved tank was dissolved; nil = now
+    var until: Double? = nil
     /// Connect ICP points with a line (ICP history per element)
     var icpLine = false
     /// Trend line: regression over all points, slope per year in the legend
@@ -160,7 +165,7 @@ struct HistoryChart: View {
             let total = points.filter { $0.total != nil }, trendPoints = points.filter { $0.total == nil }
             let totalLabs = Array(Set(total.compactMap(\.lab))).sorted()
             let t0 = Date(timeIntervalSince1970: since ?? points.first!.time)
-            let t1 = Swift.max(points.last!.date, Date())
+            let t1 = Swift.max(points.last!.date, until.map { Date(timeIntervalSince1970: $0) } ?? Date())
             let values = points.map(\.value) + [min, max].compactMap { $0 }
             let lo = values.min()!, hi = values.max()!
             let pad = (hi - lo) * 0.08 == 0 ? Swift.max(abs(hi) * 0.02, 1) : (hi - lo) * 0.08

@@ -593,13 +593,17 @@ nonisolated struct AdditionalParameter: Codable, Sendable, Equatable {
 
 /// A tank in the list of tanks (`GET /api/tanks`, `tanks` in the overview).
 nonisolated struct TankInfo: Codable, Sendable, Identifiable, Hashable {
-    enum CodingKeys: String, CodingKey { case id, name, sortOrder, volume, measurementCount, icpCount }
+    enum CodingKeys: String, CodingKey { case id, name, sortOrder, volume, measurementCount, icpCount, dissolvedOn }
     var id: Int
     var name: String
     var sortOrder: Int
     var volume: Double
     var measurementCount: Int
     var icpCount: Int
+    /// ISO day the tank was dissolved (since 2026-12-11): read-only and listed last; nil = in use (also on older servers).
+    var dissolvedOn: String?
+    /// Name with „(dissolved)“ for pickers.
+    var label: String { dissolvedOn == nil ? name : "\(name) (\(tr("tanks.dissolvedShort")))" }
 }
 
 

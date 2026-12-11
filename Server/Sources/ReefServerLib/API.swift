@@ -291,6 +291,7 @@ public enum API {
         api.put("measurements/:id") { req, ctx -> MeasurementRecord in
             let id = try ctx.parameters.require("id", as: Int.self)
             var m = try await req.decode(as: MeasurementRecord.self, context: ctx)
+            try await refuseDissolved(store, try await store.measurement(id: id)?.tankId)
             m.salinityCalculated = nil
             m.cleanAdditional()
             guard m.hasValues || m.hasNote else { throw HTTPError(.badRequest, message: T("measurements.enterOneValue")) }
@@ -299,6 +300,7 @@ public enum API {
         }
         api.delete("measurements/:id") { _, ctx -> HTTPResponse.Status in
             let id = try ctx.parameters.require("id", as: Int.self)
+            try await refuseDissolved(store, try await store.measurement(id: id)?.tankId)
             return try await store.deleteMeasurement(id: id) ? .noContent : .notFound
         }
 
@@ -320,8 +322,16 @@ public enum API {
         // Settings
         api.get("settings") { req, _ in try await store.settings(tank: try await tankId(store, req)) }
         api.put("settings") { req, ctx -> AppSettings in
-            let tank = try await writeTankId(store, req)
+            let tank = try await writeTankId(store, req, allowDissolved: true)
             var e = try await req.decode(as: AppSettings.self, context: ctx)
+            // a dissolved tank: only putting it back in use, the settings of all tanks and the date itself may change (since 2026-12-11)
+            let before = try await store.settings(tank: tank)
+            if before.dissolvedOn != nil, e.dissolvedOn != nil {
+                let old = try Store.dictionary(before), new = try Store.dictionary(e)
+                for k in AppSettings.tankKeys where k != "dissolvedOn" && !sameJSON(old[k], new[k]) {
+                    throw HTTPError(.conflict, message: T("tank.dissolved"))
+                }
+            }
             e.dosings = e.dosings.filter { !$0.agent.trimmingCharacters(in: .whitespaces).isEmpty }
             e.reconcile()
             guard e.volume > 0 else {
@@ -474,6 +484,7 @@ public enum API {
         api.put("icp/:id/measurement") { req, ctx -> ICPAnalysis in
             let id = try ctx.parameters.require("id")
             let body = try await req.decode(as: ICPLinkRequest.self, context: ctx)
+            try await refuseDissolved(store, try await store.icpTankId(id))
             do {
                 guard let a = try await store.linkICP(id: id, measurementId: body.measurementId) else { throw HTTPError(.notFound) }
                 return a.withIdealRanges(try await store.icpIdealRanges(), source: try await store.settings().icpRangeSource)
@@ -483,6 +494,7 @@ public enum API {
         }
         api.delete("icp/:id") { _, ctx -> HTTPResponse.Status in
             let id = try ctx.parameters.require("id")
+            try await refuseDissolved(store, try await store.icpTankId(id))
             return try await store.deleteICP(id: id) ? .noContent : .notFound
         }
 
@@ -626,12 +638,24 @@ public enum API {
     /// Tank for a request that **writes** (since 2026-11-30, code review 16): a tank that was asked for but no longer exists (deleted on
     /// another device) is an error instead of silently the first tank – otherwise its settings or notes would land in another tank.
     /// Reading requests keep falling back to the first tank (wiki and other readers without a tank).
-    static func writeTankId(_ store: Store, _ req: Request, body: Int? = nil) async throws -> Int {
+    static func writeTankId(_ store: Store, _ req: Request, body: Int? = nil, allowDissolved: Bool = false) async throws -> Int {
         let requested = body ?? requestedTank(req)
         if let requested, try await !store.tankExists(requested) {
             throw HTTPError(.conflict, message: T("tank.gone"))
         }
-        return try await store.tankId(requested)
+        let tank = try await store.tankId(requested)
+        if !allowDissolved { try await refuseDissolved(store, tank) }
+        return tank
+    }
+    /// Two values decoded by JSONSerialization are the same (nested dictionaries and arrays included; missing = missing).
+    /// Compared as JSON text with sorted keys: works on Linux too, where `isEqual` (Objective-C) does not exist.
+    static func sameJSON(_ a: Any?, _ b: Any?) -> Bool {
+        let json = { (v: Any?) -> Data? in v.flatMap { try? JSONSerialization.data(withJSONObject: [$0], options: [.sortedKeys]) } }
+        return json(a) == json(b)
+    }
+    /// A dissolved tank is read-only (since 2026-12-11): new or changed measurements, notes and ICP analyses are refused with 409.
+    static func refuseDissolved(_ store: Store, _ tank: Int?) async throws {
+        if let tank, try await store.tankDissolved(tank) { throw HTTPError(.conflict, message: T("tank.dissolved")) }
     }
 
     // MARK: Shared by the HTTP API and the MCP server (MCP.swift)

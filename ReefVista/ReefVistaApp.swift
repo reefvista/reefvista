@@ -220,7 +220,7 @@ struct ReefVistaApp: App {
             CommandGroup(after: .newItem) {
                 Button(tr("common.newMeasurement")) { dataStore.entryForm = MeasurementRecord(time: Date().timeIntervalSince1970) }
                     .keyboardShortcut("n")
-                    .disabled(dataStore.loadState != .ready)
+                    .disabled(dataStore.loadState != .ready || dataStore.tankDissolved)
             }
             CommandGroup(after: .toolbar) {
                 Button(tr("common.reload")) { Task { await dataStore.load() } }
@@ -356,7 +356,7 @@ struct ContentView: View {
     @ViewBuilder private var tankPicker: some View {
         if dataStore.tanks.count > 1 {
             Picker(tr("tanks.tank"), selection: Binding(get: { dataStore.tankId ?? 0 }, set: { id in Task { await dataStore.switchTank(id) } })) {
-                ForEach(dataStore.tanks) { Text($0.name).tag($0.id) }
+                ForEach(dataStore.tanks) { Text($0.label).tag($0.id) }
             }
             .pickerStyle(.menu)
             .disabled(dataStore.offline)
