@@ -1181,6 +1181,7 @@ const historyValues = () => MAIN_VALUES.concat(['density'], additionalActive()).
 const pairName = (a, b) => `${S.parameters[a]?.name ?? a} · ${S.parameters[b]?.name ?? b}`;
 /** Row „Compare two values“: the fixed pairs whose values are switched on, the free choice, and in the pair view the single value. */
 function pairPickerHtml(values, current, single) {
+  if (values.length < 2) return '';
   const pairs = HISTORY_PAIRS.filter(([a, b]) => values.includes(a) && values.includes(b));
   const fixed = current && pairs.some(([a, b]) => a === current[0] && b === current[1]);
   const freeHref = current ? current.join('+') : `${single}+${values.find(v => v !== single)}`;
@@ -1202,12 +1203,13 @@ function historyPickerHtml(values, single, pair) {
     ${pairPickerHtml(values, pair, single)}
     <div class="field value-select"><select aria-label="${esc(T('history.chooseValue'))}">
       <optgroup label="${esc(T('history.singleValue'))}">${values.map(x => option(`#history/${x}`, S.parameters[x].name, !pair && x === single)).join('')}</optgroup>
-      <optgroup label="${esc(T('history.compareTwo').replace(/:$/, ''))}">${pairs.map(([a, b]) => option(`#history/${a}+${b}`, pairName(a, b), fixed && a === pair[0] && b === pair[1])).join('')}
-        ${option(`#history/${freeHref}`, T('history.freeChoice'), pair && !fixed)}</optgroup></select></div></div>`;
+      ${values.length < 2 ? '' : `<optgroup label="${esc(T('history.compareTwo').replace(/:$/, ''))}">${pairs.map(([a, b]) => option(`#history/${a}+${b}`, pairName(a, b), fixed && a === pair[0] && b === pair[1])).join('')}
+        ${option(`#history/${freeHref}`, T('history.freeChoice'), pair && !fixed)}</optgroup>`}</select></div></div>`;
 }
 
 function historyPairView(main, pair) {
   const values = historyValues();
+  if (values.length < 2) return historyView(main, values[0]);   // a pair needs two switched-on values
   let [a, b] = pair;
   if (!values.includes(a)) a = values[0];
   if (!values.includes(b) || b === a) b = values.find(v => v !== a);
@@ -1829,11 +1831,13 @@ function dosingView(main) {
   // The fresh-water values come from the water-change salt (since 2026-12-11): after another salt, target salinity or salt data set
   // they are taken from the new salt again, here and in the remembered inputs of every value
   const freshKey = [S.settings.defaultSalt, S.settings.targetSalinity, S.settings.saltDataSet].join('|');
-  if (D.freshKey !== freshKey) {
-    D.waterChangeFresh = saltValue(D.parameter);
-    for (const [p, m] of Object.entries(D.memo)) if ('waterChangeFresh' in m) m.waterChangeFresh = saltValue(p);
-    D.freshKey = freshKey;
+  // inputs saved before 2026-12-11 have no key yet: they keep what was typed, only a later change of salt or salinity takes effect;
+  // a salt without the value leaves the field as it is
+  if (D.freshKey !== undefined && D.freshKey !== freshKey) {
+    D.waterChangeFresh = saltValue(D.parameter) ?? D.waterChangeFresh;
+    for (const [p, m] of Object.entries(D.memo)) if ('waterChangeFresh' in m) m.waterChangeFresh = saltValue(p) ?? m.waterChangeFresh;
   }
+  D.freshKey = freshKey;
   const remember = () => { if (D.parameter) D.memo[D.parameter] = { ...D.memo[D.parameter], actual: D.actual, target: D.target, w1: D.w1, w2: D.w2, days: D.days, waterChangeFresh: D.waterChangeFresh }; };
   const showValues = () => {
     const m = D.memo[D.parameter], liters = D.waterChangeLiters;

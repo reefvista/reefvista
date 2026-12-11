@@ -103,7 +103,7 @@ final class DataStore {
         updateStateFetched = Date()
         if let state: UpdateState = try? await api.get("update") { updateState = state }
     }
-        /// The server is older than this app needs (lower API version, or too old to report one).
+    /// The server is older than this app needs (lower API version, or too old to report one).
     var serverTooOld: Bool { loadState == .ready && !offline && (serverVersion?.apiVersion ?? 0) < AppVersion.apiVersion }
     /// The server has a later version than this app (since 2026-12-02): a new Mac app is on the release page. Asks only the own server.
     /// Betas of one version are compared by their stage; a server before 2026-12-08 does not send its stage, then only the number counts.
@@ -177,7 +177,6 @@ final class DataStore {
         await switchTank(t.id)
     }
 
-    /// Deletes the tank shown with its measurements and ICP analyses, then shows the first remaining tank.
     /// The tank shown, and whether it was dissolved (since 2026-12-11): then it is read-only.
     var currentTank: TankInfo? { tanks.first { $0.id == tankId } }
     var tankDissolved: Bool { currentTank?.dissolvedOn != nil }
@@ -197,6 +196,7 @@ final class DataStore {
         await load()
     }
 
+    /// Deletes the tank shown with its measurements and ICP analyses, then shows the first remaining tank.
     func deleteTank() async throws {
         guard let id = tankId, let other = tanks.first(where: { $0.id != id }) else { return }
         try await api.performDelete("tanks/\(id)")
@@ -426,7 +426,9 @@ final class DataStore {
 
     private func sendQueueNow() async throws {
         queueError = nil
-        while let m = queue.first {
+        // an entry the server refuses (e.g. its tank was dissolved meanwhile) stays queued with its message; the others still go
+        // (since 2026-12-11, before one refused entry held up all after it)
+        for m in queue {
             var x = m
             x.salinityCalculated = nil
             // the answer to an earlier send may have been lost: then the server has it already (code review 52)
@@ -438,7 +440,7 @@ final class DataStore {
                 let _: MeasurementRecord = try await api.send("measurements", x)
             } catch APIError.server(_, let text) {
                 queueError = tr("store.queuedNotSaved", ["date": dateTimeText(m.time), "error": text])
-                return
+                continue
             }
             dequeue(m)
         }

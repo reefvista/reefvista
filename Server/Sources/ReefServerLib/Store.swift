@@ -734,7 +734,10 @@ public actor Store {
 
     /// The tank was dissolved (since 2026-12-11): it is read-only until it is in use again.
     public func tankDissolved(_ id: Int) throws -> Bool {
-        try tanks().first { $0.id == id }?.dissolvedOn != nil
+        // only this tank's settings, not the whole list with its counts (every write asks)
+        guard let json = try db.query("SELECT settings FROM tank WHERE id = ?", [.integer(Int64(id))]).first?["settings"]?.string,
+              let own = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any] else { return false }
+        return own["dissolvedOn"] is String
     }
 
     /// Tank of an ICP analysis (nil when there is none with this ID).
