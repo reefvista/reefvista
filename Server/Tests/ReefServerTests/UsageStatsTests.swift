@@ -41,7 +41,9 @@ struct UsageStatsTests {
                 let o = try object(r.body)
                 #expect(o["enabled"] as? Bool == true && o["answered"] as? Bool == true)
             }
-            try await store.sendUsageReport(config)
+            // switching on sends the first report right away (in the background), no waiting for the next look
+            for _ in 0..<100 where await outbox.reports.isEmpty { try await Task.sleep(for: .milliseconds(20)) }
+            #expect(await outbox.reports.count == 1)
             let sent = try #require(await outbox.reports.first)
             let report = try #require(try JSONSerialization.jsonObject(with: sent) as? [String: Any])
             #expect(Set(report.keys) == ["id", "version", "installation", "language", "arch", "uses"])
@@ -54,8 +56,12 @@ struct UsageStatsTests {
             let firstId = try #require(report["id"] as? String)
             #expect(firstId.count == 36)
 
-            // sent: not due again for a week
+            // sent: not due again for a week; switching on again while on sends nothing more
+            for _ in 0..<100 where try await store.usageReportDue() { try await Task.sleep(for: .milliseconds(20)) }
             #expect(try await !store.usageReportDue())
+            try await client.execute(uri: "/api/usage-stats", method: .put, body: ByteBuffer(string: #"{"enabled":true}"#)) { _ in }
+            try await Task.sleep(for: .milliseconds(100))
+            #expect(await outbox.reports.count == 1)
 
             // off drops the ID; on again makes a new one
             try await client.execute(uri: "/api/usage-stats", method: .put, body: ByteBuffer(string: #"{"enabled":false}"#)) { r in
