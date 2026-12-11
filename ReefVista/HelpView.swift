@@ -150,8 +150,42 @@ struct HelpButton: View {
 struct NewsBar: View {
     @Environment(DataStore.self) private var dataStore
     @Environment(\.openWindow) private var openWindow
+    @State private var asking = false
+    @State private var failure: String?
     var body: some View {
-        if let version = dataStore.updatedTo {
+        // a later version found by the update check (since 2026-12-12): with „Install now“ where the server can install it itself,
+        // otherwise the way to Settings → Data; ✕ hides it until the next version
+        if let r = dataStore.laterVersion, let u = dataStore.updateState {
+            HStack(spacing: 10) {
+                Image(systemName: "arrow.down.circle").foregroundStyle(Color.accentColor)
+                if u.install?.state == "running" || dataStore.updateProgress != nil {
+                    Text(dataStore.updateProgress ?? tr("update.installRunning", ["version": u.install?.label ?? r.label]))
+                } else {
+                    Text(accented(tr("update.overview", ["version": r.label]), [r.label]))
+                    if u.canInstall == true {
+                        Button(tr("update.installNow")) { asking = true }
+                            .buttonStyle(.borderedProminent).controlSize(.small)
+                            .disabled(dataStore.offline)
+                            .confirmationDialog(tr("update.installConfirm", ["version": r.label]), isPresented: $asking) {
+                                Button(tr("update.installNow")) {
+                                    Task { do { try await dataStore.installUpdate(); failure = nil } catch { failure = error.localizedDescription } }
+                                }
+                            }
+                    } else {
+                        Button(tr("update.howTo")) { dataStore.settingsJump = "data"; dataStore.area = .settings }.buttonStyle(.link)
+                    }
+                    if let link = webURL(r.url) { Button(tr("update.releasePage")) { NSWorkspace.shared.open(link) }.buttonStyle(.link) }
+                }
+                if let failure { Text(failure).foregroundStyle(.red).lineLimit(1) }
+                Spacer()
+                Button { dataStore.dismissLaterVersion() } label: { Image(systemName: "xmark") }
+                    .buttonStyle(.plain).foregroundStyle(.secondary)
+                    .help(tr("news.dismiss"))
+            }
+            .padding(.horizontal, 16).padding(.vertical, 8)
+            .background(Color.accentColor.opacity(0.10))
+            .overlay(alignment: .bottom) { Divider() }
+        } else if let version = dataStore.updatedTo {
             HStack(spacing: 10) {
                 Image(systemName: "sparkles").foregroundStyle(Color.accentColor)
                 Text(accented(tr("news.updated", ["version": version]), [version]))

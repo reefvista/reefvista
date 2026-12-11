@@ -80,6 +80,45 @@ final class DataStore {
         return v
     }
     func markVersionSeen() { if let v = serverVersion.map({ $0.label ?? $0.version }) { seenVersion = v } }
+    /// Later version the bar at the top offers (since 2026-12-12): the one the update check found, unless hidden with ✕ for it.
+    var laterVersion: UpdateState.Release? {
+        guard let u = updateState, u.newer, let r = u.latest, UserDefaults.standard.string(forKey: "update.dismissed") != r.label else { return nil }
+        _ = updateDismissedTick
+        return r
+    }
+    /// Changes when ✕ hides the offered version, so the bar disappears (UserDefaults is not observed).
+    var updateDismissedTick = 0
+    func dismissLaterVersion() {
+        UserDefaults.standard.set(updateState?.latest?.label, forKey: "update.dismissed")
+        updateDismissedTick += 1
+    }
+    /// Progress of an update started from the app (bar at the top or Settings → Data).
+    var updateProgress: String?
+    private struct NoBody: Encodable {}
+    /// Starts the update on the server, then asks until the server's next start has settled it (installed or failed) and loads
+    /// everything again from the new server (like `waitForUpdate` in app.js).
+    func installUpdate() async throws {
+        updateProgress = tr("update.installLoading")
+        do {
+            let state: UpdateState = try await api.send("update/install", method: "POST", NoBody())
+            updateState = state
+            updateProgress = tr("update.installStarted", ["version": state.install?.label ?? state.latest?.label ?? ""])
+        } catch {
+            updateProgress = nil
+            throw error
+        }
+        let until = Date().addingTimeInterval(10 * 60)
+        try? await Task.sleep(for: .seconds(5))
+        while Date() < until {
+            if let u: UpdateState = try? await api.get("update"), let i = u.install, i.state != "running" {
+                updateProgress = nil
+                await load(reconnect: true)
+                return
+            }
+            try? await Task.sleep(for: .seconds(3))
+        }
+        updateProgress = nil
+    }
     @ObservationIgnored private var updateStateFetched: Date?
     /// Voluntary anonymous usage statistics (since 2026-12-09); older servers have none
     var usageState: UsageStatsState?

@@ -420,6 +420,9 @@ details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size
   border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; }
 .newsbar-card .news-close { flex: none; width: 32px; height: 32px; border: 0; background: none; color: var(--muted); border-radius: 8px; cursor: pointer; }
 .newsbar-card .news-close:hover { background: var(--surface2); }
+.newsbar-card .button { min-height: 34px; padding: 5px 12px; }
+/* from 600 px the update notice stays on one line: the text wraps inside, button, link and ✕ stay next to it */
+@media (min-width: 600px) { .update-card { flex-wrap: nowrap; } .update-card > span:first-child { min-width: 0; } .update-card > a, .update-card > .button { white-space: nowrap; } }
 #newsbar:not([hidden]) + #tankbar .tankbar-inner { padding-top: 10px; }
 /* Tank switcher above the content (only with more than one tank) */
 .tankbar-inner { max-width: 980px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));

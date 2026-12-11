@@ -155,6 +155,7 @@ nonisolated let texts: [String: [String]] = [
     "update.upToDate": ["Aktuell: {version} ist die neueste Version (geprüft {date}).", "Aggiornato: {version} è la versione più recente (controllato il {date}).", "Up to date: {version} is the latest version (checked {date})."],
     "update.newer": ["Neue Version {version} verfügbar.", "Nuova versione {version} disponibile.", "New version {version} available."],
     "update.failed": ["GitHub war bei der letzten Prüfung ({date}) nicht erreichbar.", "GitHub non era raggiungibile all'ultimo controllo ({date}).", "GitHub could not be reached at the last check ({date})."],
+    "update.howTo": ["So aktualisierst du", "Come aggiornare", "How to update"],
     "update.releasePage": ["Zur Release-Seite", "Alla pagina della release", "To the release page"],
     "update.overview": ["Neue ReefVista-Version {version} verfügbar", "Nuova versione di ReefVista {version} disponibile", "New ReefVista version {version} available"],
     "update.addon": ["Updates der App bietet Home Assistant selbst an.", "Gli aggiornamenti dell'app li offre Home Assistant stesso.", "Home Assistant offers updates of the app itself."],

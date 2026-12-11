@@ -394,6 +394,7 @@ What changed from version to version, the newest first. After an update the app 
 - **Dissolve a tank:** a tank that no longer exists is marked with the day it was dissolved. It stays readable, comes last in the picker and no longer changes; history and charts end on that day.
 - **Compare two values in the history:** fixed pairs or free choice, each value on its own axis with its target range, or both as position in their target range.
 - **What's new** like this page, with a notice after every update, and links to reefvista.com and the source code.
+- **New version at the top of the app:** when the update check finds a newer version, it shows above the content – with “Install now” where your server can update itself.
 - Values you enter on another device appear as soon as you come back to the app.
 
 ## 2026.12.0 Beta 7

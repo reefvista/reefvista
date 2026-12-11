@@ -394,6 +394,7 @@ Cosa è cambiato da una versione all'altra, la più recente in alto. Dopo un agg
 - **Dismettere una vasca:** una vasca che non esiste più si segna con il giorno della dismissione. Resta consultabile, va in fondo alla scelta e non si modifica più; andamento e grafici finiscono quel giorno.
 - **Confrontare due valori nell'andamento:** coppie fisse o scelta libera, ogni valore con il proprio asse e intervallo obiettivo, oppure entrambi come posizione nell'intervallo.
 - **Novità** come questa pagina, con un avviso dopo ogni aggiornamento, e link a reefvista.com e al codice sorgente.
+- **Nuova versione in alto nell'app:** se il controllo aggiornamenti trova una versione più recente, compare in alto sopra il contenuto – con «Installa ora» se il tuo server può aggiornarsi da solo.
 - I valori inseriti su un altro dispositivo compaiono appena torni all'app.
 
 ## 2026.12.0 Beta 7

@@ -396,6 +396,7 @@ Was sich von Version zu Version geändert hat, die neueste oben. Nach einem Upda
 - **Becken auflösen:** Ein Becken, das es nicht mehr gibt, markierst du mit dem Tag der Auflösung. Es bleibt lesbar, steht in der Auswahl hinten und lässt sich nicht mehr ändern; Verlauf und Diagramme enden an diesem Tag.
 - **Zwei Werte im Verlauf vergleichen:** feste Paare oder freie Auswahl, jeder Wert mit eigener Achse und Zielbereich, oder beide als Lage im Zielbereich.
 - **Neuigkeiten** wie diese Seite, mit einem Hinweis nach jedem Update, und Links zu reefvista.com und zum Quellcode.
+- **Neue Version oben in der App:** Findet die Update-Prüfung eine neuere Version, steht sie oben über dem Inhalt – mit „Jetzt installieren“, wenn dein Server sich selbst aktualisieren kann.
 - Werte, die du auf einem anderen Gerät einträgst, erscheinen, sobald du zur App zurückkehrst.
 
 ## 2026.12.0 Beta 7

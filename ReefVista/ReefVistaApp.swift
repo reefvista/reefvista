@@ -375,12 +375,6 @@ struct ContentView: View {
                 .help(dataStore.serverTooOld ? tr("app.serverTooOldHelp") : "")
             Spacer()
         }
-        // the voluntary update check found a later version (since 2026-12-08): link to its release page
-        if let u = dataStore.updateState, u.newer, let r = u.latest, let link = webURL(r.url) {
-            Button(tr("update.overview", ["version": r.label])) { NSWorkspace.shared.open(link) }
-                .buttonStyle(.link).scaledFont(.caption)
-                .help(tr("update.releasePage"))
-        }
         // the server is newer than this app: link to the release page with the matching Mac app (since 2026-12-02)
         if dataStore.appOutdated, !dataStore.serverTooOld, let u = URL(string: AppVersion.releasesURL) {
             Button(tr("app.newAppAvailable")) { NSWorkspace.shared.open(u) }

@@ -6,7 +6,8 @@
   and the fresh water follows the water-change salt.
 - **Dissolve a tank** with its date: readable, but no longer changed; the history ends on that day.
 - **Compare two values** in the history, each on its own axis or as position in the target range.
-- **What's new** in the help, with a notice after an update; links to reefvista.com and the source code.
+- **What's new** in the help, with a notice after an update; a newer version shows at the top of the app. Links to reefvista.com
+  and the source code.
 - Values entered on another device appear when you come back to the app.
 
 ## 2026.12.0-beta.7
