@@ -226,6 +226,7 @@ struct SettingsView: View {
                                                        "server": dataStore.serverVersion.map { "\($0.label ?? $0.version) (API \($0.apiVersion))" } ?? "–"]),
                               [app, server].compactMap { $0 }))
                     .foregroundStyle(.secondary).textSelection(.enabled)
+                NewsLink()
                 if dataStore.serverTooOld {
                     Text(tr("app.serverTooOldHelp")).foregroundStyle(.orange)
                 }

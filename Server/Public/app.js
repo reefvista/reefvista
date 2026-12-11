@@ -524,6 +524,8 @@ async function loadAll() {
   S.update = await api('update').catch(() => null);
   // voluntary anonymous usage statistics (since 2026-12-09): the report as it would be sent; an older server has no route
   S.usage = await api('usage-stats').catch(() => null);
+  // version of the server, for the notice after an update (since 2026-12-11)
+  S.version = await api('version').catch(() => null);
 }
 /** After a measurement, test result or ICP analysis was saved or deleted (since 2026-12-06): only overview, measurements and ICP analyses
  *  again, not the catalogs (agents, products, test instructions …), which a measurement does not change. */
@@ -616,7 +618,7 @@ async function show() {
     if (S.setup.needsSetup) { setupPage(main); return; }
     if (!S.overview) await loadAll();
     if (TEST_VIEWS.has(part)) await loadTests();
-    tankBar();
+    tankBar(); newsBar();
     main.innerHTML = '';
     await f(main, arg);
   } catch (e) {
@@ -648,6 +650,22 @@ document.addEventListener('visibilitychange', async () => {
 // ---------- Tanks ----------
 /** Switcher above the content when there is more than one tank. Measurements, ICP analyses, overview, calculators and the
  *  tank settings belong to the selected tank; test parameters, salts, products, limits and test instructions apply to all. */
+/** Notice after an update (since 2026-12-11): once per device when the server runs another version than at the last visit, with a link
+ *  to the help page „What's new“; the first visit only remembers the version. Closed by the link or ✕. */
+const versionLabel = () => S.version?.label || S.version?.version || '';
+function newsBar() {
+  const bar = $('#newsbar'); if (!bar) return;
+  const v = versionLabel(), seen = loadLocal('seenVersion');
+  if (v && seen == null) save('seenVersion', v);
+  bar.hidden = !v || seen == null || seen === v;
+  bar.innerHTML = bar.hidden ? '' : `<div class="tankbar-inner"><div class="newsbar-card"><span>${T('news.updated', { version: `<span class="version">${esc(v)}</span>` })}</span>
+    <a href="#help/news" class="news-open">${T('news.show')}</a><button type="button" class="news-close" ${iconLabel(T('news.dismiss'))}>✕</button></div></div>`;
+}
+$('#newsbar')?.addEventListener('click', ev => {
+  if (!ev.target.closest('.news-open, .news-close')) return;
+  save('seenVersion', versionLabel()); $('#newsbar').hidden = true;
+});
+
 function tankBar() {
   const bar = $('#tankbar'); if (!bar) return;
   bar.hidden = S.tanks.length < 2;
@@ -3081,7 +3099,7 @@ function settingsView(main) {
     };
   }).catch(() => {});
   // the version in the accent color (since 2026-12-08), so it stands out of the sentence
-  api('version').then(v => { const el = $('#e-version'); if (el) el.innerHTML = T('settings.versionWeb', { version: `<span class="version">${esc(v.label || v.version)}</span>`, api: esc(String(v.apiVersion)) }); }).catch(() => {});
+  api('version').then(v => { const el = $('#e-version'); if (el) el.innerHTML = T('settings.versionWeb', { version: `<span class="version">${esc(v.label || v.version)}</span>`, api: esc(String(v.apiVersion)) }) + ` · <a href="#help/news">${T('news.show')}</a>`; }).catch(() => {});
   updateSettingsEvents();
   usageSettingsEvents();
   // Tanks: show another one, create (then its settings open), delete the shown one

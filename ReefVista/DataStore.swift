@@ -70,6 +70,16 @@ final class DataStore {
     var serverVersion: ServerVersion?
     /// Result of the server's voluntary check for new versions (`/api/update`), nil on older servers.
     var updateState: UpdateState?
+    /// Server version at the last „What's new“ (since 2026-12-11, per Mac): another version on the server shows the notice once.
+    var seenVersion: String? = UserDefaults.standard.string(forKey: "news.seenVersion") {
+        didSet { UserDefaults.standard.set(seenVersion, forKey: "news.seenVersion") }
+    }
+    /// Version the server was updated to since the last visit; nil on the first start (it only remembers the version).
+    var updatedTo: String? {
+        guard let v = serverVersion.map({ $0.label ?? $0.version }), let seen = seenVersion, seen != v else { return nil }
+        return v
+    }
+    func markVersionSeen() { if let v = serverVersion.map({ $0.label ?? $0.version }) { seenVersion = v } }
     @ObservationIgnored private var updateStateFetched: Date?
     /// Voluntary anonymous usage statistics (since 2026-12-09); older servers have none
     var usageState: UsageStatsState?
@@ -200,6 +210,7 @@ final class DataStore {
             if let t = state.overview.tankId, t != api.tankId { api.tankId = t }
             apply(state)
             serverVersion = try? await api.get("version")
+            if seenVersion == nil { markVersionSeen() }
             updateState = try? await api.get("update")   // voluntary update check (since 2026-12-08); older servers have none
             updateStateFetched = Date()
             usageState = try? await api.get("usage-stats")
