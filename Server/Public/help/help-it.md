@@ -28,6 +28,8 @@ In **Impostazioni → Dosaggio in corso** inserisci ciò che dosi regolarmente. 
 - La ricerca in alto nella guida trova le pagine che contengono tutte le parole inserite.
 - Le risposte alle domande tipiche sono in [Domande frequenti](#help/faq).
 
+Altre informazioni su ReefVista, novità e installazione sono su [reefvista.com](https://reefvista.com/it/).
+
 # Calcolatore di dosaggio {#dosing}
 Il calcolatore di dosaggio ti dice quanto prodotto ti serve per la tua vasca. Calcola con il volume effettivo della vasca scelta e rispetta le dosi massime dei produttori.
 
@@ -373,3 +375,37 @@ Sì. Mostra l'ultimo stato, i calcolatori funzionano e le nuove misurazioni veng
 
 ## Un testo è tradotto male.
 Italiano e inglese sono in parte tradotti automaticamente. Segnala pure l'errore, indicando dove si trova.
+
+# Novità {#news}
+
+Cosa è cambiato da una versione all'altra, la più recente in alto. Dopo un aggiornamento l'app ti segnala una volta questa pagina.
+
+## 2026.12.0 Beta 7
+
+- **Impostazioni più ordinate:** ogni sezione si può aprire e chiudere.
+- **Dosaggio in corso:** i prodotti sono evidenziati nella panoramica; un clic apre il dosaggio nelle impostazioni.
+- **Backup:** quanti backup giornalieri e manuali conservare ora si imposta nell'app (almeno 7).
+- **Test dell'acqua:** aggiunti undici kit di Elos; sei istruzioni Salifert confrontate con i foglietti stampati.
+- **Statistiche d'uso anonime facoltative:** disattivate di serie; se attivate, il server invia circa una volta a settimana solo quali aree vengono usate – mai valori misurati, nomi o indirizzi.
+- **Home Assistant:** l'add-on ora si chiama „app“ e si installa con un clic.
+
+## 2026.12.0 Beta 6
+
+- **Nuove versioni:** un controllo aggiornamenti facoltativo (disattivato di serie) ti avvisa quando esce una versione più recente.
+- **Installa ora:** un server installato con `install.sh` si aggiorna direttamente dall'app; prima salva il database e torna indietro se la nuova versione non si avvia.
+- **Release firmate:** ogni file di una release è firmato; il server controlla la firma prima dell'aggiornamento.
+- La versione compare con il suo stadio beta nell'app web e nell'app per Mac.
+- Le analisi ATI rimandano alla pagina del tuo account invece che al link di condivisione.
+
+## 2026.12.0 Beta 5
+
+- **Analisi ICP nell'elenco delle misurazioni:** le analisi compaiono tra le misurazioni e si possono confrontare con i tuoi test casalinghi.
+- Le analisi ICP si possono collegare a mano a una tua misurazione.
+- **Laboratorio ATI:** le analisi di ATI si possono importare.
+- L'app per Home Assistant ha un proprio repository e si annuncia all'integrazione ReefVista.
+
+## 2026.12.0 Beta 4
+
+La prima beta pubblica: valori dell'acqua con andamento e intervalli obiettivo, analisi ICP, calcolatore di dosaggio per calcio, magnesio e KH, additivi, calcolatore del sale, test dell'acqua passo per passo, esportazione e importazione, guida e un accesso MCP per agenti IA – come app web, app per Mac, immagine Docker e app per Home Assistant.
+
+Versioni precedenti e tutte le modifiche tecniche sono nell'[elenco delle release su GitHub](https://github.com/reefvista/reefvista/releases).

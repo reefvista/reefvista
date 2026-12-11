@@ -21,6 +21,12 @@ const webUrl = u => { const t = String(u ?? '').trim(); return /^https?:\/\/[^\s
 /** Numbered source links („1, 2“) from a space-separated list; other entries are skipped. */
 // Ko-fi page of the project (like AppVersion.supportURL in ReefCore); only a link, nothing is loaded from Ko-fi
 const SUPPORT_URL = 'https://ko-fi.com/reefvista/tip';
+/** The project's website in the app language and the source code (since 2026-12-11), under Settings → Data. Only links. */
+const WEBSITE_URL = { de: 'https://reefvista.com/de/', it: 'https://reefvista.com/it/' }[LANGUAGE] || 'https://reefvista.com/';
+const REPOSITORY_URL = 'https://github.com/reefvista/reefvista';
+/** GitHub mark (Octicons „mark-github“, MIT license; trademark of GitHub, used only to link to the project there), inline so it takes
+ *  the text color in light and dark mode. */
+const GITHUB_MARK = '<svg class="github-mark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>';
 const sourceLinks = s => s.split(/\s+/).map(webUrl).filter(Boolean).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`).join(', ');
 /** A colour from a test instruction (#rgb … #rrggbbaa), otherwise `fallback`: the values go into style attributes and SVG. */
 const hexColor = (c, fallback) => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : fallback;
@@ -524,6 +530,8 @@ async function loadAll() {
   S.update = await api('update').catch(() => null);
   // voluntary anonymous usage statistics (since 2026-12-09): the report as it would be sent; an older server has no route
   S.usage = await api('usage-stats').catch(() => null);
+  // version of the server, for the notice after an update (since 2026-12-11)
+  S.version = await api('version').catch(() => null);
 }
 /** After a measurement, test result or ICP analysis was saved or deleted (since 2026-12-06): only overview, measurements and ICP analyses
  *  again, not the catalogs (agents, products, test instructions …), which a measurement does not change. */
@@ -616,7 +624,7 @@ async function show() {
     if (S.setup.needsSetup) { setupPage(main); return; }
     if (!S.overview) await loadAll();
     if (TEST_VIEWS.has(part)) await loadTests();
-    tankBar();
+    tankBar(); newsBar();
     main.innerHTML = '';
     await f(main, arg);
   } catch (e) {
@@ -648,6 +656,22 @@ document.addEventListener('visibilitychange', async () => {
 // ---------- Tanks ----------
 /** Switcher above the content when there is more than one tank. Measurements, ICP analyses, overview, calculators and the
  *  tank settings belong to the selected tank; test parameters, salts, products, limits and test instructions apply to all. */
+/** Notice after an update (since 2026-12-11): once per device when the server runs another version than at the last visit, with a link
+ *  to the help page „What's new“; the first visit only remembers the version. Closed by the link or ✕. */
+const versionLabel = () => S.version?.label || S.version?.version || '';
+function newsBar() {
+  const bar = $('#newsbar'); if (!bar) return;
+  const v = versionLabel(), seen = loadLocal('seenVersion');
+  if (v && seen == null) save('seenVersion', v);
+  bar.hidden = !v || seen == null || seen === v;
+  bar.innerHTML = bar.hidden ? '' : `<div class="tankbar-inner"><div class="newsbar-card"><span>${T('news.updated', { version: `<span class="version">${esc(v)}</span>` })}</span>
+    <a href="#help/news" class="news-open">${T('news.show')}</a><button type="button" class="news-close" ${iconLabel(T('news.dismiss'))}>✕</button></div></div>`;
+}
+$('#newsbar')?.addEventListener('click', ev => {
+  if (!ev.target.closest('.news-open, .news-close')) return;
+  save('seenVersion', versionLabel()); $('#newsbar').hidden = true;
+});
+
 function tankBar() {
   const bar = $('#tankbar'); if (!bar) return;
   bar.hidden = S.tanks.length < 2;
@@ -3111,6 +3135,8 @@ function settingsView(main) {
     ${S.usage ? `<div class="card" id="e-usage"><h2>${T('usage.title')}</h2><div id="e-usage-body">${usageSettingsHtml(S.usage)}</div></div>` : ''}
     <div class="card" id="e-data"><h2>${T('settings.data')}</h2><p class="muted small">${T('settings.databaseHint')} <a href="api/measurements">/api/measurements</a> · <a href="api/salts">/api/salts</a> · <a href="api/target-ranges">/api/target-ranges</a></p><p class="muted small" id="e-version"></p>
       <div id="e-update">${updateSettingsHtml(S.update)}</div>
+      <div class="actions link-buttons" style="justify-content:flex-start"><a class="button" href="${WEBSITE_URL}" target="_blank" rel="noopener"><img class="site-icon" src="icon-192.png" alt="">${T('app.website')}</a>
+        <a class="button" href="${REPOSITORY_URL}" target="_blank" rel="noopener">${GITHUB_MARK}${T('app.sourceCode')}</a></div>
       <p class="muted small">${T('settings.support')}</p>
       <div class="actions" style="justify-content:flex-start"><a class="button primary support-button" href="${SUPPORT_URL}" target="_blank" rel="noopener"><img class="kofi-cup" src="kofi-cup.svg" alt="">${T('settings.supportButton').replace('Ko-fi', 'Ko\u2011fi')}</a></div></div>`;
 
@@ -3132,7 +3158,7 @@ function settingsView(main) {
     };
   }).catch(() => {});
   // the version in the accent color (since 2026-12-08), so it stands out of the sentence
-  api('version').then(v => { const el = $('#e-version'); if (el) el.innerHTML = T('settings.versionWeb', { version: `<span class="version">${esc(v.label || v.version)}</span>`, api: esc(String(v.apiVersion)) }); }).catch(() => {});
+  api('version').then(v => { const el = $('#e-version'); if (el) el.innerHTML = T('settings.versionWeb', { version: `<span class="version">${esc(v.label || v.version)}</span>`, api: esc(String(v.apiVersion)) }) + ` · <a href="#help/news">${T('news.show')}</a>`; }).catch(() => {});
   updateSettingsEvents();
   usageSettingsEvents();
   // Tanks: show another one, create (then its settings open), delete the shown one

@@ -14,6 +14,11 @@ enum AboutPanel {
             credits.append(NSAttributedString(string: url.host().map { $0 + url.path() } ?? AppVersion.supportURL,
                                               attributes: [.font: font, .link: url, .paragraphStyle: center]))
         }
+        // the website (since 2026-12-11), in the app language
+        if let url = URL(string: AppVersion.websiteURL(Language.current)) {
+            credits.append(NSAttributedString(string: "\n\n", attributes: [.font: font, .paragraphStyle: center]))
+            credits.append(NSAttributedString(string: "reefvista.com", attributes: [.font: font, .link: url, .paragraphStyle: center]))
+        }
         // version with the pre-release stage („2026.12.0 Beta 5“, since 2026-12-08), the build in brackets as before
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits, .applicationVersion: AppVersion.label,
                                                      .version: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""])
@@ -207,7 +212,11 @@ struct ReefVistaApp: App {
             CommandGroup(replacing: .appInfo) {
                 Button(tr("app.about")) { AboutPanel.show() }
             }
-            CommandGroup(replacing: .help) { HelpMenuButton() }
+            CommandGroup(replacing: .help) {
+                HelpMenuButton()
+                // the website (since 2026-12-11), where a Mac app usually has it
+                Button(tr("app.website")) { if let u = URL(string: AppVersion.websiteURL(Language.current)) { NSWorkspace.shared.open(u) } }
+            }
             CommandGroup(after: .newItem) {
                 Button(tr("common.newMeasurement")) { dataStore.entryForm = MeasurementRecord(time: Date().timeIntervalSince1970) }
                     .keyboardShortcut("n")
@@ -366,6 +375,8 @@ struct ContentView: View {
                 .help(dataStore.serverTooOld ? tr("app.serverTooOldHelp") : "")
             Spacer()
         }
+        // the server was updated since the last visit (since 2026-12-11): once a link to „What's new“ in the help
+        if let v = dataStore.updatedTo { NewsNotice(version: v) }
         // the voluntary update check found a later version (since 2026-12-08): link to its release page
         if let u = dataStore.updateState, u.newer, let r = u.latest, let link = webURL(r.url) {
             Button(tr("update.overview", ["version": r.label])) { NSWorkspace.shared.open(link) }
