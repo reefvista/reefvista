@@ -333,6 +333,9 @@ dl.list dd.nowrap { white-space: nowrap; }   /* „465 → 466,6 mg/l“ stays o
 .pair-key { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--accent); }
 .pair-key.s1 { background: repeating-linear-gradient(90deg, #d9822b 0 6px, transparent 6px 9px); }
 .pairpicker { align-items: center; }
+/* settings of a dissolved tank: read-only (since 2026-12-11) */
+fieldset.locked { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset.locked:disabled { opacity: .6; }
 /* phone: one select box for single values and pairs instead of both rows of buttons (since 2026-12-11) */
 @media (max-width: 599px) {
   .history-picker .valuepicker { display: none; }
