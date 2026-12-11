@@ -73,6 +73,18 @@ final class DataStore {
     @ObservationIgnored private var updateStateFetched: Date?
     /// Voluntary anonymous usage statistics (since 2026-12-09); older servers have none
     var usageState: UsageStatsState?
+    @ObservationIgnored private var inactiveSince: Date?
+    /// The app went to the background (another app in front).
+    func appResigned() { inactiveSince = Date() }
+    /// Back in front after at least a minute (since 2026-12-11): values entered on another device appear without “Reload”. Only the
+    /// readings (overview, measurements, ICP), like after a new measurement; open forms keep their own state.
+    func appBecameActive() async {
+        guard let since = inactiveSince else { return }
+        inactiveSince = nil
+        guard Date().timeIntervalSince(since) >= 60, loadState == .ready, !offline else { return }
+        await loadReadings()
+    }
+
     /// Fetches only the update state (since 2026-12-11): every few hours and when the app comes to the front, so an app left open
     /// learns of a new version without a full reload. At most every 10 minutes; nothing while offline or not loaded.
     func refreshUpdateState() async {

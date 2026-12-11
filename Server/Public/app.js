@@ -627,6 +627,24 @@ async function show() {
 }
 window.addEventListener('hashchange', show);
 
+/** Values entered on another device (since 2026-12-11): back in the app after at least a minute away (home screen app, browser tab), the
+ *  readings are fetched again and a view that only shows them is drawn anew at the same scroll position. Forms, tests, calculators and
+ *  settings stay as they are, so nothing typed gets lost. */
+const RETURN_REFRESH_MS = 60_000;
+const READING_VIEWS = new Set(['overview', 'measurements', 'icp', 'history', 'icp-history']);
+let hiddenSince = 0;
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState === 'hidden') { hiddenSince = Date.now(); return; }
+  if (!hiddenSince || Date.now() - hiddenSince < RETURN_REFRESH_MS || !S.overview) return;
+  hiddenSince = 0;
+  try { await loadReadings(); } catch { return; }   // not reachable or signed out: the next action shows it
+  const part = (location.hash.slice(1) || 'overview').split('/')[0];
+  if (!READING_VIEWS.has(part) || arrangingTiles) return;
+  const y = window.scrollY;
+  await show();
+  window.scrollTo(0, y);
+});
+
 // ---------- Tanks ----------
 /** Switcher above the content when there is more than one tank. Measurements, ICP analyses, overview, calculators and the
  *  tank settings belong to the selected tank; test parameters, salts, products, limits and test instructions apply to all. */
@@ -1415,9 +1433,12 @@ function saltDataInfo(r) {
   const borrowed = r.borrowed?.length ? `<br>${T(r.set === 'manufacturer' ? 'salt.borrowedFromMeasured' : 'salt.borrowedFromManufacturer', { values: r.borrowed.map(saltFieldName).join(', ') })}` : '';
   return `${head}${origin}${d.remark ? ' · ' + esc(d.remark) : ''}${r.fallback ? `<br>${r.set === 'measured' ? T('salt.fallbackToMeasured') : T('salt.fallbackToManufacturer')}` : ''}${borrowed}`;
 }
+/** Value of the water-change salt at the target salinity, for the fresh water in the dosing calculator: one decimal (since 2026-12-11),
+ *  as a test would show it – 10,787 °dKH is no value anyone measures. */
 function saltValue(param) {
   const r = saltData(S.salts.find(x => x.id === S.settings.defaultSalt));
-  return r ? r[param] * saltFactor(S.settings.targetSalinity) : null;
+  const v = r ? r[param] * saltFactor(S.settings.targetSalinity) : null;
+  return v != null && Number.isFinite(v) ? Math.round(v * 10) / 10 : null;
 }
 function dosingPrefill(D) {
   const p = D.parameter, st = S.overview.latestPerValue[p];
@@ -1605,6 +1626,14 @@ function dosingView(main) {
   // Last inputs per value (since 2026-12-02): switching product, form or value keeps them; measured values come only the first time
   // and with „Aus Messungen übernehmen“
   D.memo = D.memo || {};
+  // The fresh-water values come from the water-change salt (since 2026-12-11): after another salt, target salinity or salt data set
+  // they are taken from the new salt again, here and in the remembered inputs of every value
+  const freshKey = [S.settings.defaultSalt, S.settings.targetSalinity, S.settings.saltDataSet].join('|');
+  if (D.freshKey !== freshKey) {
+    D.waterChangeFresh = saltValue(D.parameter);
+    for (const [p, m] of Object.entries(D.memo)) if ('waterChangeFresh' in m) m.waterChangeFresh = saltValue(p);
+    D.freshKey = freshKey;
+  }
   const remember = () => { if (D.parameter) D.memo[D.parameter] = { ...D.memo[D.parameter], actual: D.actual, target: D.target, w1: D.w1, w2: D.w2, days: D.days, waterChangeFresh: D.waterChangeFresh }; };
   const showValues = () => {
     const m = D.memo[D.parameter], liters = D.waterChangeLiters;
@@ -1935,8 +1964,16 @@ function dosingView(main) {
   const refresh = () => { entryForm(); calculate.now(); loadMix.now(); };
   // A change that could not be saved does not stay in the browser as if it were saved (code review 50): back to the server's state
   const undoUnsaved = () => { S.settings = structuredClone(S.settingsBase); refresh(); };
+  /** Form when a product is chosen again (since 2026-12-11): the one last chosen for it, otherwise the one of the ongoing dosing,
+   *  otherwise the first. */
+  const preferredForm = id => {
+    const forms = productById(id)?.forms || [], has = f => f && forms.some(x => x.id === f);
+    const last = D.formByProduct?.[id], dosed = (S.settings.dosings || []).find(z => z.product === id)?.form;
+    return has(last) ? last : has(dosed) ? dosed : null;
+  };
   const chooseAgent = id => {
-    readAll(); D.product = id; D.form = null; sync();
+    readAll(); (D.formByProduct ??= {})[D.product] = D.form;
+    D.product = id; D.form = preferredForm(id); sync();
     fromDosing(); save(dKey, D); refresh();
   };
   main.addEventListener('click', ev => { const b = ev.target.closest('#d-agent'); if (b) openAgentMenu(b, D.agent, chooseAgent); });
@@ -2064,7 +2101,7 @@ function dosingView(main) {
     if (ev.target.matches('input.num')) { readAll(); calculate(); }
   });
   /** Form of the product chosen (segments, or the select box on the phone). */
-  const chooseForm = v => { readAll(); D.form = v; sync(); fromDosing(); save(dKey, D); refresh(); };
+  const chooseForm = v => { readAll(); D.form = v; (D.formByProduct ??= {})[D.product] = v; sync(); fromDosing(); save(dKey, D); refresh(); };
   main.addEventListener('change', ev => {
     const t = ev.target;
     if (t.id === 'd-form-select') chooseForm(t.value);

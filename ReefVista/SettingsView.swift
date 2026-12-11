@@ -208,7 +208,6 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.segmented)
                 Text(tr("settings.saltDataSetHint")).scaledFont(.caption).foregroundStyle(.secondary)
-                Row(tr("settings.waterChangeSalt")) { Text(dataStore.salts.first { $0.id == e?.defaultSalt }?.name ?? "–") }
                 RemovedSalts()
                 Text(tr("settings.saltsEditInCalculator")).scaledFont(.caption).foregroundStyle(.secondary)
             } header: { Text(tr("settings.saltProfiles")) }
@@ -1458,11 +1457,11 @@ struct OwnAdditiveEditor: View {
             TextEditor(text: lines(\.recipeNotes)).scaledFont(.body).scaledFrame(nil, 60)
                 .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.secondary.opacity(0.3)))
             Text(tr("settings.ownRecipeNotesHint")).scaledFont(.caption).foregroundStyle(.secondary)
-            Row(tr("settings.ownHint")) {
-                TextField(tr("settings.ownHint"), text: Binding(get: { additive.hintInLanguage ?? "" }, set: { additive.hintInLanguage = $0.isEmpty ? nil : $0 }))
-                    .labelsHidden().textFieldStyle(.roundedBorder)
-                UnitGap()
-            }
+            // several lines like the notes above (since 2026-12-11): a long hint was cut off in a one-line field
+            Text(tr("settings.ownHint")).scaledFont(.headline)
+            TextField(tr("settings.ownHint"), text: Binding(get: { additive.hintInLanguage ?? "" }, set: { additive.hintInLanguage = $0.isEmpty ? nil : $0 }),
+                      axis: .vertical)
+                .labelsHidden().textFieldStyle(.roundedBorder).lineLimit(2...8)
             Button(tr("settings.deleteOwnAdditive"), role: .destructive) { confirmDelete = true }
                 .confirmationDialog(tr("settings.deleteOwnAdditiveConfirm", ["name": additive.name]), isPresented: $confirmDelete) {
                     Button(tr("settings.deleteOwnAdditive"), role: .destructive, action: onDelete)
