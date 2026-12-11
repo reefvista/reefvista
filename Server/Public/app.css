@@ -415,9 +415,9 @@ details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size
 #timerbar { position: sticky; top: 0; z-index: 15; }
 @media (min-width: 900px) { #timerbar, #tankbar, #newsbar { margin-left: var(--side, 210px); } }
 /* Notice after an update (since 2026-12-11) */
-.newsbar-card { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 8px 8px 14px; background: var(--surface);
+/* left-aligned and only as wide as its content, link and ✕ right after the text (since 2026-12-11, wish of the maintainer) */
+.newsbar-card { flex: 0 1 auto; max-width: 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 8px 8px 14px; background: var(--surface);
   border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; }
-.newsbar-card > span:first-child { flex: 1 1 auto; }
 .newsbar-card .news-close { flex: none; width: 32px; height: 32px; border: 0; background: none; color: var(--muted); border-radius: 8px; cursor: pointer; }
 .newsbar-card .news-close:hover { background: var(--surface2); }
 #newsbar:not([hidden]) + #tankbar .tankbar-inner { padding-top: 10px; }
