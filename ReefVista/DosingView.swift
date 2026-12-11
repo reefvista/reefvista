@@ -11,6 +11,8 @@ struct DosingView: View {
     @AppStorage("dosing.agent") private var legacyAgentId = "afrSolution"
     @AppStorage("dosing.product") private var productId = ""
     @AppStorage("dosing.form") private var formId = ""
+    /// Form last chosen per product (since 2026-12-11), as JSON: back to a product, its form comes back.
+    @AppStorage("dosing.formByProduct") private var formByProductJSON = ""
     @AppStorage("dosing.parameter") private var parameter = Parameter.kh
     @AppStorage("dosing.kind") private var mode = "consumption"
 
@@ -105,7 +107,9 @@ struct DosingView: View {
                 // manufacturer, AquaCalculator profiles), then the product in its submenu
                 LabeledContent(tr("common.product")) {
                     HStack(spacing: 6) {
-                        ProductMenu(products: products, current: product?.id) { productId = $0; formId = "" }
+                        ProductMenu(products: products, current: product?.id) { id in
+                            rememberForm(); productId = id; formId = preferredForm(id)
+                        }
                             .fixedSize()
                         // catalog products can be deleted (since 2026-12-02); Settings → Product restores them
                         if let p = product, p.catalog == true {
@@ -120,7 +124,7 @@ struct DosingView: View {
                 }
                 if let productFailure { Text(productFailure).foregroundStyle(.red).onChange(of: productId) { self.productFailure = nil } }
                 if let p = product, p.forms.count > 1 {
-                    Picker(tr("dosing.form"), selection: Binding(get: { form?.id ?? "" }, set: { formId = $0 })) {
+                    Picker(tr("dosing.form"), selection: Binding(get: { form?.id ?? "" }, set: { formId = $0; rememberForm() })) {
                         ForEach(p.forms) { Text($0.label).tag($0.id) }
                     }
                     .pickerStyle(.segmented)
@@ -957,6 +961,24 @@ struct DosingView: View {
             : tr(used.count == 2 ? "dosing.lastTwoReadings" : "salt.latestValues",
                  ["values": used.map { "\(name) \(fmt($0.value, decimals)) \(unit) (\(dateText($0.time)))" }.joined(separator: " → ")])
         return Text(text).scaledFont(.caption).foregroundStyle(.secondary)
+    }
+
+    // MARK: Form per product
+
+    private var formByProduct: [String: String] {
+        get { (try? JSONDecoder().decode([String: String].self, from: Data(formByProductJSON.utf8))) ?? [:] }
+        nonmutating set { formByProductJSON = (try? JSONEncoder().encode(newValue)).map { String(decoding: $0, as: UTF8.self) } ?? "" }
+    }
+    private func rememberForm() {
+        guard let p = product, let f = form else { return }
+        var all = formByProduct; all[p.id] = f.id; formByProduct = all
+    }
+    /// Form when a product is chosen again: the one last chosen for it, otherwise the one of the ongoing dosing, otherwise the first.
+    private func preferredForm(_ id: String) -> String {
+        let forms = products.first { $0.id == id }?.forms ?? []
+        if let last = formByProduct[id], forms.contains(where: { $0.id == last }) { return last }
+        if let dosed = dataStore.basicSettings?.dosings?.first(where: { $0.product == id })?.form, forms.contains(where: { $0.id == dosed }) { return dosed }
+        return ""
     }
 
     // MARK: Saved inputs
