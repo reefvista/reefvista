@@ -648,12 +648,10 @@ public enum API {
         return tank
     }
     /// Two values decoded by JSONSerialization are the same (nested dictionaries and arrays included; missing = missing).
+    /// Compared as JSON text with sorted keys: works on Linux too, where `isEqual` (Objective-C) does not exist.
     static func sameJSON(_ a: Any?, _ b: Any?) -> Bool {
-        switch (a, b) {
-        case (nil, nil): true
-        case let (a?, b?): (a as AnyObject).isEqual(b)
-        default: false
-        }
+        let json = { (v: Any?) -> Data? in v.flatMap { try? JSONSerialization.data(withJSONObject: [$0], options: [.sortedKeys]) } }
+        return json(a) == json(b)
     }
     /// A dissolved tank is read-only (since 2026-12-11): new or changed measurements, notes and ICP analyses are refused with 409.
     static func refuseDissolved(_ store: Store, _ tank: Int?) async throws {
