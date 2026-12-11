@@ -185,6 +185,8 @@ nonisolated let texts: [String: [String]] = [
     "usage.questionHint": ["Du kannst das jederzeit unter Einstellungen → Anonyme Nutzungsstatistik ändern.", "Puoi cambiarlo in qualsiasi momento in Impostazioni → Statistiche d'uso anonime.", "You can change this at any time under Settings → Anonymous usage statistics."],
     "setup.usageStatsHint": ["Ab Werk aus. Was genau gesendet wird, siehst du später unter Einstellungen → Anonyme Nutzungsstatistik.", "Disattivata di fabbrica. Cosa viene inviato esattamente lo vedi poi in Impostazioni → Statistiche d'uso anonime.", "Off by default. What exactly is sent is shown later under Settings → Anonymous usage statistics."],
     "news.updatedShort": ["Aktualisiert auf {version} – was ist neu?", "Aggiornato a {version} – cosa c'è di nuovo?", "Updated to {version} – what's new?"],
+    "app.website": ["ReefVista-Website", "Sito web di ReefVista", "ReefVista website"],
+    "app.sourceCode": ["Quellcode auf GitHub", "Codice sorgente su GitHub", "Source code on GitHub"],
     "news.show": ["Was ist neu", "Novità", "What's new"],
     "news.dismiss": ["Hinweis schließen", "Chiudi l'avviso", "Close the notice"],
     "settings.versions": ["Version: Mac-App {app} · Server {server}", "Versione: app per Mac {app} · server {server}", "Version: Mac app {app} · server {server}"],

@@ -28,6 +28,8 @@ Under **Settings → Current dosing** you enter what you dose regularly. The [do
 - The search at the top of the help finds pages that contain all the words you enter.
 - Answers to typical questions are under [Frequently asked questions](#help/faq).
 
+More about ReefVista, news and installation are on [reefvista.com](https://reefvista.com/).
+
 # Dosing calculator {#dosing}
 The dosing calculator tells you how much of a product your tank needs. It calculates with the effective volume of the chosen tank and keeps to the manufacturers' maximum amounts.
 
