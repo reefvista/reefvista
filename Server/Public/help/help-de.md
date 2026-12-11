@@ -34,7 +34,7 @@ Unter **Einstellungen → Laufende Dosierung** trägst du ein, was du regelmäß
 Der Dosierrechner sagt dir, wie viel eines Mittels du für dein Becken brauchst. Er rechnet mit dem wirksamen Volumen des gewählten Beckens und hält die Höchstmengen der Hersteller ein.
 
 ## Mittel und Form
-- **Mittel:** Öffne die Auswahl und wähle das Produkt. Oben im Menü schaltest du zwischen **Nach Hersteller** und **Nach Kategorie** um.
+- **Mittel:** Öffne die Auswahl und wähle das Produkt. Oben im Menü schaltest du zwischen **Nach Hersteller** und **Nach Kategorie** um. Mit dem Stern ☆ neben dem Feld markierst du das gewählte Mittel als Favorit; deine Favoriten stehen dann ganz oben im Menü, auf allen Geräten.
 - **Form:** was du dosierst – *Lösung (fertig)*, *Lösung aus Pulver* oder *Pulver direkt*. Für Lösungen aus Pulver erscheint unter dem Ergebnis die Karte **Lösung ansetzen**.
 - **Komponenten:** Bei mehrteiligen Systemen rechnet der Rechner mit dem Teil, der den gewählten Wert hebt (Calcium, KH oder Magnesium).
 - Produkte aus dem Katalog löschst du mit dem Papierkorb neben der Auswahl. Unter **Einstellungen → Mittel → Gelöschte Katalogmittel** holst du sie zurück.

@@ -799,6 +799,17 @@ final class DataStore {
         overview?.settings = e
     }
 
+    /// Favourite dosing products (since 2026-12-11), for all tanks; like the favourite tests.
+    func toggleFavoriteProduct(_ id: String) async throws {
+        let was = basicSettings?.favoriteProducts?.contains(id) ?? false
+        let e = try await api.changeSettings { json in
+            var list = json["favoriteProducts"] as? [String] ?? []
+            if was { list.removeAll { $0 == id } } else if !list.contains(id) { list.append(id) }
+            json["favoriteProducts"] = list
+        }
+        overview?.settings = e
+    }
+
     /// Test instruction for a test kit name: same value and same manufacturer (first word, e.g. „Red“ for Red Sea);
     /// if several match, the one whose name contains another word of the kit (e.g. HI781). Like `testForKit` in app.js.
     func testForKit(parameter: String, kit: String) -> TestInstruction? {

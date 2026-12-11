@@ -107,6 +107,15 @@ struct DosingView: View {
                     HStack(spacing: 6) {
                         ProductMenu(products: products, current: product?.id) { productId = $0; formId = "" }
                             .fixedSize()
+                        // favourite (since 2026-12-11): the chosen product directly at the top of the menu, on all devices
+                        if let p = product {
+                            let on = dataStore.basicSettings?.favoriteProducts?.contains(p.id) ?? false
+                            Button { Task { try? await dataStore.toggleFavoriteProduct(p.id) } } label: {
+                                Image(systemName: on ? "star.fill" : "star").foregroundStyle(on ? Color.orange : Color.secondary)
+                            }
+                            .help(tr(on ? "tests.removeFavorite" : "tests.markFavorite"))
+                            .disabled(dataStore.offline)
+                        }
                         // catalog products can be deleted (since 2026-12-02); Settings → Product restores them
                         if let p = product, p.catalog == true {
                             Button { deleteAsked = true } label: { Image(systemName: "trash") }
@@ -1044,6 +1053,20 @@ struct ProductMenu: View {
     let current: String?
     let pick: (String) -> Void
     var placeholder: String = "–"
+    @Environment(DataStore.self) private var dataStore
+
+    /// Products marked as favourites (since 2026-12-11), alphabetically: a submenu at the top, like the other groups.
+    private var favorites: [DosingProductInfo] {
+        let ids = Set(dataStore.basicSettings?.favoriteProducts ?? [])
+        return products.filter { ids.contains($0.id) }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+    private func item(_ p: DosingProductInfo) -> some View {
+        Button { pick(p.id) } label: {
+            // only the name (since 2026-11-27): the forms are chosen right below the product
+            let name = p.name + (p.combi ? " (\(tr("dosing.combi")))" : "")
+            if p.id == current { Label(name, systemImage: "checkmark") } else { Text(name) }
+        }
+    }
 
     /// Grouping by manufacturer or by category (since 2026-11-28), remembered per Mac.
     @AppStorage("dosing.productGrouping") private var grouping = "manufacturer"
@@ -1063,16 +1086,11 @@ struct ProductMenu: View {
             }
             .pickerStyle(.inline)
             Divider()
+            if !favorites.isEmpty {
+                Menu(tr("tests.favorites")) { ForEach(favorites) { item($0) } }
+            }
             ForEach(groups, id: \.self) { g in
-                Menu(g) {
-                    ForEach(ordered.filter { groupOf($0) == g }) { p in
-                        Button { pick(p.id) } label: {
-                            // only the name (since 2026-11-27): the forms are chosen right below the product
-                            let name = p.name + (p.combi ? " (\(tr("dosing.combi")))" : "")
-                            if p.id == current { Label(name, systemImage: "checkmark") } else { Text(name) }
-                        }
-                    }
-                }
+                Menu(g) { ForEach(ordered.filter { groupOf($0) == g }) { item($0) } }
             }
         } label: {
             Text(products.first { $0.id == current }?.name ?? placeholder)

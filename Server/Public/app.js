@@ -1445,6 +1445,7 @@ function productOfAgent(agentId) {
 }
 /** Entries of the picker: one per product, with its forms (and „combined“) as small tags. */
 const productItems = () => (S.products || []).map(p => ({ id: p.id, name: p.name, group: p.group, category: p.category, categoryRank: p.categoryRank ?? 0,
+  favorite: (S.settings?.favoriteProducts || []).includes(p.id),
   tags: (p.combi ? `<span class="agent-tag combi">${T('dosing.combi')}</span>` : '') + (p.forms.length > 1 ? p.forms.map(f => `<span class="agent-tag">${esc(f.label)}</span>`).join('') : '') }));
 /** Salt of Balling Part B (since 2026-12-03): the select shows only the formula, the label the name of the chosen salt (and the tooltip),
  *  so it fits a field of the usual width. */
@@ -1536,7 +1537,13 @@ function openAgentMenu(anchor, current, onPick, list = productItems(), { fullWid
   const groupOf = x => mode === 'category' ? x.category : x.group;
   const sorted = () => mode === 'category' ? list.map((x, i) => [x, i]).sort((a, b) => (a[0].categoryRank - b[0].categoryRank) || (a[1] - b[1])).map(([x]) => x) : list;
   let groups, open;
-  const regroup = () => { groups = [...new Set(sorted().map(groupOf))]; open = (c => c ? groupOf(c) : null)(list.find(x => x.id === current)); };
+  // Favourites (since 2026-12-11): own folder at the top, closed like the others (open only when the chosen product is a favourite);
+  // the products stay in their groups as well
+  const FAVORITES = '\u0000favorites', favorites = list.filter(x => x.favorite).sort((a, b) => a.name.localeCompare(b.name, LOCALE));
+  const regroup = () => {
+    groups = [...(favorites.length ? [FAVORITES] : []), ...new Set(sorted().map(groupOf))];
+    open = favorites.some(x => x.id === current) ? FAVORITES : (c => c ? groupOf(c) : null)(list.find(x => x.id === current));
+  };
   regroup();
   const flat = groups.every(g => g == null);   // entries without groups (salts): one list, no group headers
   const panel = document.createElement('div');
@@ -1545,9 +1552,9 @@ function openAgentMenu(anchor, current, onPick, list = productItems(), { fullWid
   const render = () => {
     panel.innerHTML = (canCategorize ? `<div class="agent-mode">${seg('agent-mode', [['manufacturer', T('dosing.byManufacturer')], ['category', T('dosing.byCategory')]], mode)}</div>` : '')
       + groups.map(g => {
-      const items = sorted().filter(x => groupOf(x) === g);
+      const items = g === FAVORITES ? favorites : sorted().filter(x => groupOf(x) === g);
       if (flat) return items.map(itemHtml).join('');
-      return `<button type="button" class="agent-group" data-group="${esc(g)}" aria-expanded="${open === g}"><span>${esc(g)}</span><span class="agent-count">${items.length}</span><span class="agent-chevron" aria-hidden="true">${open === g ? '▴' : '▾'}</span></button>`
+      return `<button type="button" class="agent-group" data-group="${esc(g)}" aria-expanded="${open === g}"><span>${esc(g === FAVORITES ? '★ ' + T('tests.favourites') : g)}</span><span class="agent-count">${items.length}</span><span class="agent-chevron" aria-hidden="true">${open === g ? '▴' : '▾'}</span></button>`
         + (open === g ? items.map(itemHtml).join('') : '');
     }).join('');
   };
@@ -1608,6 +1615,9 @@ function dosingView(main) {
   if (!productById(D.product)) { const [p, f] = productOfAgent(D.agent); D.product = p?.id ?? 'tropic-marin-all-for-reef'; D.form = f?.id; }
   const product = () => productById(D.product) || S.products[0];
   /** Delete button next to the product picker, only for products of the dosing catalog (since 2026-12-02). */
+  /** Star next to the product picker (since 2026-12-11): marks the chosen product as favourite, group at the top of the menu. */
+  const productStar = pr => { const on = (S.settings.favoriteProducts || []).includes(pr.id), label = T(on ? 'tests.removeFromFavourites' : 'tests.markAsFavourite');
+    return `<button type="button" class="star${on ? ' on' : ''}" id="d-product-star" aria-pressed="${on}" title="${label}" aria-label="${label}">${on ? '★' : '☆'}</button>`; };
   const productDelete = pr => pr.catalog ? `<button type="button" class="button icon-only" id="d-product-delete" ${iconLabel(T('dosing.deleteProduct'))}>${icon('trash')}</button>` : '';
   const form = () => product().forms.find(f => f.id === D.form) || product().forms[0];
   const params = () => PARAM_ORDER.filter(p => form().agents[p]);
@@ -1728,7 +1738,7 @@ function dosingView(main) {
       : D.amode === 'guideline' ? guidelineFields(a, f, u) : '';
     main.innerHTML = `<h1>${T('dosing.dosingCalculator')} ${helpLink('dosing')}</h1><p class="subtitle">${esc(S.settings.tankName)} · ${T('common.litresEffective', { v: waterVolume(S.settings.volume) })}</p>
       <div class="card">
-        <div class="product-pick"><div class="field"><label for="d-agent">${T('common.product')}</label><div class="product-choice"><button type="button" class="agent-pick" id="d-agent" aria-haspopup="true" title="${esc(pr.name)}"><span>${esc(pr.name)}</span><span class="agent-chevron" aria-hidden="true">▾</span></button>${productDelete(pr)}</div></div>
+        <div class="product-pick"><div class="field"><label for="d-agent">${T('common.product')}</label><div class="product-choice"><button type="button" class="agent-pick" id="d-agent" aria-haspopup="true" title="${esc(pr.name)}"><span>${esc(pr.name)}</span><span class="agent-chevron" aria-hidden="true">▾</span></button>${productStar(pr)}${productDelete(pr)}</div></div>
           <div class="field form-pick"><label>${T('dosing.form')}</label>${formPick(pr, f)}</div></div>
         ${a.hint ? `<p class="muted small recipe">${esc(a.hint)}</p>` : ''}
         ${f.ownRecipe && recipeFields(f) ? `<div class="fields own-recipe">${recipeFields(f)}</div>${recipeFields(f).includes('scoop-row') ? '' : `<p class="muted small">${T('dosing.ownRecipeHint')}</p>`}` : ''}
@@ -1759,7 +1769,7 @@ function dosingView(main) {
         + (D.withTarget ? field('d-target', T('dosing.nameTarget', { name: P.name }), D.target, P.unit, { decimals: st }) : '');
     main.innerHTML = `<h1>${T('dosing.dosingCalculator')} ${helpLink('dosing')}</h1><p class="subtitle">${esc(S.settings.tankName)} · ${T('common.litresEffective', { v: waterVolume(S.settings.volume) })}</p>
       <div class="card">
-        <div class="product-pick"><div class="field"><label for="d-agent">${T('common.product')}</label><div class="product-choice"><button type="button" class="agent-pick" id="d-agent" aria-haspopup="true" title="${esc(pr.name)}"><span>${esc(pr.name)}${mi.checkNotes?.length ? ` (${T('dosing.check')})` : ''}</span><span class="agent-chevron" aria-hidden="true">▾</span></button>${productDelete(pr)}</div></div>
+        <div class="product-pick"><div class="field"><label for="d-agent">${T('common.product')}</label><div class="product-choice"><button type="button" class="agent-pick" id="d-agent" aria-haspopup="true" title="${esc(pr.name)}"><span>${esc(pr.name)}${mi.checkNotes?.length ? ` (${T('dosing.check')})` : ''}</span><span class="agent-chevron" aria-hidden="true">▾</span></button>${productStar(pr)}${productDelete(pr)}</div></div>
           <div class="field form-pick"><label>${T('dosing.form')}</label>${formPick(pr, f)}</div></div>
         ${f.recipe ? `<p class="muted small recipe">${esc(f.recipe)}</p>` : ''}
         ${f.ownRecipe && recipeFields(f) ? `<div class="fields own-recipe">${recipeFields(f)}</div>${recipeFields(f).includes('scoop-row') ? '' : `<p class="muted small">${T('dosing.ownRecipeHint')}</p>`}` : ''}
@@ -1936,6 +1946,17 @@ function dosingView(main) {
     const b = ev.target.closest('.scoop-toggle'); if (!b) return;
     const row = b.closest('.scoop-row'), open = row.classList.toggle('open');
     b.setAttribute('aria-expanded', open); save('scoopWeightsOpen', open);
+  });
+  // Favourite products: saved in the settings (all tanks and devices)
+  main.addEventListener('click', async ev => {
+    const b = ev.target.closest('#d-product-star'); if (!b) return;
+    const id = product().id, e = structuredClone(S.settings), list = e.favoriteProducts || [];
+    e.favoriteProducts = list.includes(id) ? list.filter(x => x !== id) : [...list, id];
+    b.disabled = true;
+    try {
+      S.settings = await putSettings(e); if (S.overview) S.overview.settings = S.settings;
+      hint(T(e.favoriteProducts.includes(id) ? 'tests.addedToFavourites' : 'tests.removedFromFavourites')); refresh();
+    } catch (err) { b.disabled = false; hint(err.message); }
   });
   // Delete a catalog product with all its forms (it can be restored in Settings → Product); refused while a running dosing uses it
   main.addEventListener('click', async ev => {

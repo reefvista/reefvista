@@ -32,7 +32,7 @@ Under **Settings → Current dosing** you enter what you dose regularly. The [do
 The dosing calculator tells you how much of a product your tank needs. It calculates with the effective volume of the chosen tank and keeps to the manufacturers' maximum amounts.
 
 ## Product and form
-- **Product:** open the picker and choose the product. At the top of the menu you switch between **By manufacturer** and **By category**.
+- **Product:** open the picker and choose the product. At the top of the menu you switch between **By manufacturer** and **By category**. The star ☆ next to the field marks the chosen product as a favourite; your favourites then appear at the very top of the menu, on every device.
 - **Form:** what you dose – *Solution (ready-made)*, *Solution from powder* or *Powder directly*. For solutions from powder the card **Prepare the solution** appears below the result.
 - **Components:** for systems in several parts the calculator uses the part that raises the chosen value (calcium, KH or magnesium).
 - Catalog products are deleted with the bin next to the picker. Under **Settings → Product → Deleted catalog products** you bring them back.
