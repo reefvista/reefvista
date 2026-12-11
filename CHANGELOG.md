@@ -33,6 +33,11 @@ the tag `beta`). The final 2026.12.0 follows at the end of December.
 - **Update from the app** for servers installed with `install.sh` (macOS and Linux archives): **Install now** downloads the new
   version, checks its signature and installs it; if it does not start, the previous version runs again.
 - Powders dosed by scoop can be calculated in grams with your own scoop weight.
+- **Settings in sections that fold:** a click on a heading closes or opens a section, “Collapse all” in the section bar; each
+  device remembers which are closed. In the overview, the products of the ongoing dosing stand out and lead straight to their
+  place in the settings.
+- **Number of backups kept** set in the app (daily and by hand, at least 7); it stays through updates.
+- Water test instructions for the eleven marine test kits of Elos.
 - Numbers and dates in the device's region format; imperial units on request (°F, US gallons, inches, pounds).
 - **ICP analyses** from Fauna Marin, Tropic Marin and ATI (share link or the labs' CSV export). Every imported analysis is a row
   of its own in the measurement list; linked to your own measurement of the same sample, it shows your home tests beside the lab
