@@ -1351,6 +1351,7 @@
   "source": "https://www.seachem.com/reef-adv-calcium.php https://www.seachem.com/reef-adv-magnesium.php https://www.seachem.com/reef-builder.php",
   "sourceDate": "2026-11-20",
   "remark": "Unsicher: Reef Advantage Calcium laut Formel 400 mg Ca/g, laut gerundetem Beispiel 360 mg/g; 400 verwendet.",
+  "productName": "Seachem – Reef Advantage Calcium, Reef Builder, Reef Advantage Magnesium",
   "translations": {
    "it": {
     "name": "Seachem – Reef Advantage Calcium, Reef Builder, Reef Advantage Magnesium (polvere)",
@@ -3037,6 +3038,7 @@
   "source": "https://colombo.nl/wp-content/uploads/sites/6/2024/03/Manual-Colombo-Marine-Calcium-Plus.pdf https://colombo.nl/wp-content/uploads/sites/6/2024/03/Manual-Colombo-Marine-KH-Plus.pdf https://colombo.nl/wp-content/uploads/sites/6/2024/03/Manual-Colombo-Marine-Magnesium-Plus.pdf https://colombo.nl/our-products/marine/maintenance-2/water-maintenance/ https://recifathome.com/en/colombo/22890-colombo-marine-calcium-powder-bar-strontium-1000-ml.html",
   "sourceDate": "2026-11-20",
   "remark": "Unsicher: 175 mg Ca/ml ist sehr konzentriert, aber so angegeben.",
+  "productName": "Colombo – Marine Calcium Plus, KH Plus, Magnesium Plus",
   "translations": {
    "it": {
     "name": "Colombo – Marine Calcium Plus, KH Plus, Magnesium Plus (liquido)",
@@ -3190,9 +3192,11 @@
    "it": "Sali puri; per una soluzione madre usa piuttosto le sostanze chimiche integrate con concentrazione propria.",
    "en": "Pure salts; for a stock solution, better use the built-in chemicals with your own concentration."
   },
+  "productName": "Bartelt – Ballingsalze",
   "translations": {
    "it": {
     "name": "Bartelt – sali Balling (polvere diretta)",
+    "productName": "Bartelt – sali Balling",
     "solutionNames": [
      "Cloruro di calcio diidrato",
      "Idrogenocarbonato di sodio",
@@ -3201,6 +3205,7 @@
    },
    "en": {
     "name": "Bartelt – Balling salts (powder directly)",
+    "productName": "Bartelt – Balling salts",
     "solutionNames": [
      "Calcium chloride dihydrate",
      "Sodium hydrogen carbonate",
@@ -3235,6 +3240,7 @@
   ],
   "source": "https://dupla-marin.com/EN/trace-elements https://dupla-marin.com/EN/81347/calcium-liquid-1000-ml https://dupla-marin.com/EN/81352/kh-liquid-1000-ml https://dupla-marin.com/EN/81342/magnesium-liquid-1000-ml https://dupla-marin.com/EN/81372/power-calcium-800-g https://dupla-marin.com/EN/81378/power-kh-1000-g https://dupla-marin.com/EN/81367/power-magnesium-800-g https://www.shop-meeresaquaristik.de/downloads/15389_1_anleitung-kh+_liquid-manual.pdf",
   "sourceDate": "2026-11-20",
+  "productName": "Dupla Marin – Calcium, KH+, Magnesium",
   "translations": {
    "it": {
     "name": "Dupla Marin – Calcium, KH+, Magnesium (liquido)"
@@ -3326,6 +3332,7 @@
    "it": "Spargi a secco sulla superficie dell'acqua. Non superare KH 9 °dKH.",
    "en": "Sprinkle dry onto the water surface. Do not exceed KH 9 °dKH."
   },
+  "productName": "Tropic Marin – Bio-Calcium",
   "translations": {
    "it": {
     "name": "Tropic Marin – Bio-Calcium (polvere, misurino)"
@@ -3360,6 +3367,7 @@
    "en": "Sprinkle onto the water surface while stirring, not at the same time as calcium supplements. Do not exceed KH 9 °dKH."
   },
   "remark": "Tageshöchstmenge abgeleitet: Der Hersteller nennt 1 Messlöffel je 75 l wöchentlich, bei Bedarf täglich.",
+  "productName": "Tropic Marin – Triple Buffer",
   "translations": {
    "it": {
     "name": "Tropic Marin – Triple Buffer (polvere, misurino)",
@@ -3398,6 +3406,7 @@
   "source": "https://dupla-marin.com/EN/trace-elements https://dupla-marin.com/EN/81347/calcium-liquid-1000-ml https://dupla-marin.com/EN/81352/kh-liquid-1000-ml https://dupla-marin.com/EN/81342/magnesium-liquid-1000-ml https://dupla-marin.com/EN/81372/power-calcium-800-g https://dupla-marin.com/EN/81378/power-kh-1000-g https://dupla-marin.com/EN/81367/power-magnesium-800-g https://www.shop-meeresaquaristik.de/downloads/15389_1_anleitung-kh+_liquid-manual.pdf",
   "sourceDate": "2026-11-20",
   "remark": "Power Magnesium: „10 mg/100 l“ als +10 mg/l in 100 l gelesen.",
+  "productName": "Dupla Marin – Power Calcium, Power KH+, Power Magnesium",
   "translations": {
    "it": {
     "name": "Dupla Marin – Power Calcium, Power KH+, Power Magnesium (polvere, misurino)",

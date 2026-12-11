@@ -110,7 +110,7 @@ struct DosingView: View {
                 // manufacturer, AquaCalculator profiles), then the product in its submenu
                 LabeledContent(tr("common.product")) {
                     HStack(spacing: 6) {
-                        ProductMenu(products: products, current: product?.id) { id in
+                        ProductMenu(products: products, current: product?.id, searchShortcut: true) { id in
                             rememberForm(); productId = id; formId = preferredForm(id)
                         }
                             .fixedSize()
@@ -1093,13 +1093,17 @@ nonisolated func isoDateText(_ iso: String) -> String? {
 }
 
 /// Picker of the products (like the web app's picker): first the group (pure chemicals, Balling solutions, manufacturer,
-/// AquaCalculator profiles), then the product (name only; the form is chosen below the product).
+/// AquaCalculator profiles), then the product (name only; the form is chosen below the product). Since 2026-12-11 with favourites
+/// and „Search …“ at the top, which opens a small popover with a search field and the matches (a macOS menu cannot hold a field).
 struct ProductMenu: View {
     let products: [DosingProductInfo]
     let current: String?
+    /// ⌘F opens the search (only in the dosing calculator; the settings show several pickers at once).
+    var searchShortcut = false
     let pick: (String) -> Void
     var placeholder: String = "–"
     @Environment(DataStore.self) private var dataStore
+    @State private var searching = false
 
     /// Products marked as favourites (since 2026-12-11), alphabetically: a submenu at the top, like the other groups.
     private var favorites: [DosingProductInfo] {
@@ -1109,10 +1113,11 @@ struct ProductMenu: View {
     private func item(_ p: DosingProductInfo) -> some View {
         Button { pick(p.id) } label: {
             // only the name (since 2026-11-27): the forms are chosen right below the product
-            let name = p.name + (p.combi ? " (\(tr("dosing.combi")))" : "")
-            if p.id == current { Label(name, systemImage: "checkmark") } else { Text(name) }
+            if p.id == current { Label(ProductMenu.name(p), systemImage: "checkmark") } else { Text(ProductMenu.name(p)) }
         }
     }
+    /// Only the name (since 2026-12-11 also without „Kombi“): the forms and components are shown below the product.
+    static func name(_ p: DosingProductInfo) -> String { p.name }
 
     /// Grouping by manufacturer or by category (since 2026-11-28), remembered per Mac.
     @AppStorage("dosing.productGrouping") private var grouping = "manufacturer"
@@ -1126,6 +1131,8 @@ struct ProductMenu: View {
 
     var body: some View {
         Menu {
+            searchButton
+            Divider()
             Picker(tr("dosing.grouping"), selection: $grouping) {
                 Text(tr("dosing.byManufacturer")).tag("manufacturer")
                 Text(tr("dosing.byCategory")).tag("category")
@@ -1139,8 +1146,79 @@ struct ProductMenu: View {
                 Menu(g) { ForEach(ordered.filter { groupOf($0) == g }) { item($0) } }
             }
         } label: {
-            Text(products.first { $0.id == current }?.name ?? placeholder)
+            // one line, at most 420 pt – wider, the form puts the picker under its label (since 2026-12-11): long names (e.g. Seachem's three components) pushed the picker out of
+            // its row; the full name is the tooltip
+            Text(products.first { $0.id == current }?.name ?? placeholder).lineLimit(1).truncationMode(.middle).scaledFrame(max: 420)
         }
+        .help(products.first { $0.id == current }?.name ?? "")
+        .popover(isPresented: $searching, arrowEdge: .bottom) {
+            ProductSearch(products: ordered, current: current) { id in searching = false; pick(id) }
+        }
+        // ⌘F also while the menu is closed
+        .background {
+            if searchShortcut { Button("") { searching = true }.keyboardShortcut("f", modifiers: .command).opacity(0).frame(width: 0, height: 0).accessibilityHidden(true) }
+        }
+    }
+
+    @ViewBuilder private var searchButton: some View {
+        let b = Button { searching = true } label: { Label(tr("dosing.searchMenu"), systemImage: "magnifyingglass") }
+        if searchShortcut { b.keyboardShortcut("f", modifiers: .command) } else { b }
+    }
+}
+
+/// Search of the product picker (since 2026-12-11, like the web app): every word in the name or manufacturer group, without case
+/// and accents; Enter takes the first match.
+private struct ProductSearch: View {
+    let products: [DosingProductInfo]
+    let current: String?
+    let pick: (String) -> Void
+    @State private var query = ""
+    @FocusState private var focused: Bool
+
+    private var found: [DosingProductInfo] {
+        let fold = { (t: String) in t.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil) }
+        let words = fold(query).split(whereSeparator: \.isWhitespace).map(String.init)
+        guard !words.isEmpty else { return [] }
+        return products.filter { p in let t = fold(p.name + " " + p.group); return words.allSatisfy { t.contains($0) } }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            TextField(tr("dosing.searchProduct"), text: $query)
+                .textFieldStyle(.roundedBorder)
+                .focused($focused)
+                .onSubmit { if let first = found.first { pick(first.id) } }
+            if !query.trimmingCharacters(in: .whitespaces).isEmpty {
+                Divider()
+                if found.isEmpty {
+                    Text(tr("dosing.searchNone")).foregroundStyle(.secondary).padding(4)
+                } else {
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 0) {
+                            ForEach(found) { p in
+                                let chosen = p.id == current
+                                Button { pick(p.id) } label: {
+                                    HStack(spacing: 6) {
+                                        Image(systemName: "checkmark").imageScale(.small).opacity(chosen ? 1 : 0)
+                                        Text(ProductMenu.name(p)).multilineTextAlignment(.leading)
+                                        Spacer(minLength: 0)
+                                    }
+                                    .foregroundStyle(chosen ? Color.accentColor : Color.primary)
+                                    .padding(.vertical, 5).padding(.horizontal, 4)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                    .scaledFrame(nil, min(CGFloat(found.count) * 28, 320))
+                }
+            }
+        }
+        .scaledFont(.body)
+        .padding(10)
+        .scaledFrame(360, nil)
+        .onAppear { focused = true }
     }
 }
 

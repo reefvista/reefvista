@@ -828,6 +828,11 @@ table.import-tanks select { width: 100%; }
   background: var(--surface2); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; text-align: left; }
 .agent-chevron { color: var(--muted); flex: none; }
 .agent-menu .agent-mode { padding: 4px 4px 8px; }
+/* Head with grouping and search (since 2026-12-11) stays at the top while the list scrolls */
+.agent-menu .agent-head { position: sticky; top: -4px; z-index: 1; margin: -4px -4px 4px; padding: 4px 4px 6px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.agent-menu .agent-head .agent-mode { padding-bottom: 6px; }
+.agent-menu .agent-search { width: 100%; }
+.agent-menu .agent-none { margin: 0; padding: 12px; color: var(--muted); }
 .agent-menu .agent-mode .seg { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
 .agent-menu { position: absolute; z-index: 50; width: min(460px, calc(100vw - 16px)); max-height: min(70vh, 560px); overflow-y: auto; padding: 4px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(10, 20, 25, .2); }
@@ -1047,9 +1052,6 @@ table.reading-table tr.on td { background: color-mix(in srgb, var(--accent) 16%,
 .comp-chip { border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--ink); background: var(--surface); }
 .comp-chip.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .agent-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; text-align: left; }
-.agent-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-.agent-tag { font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; font-weight: 500; }
-.agent-tag.combi { color: var(--accent); border-color: var(--accent); }
 
 /* Ongoing dosing: one block per product and form, a line per component (since 2026-11-27) */
 .dos-block { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; overflow: hidden; background: var(--surface); }
