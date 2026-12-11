@@ -740,7 +740,6 @@ nonisolated let texts: [String: [String]] = [
     "settings.saved": ["Gespeichert", "Salvato", "Saved"],
     "settings.notSaved": ["Nicht gespeichert: {error}", "Non salvato: {error}", "Not saved: {error}"],
     "settings.testParametersSaved": ["Testparameter gespeichert", "Parametri di test salvati", "Test parameters saved"],
-    "settings.waterChangeSalt": ["Salz für den Wasserwechsel", "Sale per il cambio d'acqua", "Salt for water changes"],
     "settings.saltProfiles": ["Salzprofile", "Profili sale", "Salt profiles"],
     "settings.data": ["Daten", "Dati", "Data"],
     "settings.databaseLocation": ["Die Datenbank liegt auf dem ReefVista-Server (SQLite). Diese App speichert nur eine Kopie für den Offline-Betrieb.", "Il database si trova sul server ReefVista (SQLite). Questa app salva solo una copia per l'uso offline.", "The database is on the ReefVista server (SQLite). This app only keeps a copy for offline use."],
