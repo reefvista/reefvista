@@ -32,6 +32,7 @@ struct OverviewView: View {
                         ForEach(dataStore.tiles, id: \.self) { id in
                             Button {
                                 dataStore.historyValue = id
+                                dataStore.historyPair = nil   // its own value, not a pair shown before
                                 dataStore.area = .history
                             } label: {
                                 Tile(id: id)

@@ -117,7 +117,9 @@ struct DosingView: View {
                         // favourite (since 2026-12-11): the chosen product directly at the top of the menu, on all devices
                         if let p = product {
                             let on = dataStore.basicSettings?.favoriteProducts?.contains(p.id) ?? false
-                            Button { Task { try? await dataStore.toggleFavoriteProduct(p.id) } } label: {
+                            Button {
+                                Task { do { try await dataStore.toggleFavoriteProduct(p.id) } catch { productFailure = error.localizedDescription } }
+                            } label: {
                                 Image(systemName: on ? "star.fill" : "star").foregroundStyle(on ? Color.orange : Color.secondary)
                             }
                             .help(tr(on ? "tests.removeFavorite" : "tests.markFavorite"))

@@ -195,9 +195,16 @@ struct SettingsView: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 24) {
             tanksSection
-            tankSection(eb)
-            dosingSection
-            waterChangeSection(eb)
+            // a dissolved tank (since 2026-12-11): its own settings are read-only, like in the server
+            if dataStore.tankDissolved {
+                Label(tr("tanks.dissolvedSettings"), systemImage: "archivebox").foregroundStyle(.secondary)
+            }
+            Group {
+                tankSection(eb)
+                dosingSection
+                waterChangeSection(eb)
+            }
+            .disabled(dataStore.tankDissolved)
             testParametersSection
             agentSection(eb)
             ownAdditivesSection(eb)
