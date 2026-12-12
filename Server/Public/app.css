@@ -62,7 +62,6 @@ main { max-width: 980px; margin: 0 auto; padding: max(16px, env(safe-area-inset-
   .tabs a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
   /* the width the collapsed sidebar frees goes to the content (since 2026-11-29, iPad in landscape): 1000 px plus the difference to 210 px */
   main { margin-left: var(--side, 210px); max-width: calc(1210px - var(--side, 210px)); padding: 28px 32px 48px; }
-  .tankbar-inner { max-width: calc(1210px - var(--side, 210px)); margin: 0; padding: 20px 32px 0; }
   body { --wide: 1; }
   /* Expand/collapse sidebar (remembered in localStorage reefvista.sidebar): when collapsed, only icons */
   .tabs, main, #timerbar, #tankbar { transition: width .2s ease, margin-left .2s ease, max-width .2s ease; }
@@ -415,12 +414,18 @@ details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size
 #timerbar { position: sticky; top: 0; z-index: 15; }
 @media (min-width: 900px) { #timerbar, #tankbar, #newsbar { margin-left: var(--side, 210px); } }
 /* Notice after an update (since 2026-12-11) */
-/* left-aligned and only as wide as its content, link and ✕ right after the text (since 2026-12-11, wish of the maintainer) */
-.newsbar-card { flex: 0 1 auto; max-width: 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 8px 8px 14px; background: var(--surface);
+/* as wide as the content of the page, text and links on the left, ✕ at the right end (since 2026-12-12, wish of the maintainer) */
+.newsbar-card { flex: 1 1 100%; max-width: 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 8px 8px 14px; background: var(--surface);
   border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; }
-.newsbar-card .news-close { flex: none; width: 32px; height: 32px; border: 0; background: none; color: var(--muted); border-radius: 8px; cursor: pointer; }
+.newsbar-card .news-close { flex: none; margin-left: auto; width: 32px; height: 32px; border: 0; background: none; color: var(--muted); border-radius: 8px; cursor: pointer; }
 .newsbar-card .news-close:hover { background: var(--surface2); }
 .newsbar-card .button { min-height: 34px; padding: 5px 12px; }
+/* update notice: text on the left, Install now (or the way to update) and the release page right-aligned before ✕, also on the second
+   line on the phone (since 2026-12-12, wish of the maintainer) */
+.update-card > span:first-child + * { margin-left: auto; }
+.update-card .news-close { margin-left: 0; }
+/* phone: ✕ next to the text in the first line, button and link right-aligned in the second */
+@media (max-width: 599px) { .update-card > span:first-child { flex: 1 1 calc(100% - 52px); } .update-card .news-close { order: 1; } .update-card > a, .update-card > .button { order: 2; } }
 /* from 600 px the update notice stays on one line: the text wraps inside, button, link and ✕ stay next to it */
 @media (min-width: 600px) { .update-card { flex-wrap: nowrap; } .update-card > span:first-child { min-width: 0; } .update-card > a, .update-card > .button { white-space: nowrap; } }
 #newsbar:not([hidden]) + #tankbar .tankbar-inner { padding-top: 10px; }
@@ -428,6 +433,9 @@ details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size
 .tankbar-inner { max-width: 980px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .tankbar-label { color: var(--muted); font-size: .85rem; font-weight: 600; }
+/* from 900 px the notice and the tank switcher start at the left edge of the content, like main (since 2026-12-12: this rule sat in the
+   media block above and lost to the centered base rule, so both bars stood centered while the page is left-aligned) */
+@media (min-width: 900px) { .tankbar-inner { max-width: calc(1210px - var(--side, 210px)); margin: 0; padding: 20px 32px 0; } }
 /* Select box instead of the buttons when the tanks no longer fit in one row (class set by fitTankBar in app.js) */
 .tankbar-inner .tank-select { display: none; margin: 0; }
 #tankbar.compact #tank-seg { display: none; }
