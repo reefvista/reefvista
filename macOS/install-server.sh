@@ -23,12 +23,32 @@ SESSION="gui/$(id -u)"
 PORT=""
 HOST=""
 
+# launchctl bootout returns before launchd has removed the service, and a bootstrap right after it fails with
+# "5: Input/output error" (seen at an update through the update button): wait until the service is gone, and try the
+# bootstrap again a few times.
+stop_service() {
+  launchctl bootout "$SESSION/$LABEL" 2>/dev/null || true
+  for _ in $(seq 1 40); do
+    launchctl print "$SESSION/$LABEL" >/dev/null 2>&1 || return 0
+    sleep 0.5
+  done
+  return 0
+}
+start_service() {
+  for _ in $(seq 1 5); do
+    launchctl bootstrap "$SESSION" "$PLIST" 2>/dev/null && return 0
+    launchctl print "$SESSION/$LABEL" >/dev/null 2>&1 && return 0   # loaded after all
+    sleep 2
+  done
+  launchctl bootstrap "$SESSION" "$PLIST"   # the last try shows launchd's error
+}
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --port) PORT="${2:?--port needs a number}"; shift 2 ;;
     --host) HOST="${2:?--host needs an address}"; shift 2 ;;
     --uninstall)
-      launchctl bootout "$SESSION/$LABEL" 2>/dev/null || true
+      stop_service
       rm -f "$PLIST"
       rm -rf "$OPT"
       echo "ReefVista server removed (the database in $DATA stays)."
@@ -68,7 +88,7 @@ fi
 label() { "$1" version 2>/dev/null | sed -e 's/^reefserver //' -e 's/ (API.*//'; }
 NEW_VERSION=$(label "$SRC_BIN")
 OLD_VERSION=$([[ -x "$OPT/reefserver" ]] && label "$OPT/reefserver" || true)
-launchctl bootout "$SESSION/$LABEL" 2>/dev/null || true
+stop_service
 
 # Update: copy the database first (the new version may migrate it when it starts; it also copies before a migration itself).
 UPDATE=0; BACKUP_FILE=""
@@ -106,12 +126,12 @@ running() {
   return 1
 }
 
-launchctl bootstrap "$SESSION" "$PLIST"
-if ! running; then
+# a failed bootstrap must not end the script (set -e) before the previous version comes back
+if ! start_service || ! running; then
   echo "The server did not start: see ~/Library/Logs/ReefVista/server.err.log"
   if [[ -x "$OPT/previous/reefserver" ]]; then
     echo "Going back to ${OLD_VERSION:-the version installed before} …"
-    launchctl bootout "$SESSION/$LABEL" 2>/dev/null || true
+    stop_service
     rm -rf "$OPT/reefserver" "$OPT/Public" "$OPT/Data"
     for f in reefserver Public Data; do [[ -e "$OPT/previous/$f" ]] && mv "$OPT/previous/$f" "$OPT/$f"; done
     rm -rf "$OPT/previous"
@@ -119,8 +139,7 @@ if ! running; then
     if [[ -n "$BACKUP_FILE" && -f "$BACKUP_FILE" ]]; then
       cp -f "$BACKUP_FILE" "$DATA/reefvista.sqlite" && rm -f "$DATA/reefvista.sqlite-wal" "$DATA/reefvista.sqlite-shm"
     fi
-    launchctl bootstrap "$SESSION" "$PLIST"
-    if running; then echo "${OLD_VERSION:-The previous version} runs again; nothing was changed."
+    if start_service && running; then echo "${OLD_VERSION:-The previous version} runs again; nothing was changed."
     else echo "The previous version does not start either: see ~/Library/Logs/ReefVista/server.err.log"; fi
   fi
   exit 1

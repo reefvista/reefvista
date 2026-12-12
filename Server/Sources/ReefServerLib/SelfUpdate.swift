@@ -124,10 +124,18 @@ enum SelfUpdate {
             let job: [String: Any] = ["Label": launchdLabel, "RunAtLoad": true,
                                       "ProgramArguments": ["/bin/bash", "-c", "exec \"$0\" >\"$1\" 2>&1", script.path, log.path]]
             try PropertyListSerialization.data(fromPropertyList: job, format: .xml, options: 0).write(to: plist)
-            run("/bin/launchctl", ["bootout", "\(session)/\(launchdLabel)"])   // the job of an earlier update, if still loaded
-            guard run("/bin/launchctl", ["bootstrap", session, plist.path]) != nil else {
-                throw HTTPError(.internalServerError, message: T("update.startFailed"))
+            // The job of an earlier update may still be loaded. launchctl bootout returns before launchd has removed it, and a
+            // bootstrap right after fails with "5: Input/output error": wait until it is gone, and try the bootstrap a few times.
+            let service = "\(session)/\(launchdLabel)"
+            if run("/bin/launchctl", ["bootout", service]) != nil {
+                for _ in 0..<40 where run("/bin/launchctl", ["print", service]) != nil { usleep(250_000) }
             }
+            var started = false
+            for attempt in 0..<5 where !started {
+                if attempt > 0 { usleep(1_000_000) }
+                started = run("/bin/launchctl", ["bootstrap", session, plist.path]) != nil
+            }
+            guard started else { throw HTTPError(.internalServerError, message: T("update.startFailed")) }
         case "linux":
             let systemdRun = ["/usr/bin/systemd-run", "/bin/systemd-run"].first { FileManager.default.isExecutableFile(atPath: $0) }
             guard let systemdRun,
