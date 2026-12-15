@@ -109,7 +109,7 @@ const TEXTS = {
   'settings.menuMoveUp': ["{name} nach oben", "Sposta {name} in su", "Move {name} up"],
   'settings.menuMoveDown': ["{name} nach unten", "Sposta {name} in giù", "Move {name} down"],
   'settings.menuReset': ["Zurücksetzen", "Ripristina", "Reset"],
-  'settings.menuPhoneLimit': ["Auf dem Handy ist unten Platz für vier Bereiche. Blende zuerst einen anderen aus.", "Sul telefono la barra in basso ha posto per quattro sezioni. Nascondine prima un'altra.", "On a phone the bottom bar has room for four sections. Hide another one first."],
+  'settings.menuPhoneLimit': ["Unten ist Platz für vier Bereiche. Um einen anderen anzuzeigen, blende zuerst einen aus.", "In basso c'è posto per quattro sezioni. Per mostrarne un'altra, nascondine prima una.", "The bottom bar has room for four sections. To show another one, hide one first."],
   'settings.moreSections': ["Weitere Bereiche", "Altre sezioni", "More sections"],
   'app.tabDosing': ["Dosieren", "Dosaggio", "Dosing"],
   'app.tabTests': ["Tests", "Test", "Tests"],
