@@ -49,9 +49,11 @@ a { color: var(--accent); }
 /* the collapsed sidebar shows only symbols, also for the tabs with a phone short name above */
 @media (min-width: 900px) { body.side-closed .tabs a .tab-long:has(+ .tab-short.phone) { display: none !important; } }
 @media (max-width: 899px) { .tabs a .tab-long:has(+ .tab-short) { display: none; } .tabs a .tab-short { display: inline; } }
-/* Phone: the bottom bar keeps its six entries (no room for more); ICP analyses are reached via the measurements, the history via the
-   overview's tiles */
-@media (max-width: 599px) { .tabs a[data-tab="icp"], .tabs a[data-tab="history"] { display: none; } }
+/* Sections hidden in Settings → Menu (per device); on the phone the bottom bar shows only the first four movable sections that are shown
+   (`applyNav`), the others are reached via “More sections” on the settings page */
+.tabs a.nav-hidden { display: none !important; }
+@media (max-width: 599px) { .tabs a.nav-phone-off { display: none; } }
+.tabs a.dragging { opacity: .4; }
 .tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .tabs a[aria-current="page"] { color: var(--accent); }
 main { max-width: 980px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(88px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); outline: none; }
@@ -1314,3 +1316,14 @@ dl.dosinglist dt.dos-sub { padding-left: 14px; color: var(--muted); font-size: .
 
 /* version under Settings → Data (since 2026-12-08): accent color, so it stands out of the muted sentence */
 .version { color: var(--accent); font-weight: 600; }
+
+/* Settings → Menu: one row per section with ↑/↓ and “Show”; “More sections” at the top of the settings page (since 2026-12-15) */
+.nav-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.nav-list li { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.nav-list li:last-child { border-bottom: none; }
+.nav-list .nav-name { flex: 1; display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.nav-list svg, .more-areas svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+.nav-list .switch { white-space: nowrap; }
+.more-areas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.more-areas .title { width: 100%; font-size: .85rem; color: var(--muted); }
+.more-areas .button { display: inline-flex; align-items: center; gap: 6px; }
