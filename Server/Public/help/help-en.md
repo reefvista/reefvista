@@ -211,6 +211,7 @@ The settings are divided into sections; at the top you jump straight to each one
 
 ## For this device
 - **Language and display:** the language follows the device automatically or is fixed to German, Italian or English. On iPhone and iPad you also set the size of text and icons here; on a computer you use the browser's zoom.
+- **Menu** (web app): the order of the sections with ↑/↓ and which ones are shown; on a computer you can also drag them in the sidebar. The overview stays at the top, the settings at the bottom. On a phone the bottom bar shows the first four sections that are switched on; you reach the others at the top of the settings under **More sections**.
 - **Units:** metric or imperial (US). Imperial shows temperatures in °F, volumes in US gallons, dimensions of the tank parts in inches and the salt amount in pounds as well ("2,500 g (5.5 lb)"). Data is always stored metric, and the choice applies to this device only. Manufacturer statements and recipes ("per 100 l", "Prepare the solution"), doses, concentrations, salinity, density and KH stay metric, as do the export and AI agents.
 - **Timer:** alarm sound and volume of the water tests.
 

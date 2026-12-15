@@ -613,16 +613,77 @@ function setupPage(main) {
   });
 }
 
+/** Marks the section of the current page in the sidebar or bottom bar. A hidden ICP entry (phone, or hidden in the settings) leaves its
+ *  pages to the measurements, a hidden history entry to the overview. */
+function markTab() {
+  const part = (location.hash.slice(1) || 'overview').split('/')[0];
+  let tab = { measurement: 'measurements', test: 'tests', 'test-edit': 'tests', 'icp-history': 'icp' }[part] || part;
+  if (tab === 'icp' && !navVisible('icp')) tab = 'measurements';
+  if (tab === 'history' && !navVisible('history')) tab = 'overview';
+  $$('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'));
+}
+
+/** Order and visibility of the sections in the sidebar and the bottom bar, per device (localStorage reefvista.navOrder and
+ *  reefvista.navHidden; since 2026-12-15, wish of the maintainer). The overview stays first, settings (and help) last; the sections in
+ *  between can be moved and hidden (Settings → Menu; on a computer also by dragging them in the sidebar). The phone's bottom bar has room
+ *  for four of them, the first four shown; the others are reached via “More sections” at the top of the settings page. Without a choice
+ *  of its own a phone hides history and ICP analyses, as before (history via the overview's tiles, ICP via the measurements). */
+const NAV_MOVABLE = ['history', 'measurements', 'icp', 'dosing', 'tests', 'salt'];
+const NAV_PHONE_SLOTS = 4;
+const PHONE = matchMedia('(max-width: 599px)'), SIDEBAR = matchMedia('(min-width: 900px)');
+const navOrder = () => {
+  const saved = [...new Set((loadLocal('navOrder') || []).filter(id => NAV_MOVABLE.includes(id)))];
+  return [...saved, ...NAV_MOVABLE.filter(id => !saved.includes(id))];
+};
+const navHidden = () => {
+  const saved = loadLocal('navHidden');
+  return Array.isArray(saved) ? saved.filter(id => NAV_MOVABLE.includes(id)) : PHONE.matches ? ['history', 'icp'] : [];
+};
+const navVisible = id => { const a = $(`.tabs a[data-tab="${id}"]`); return !!a && getComputedStyle(a).display !== 'none'; };
+function applyNav() {
+  const nav = $('.tabs'), settings = $('.tabs a[data-tab="settings"]'); if (!nav || !settings) return;
+  const hidden = navHidden();
+  let shown = 0;
+  for (const id of navOrder()) {
+    const a = $(`a[data-tab="${id}"]`, nav); if (!a) continue;
+    nav.insertBefore(a, settings);
+    const off = hidden.includes(id);
+    a.classList.toggle('nav-hidden', off);
+    a.classList.toggle('nav-phone-off', !off && shown++ >= NAV_PHONE_SLOTS);
+  }
+}
+/** Dragging a section in the sidebar (computer, from 900 px) moves it; it can't pass the overview or the settings. */
+function navDragging() {
+  const nav = $('.tabs'); if (!nav) return;
+  let dragged = null;
+  const movable = el => { const a = el?.closest?.('a[data-tab]'); return a && NAV_MOVABLE.includes(a.dataset.tab) ? a : null; };
+  nav.addEventListener('dragstart', ev => {
+    const a = movable(ev.target);
+    if (!a || !SIDEBAR.matches) { ev.preventDefault(); return; }
+    dragged = a; a.classList.add('dragging');
+    ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', a.dataset.tab);
+  });
+  nav.addEventListener('dragover', ev => {
+    if (!dragged) return;
+    ev.preventDefault();
+    const a = movable(ev.target); if (!a || a === dragged) return;
+    const r = a.getBoundingClientRect();
+    nav.insertBefore(dragged, ev.clientY > r.top + r.height / 2 ? a.nextSibling : a);
+  });
+  nav.addEventListener('drop', ev => { if (dragged) ev.preventDefault(); });
+  nav.addEventListener('dragend', () => {
+    if (!dragged) return;
+    dragged.classList.remove('dragging'); dragged = null;
+    save('navOrder', $$('a[data-tab]', nav).map(a => a.dataset.tab).filter(id => NAV_MOVABLE.includes(id)));
+    applyNav(); markTab(); dispatchEvent(new Event('reefvista-nav'));   // Settings → Menu shows the new order
+  });
+}
+PHONE.addEventListener('change', () => { applyNav(); markTab(); dispatchEvent(new Event('reefvista-nav')); });
+
 async function show() {
   closeAgentMenu();
   const [part, arg] = (location.hash.slice(1) || 'overview').split('/');
-  let tab = { measurement: 'measurements', test: 'tests', 'test-edit': 'tests', 'icp-history': 'icp' }[part] || part;
-  // On a phone the ICP and history entries are hidden (no room in the bottom bar): ICP pages belong to the measurements there,
-  // the history to the overview
-  const hidden = t => { const a = $(`.tabs a[data-tab="${t}"]`); return !a || getComputedStyle(a).display === 'none'; };
-  if (tab === 'icp' && hidden('icp')) tab = 'measurements';
-  if (tab === 'history' && hidden('history')) tab = 'overview';
-  $$('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'));
+  markTab();
   const f = VIEWS[part] || overviewView;
   keepAwake('test', part === 'test' && !!arg);   // screen stays on while a test instruction is open
   // Fresh element per view so that no event handlers of the previous view are left over
@@ -3152,6 +3213,48 @@ PHONE_WIDTH.addEventListener('change', () => document.querySelectorAll('select[d
     : (o.value === 'water' ? 'settings.ownBasisWater' : 'settings.ownBasisSolution'));
 }));
 
+/** Settings → Menu (per device): order and visibility of the sections, and “More sections” at the top of the page for the sections the
+ *  sidebar or bottom bar doesn't show (see applyNav). */
+function menuSettings() {
+  const list = $('#e-nav-list'); if (!list) return;
+  const label = id => esc(TABS[id]);
+  const svg = id => $(`.tabs a[data-tab="${id}"] svg`)?.outerHTML || '';
+  const render = () => {
+    const order = navOrder(), hidden = navHidden();
+    list.innerHTML = order.map((id, i) => `<li data-id="${id}"><span class="nav-name">${svg(id)}${label(id)}</span>
+      <span class="dos-move"><button type="button" class="nav-up" ${i === 0 ? 'disabled' : ''} ${iconLabel(T('settings.menuMoveUp', { name: TABS[id] }))}>↑</button><button type="button" class="nav-down" ${i === order.length - 1 ? 'disabled' : ''} ${iconLabel(T('settings.menuMoveDown', { name: TABS[id] }))}>↓</button></span>
+      <label class="switch"><input type="checkbox" class="nav-show" ${hidden.includes(id) ? '' : 'checked'}> ${T('settings.menuShow')}</label></li>`).join('');
+    $('#e-nav-reset').hidden = loadLocal('navOrder') == null && loadLocal('navHidden') == null;
+    const more = NAV_MOVABLE.filter(id => !navVisible(id)), box = $('#e-more');
+    box.hidden = !more.length;
+    box.innerHTML = more.length ? `<span class="title">${T('settings.moreSections')}</span>${more.map(id => `<a class="button" href="#${id}">${svg(id)}${label(id)}</a>`).join('')}` : '';
+  };
+  const changed = () => { applyNav(); markTab(); render(); };
+  list.addEventListener('click', ev => {
+    const b = ev.target.closest('.nav-up, .nav-down'); if (!b) return;
+    const order = navOrder(), i = order.indexOf(b.closest('li').dataset.id), j = i + (b.classList.contains('nav-up') ? -1 : 1);
+    [order[i], order[j]] = [order[j], order[i]];
+    save('navOrder', order); changed();
+    $(`li[data-id="${order[j]}"] .${b.classList.contains('nav-up') ? 'nav-up' : 'nav-down'}`, list)?.focus();
+  });
+  list.addEventListener('change', ev => {
+    if (!ev.target.classList.contains('nav-show')) return;
+    const id = ev.target.closest('li').dataset.id, hidden = navHidden().filter(x => x !== id);
+    if (!ev.target.checked) hidden.push(id);
+    else if (PHONE.matches && NAV_MOVABLE.filter(x => !hidden.includes(x)).length > NAV_PHONE_SLOTS) {
+      ev.target.checked = false; hint(T('settings.menuPhoneLimit')); return;
+    }
+    save('navHidden', hidden); changed();
+  });
+  $('#e-nav-reset').addEventListener('click', () => {
+    try { localStorage.removeItem('reefvista.navOrder'); localStorage.removeItem('reefvista.navHidden'); } catch { }
+    changed();
+  });
+  const redraw = () => { if (list.isConnected) render(); else removeEventListener('reefvista-nav', redraw); };
+  addEventListener('reefvista-nav', redraw);
+  render();
+}
+
 function settingsView(main) {
   const e = structuredClone(S.settings);
   let eBase = structuredClone(S.settings);   // state of the last save (see putSettings)
@@ -3168,6 +3271,7 @@ function settingsView(main) {
   }).catch(err => hint(err.message));
   const m = e.agent, g = e.limits;
   main.innerHTML = `<h1>${T('common.settings')} ${helpLink('settings')}</h1><p class="subtitle">${T('settings.changesSavedImmediately')}</p>
+    <div class="more-areas" id="e-more" hidden></div>
     <nav class="sections" id="e-nav" aria-label="${T('settings.settingsSections')}"></nav>
     <div class="card" id="e-device"><h2>${T('settings.languageAndDisplay')}</h2><div class="fields spread device-fields">
       <div class="field"><label for="e-language">${T('settings.appLanguage')}</label><select id="e-language">${[['auto', T('settings.automaticLanguage')], ...Object.entries(LANGUAGES).map(([k, s]) => [k, s.name])].map(([k, n]) => `<option value="${k}" ${k === LANGUAGE_CHOICE ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
@@ -3179,6 +3283,9 @@ function settingsView(main) {
       ${UI_SCALE_SUPPORTED ? `<div class="field"><label for="e-uiScale">${T('settings.displaySize')}</label><select id="e-uiScale">${UI_SCALES.map(f => `<option value="${f}" ${f === uiScale() ? 'selected' : ''}>${fmt(f * 100, 0)} %${f === 1 ? ` (${T('settings.displaySizeStandard')})` : ''}</option>`).join('')}</select>
         <p class="muted small">${T('settings.displaySizeHelp')}</p></div>` : `<div class="field text-only"><span class="title">${T('settings.displaySize')}</span><p class="muted small">${T('settings.displaySizeComputer')}</p></div>`}</div>
       <p class="muted small">${T('settings.appliesToDevice')}</p></div>
+    <div class="card" id="e-menu"><h2>${T('settings.menu')}</h2><ul class="nav-list" id="e-nav-list"></ul>
+      <p class="muted small">${T('settings.menuHelp')}</p>
+      <button type="button" class="button" id="e-nav-reset" hidden>${T('settings.menuReset')}</button></div>
     <div class="card" id="e-timer"><h2>${T('settings.timer')}</h2><div class="fields spread timer-fields">
       <div class="field"><label for="e-timerSound">${T('settings.alarmSound')}</label><select id="e-timerSound">${TIMER_SOUND_IDS.map(k => `<option value="${k}" ${k === timerSound() ? 'selected' : ''}>${T('sound.' + k)}</option>`).join('')}</select></div>
       <div class="field"><label for="e-timerVolume">${T('settings.soundVolume')} <span id="e-timerVolumeValue">${fmt(timerVolume(), 0)} %</span></label><input type="range" id="e-timerVolume" min="0" max="100" step="5" value="${timerVolume()}"></div>
@@ -3387,6 +3494,7 @@ function settingsView(main) {
   });
   $('#e-language').addEventListener('change', ev => setLanguage(ev.target.value));   // reloads the page
   $('#e-uiScale')?.addEventListener('change', ev => { save('uiScale', +ev.target.value); applyUiScale(); });
+  menuSettings();
   $('#e-units').addEventListener('change', ev => { save('units', ev.target.value); location.reload(); });
   // Timer sound per device: changing the sound plays it once (like the Mac app); the volume plays on release
   const preview = () => { timerAudio(); playTimerSound(); };
@@ -4975,6 +5083,7 @@ for (const [tab, id] of [['settings', 'app.tabSettingsShort'], ['measurements', 
   const s = $(`.tabs a[data-tab="${tab}"] .tab-short`); if (s) s.textContent = T(id);
 }
 $('.tabs')?.setAttribute('aria-label', T('app.sections'));
+applyNav(); navDragging();
 // Expand and collapse long notes (“more”/“less”, testHints)
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-more]'); if (!b) return;
