@@ -31,6 +31,23 @@ enum Area: String, CaseIterable, Identifiable, Hashable {
     }
 }
 
+/// Order and visibility of the sidebar sections, per Mac (UserDefaults `sidebar.order` and `sidebar.hidden`, comma-separated area ids; since
+/// 2026-12-15, like Settings → Menu of the web app). The overview stays first, the settings last; the sections in between can be dragged and
+/// hidden (context menu of the sidebar).
+enum SidebarLayout {
+    static let movable: [Area] = [.history, .measurements, .icp, .dose, .tests, .salt]
+    static func order(_ saved: String) -> [Area] {
+        var seen = Set<Area>()
+        let chosen = ids(saved).filter { seen.insert($0).inserted }
+        return chosen + movable.filter { !chosen.contains($0) }
+    }
+    static func hidden(_ saved: String) -> Set<Area> { Set(ids(saved)) }
+    static func text(_ areas: [Area]) -> String { areas.map(\.rawValue).joined(separator: ",") }
+    private static func ids(_ saved: String) -> [Area] {
+        saved.split(separator: ",").compactMap { Area(rawValue: String($0)) }.filter(movable.contains)
+    }
+}
+
 /// All data from the server (like the object `S` in app.js) and the navigation state.
 @Observable
 final class DataStore {

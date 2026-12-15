@@ -212,6 +212,7 @@ Le impostazioni sono divise in sezioni; in alto salti direttamente a ciascuna. L
 ## Per questo dispositivo
 - **Lingua e visualizzazione:** la lingua segue automaticamente il dispositivo oppure è fissa in tedesco, italiano o inglese. Su iPhone e iPad qui imposti anche la dimensione di testo e icone; al computer usi lo zoom del browser.
 - **Menu** (app web): ordine delle sezioni con ↑/↓ e quali mostrare; sul computer puoi anche trascinarle nella barra laterale. La panoramica resta in alto, le impostazioni in fondo. Sul telefono la barra in basso mostra le prime quattro sezioni attive, le altre le raggiungi in cima alle impostazioni sotto **Altre sezioni**.
+- **Barra laterale** (app per Mac): trascini le sezioni in un altro punto della barra laterale; con il clic destro ne nascondi una, mostri di nuovo quelle nascoste o ripristini tutto. La panoramica resta in alto, le impostazioni in fondo.
 - **Unità di misura:** metriche o imperiali (USA). Le imperiali mostrano le temperature in °F, i volumi in galloni USA, le misure delle parti della vasca in pollici e la quantità di sale anche in libbre («2500 g (5,5 lb)»). I dati sono sempre salvati in unità metriche e la scelta vale solo su questo dispositivo. Indicazioni dei produttori e ricette («per 100 l», «Preparare la soluzione»), dosi, concentrazioni, salinità, densità e KH restano metriche, così come l'esportazione e gli agenti IA.
 - **Timer:** suono di allarme e volume dei test dell'acqua.
 

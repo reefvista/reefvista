@@ -267,12 +267,58 @@ struct ContentView: View {
     @State private var cols: NavigationSplitViewVisibility = .all
     /// First-time setup when no server address is known yet (`FirstSetup.needed`).
     @State private var setupShown = FirstSetup.needed
+    @AppStorage("sidebar.order") private var sidebarOrder = ""
+    @AppStorage("sidebar.hidden") private var sidebarHidden = ""
+
+    /// The movable sections that are shown, in the chosen order (`SidebarLayout`).
+    private var shownSections: [Area] {
+        let hidden = SidebarLayout.hidden(sidebarHidden)
+        return SidebarLayout.order(sidebarOrder).filter { !hidden.contains($0) }
+    }
+
+    private func sidebarRow(_ b: Area) -> some View {
+        Label(b.name, systemImage: b.symbol).scaledFont(.body).tag(b)
+            .contextMenu { sidebarMenu(b) }
+    }
+
+    /// Context menu of every sidebar row: hide this section, show a hidden one again, reset order and visibility.
+    @ViewBuilder private func sidebarMenu(_ b: Area) -> some View {
+        let hidden = SidebarLayout.order(sidebarOrder).filter(SidebarLayout.hidden(sidebarHidden).contains)
+        if SidebarLayout.movable.contains(b) {
+            Button(tr("sidebar.hide", ["name": b.name])) {
+                sidebarHidden = SidebarLayout.text(hidden + [b])
+                if dataStore.area == b { dataStore.area = .overview }
+            }
+        }
+        if !hidden.isEmpty {
+            Menu(tr("sidebar.showHidden")) {
+                ForEach(hidden) { h in
+                    Button(h.name) { sidebarHidden = SidebarLayout.text(hidden.filter { $0 != h }) }
+                }
+            }
+        }
+        if !sidebarOrder.isEmpty || !sidebarHidden.isEmpty {
+            Divider()
+            Button(tr("sidebar.reset")) { sidebarOrder = ""; sidebarHidden = "" }
+        }
+    }
+
+    /// Dragging in the sidebar moves among the shown sections; hidden ones keep their place in the saved order.
+    private func moveSections(from source: IndexSet, to destination: Int) {
+        var shown = shownSections
+        shown.move(fromOffsets: source, toOffset: destination)
+        var next = shown.makeIterator()
+        sidebarOrder = SidebarLayout.text(SidebarLayout.order(sidebarOrder).map { shownSections.contains($0) ? next.next()! : $0 })
+    }
 
     var body: some View {
         @Bindable var dataStore = dataStore
         NavigationSplitView(columnVisibility: $cols) {
-            List(Area.allCases, selection: $dataStore.area) { b in
-                Label(b.name, systemImage: b.symbol).scaledFont(.body).tag(b)
+            List(selection: $dataStore.area) {
+                sidebarRow(.overview)
+                ForEach(shownSections) { sidebarRow($0) }
+                    .onMove(perform: moveSections)
+                sidebarRow(.settings)
             }
             .navigationSplitViewColumnWidth(min: 180 * fontFactor, ideal: 200 * fontFactor)
             .environment(\.sidebarRowSize, fontFactor >= 1.2 ? .large : fontFactor < 0.95 ? .small : .medium)
