@@ -1324,6 +1324,8 @@ dl.dosinglist dt.dos-sub { padding-left: 14px; color: var(--muted); font-size: .
 .nav-list .nav-name { flex: 1; display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .nav-list svg, .more-areas svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; flex: none; }
 .nav-list .switch { white-space: nowrap; }
+.nav-list .switch:has(input:disabled) { opacity: .45; }
+#e-nav-full { margin: 0 0 8px; } #e-nav-full[hidden] { display: none; }
 .more-areas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
 .more-areas .title { width: 100%; font-size: .85rem; color: var(--muted); }
 .more-areas .button { display: inline-flex; align-items: center; gap: 6px; }

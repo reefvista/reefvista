@@ -214,6 +214,7 @@ Die Einstellungen sind in Abschnitte geteilt; oben springst du direkt zu jedem A
 ## Für dieses Gerät
 - **Sprache und Anzeige:** Die Sprache folgt automatisch dem Gerät oder ist fest Deutsch, Italienisch oder Englisch. Auf iPhone und iPad stellst du hier auch die Größe von Schrift und Symbolen ein; am Computer nimmst du den Zoom des Browsers.
 - **Menü** (Web-App): Reihenfolge der Bereiche mit ↑/↓ und welche angezeigt werden; am Computer kannst du sie auch in der Seitenleiste ziehen. Übersicht bleibt oben, Einstellungen unten. Auf dem Handy zeigt die untere Leiste die ersten vier eingeschalteten Bereiche, die übrigen erreichst du oben in den Einstellungen unter **Weitere Bereiche**.
+- **Seitenleiste** (Mac-App): Bereiche ziehst du in der Seitenleiste an eine andere Stelle; per Rechtsklick blendest du einen aus, zeigst Ausgeblendete wieder an oder setzt alles zurück. Übersicht bleibt oben, Einstellungen unten.
 - **Einheiten:** Metrisch oder Imperial (USA). Imperial zeigt Temperaturen in °F, Volumen in US-Gallonen, Maße der Beckenteile in Zoll und die Salzmenge zusätzlich in Pfund („2.500 g (5,5 lb)“). Gespeichert wird immer metrisch, die Umstellung gilt nur auf diesem Gerät. Herstellerangaben und Rezepte („je 100 l“, „Lösung ansetzen“), Dosiermengen, Konzentrationen, Salinität, Dichte und KH bleiben metrisch, ebenso Export und KI-Agenten.
 - **Timer:** Alarmton und Lautstärke der Wassertests.
 

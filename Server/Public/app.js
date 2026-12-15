@@ -3221,9 +3221,12 @@ function menuSettings() {
   const svg = id => $(`.tabs a[data-tab="${id}"] svg`)?.outerHTML || '';
   const render = () => {
     const order = navOrder(), hidden = navHidden();
+    // Phone: once four sections are shown, the others can't be switched on (the bottom bar has no room), with a note instead of an error
+    const full = PHONE.matches && order.filter(id => !hidden.includes(id)).length >= NAV_PHONE_SLOTS;
     list.innerHTML = order.map((id, i) => `<li data-id="${id}"><span class="nav-name">${svg(id)}${label(id)}</span>
       <span class="dos-move"><button type="button" class="nav-up" ${i === 0 ? 'disabled' : ''} ${iconLabel(T('settings.menuMoveUp', { name: TABS[id] }))}>↑</button><button type="button" class="nav-down" ${i === order.length - 1 ? 'disabled' : ''} ${iconLabel(T('settings.menuMoveDown', { name: TABS[id] }))}>↓</button></span>
-      <label class="switch"><input type="checkbox" class="nav-show" ${hidden.includes(id) ? '' : 'checked'}> ${T('settings.menuShow')}</label></li>`).join('');
+      <label class="switch"><input type="checkbox" class="nav-show" ${hidden.includes(id) ? (full ? 'disabled' : '') : 'checked'}> ${T('settings.menuShow')}</label></li>`).join('');
+    $('#e-nav-full').hidden = !full;
     $('#e-nav-reset').hidden = loadLocal('navOrder') == null && loadLocal('navHidden') == null;
     const more = NAV_MOVABLE.filter(id => !navVisible(id)), box = $('#e-more');
     box.hidden = !more.length;
@@ -3241,9 +3244,7 @@ function menuSettings() {
     if (!ev.target.classList.contains('nav-show')) return;
     const id = ev.target.closest('li').dataset.id, hidden = navHidden().filter(x => x !== id);
     if (!ev.target.checked) hidden.push(id);
-    else if (PHONE.matches && NAV_MOVABLE.filter(x => !hidden.includes(x)).length > NAV_PHONE_SLOTS) {
-      ev.target.checked = false; hint(T('settings.menuPhoneLimit')); return;
-    }
+    else if (PHONE.matches && NAV_MOVABLE.filter(x => !hidden.includes(x)).length > NAV_PHONE_SLOTS) { render(); return; }
     save('navHidden', hidden); changed();
   });
   $('#e-nav-reset').addEventListener('click', () => {
@@ -3284,6 +3285,7 @@ function settingsView(main) {
         <p class="muted small">${T('settings.displaySizeHelp')}</p></div>` : `<div class="field text-only"><span class="title">${T('settings.displaySize')}</span><p class="muted small">${T('settings.displaySizeComputer')}</p></div>`}</div>
       <p class="muted small">${T('settings.appliesToDevice')}</p></div>
     <div class="card" id="e-menu"><h2>${T('settings.menu')}</h2><ul class="nav-list" id="e-nav-list"></ul>
+      <div class="message info" id="e-nav-full" hidden>${T('settings.menuPhoneLimit')}</div>
       <p class="muted small">${T('settings.menuHelp')}</p>
       <button type="button" class="button" id="e-nav-reset" hidden>${T('settings.menuReset')}</button></div>
     <div class="card" id="e-timer"><h2>${T('settings.timer')}</h2><div class="fields spread timer-fields">
