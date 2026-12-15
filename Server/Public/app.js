@@ -616,10 +616,12 @@ function setupPage(main) {
 async function show() {
   closeAgentMenu();
   const [part, arg] = (location.hash.slice(1) || 'overview').split('/');
-  let tab = { history: 'overview', measurement: 'measurements', test: 'tests', 'test-edit': 'tests', 'icp-history': 'icp' }[part] || part;
-  // On a phone the ICP entry is hidden (no room in the bottom bar): ICP pages belong to the measurements there
-  const icpTab = $('.tabs a[data-tab="icp"]');
-  if (tab === 'icp' && icpTab && getComputedStyle(icpTab).display === 'none') tab = 'measurements';
+  let tab = { measurement: 'measurements', test: 'tests', 'test-edit': 'tests', 'icp-history': 'icp' }[part] || part;
+  // On a phone the ICP and history entries are hidden (no room in the bottom bar): ICP pages belong to the measurements there,
+  // the history to the overview
+  const hidden = t => { const a = $(`.tabs a[data-tab="${t}"]`); return !a || getComputedStyle(a).display === 'none'; };
+  if (tab === 'icp' && hidden('icp')) tab = 'measurements';
+  if (tab === 'history' && hidden('history')) tab = 'overview';
   $$('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'));
   const f = VIEWS[part] || overviewView;
   keepAwake('test', part === 'test' && !!arg);   // screen stays on while a test instruction is open
@@ -4966,7 +4968,7 @@ function icpHistory(main, key) {
 }
 
 // Tabs and loading note from index.html in the chosen language
-const TABS = { help: T('help.title'), overview: T('app.tabOverview'), measurements: T('common.measurements'), icp: T('common.icpAnalyses'), dosing: T('app.tabDosing'), tests: T('app.tabTests'), salt: T('common.salt'), settings: T('common.settings') };
+const TABS = { help: T('help.title'), overview: T('app.tabOverview'), history: T('app.tabHistory'), measurements: T('common.measurements'), icp: T('common.icpAnalyses'), dosing: T('app.tabDosing'), tests: T('app.tabTests'), salt: T('common.salt'), settings: T('common.settings') };
 $$('.tabs a[data-tab]').forEach(a => { const s = $('span', a); if (s && TABS[a.dataset.tab]) s.textContent = TABS[a.dataset.tab]; });
 // short labels in the phone's bottom bar, where „Einstellungen“/„Impostazioni“/„Measurements“ were cut (since 2026-12-03)
 for (const [tab, id] of [['settings', 'app.tabSettingsShort'], ['measurements', 'app.tabMeasurementsShort']]) {

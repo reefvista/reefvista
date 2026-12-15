@@ -120,7 +120,7 @@ Con il pulsante di importazione leggi misurazioni da un file (CSV, Excel, XML o 
 > Nell'app per Mac puoi registrare nuove misurazioni anche senza connessione al server. Restano in attesa nell'elenco e vengono inviate alla connessione successiva.
 
 # Andamento {#history}
-L'andamento mostra un valore nel tempo.
+L'andamento mostra un valore nel tempo. Lo apri da un riquadro della panoramica oppure, nell'app per Mac e nell'app web su computer e iPad, da **Andamento** nella barra laterale o in quella in basso.
 - Scegli in alto il **valore** e il periodo: **3 mesi**, **6 mesi**, **1 anno** o **Tutto**.
 - La fascia verde è il tuo intervallo obiettivo. I punti fuori sono oro o bordeaux come nella panoramica.
 - **Linea di tendenza** traccia una retta attraverso i punti del periodo e indica la variazione al mese o all'anno.

@@ -49,8 +49,9 @@ a { color: var(--accent); }
 /* the collapsed sidebar shows only symbols, also for the tabs with a phone short name above */
 @media (min-width: 900px) { body.side-closed .tabs a .tab-long:has(+ .tab-short.phone) { display: none !important; } }
 @media (max-width: 899px) { .tabs a .tab-long:has(+ .tab-short) { display: none; } .tabs a .tab-short { display: inline; } }
-/* Phone: the bottom bar keeps its six entries (no room for a seventh); ICP analyses are reached via the measurements */
-@media (max-width: 599px) { .tabs a[data-tab="icp"] { display: none; } }
+/* Phone: the bottom bar keeps its six entries (no room for more); ICP analyses are reached via the measurements, the history via the
+   overview's tiles */
+@media (max-width: 599px) { .tabs a[data-tab="icp"], .tabs a[data-tab="history"] { display: none; } }
 .tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .tabs a[aria-current="page"] { color: var(--accent); }
 main { max-width: 980px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(88px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); outline: none; }
