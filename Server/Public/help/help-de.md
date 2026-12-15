@@ -122,7 +122,7 @@ Mit dem Import-Knopf liest du Messungen aus einer Datei (CSV, Excel, XML oder JS
 > In der Mac-App kannst du ohne Verbindung zum Server neue Messungen erfassen. Sie warten in der Liste und gehen beim nächsten Verbinden an den Server.
 
 # Verlauf {#history}
-Der Verlauf zeigt einen Wert über die Zeit.
+Der Verlauf zeigt einen Wert über die Zeit. Du öffnest ihn über eine Kachel der Übersicht oder, in der Mac-App und in der Web-App auf Computer und iPad, über **Verlauf** in der Seitenleiste bzw. der unteren Leiste.
 - Wähle oben den **Wert** und den Zeitraum: **3 Monate**, **6 Monate**, **1 Jahr** oder **Alles**.
 - Das grüne Band ist dein Zielbereich. Punkte außerhalb sind gold oder weinrot wie in der Übersicht.
 - **Trendlinie** legt eine Gerade durch die Punkte des Zeitraums und nennt die Änderung pro Monat oder pro Jahr.

@@ -3,7 +3,7 @@ import ReefCore
 
 /// Sidebar sections.
 enum Area: String, CaseIterable, Identifiable, Hashable {
-    case overview, history, measurements, icp, dose = "dosing", salt, tests, settings
+    case overview, history, measurements, icp, dose = "dosing", tests, salt, settings   // same order as the web app
     var id: String { rawValue }
     var name: String {
         switch self {

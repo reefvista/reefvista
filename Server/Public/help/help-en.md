@@ -120,7 +120,7 @@ With the import button you read measurements from a file (CSV, Excel, XML or JSO
 > In the Mac app you can enter new measurements without a connection to the server. They wait in the list and are sent at the next connection.
 
 # History {#history}
-The history shows one value over time.
+The history shows one value over time. Open it from a tile of the overview or, in the Mac app and in the web app on a computer or iPad, from **History** in the sidebar or the bottom bar.
 - Choose the **value** and the period at the top: **3 months**, **6 months**, **1 year** or **All**.
 - The green band is your target range. Points outside are gold or burgundy as in the overview.
 - **Trend line** draws a straight line through the points of the period and gives the change per month or per year.

@@ -102,6 +102,7 @@ const TEXTS = {
   'common.reagent': ["Reagenz", "Reagente", "Reagent"],
   // App frame: tabs, sidebar, loading, errors
   'app.tabOverview': ["Übersicht", "Panoramica", "Overview"],
+  'app.tabHistory': ["Verlauf", "Andamento", "History"],
   'app.tabDosing': ["Dosieren", "Dosaggio", "Dosing"],
   'app.tabTests': ["Tests", "Test", "Tests"],
   'app.tabSettingsShort': ["Optionen", "Opzioni", "Settings"],
