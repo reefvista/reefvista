@@ -562,6 +562,8 @@ public enum API {
         // Import from AquaCalculator (upload of a copy, preview, apply; see Import.swift)
         ImportAPI.add(to: api, store: store)
         ExchangeAPI.add(to: api, store: store)
+        // Water change and dosing days as a calendar file for the web app (see CalendarFile.swift)
+        CalendarAPI.add(to: api)
         // Backups: list, back up now, download without login data (see Backup.swift)
         UpdateAPI.add(to: api, store: store, config: updates)
         UsageAPI.add(to: api, store: store, config: usage)

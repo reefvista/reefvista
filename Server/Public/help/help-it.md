@@ -43,6 +43,7 @@ Il calcolatore di dosaggio ti dice quanto prodotto ti serve per la tua vasca. Ca
 Per un aumento una tantum: inserisci il valore misurato e il tuo obiettivo. Il calcolatore mostra la quantità totale, la quantità al giorno e gli effetti sugli altri valori.
 - Se la quantità supera la dose massima giornaliera del produttore o il tuo **Aumento massimo al giorno** (Impostazioni), il calcolatore la distribuisce su più giorni e te lo dice.
 - **Registra come dosaggio singolo** salva il dosaggio come nota tra le tue misurazioni.
+- **Aggiungi al calendario…** (app web) crea un file di calendario con un appuntamento per ogni giorno della correzione e la quantità del giorno.
 
 ## Dose giornaliera dal consumo
 Per il dosaggio in corso: inserisci due misurazioni, i giorni tra le due e la tua dose giornaliera finora. Il calcolatore mostra il consumo e la quantità che mantiene il valore.
@@ -223,6 +224,7 @@ Nell'app per Mac queste cose si trovano nella finestra delle impostazioni (⌘,)
 - **Vasca:** nome, tipo di vasca, data di allestimento e il volume dalle sue parti. Per ogni parte inserisci il volume o lo calcoli **dalle misure**: lunghezza, larghezza e livello dell'acqua, misurati all'interno o all'esterno, spessore del vetro, separatori e una **detrazione** per rocce, fondo e tecnica (la ⓘ indica valori orientativi).
 - **Dosaggio in corso:** ciò che dosi regolarmente. **+ Dal catalogo** sceglie un prodotto con forma e componenti, **+ Prodotto proprio** una voce libera. Per ogni componente indichi quantità e ritmo (al giorno o alla settimana); con ↑ ↓ ordini l'elenco. **Salva come nota** scrive il dosaggio e le modifiche dall'ultima volta come nota tra le misurazioni.
 - **Cambio d'acqua:** quantità, intervallo, quantità preparata, salinità obiettivo e sale. L'app mostra la quota settimanale.
+- **Aggiungi al calendario…** (app web, nel cambio d'acqua) crea un file di calendario con il cambio d'acqua come serie. Su iPhone e iPad si apre subito con "Aggiungi tutto", sul computer dai download. Se lo aggiungi di nuovo dopo una modifica, il calendario Apple sostituisce la serie precedente.
 
 ## Per tutte le vasche
 - **Parametri dei test:** attivare e disattivare i valori, intervallo obiettivo e scala per valore, **↺ Predefinito** per i valori predefiniti, e la valutazione dei valori ICP.
