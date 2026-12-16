@@ -49,7 +49,7 @@ struct SettingsView: View {
         [("tanks", tr("tanks.title")), ("tank", tr("common.tank")), ("dosing", tr("settings.dosing")), ("waterChange", tr("common.waterChange")),
          ("testParameters", tr("settings.testParameters")), ("agents", tr("common.product")), ("ownAdditives", tr("additive.groupOwn")),
          ("limits", tr("settings.limits")),
-         ("salts", tr("settings.salts")), ("login", tr("settings.loginSection")), ("exchange", tr("exchange.title")), ("mcp", tr("mcp.title")), ("backup", tr("backup.title")), ("usage", tr("usage.title")), ("data", tr("settings.data"))]
+         ("salts", tr("settings.salts")), ("login", tr("settings.loginSection")), ("exchange", tr("exchange.title")), ("mcp", tr("mcp.title")), ("caldav", tr("caldav.title")), ("backup", tr("backup.title")), ("usage", tr("usage.title")), ("data", tr("settings.data"))]
     }
 
     var body: some View {
@@ -106,7 +106,7 @@ struct SettingsView: View {
         .sheet(isPresented: $newTankShown) { NewTank().environment(dataStore) }
         .sheet(isPresented: $passwordShown) { ChangePassword(user: user ?? "").environment(dataStore) }
         .sheet(item: $calendarRequest) { r in
-            CalendarSheet(request: r) { message in calendarMessage = message; refreshCalendarSeries() }
+            CalendarSheet(request: r) { message in calendarMessage = message; refreshCalendarSeries() }.environment(dataStore)
         }
         .onChange(of: loadedTank) { calendarMessage = nil; refreshCalendarSeries() }
     }
@@ -233,6 +233,7 @@ struct SettingsView: View {
             authSection
             ExchangeSection()
             MCPSection()
+            CalDAVSection()
             BackupSection()
             UsageStatsSection()
             Card(tr("settings.data")) {
@@ -484,6 +485,7 @@ struct SettingsView: View {
                     .disabled(t <= 0)
                 UnitGap()
             }
+            if let tank = dataStore.tankId { CalDAVWaterChangeLine(tank: tank) }
         } header: {
             tankHeading(tr("common.waterChange"))
         }
@@ -498,7 +500,8 @@ struct SettingsView: View {
         let title = "💦" + (dataStore.tanks.count > 1 ? tr("calendar.waterChangeTitleTank", ["tank": x.tankName]) : tr("calendar.waterChangeTitle"))
         let notes = tr("calendar.waterChangeNotes", ["volume": Units.volumeText(x.waterChangeLiters)]) + (salt.map { " · \($0)" } ?? "")
         return CalendarRequest(heading: tr("calendar.waterChangeHeading"),
-                               summary: tr("calendar.waterChangeSummary", ["days": "\(days)", "volume": Units.volumeText(x.waterChangeLiters)])) { start, calendar, alarm in
+                               summary: tr("calendar.waterChangeSummary", ["days": "\(days)", "volume": Units.volumeText(x.waterChangeLiters)]),
+                               entry: CalDAVDraft(uid: "water-change-\(tank)", title: title, notes: notes, every: days)) { start, calendar, alarm in
             try ReefCalendar.shared.saveWaterChange(tank: tank, title: title, notes: notes, start: start, everyDays: days, list: calendar, alarm: alarm)
         }
     }

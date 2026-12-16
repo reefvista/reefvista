@@ -56,9 +56,11 @@ struct CalendarFile {
         String(s.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) }).trimmingCharacters(in: .whitespaces)
     }
 
-    static func ics(_ entries: [Entry], alarm: Bool, now: Date = Date()) -> String {
+    /// - Parameter publish: false for one event on a CalDAV server, which must not carry METHOD (RFC 4791 §4.1).
+    static func ics(_ entries: [Entry], alarm: Bool, now: Date = Date(), publish: Bool = true) -> String {
         let stamp = utcStamp(now)
-        var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ReefVista//ReefVista//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"]
+        var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ReefVista//ReefVista//EN", "CALSCALE:GREGORIAN"]
+        if publish { lines.append("METHOD:PUBLISH") }
         for e in entries {
             lines += ["BEGIN:VEVENT", "UID:\(e.uid)", "DTSTAMP:\(stamp)", "DTSTART:\(local(e.start))", "DURATION:PT30M",
                       "SUMMARY:\(escape(e.title))"]

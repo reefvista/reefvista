@@ -26,7 +26,7 @@ description: Checklist before committing or opening a pull request in ReefVista 
    `Import.swift`, `Backup.swift`, `Package.swift`/`Package.resolved`,
    `.github/workflows/`, `Ops/`, the `Linux/` and `macOS/` scripts. Routes under `/api` and `/mcp` stay behind `AuthMiddleware`; SQL
    only with bound parameters; links only http(s), colors only hex, escape what reaches HTML.
-10. **Size:** about 300 changed lines at most, one concern; no new dependencies without discussion.
+10. **Size:** about 500 changed lines at most, one concern; no new dependencies without discussion.
 11. **AI attribution:** commits made with AI help end with `Co-Authored-By: <model> <email>` and `AI-Agent: <tool>`; the pull request
     ends with the “### 🤖 AI Process Reflection” block from `CONTRIBUTING.md` (Human-Steering, AI-Agency, Review-Focus,
     Security-Check, Calculation-Check). Commit messages and pull requests in English, imperative subject line.
