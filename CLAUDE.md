@@ -71,7 +71,7 @@ Large files: find the place with `grep -n` and read with an offset and limit, ne
 
 ## Small, focused changes
 
-- **Smallest viable diff:** about 300 changed lines at most and one concern per change or pull request; split larger work into steps.
+- **Smallest viable diff:** about 500 changed lines at most and one concern per change or pull request; split larger work into steps.
 - **Reuse first:** look for an existing function in ReefCore (calculations) or the server before writing a helper. **No new dependencies**
   (the server uses Hummingbird and the system SQLite only; the web app no libraries at all) unless discussed first.
 - **No speculative scaffolding:** touch only what the task needs – no unrequested settings, protocols with a single implementation or

@@ -141,7 +141,7 @@ sort; the maintainer sets them.
 
 ## Pull requests
 
-- **Small and focused:** one concern per pull request, about 300 changed lines at most; split larger work into steps.
+- **Small and focused:** one concern per pull request, about 500 changed lines at most; split larger work into steps.
 - **Tests:** every fix or feature comes with focused tests of what the user sees (results, messages, limits), with invented values.
 - **Database:** a schema change is a new step at the end of the migrations in `Store.swift`; never change an existing step.
 - **Version:** leave the version numbers alone; the maintainer raises them for a release.
