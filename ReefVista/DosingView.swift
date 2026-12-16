@@ -71,6 +71,8 @@ struct DosingView: View {
     @State private var adoptGuideline: Double?
     @State private var adoptRhythm = "day"
     @State private var recordMessage: String?
+    /// Days of a correction in the calendar (since 2026-12-16).
+    @State private var calendarRequest: CalendarRequest?
     /// Additives (since 2026-11-28): correction or guideline, value and the inputs of the correction.
     @AppStorage("dosing.additiveMode") private var additiveMode = "correction"
     @State private var additiveParameter: String?
@@ -350,7 +352,11 @@ struct DosingView: View {
             if let n = x.scoops { ResultRow(tr("dosing.scoopsNeeded"), approxScoops(n)) }
             if let n = x.sodiumChlorideFreeSaltGrams { ResultRow(tr("dosing.naclFreeSalt"), tr("dosing.approxAmount", ["amount": "\(fmt(n, 1)) g"])) }
             // one-off dose as a note in the measurements (like #d-record-once in the web app)
-            Button(tr("dosing.recordOnce")) { Task { await recordOnce(x) } }.disabled(dataStore.offline)
+            HStack {
+                Button(tr("dosing.recordOnce")) { Task { await recordOnce(x) } }.disabled(dataStore.offline)
+                Button(tr("calendar.addDosing")) { calendarRequest = dosingDaysRequest(x) }
+            }
+            .sheet(item: $calendarRequest) { r in CalendarSheet(request: r) { recordMessage = $0 } }
             if let recordMessage { Text(recordMessage).scaledFont(.callout).foregroundStyle(.green) }
         }
         MessagesView(messages: x.messages)
@@ -713,6 +719,23 @@ struct DosingView: View {
         previous = currentDaily
     }
     private var componentText: String { (form?.components.count ?? 0) > 1 ? " – \(component?.name ?? "")" : "" }
+
+    /// One appointment per day of the correction, the last day with the rest (`DosingCalculator.spread`).
+    private func dosingDaysRequest(_ x: CorrectionResult) -> CalendarRequest {
+        let n = max(1, x.days)
+        let last = x.totalAmount - x.perDay * Double(n - 1)
+        let change = "\(parameter.name) \(fmt(x.baseValue, parameter.decimals)) → \(parameter.text(x.baseValue + x.increase, 0))"
+        let days = (1...n).map { i -> (title: String, notes: String) in
+            let amount = n == 1 ? x.totalAmount : i == n ? last : x.perDay
+            let title = "💧" + tr(n == 1 ? "calendar.doseTitle" : "calendar.doseTitleDay",
+                           ["amount": "\(fmt(amount, amountDecimals(amount, unit))) \(unit)", "product": productText, "day": "\(i)", "days": "\(n)"])
+            return (title, change)
+        }
+        return CalendarRequest(heading: tr("calendar.dosingHeading"),
+                               summary: tr(n == 1 ? "calendar.dosingSummaryOne" : "calendar.dosingSummary", ["days": "\(n)", "product": productText])) { start, calendar, alarm in
+            try ReefCalendar.shared.saveDays(days, start: start, list: calendar, alarm: alarm)
+        }
+    }
 
     private func recordOnce(_ x: CorrectionResult) async {
         let spread = x.days > 1 ? tr("dosing.onceSpread", ["days": "\(x.days)", "amount": "\(fmt(x.perDay, amountDecimals(x.perDay, unit))) \(unit)"]) : ""

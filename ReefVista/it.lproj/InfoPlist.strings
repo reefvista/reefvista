@@ -1,2 +1,6 @@
 /* Text of the privacy prompt for the local network */
 "NSLocalNetworkUsageDescription" = "ReefVista legge e salva i valori dell'acqua sul server ReefVista della rete di casa.";
+
+/* Texts of the privacy prompts for reminders and calendars (water change and dosing days) */
+"NSCalendarsFullAccessUsageDescription" = "ReefVista inserisce cambi d'acqua e giorni di dosaggio nel tuo calendario e ritrova le proprie voci per aggiornarle.";
+"NSRemindersFullAccessUsageDescription" = "ReefVista inserisce cambi d'acqua e giorni di dosaggio nei tuoi promemoria e ritrova le proprie voci per aggiornarle.";
