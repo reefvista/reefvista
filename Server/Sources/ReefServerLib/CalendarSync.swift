@@ -53,6 +53,8 @@ struct CalDAVSettings: Codable, Sendable {
     /// Last failure (`CalDAVState.error`), nil after a successful run.
     var failure: String?
     var syncedAt: Double?
+    /// Events the user deleted in the calendar (by UID): not written again; an entry whose events are all deleted leaves the list.
+    var deleted: [String]?
 
     var connected: Bool { url != nil && user != nil && secret != nil && calendar != nil }
 }
@@ -132,7 +134,17 @@ public actor CalDAVSync {
     let transport: CalDAVTransport
     private var last: Task<Void, Never>?
 
+    /// Last run, so that showing the state looks at the calendar at most every 30 seconds.
+    private var lastLook: Date?
+
     public init(transport: @escaping CalDAVTransport = CalDAVClient.urlSession) { self.transport = transport }
+
+    /// A run before showing the state, at most every 30 seconds (events deleted in the calendar leave the list).
+    func look(_ store: Store) async {
+        if let t = lastLook, Date().timeIntervalSince(t) < 30 { return }
+        lastLook = Date()
+        await run(store)
+    }
 
     /// Runs `op` after everything queued before it.
     func serial<T: Sendable>(_ op: @escaping @Sendable () async throws -> T) async throws -> T {
@@ -161,20 +173,47 @@ public actor CalDAVSync {
             } else if let start = CalendarFile.localTime(e.start).flatMap(cal.date(from:)),
                       let end = cal.date(byAdding: .day, value: (e.days ?? 1) + 1, to: start), end < today {
                 // a correction that is over: dropped from the list, its events stay in the calendar
-                for i in 1...max(1, e.days ?? 1) { s.events[(e.days ?? 1) == 1 ? e.uid : "\(e.uid)-\(i)"] = nil }
+                for name in Self.names(e) { s.events[name] = nil; s.deleted?.removeAll { $0 == name } }
+                return nil
+            }
+            // deleted in the calendar, every event of it: the entry leaves the list too
+            let names = Self.names(e), deleted = Set(s.deleted ?? [])
+            if !names.isEmpty, names.allSatisfy(deleted.contains) {
+                s.deleted?.removeAll { names.contains($0) }
                 return nil
             }
             return e
         }
+        let deleted = Set(s.deleted ?? [])
         var out: [String: String] = [:]
         for e in s.entries where e.waterChangeTank == nil || e.every != nil {
             guard let r = CalendarFile.entries(e.query) else { continue }
             for x in r.entries {
                 let name = String(x.uid.dropLast("@reefvista".count))
+                guard !deleted.contains(name) else { continue }
                 out[name] = CalendarFile.ics([x], alarm: r.alarm, now: Date(timeIntervalSince1970: 0), publish: false)
             }
         }
         return out
+    }
+
+    /// Names (UIDs without „@reefvista“) of an entry's events.
+    static func names(_ e: CalDAVEntry) -> [String] {
+        let n = max(1, e.days ?? 1)
+        return n == 1 ? [e.uid] : (1...n).map { "\(e.uid)-\($0)" }
+    }
+
+    /// Events written earlier that are no longer in the calendar (the user deleted them there): forgotten and marked deleted.
+    /// Only when the calendar could be listed; a failure leaves everything as it is.
+    static func notice(_ s: inout CalDAVSettings, present: Set<String>) {
+        for (name, e) in s.events where !present.contains(Self.path(e.href)) {
+            s.events[name] = nil
+            if !(s.deleted ?? []).contains(name) { s.deleted = (s.deleted ?? []) + [name] }
+        }
+    }
+
+    static func path(_ href: String) -> String {
+        (URL(string: href)?.path ?? href).removingPercentEncoding ?? href
     }
 
     static func hash(_ s: String) -> String { SHA256.hash(data: Data(s.utf8)).map { String(format: "%02x", $0) }.joined() }
@@ -190,8 +229,13 @@ public actor CalDAVSync {
         guard var s = try? await store.calDAVSettings(), s.connected, let calendar = s.calendar,
               let intervals = try? await store.waterChangeIntervals() else { return }
         if hourly, ["unauthorized", "password"].contains(s.failure) { return }
+        // what the user deleted in the calendar is not written again (one PROPFIND of the calendar)
+        if !s.events.isEmpty, let client = try? client(s, database: store.pathname), let present = try? await client.events(in: calendar.href) {
+            Self.notice(&s, present: present)
+        }
+        lastLook = Date()
         let want = Self.wanted(&s, intervals: intervals)
-        try? await store.changeCalDAV { $0.entries = s.entries; $0.events = s.events }
+        try? await store.changeCalDAV { $0.entries = s.entries; $0.events = s.events; $0.deleted = s.deleted }
         let changed = want.filter { s.events[$0.key]?.hash != Self.hash($0.value) }
         let gone = s.events.filter { want[$0.key] == nil }
         guard !changed.isEmpty || !gone.isEmpty || s.failure != nil else { return }

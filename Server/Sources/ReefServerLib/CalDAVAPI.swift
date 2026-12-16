@@ -82,7 +82,10 @@ enum CalDAVAPI {
     }
 
     static func add(to api: RouterGroup<ReefRequestContext>, store: Store, sync: CalDAVSync) {
-        api.get("caldav") { _, _ in try await state(store) }
+        api.get("caldav") { _, _ in
+            await sync.look(store)   // events deleted in the calendar leave the list (at most every 30 seconds)
+            return try await state(store)
+        }
 
         // Test the account and list its calendars (nothing is stored)
         api.post("caldav/calendars") { req, ctx -> [CalDAVCalendar] in
@@ -147,6 +150,8 @@ enum CalDAVAPI {
             try await sync.serial {
                 try await store.changeCalDAV { s in
                     s.entries.removeAll { $0.uid == entry.uid }
+                    // added again: written again
+                    s.deleted?.removeAll { $0 == entry.uid || ($0.hasPrefix(entry.uid + "-") && Int($0.dropFirst(entry.uid.count + 1)) != nil) }
                     s.entries.append(entry)
                 }
             }

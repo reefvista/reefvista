@@ -173,6 +173,13 @@ public struct CalDAVClient: Sendable {
         return r.url.absoluteString
     }
 
+    /// Paths of the resources in a calendar (PROPFIND, depth 1), percent-decoded.
+    func events(in calendar: String) async throws -> Set<String> {
+        guard let url = URL(string: calendar) else { throw CalDAVError.badAddress }
+        let items = try await propfind(url, props: "<d:getetag/>", depth: "1")
+        return Set(items.map { $0.href.path.removingPercentEncoding ?? $0.href.path })
+    }
+
     /// Deletes one event; already gone (404, 410) counts as done.
     func delete(_ href: String) async throws {
         guard let url = URL(string: href) else { throw CalDAVError.badAddress }

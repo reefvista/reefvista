@@ -14,6 +14,7 @@ actor FakeCalDAV {
     init(password: String = "app-pass") { self.password = password }
 
     func setDown(_ d: Bool) { down = d }
+    func deleteByUser(_ path: String) { events[path] = nil }
 
     func handle(_ r: URLRequest) -> (status: Int, headers: [String: String], body: Data) {
         let method = r.httpMethod ?? "GET", url = r.url!.absoluteString
@@ -34,6 +35,11 @@ actor FakeCalDAV {
             return ms(ok("/", "<d:current-user-principal><d:href>/123/principal/</d:href></d:current-user-principal>"))
         case ("PROPFIND", "dav.example.test", "/123/principal"), ("PROPFIND", "dav.example.test", "/123/principal/"):
             return ms(ok("/123/principal/", "<c:calendar-home-set><d:href>https://p01-dav.example.test/123/calendars/</d:href></c:calendar-home-set>"))
+        case ("PROPFIND", "p01-dav.example.test", let path) where path != "/123/calendars" && path != "/123/calendars/":
+            // one calendar: its events
+            let dir = path.hasSuffix("/") ? path : path + "/"
+            return ms(ok(dir, "<d:resourcetype><d:collection/><c:calendar/></d:resourcetype>")
+                + events.keys.filter { $0.hasPrefix(dir) }.map { ok($0, "<d:getetag>\"1\"</d:getetag>") }.joined())
         case ("PROPFIND", "p01-dav.example.test", _):
             return ms(ok("/123/calendars/", "<d:resourcetype><d:collection/></d:resourcetype>")
                 + ok("/123/calendars/home/", "<d:resourcetype><d:collection/><c:calendar/></d:resourcetype><d:displayname>Zuhause</d:displayname>"
@@ -140,10 +146,10 @@ struct CalDAVTests {
             events = await fake.events
             #expect(events.count == 3 && events["/123/calendars/home/dose-1-afr-calcium-3.ics"] == nil)
 
-            // nothing changed: nothing is written again
+            // nothing changed: only a look at the calendar, nothing is written again
             let before = await fake.requests.count
             await sync.run(store)
-            #expect(await fake.requests.count == before)
+            #expect(await fake.requests.dropFirst(before).map(\.method) == ["PROPFIND"])
 
             // disconnecting deletes the written events and the account
             try await client.execute(uri: "/api/caldav", method: .delete) { r in
@@ -206,6 +212,34 @@ struct CalDAVTests {
         let dose = CalDAVEntry(uid: "dose-1", title: "x", start: "2030-01-19T09:00", days: 3)
         #expect(CalDAVAPI.upcoming(dose, now: now).map { [$0.next, "\($0.day ?? 0)"] } == ["2030-01-20T09:00", "2"])
         #expect(CalDAVAPI.upcoming(CalDAVEntry(uid: "dose-2", title: "x", start: "2030-01-10T09:00", days: 2), now: now)?.next == nil)
+    }
+
+    /// Events the user deletes in the calendar are not written again; an entry whose events are all gone leaves the list,
+    /// one with some days left keeps them; adding it again writes it again.
+    @Test func deletedInTheCalendar() async throws {
+        let store = try newStore(), fake = FakeCalDAV()
+        let sync = CalDAVSync { await fake.handle($0) }
+        let app = Application(router: API.router(store: store, publicDir: nil, access: .noLogin, calDAV: sync))
+        let home = "/123/calendars/home/"
+        try await app.test(.router) { client in
+            try await client.execute(uri: "/api/caldav", method: .put,
+                                     body: json(account + #","calendar":{"href":"https://p01-dav.example.test/123/calendars/home/","name":"Zuhause"}}"#)) { _ in }
+            let series = #"{"uid":"water-change-1","title":"💦","start":"2030-01-05T10:00"}"#
+            try await client.execute(uri: "/api/caldav/entries", method: .post, body: json(series)) { _ in }
+            try await client.execute(uri: "/api/caldav/entries", method: .post, body: json(
+                #"{"uid":"dose-1-x-calcium","title":"💧","start":"2030-01-02T09:00","days":3}"#)) { _ in }
+            #expect(await fake.events.count == 4)
+
+            await fake.deleteByUser(home + "water-change-1.ics")
+            await fake.deleteByUser(home + "dose-1-x-calcium-2.ics")
+            await sync.run(store)
+            let s = try await store.calDAVSettings()
+            #expect(s.entries.map(\.uid) == ["dose-1-x-calcium"])          // the series left, the correction stays
+            #expect(await fake.events.keys.sorted() == [home + "dose-1-x-calcium-1.ics", home + "dose-1-x-calcium-3.ics"])   // day 2 not written again
+
+            try await client.execute(uri: "/api/caldav/entries", method: .post, body: json(series)) { _ in }
+            #expect(await fake.events[home + "water-change-1.ics"] != nil)
+        }
     }
 
     /// Unknown tanks and entries without a start are refused; without an account nothing is stored.
