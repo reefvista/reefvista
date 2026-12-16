@@ -197,6 +197,17 @@ struct CalDAVTests {
         }
     }
 
+    /// The next appointment: of a series the first one not before now, of a correction the day that is today or ahead.
+    @Test func nextAppointment() {
+        let cal = Calendar.current
+        let now = cal.date(from: DateComponents(year: 2030, month: 1, day: 20, hour: 12))!
+        let series = CalDAVEntry(uid: "water-change-1", title: "x", start: "2030-01-05T10:00", every: 7)
+        #expect(CalDAVAPI.upcoming(series, now: now)?.next == "2030-01-26T10:00")
+        let dose = CalDAVEntry(uid: "dose-1", title: "x", start: "2030-01-19T09:00", days: 3)
+        #expect(CalDAVAPI.upcoming(dose, now: now).map { [$0.next, "\($0.day ?? 0)"] } == ["2030-01-20T09:00", "2"])
+        #expect(CalDAVAPI.upcoming(CalDAVEntry(uid: "dose-2", title: "x", start: "2030-01-10T09:00", days: 2), now: now)?.next == nil)
+    }
+
     /// Unknown tanks and entries without a start are refused; without an account nothing is stored.
     @Test func refusedEntries() async throws {
         let store = try newStore(), fake = FakeCalDAV()

@@ -2136,8 +2136,8 @@ function dosingView(main) {
           ${x.maxAmountPerDay != null ? `<dt>${T('dosing.maximumPerDay')}</dt><dd>${amountText(x.maxAmountPerDay)}</dd>` : ''}
           <dt>${esc(w.name)}</dt><dd>${fmt(x.baseValue, st)} → ${fmt(x.baseValue + x.change, st)} ${esc(w.unit)}</dd>
           ${Object.entries(x.sideEffects || {}).map(([k, v]) => valueInfo(k) ? `<dt>${T('dosing.alsoRises', { name: esc(valueInfo(k).name) })}</dt><dd>${v > 0 ? '+' : ''}${fmt(v, (valueInfo(k).decimals ?? 2) + 1)} ${esc(valueInfo(k).unit)}</dd>` : '').join('')}</dl>
-          <div class="actions"><button type="button" class="button" id="d-record-once">${T('dosing.recordOnce')}</button><button type="button" class="button" id="d-calendar">${T('calendar.addToCalendar')}</button></div>` : '') + messages(x.messages);
-        if (x.totalAmount > 0) lastResult = { kind: 'additiveCorrection', x, unit: u, w };
+          <div class="actions"><button type="button" class="button" id="d-record-once">${T('dosing.recordOnce')}</button><button type="button" class="button" id="d-calendar">${T('calendar.addToCalendar')}</button></div><div id="d-calendar-state"></div>` : '') + messages(x.messages);
+        if (x.totalAmount > 0) { lastResult = { kind: 'additiveCorrection', x, unit: u, w }; doseCalendar(); }
       } else {
         const g = r.guideline;
         const ci = $('#d-acalcium-info');
@@ -2186,8 +2186,8 @@ function dosingView(main) {
           ${x.powderGrams != null && e !== 'g' ? `<dt>${T('dosing.powderNeeded')}</dt><dd>${approxGrams(x.powderGrams)}</dd>` : ''}
           ${x.scoops != null ? `<dt>${T('dosing.scoopsNeeded')}</dt><dd>${approxScoops(x.scoops)}</dd>` : ''}
           ${x.sodiumChlorideFreeSaltGrams != null ? `<dt>${T('dosing.naclFreeSalt')}</dt><dd>${T('dosing.approxAmount', { amount: fmt(x.sodiumChlorideFreeSaltGrams, 1) + ' g' })}</dd>` : ''}</dl>
-          <div class="actions"><button type="button" class="button" id="d-record-once">${T('dosing.recordOnce')}</button><button type="button" class="button" id="d-calendar">${T('calendar.addToCalendar')}</button></div>` : '') + messages(x.messages);
-        if (x.totalAmount > 0) lastResult = { kind: 'correction', x, unit: e, P };
+          <div class="actions"><button type="button" class="button" id="d-record-once">${T('dosing.recordOnce')}</button><button type="button" class="button" id="d-calendar">${T('calendar.addToCalendar')}</button></div><div id="d-calendar-state"></div>` : '') + messages(x.messages);
+        if (x.totalAmount > 0) { lastResult = { kind: 'correction', x, unit: e, P }; doseCalendar(); }
       } else {
         if ([D.previous, D.w1, D.w2, D.days].some(v => v == null)) { box.innerHTML = `<span class="muted">${T('dosing.fillAllFields')}</span>`; return; }
         const r = await api('calculate/consumption', { method: 'POST', body: { agent: D.agent, parameter: D.parameter, firstMeasurement: D.w1, lastMeasurement: D.w2, days: D.days, previousDailyAmount: D.previous, waterChange: withWaterChange, target: D.withTarget ? D.target : null } });
@@ -2424,7 +2424,17 @@ function dosingView(main) {
   };
   // Days of the correction in the calendar: one entry per day, the last day with the rest (DosingCalculator.spread). The same
   // UID per tank, form and value, so a new correction of the same value replaces the earlier one (since 2026-12-16)
-  const doseUid = () => `dose-${TANK ?? 1}-${form().id}-${lastResult.kind === 'additiveCorrection' ? D.aparam : D.parameter}`.replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 80);
+  function doseUid() { return `dose-${TANK ?? 1}-${form().id}-${lastResult.kind === 'additiveCorrection' ? D.aparam : D.parameter}`.replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 80); }
+  // the correction of this product and value already in a connected CalDAV calendar (since 2026-12-16), with ✕ to remove it
+  async function doseCalendar() {
+    const uid = doseUid(), st = await api('caldav').catch(() => null), box = $('#d-calendar-state');
+    const x = box && st?.connected && st.entries.find(z => z.uid === uid);
+    if (!box) return;
+    box.innerHTML = x ? `<p class="muted small">${T('caldav.inCalendar', { calendar: esc(st.calendar) })}</p><ul class="mcp-keys">${calDAVEntryItem(x)}</ul>` : '';
+    if (x) $('[data-remove]', box).onclick = async () => {
+      try { await api('caldav/entries/' + encodeURIComponent(uid), { method: 'DELETE' }); doseCalendar(); } catch (err) { hint(err.message); }
+    };
+  }
   const addToCalendar = () => {
     const { x, unit } = lastResult, n = Math.max(1, x.days || 1);
     const P = lastResult.kind === 'additiveCorrection' ? { name: lastResult.w.name, st: (lastResult.w.decimals ?? 2) + 1, unit: lastResult.w.unit } : lastResult.P;
@@ -2433,7 +2443,7 @@ function dosingView(main) {
     const title = a => '💧' + T(n === 1 ? 'calendar.doseTitle' : 'calendar.doseTitleDay', { amount: amount(a), product: productText(), days: n });
     calendarDialog(T('calendar.dosingHeading'), T(n === 1 ? 'calendar.dosingSummaryOne' : 'calendar.dosingSummary', { days: n, product: productText() }), {
       title: title(n === 1 ? x.totalAmount : x.perDay), lastTitle: title(x.totalAmount - x.perDay * (n - 1)),
-      notes: `${P.name} ${fmt(x.baseValue, P.st)} → ${fmt(to, P.st)} ${P.unit}`, days: String(n), uid: doseUid() });
+      notes: `${P.name} ${fmt(x.baseValue, P.st)} → ${fmt(to, P.st)} ${P.unit}`, days: String(n), uid: doseUid() }, doseCalendar);
   };
   // Daily dose from consumption into the ongoing dosing (after asking), with a note naming the change
   const adoptDaily = async () => {
@@ -2801,7 +2811,7 @@ function showHelp(title, html) {
 
 /** „Add to calendar“ (since 2026-12-16): first day, time and alert, then the server sends a calendar file (api/calendar.ics) that
  *  the device opens with its calendar (iOS: „Add all“). `params` are the texts and the repetition, built in the app's language. */
-async function calendarDialog(heading, summary, params) {
+async function calendarDialog(heading, summary, params, done) {
   // a connected CalDAV calendar (since 2026-12-16): the server writes the entries there; the file stays as the other way
   const cal = await api('caldav').catch(() => null), connected = cal?.connected;
   let d = $('#calendar-dialog');
@@ -2840,6 +2850,7 @@ async function calendarDialog(heading, summary, params) {
       const st = await api('caldav/entries', { method: 'POST', body });
       d.close();
       hint(st.error ? T('caldav.error.' + st.error) : T('caldav.written', { calendar: cal.calendar }));
+      done?.();
     } catch (err) { hint(err.message); }
   };
   $('#cal-add', d).addEventListener('click', connected ? toCalDAV : toFile);
@@ -3165,6 +3176,17 @@ async function mcpKeys() {
 
 /** Calendar over CalDAV (since 2026-12-16): connect an account (address, user, app password) and choose or make a calendar; the
  *  server then writes „Add to calendar“ there. The password is sent once and never comes back. */
+/** One entry of the CalDAV calendar as a list row (settings card, water change, dosing calculator): title, the next appointment
+ *  in the region format (series: the next one; correction: the day that is today or ahead, „day 2 of 3“), ✕ to remove it. */
+function calDAVEntryItem(e) {
+  const local = s => { const [d, t] = s.split('T'), [y, m, day] = d.split('-').map(Number), [h, min] = (t || '0:0').split(':').map(Number);
+    return dateTime(new Date(y, m - 1, day, h, min).getTime() / 1000); };
+  const when = e.every ? `${T('caldav.next', { date: local(e.next || e.start) })} · ${T('caldav.every', { days: e.every })}`
+    : e.next ? local(e.next) + (e.day ? ' · ' + T('caldav.dayOf', { day: e.day, days: e.days }) : '')
+    : local(e.start) + (e.days > 1 ? ' · ' + T('caldav.days', { days: e.days }) : '');
+  return `<li><span>${esc(e.title.replace('{day}', e.day || '1'))}<br><span class="muted small">${esc(when)}</span></span>
+    <button type="button" class="button" data-remove="${esc(e.uid)}" ${iconLabel(T('caldav.removeEntry'))}>✕</button></li>`;
+}
 const CALDAV_SERVICES = { icloud: 'https://caldav.icloud.com', nextcloud: '', fastmail: 'https://caldav.fastmail.com', other: '' };
 async function calDAVCard(editing = false) {
   const box = $('#caldav-box'); if (!box) return;
@@ -3174,8 +3196,7 @@ async function calDAVCard(editing = false) {
     const status = st.error ? messages([{ level: 'warning', text: T('caldav.error.' + st.error) }])
       : `<p class="muted small">${st.pending ? T('caldav.pending', { n: st.pending }) : st.syncedAt ? T('caldav.syncedAt', { date: date(st.syncedAt) }) : ''}</p>`;
     box.innerHTML = `<p>${T('caldav.connectedTo', { calendar: esc(st.calendar), user: esc(st.user) })}</p>${status}
-      ${st.entries.length ? `<ul class="mcp-keys">${st.entries.map(e => `<li><span>${esc(e.title.replace('{day}', '1'))}<br><span class="muted small">${esc(e.start.replace('T', ' '))}${e.every ? ' · ' + T('caldav.every', { days: e.every }) : e.days > 1 ? ' · ' + T('caldav.days', { days: e.days }) : ''}</span></span>
-        <button type="button" class="button" data-remove="${esc(e.uid)}" ${iconLabel(T('caldav.removeEntry'))}>✕</button></li>`).join('')}</ul>` : `<p class="muted small">${T('caldav.noEntries')}</p>`}
+      ${st.entries.length ? `<ul class="mcp-keys">${st.entries.map(calDAVEntryItem).join('')}</ul>` : `<p class="muted small">${T('caldav.noEntries')}</p>`}
       <div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="caldav-change">${T('caldav.change')}</button><button type="button" class="button destructive" id="caldav-disconnect">${T('caldav.disconnect')}</button></div>`;
     box.onclick = async ev => {
       const b = ev.target.closest('button'); if (!b) return;
@@ -3190,10 +3211,12 @@ async function calDAVCard(editing = false) {
     };
     return;
   }
-  const service = Object.entries(CALDAV_SERVICES).find(([, u]) => u && u === st.url)?.[0] || (st.url ? 'other' : 'icloud');
+  const service = Object.entries(CALDAV_SERVICES).find(([, u]) => u && u === st.url)?.[0]
+    || (st.url?.includes('/remote.php/dav') ? 'nextcloud' : st.url ? 'other' : 'icloud');
   box.innerHTML = `<div class="fields">
       <div class="field"><label for="cd-service">${T('caldav.service')}</label><select id="cd-service">${Object.keys(CALDAV_SERVICES).map(k => `<option value="${k}" ${k === service ? 'selected' : ''}>${T('caldav.service.' + k)}</option>`).join('')}</select></div>
       <div class="field wide"><label for="cd-url">${T('caldav.address')}</label><div class="input"><input id="cd-url" autocomplete="off" spellcheck="false" value="${esc(st.url || CALDAV_SERVICES[service])}" placeholder="https://cloud.example.com/remote.php/dav"></div></div>
+    </div><div class="fields caldav-login">
       <div class="field"><label for="cd-user">${T('caldav.user')}</label><div class="input"><input id="cd-user" autocomplete="off" spellcheck="false" value="${esc(st.user || '')}"></div></div>
       <div class="field"><label for="cd-password">${T('caldav.password')}</label><div class="input"><input id="cd-password" type="password" autocomplete="new-password" ${st.connected ? `placeholder="${esc(T('caldav.passwordKept'))}"` : ''}></div></div></div>
     <p class="muted small">${T('caldav.appPasswordHint')}</p>
@@ -3457,7 +3480,8 @@ function settingsView(main) {
       ${field('e-batchLiters', T('settings.mixedBatch'), toShown(e.batchLiters, 'volume'), VOLUME_UNIT, { decimals: volumeDecimals(1) })}
       ${field('e-targetSalinity', T('common.targetSalinity'), e.targetSalinity, '‰', { decimals: 2 })}
       <div class="field wide"><label for="e-defaultSalt">${T('common.salt')}</label><select id="e-defaultSalt">${S.salts.map(s => `<option value="${esc(s.id)}" ${s.id === e.defaultSalt ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div></div>
-      <div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="e-calendar">${T('calendar.addToCalendar')}</button></div></div>
+      <div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="e-calendar">${T('calendar.addToCalendar')}</button></div>
+      <div id="e-calendar-state"></div></div>
     <div class="card" id="e-params"><h2>${T('settings.testParameters')} <small>${T('settings.testParametersSubtitle')}</small></h2>
       <p class="muted small">${T('settings.testParametersHint')}</p>
       <div class="field wide"><label>${T('settings.icpRangeSource')}</label>${seg('e-icpRangeSource', [['lab', T('settings.icpRangeLab'), T('settings.icpRangeLabShort')], ['target', T('settings.icpRangeTarget'), T('settings.icpRangeTargetShort')]], e.icpRangeSource || 'lab')}</div>
@@ -3939,8 +3963,19 @@ function settingsView(main) {
     calendarDialog(T('calendar.waterChangeHeading'), T('calendar.waterChangeSummary', { days, volume: waterVolume(e.waterChangeLiters) }), {
       title: '💦' + (S.tanks.length > 1 ? T('calendar.waterChangeTitleTank', { tank: e.tankName }) : T('calendar.waterChangeTitle')),
       notes: T('calendar.waterChangeNotes', { volume: waterVolume(e.waterChangeLiters) }) + (salt ? ` · ${salt}` : ''),
-      every: String(days), uid: `water-change-${pageTank ?? S.overview?.tankId ?? 1}` });
+      every: String(days), uid: waterChangeUid() }, waterChangeCalendar);
   });
+  // The series in a connected CalDAV calendar, shown here too (since 2026-12-16), with a button to remove it
+  const waterChangeUid = () => `water-change-${pageTank ?? S.overview?.tankId ?? 1}`;
+  const waterChangeCalendar = async () => {
+    const box = $('#e-calendar-state'); if (!box) return;
+    const st = await api('caldav').catch(() => null), x = st?.connected && st.entries.find(z => z.uid === waterChangeUid());
+    box.innerHTML = x ? `<p class="muted small">${T('caldav.inCalendar', { calendar: esc(st.calendar) })}</p><ul class="mcp-keys">${calDAVEntryItem(x)}</ul>` : '';
+    if (x) $('[data-remove]', box).onclick = async () => {
+      try { await api('caldav/entries/' + encodeURIComponent(x.uid), { method: 'DELETE' }); waterChangeCalendar(); } catch (err) { hint(err.message); }
+    };
+  };
+  waterChangeCalendar();
   $('#dos-note').addEventListener('click', async () => {
     try {
       await api('dosing-note', { method: 'POST', body: { dosings: e.dosings.filter(d => (d.agent || '').trim()) } });

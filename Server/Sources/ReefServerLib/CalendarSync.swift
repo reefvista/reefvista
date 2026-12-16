@@ -59,7 +59,14 @@ struct CalDAVSettings: Codable, Sendable {
 
 /// Answer of `GET /api/caldav` – never with the password.
 public struct CalDAVState: Codable, Sendable, ResponseEncodable {
-    public struct Entry: Codable, Sendable { public var uid, title, start: String; public var days, every: Int? }
+    public struct Entry: Codable, Sendable {
+        public var uid, title, start: String
+        public var days, every: Int?
+        /// Next appointment (series) or the day of a correction that is today or ahead, local time; nil when all are past.
+        public var next: String?
+        /// Number of that day in a correction.
+        public var day: Int?
+    }
     public var connected: Bool
     public var url: String?
     public var user: String?

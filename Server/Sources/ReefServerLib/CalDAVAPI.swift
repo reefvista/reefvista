@@ -19,8 +19,33 @@ enum CalDAVAPI {
         let want = CalDAVSync.wanted(&s, intervals: try await store.waterChangeIntervals())
         let pending = want.filter { s.events[$0.key]?.hash != CalDAVSync.hash($0.value) }.count + s.events.keys.filter { want[$0] == nil }.count
         return CalDAVState(connected: s.connected, url: s.url, user: s.user, calendar: s.calendar?.name,
-                           entries: s.entries.map { .init(uid: $0.uid, title: $0.title, start: $0.start, days: $0.days, every: $0.every) },
+                           entries: s.entries.map { e in
+                               let u = upcoming(e)
+                               return .init(uid: e.uid, title: e.title, start: e.start, days: e.days, every: e.every, next: u?.next, day: u?.day)
+                           },
                            pending: s.connected ? pending : 0, error: s.connected ? s.failure : nil, syncedAt: s.syncedAt)
+    }
+
+    /// The next appointment of a series (first one not before now), or the day of a correction that is today or ahead.
+    static func upcoming(_ e: CalDAVEntry, now: Date = Date()) -> (next: String, day: Int?)? {
+        let cal = Calendar.current
+        guard let start = CalendarFile.localTime(e.start).flatMap(cal.date(from:)) else { return nil }
+        func text(_ d: Date) -> String {
+            let c = cal.dateComponents([.year, .month, .day, .hour, .minute], from: d)
+            return String(format: "%04d-%02d-%02dT%02d:%02d", c.year ?? 2000, c.month ?? 1, c.day ?? 1, c.hour ?? 0, c.minute ?? 0)
+        }
+        if let every = e.every, every >= 1 {
+            guard start < now else { return (text(start), nil) }
+            let passed = cal.dateComponents([.day], from: start, to: now).day ?? 0
+            var next = cal.date(byAdding: .day, value: passed / every * every, to: start) ?? start
+            while next < now { next = cal.date(byAdding: .day, value: every, to: next) ?? now.addingTimeInterval(86_400) }
+            return (text(next), nil)
+        }
+        let today = cal.startOfDay(for: now)
+        for i in 0..<max(1, e.days ?? 1) {
+            if let d = cal.date(byAdding: .day, value: i, to: start), d >= today { return (text(d), (e.days ?? 1) > 1 ? i + 1 : nil) }
+        }
+        return nil
     }
 
     /// „caldav.icloud.com“ → https://caldav.icloud.com

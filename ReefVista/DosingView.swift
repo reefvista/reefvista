@@ -358,6 +358,7 @@ struct DosingView: View {
             }
             .sheet(item: $calendarRequest) { r in CalendarSheet(request: r) { recordMessage = $0 } }
             if let recordMessage { Text(recordMessage).scaledFont(.callout).foregroundStyle(.green) }
+            if let f = form { CalDAVEntryLine(uid: CalDAVEntryLine.doseUid(tank: dataStore.tankId, form: f.id, parameter: parameter.rawValue)) }
         }
         MessagesView(messages: x.messages)
     }
@@ -481,6 +482,7 @@ struct DosingView: View {
                         }
                         Button(tr("dosing.recordOnce")) { Task { await recordAdditiveOnce(a, x, w) } }.disabled(dataStore.offline)
                         if let recordMessage { Text(recordMessage).scaledFont(.callout).foregroundStyle(.green) }
+                        if let f = form, let k = effectiveKey(a) { CalDAVEntryLine(uid: CalDAVEntryLine.doseUid(tank: dataStore.tankId, form: f.id, parameter: k)) }
                     }
                     MessagesView(messages: x.messages)
                 } else {

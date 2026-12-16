@@ -14,6 +14,8 @@ nonisolated struct CalDAVState: Decodable, Sendable {
     struct Entry: Decodable, Sendable, Identifiable {
         var uid, title, start: String
         var days, every: Int?
+        var next: String?
+        var day: Int?
         var id: String { uid }
     }
     var connected: Bool
@@ -79,21 +81,7 @@ struct CalDAVSection: View {
         if s.entries.isEmpty {
             Text(tr("caldav.noEntries")).scaledFont(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
-        ForEach(s.entries) { e in
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(e.title.replacingOccurrences(of: "{day}", with: "1"))
-                    Text(e.start.replacingOccurrences(of: "T", with: " ")
-                         + (e.every.map { " · " + tr("caldav.every", ["days": "\($0)"]) }
-                            ?? ((e.days ?? 1) > 1 ? " · " + tr("caldav.days", ["days": "\(e.days ?? 1)"]) : "")))
-                        .scaledFont(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Button { Task { await removeEntry(e.uid) } } label: { Image(systemName: "xmark") }
-                    .help(tr("caldav.removeEntry"))
-                    .accessibilityLabel(tr("caldav.removeEntry"))
-            }
-        }
+        ForEach(s.entries) { e in CalDAVEntryRow(entry: e) { Task { await removeEntry(e.uid) } } }
         HStack {
             Button(tr("caldav.change")) { startEditing(s) }
             Button(tr("caldav.disconnect"), role: .destructive) { askDisconnect = true }
@@ -110,9 +98,11 @@ struct CalDAVSection: View {
         }
         TextField(tr("caldav.address"), text: $url, prompt: Text(verbatim: "https://cloud.example.com/remote.php/dav"))
             .autocorrectionDisabled()
-        TextField(tr("caldav.user"), text: $user).autocorrectionDisabled()
-        SecureField(tr("caldav.password"), text: $password,
-                    prompt: state?.connected == true ? Text(tr("caldav.passwordKept")) : nil)
+        HStack {   // user and password in one row (the web app on the phone: one per row)
+            TextField(tr("caldav.user"), text: $user).autocorrectionDisabled()
+            SecureField(tr("caldav.password"), text: $password,
+                        prompt: state?.connected == true ? Text(tr("caldav.passwordKept")) : nil)
+        }
         Text(tr("caldav.appPasswordHint")).scaledFont(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         HStack {
             if state?.connected == true { Button(tr("common.cancel")) { editing = false; failure = nil } }
@@ -134,7 +124,7 @@ struct CalDAVSection: View {
 
     private func startEditing(_ s: CalDAVState) {
         url = s.url ?? ""; user = s.user ?? ""; password = ""; calendars = nil; chosen = ""
-        service = Self.services.first { !$0.1.isEmpty && $0.1 == url }?.0 ?? "other"
+        service = Self.services.first { !$0.1.isEmpty && $0.1 == url }?.0 ?? (url.contains("/remote.php/dav") ? "nextcloud" : "other")
         failure = nil; editing = true
     }
 
@@ -177,5 +167,92 @@ struct CalDAVSection: View {
             editing = false
             await reload()
         } catch { failure = error.localizedDescription }
+    }
+}
+
+/// An entry of the connected CalDAV calendar by its UID (water change series, correction in the dosing calculator), with „In the
+/// calendar …“ above it and ✕ to remove it; nothing while there is none.
+struct CalDAVEntryLine: View {
+    @Environment(DataStore.self) private var dataStore
+    let uid: String
+    @State private var calendar: String?
+    @State private var entry: CalDAVState.Entry?
+
+    var body: some View {
+        Group {
+            if let e = entry, let calendar {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(tr("caldav.inCalendar", ["calendar": calendar])).scaledFont(.caption).foregroundStyle(.secondary)
+                    CalDAVEntryRow(entry: e) { Task { await remove() } }.disabled(dataStore.offline)
+                }
+            }
+        }
+        .task(id: uid) { await load() }
+    }
+
+    private func load() async {
+        guard let s = try? await dataStore.api.get("caldav", as: CalDAVState.self), s.connected else { entry = nil; return }
+        calendar = s.calendar
+        entry = s.entries.first { $0.uid == uid }
+    }
+
+    private func remove() async {
+        try? await dataStore.api.performDelete("caldav/entries/\(uid)")
+        await load()
+    }
+
+    /// The UID the web app gives a correction: tank, form and value (dosingView `doseUid`).
+    static func doseUid(tank: Int?, form: String, parameter: String) -> String {
+        let raw = "dose-\(tank ?? 1)-\(form)-\(parameter)"
+        var safe = "", inRun = false   // like the web app's replace(/[^A-Za-z0-9-]+/g, '-'): a run of other characters → one „-“
+        for c in raw {
+            if c.isASCII && (c.isLetter || c.isNumber || c == "-") { safe.append(c); inRun = false }
+            else if !inRun { safe.append("-"); inRun = true }
+        }
+        return String(safe.prefix(80))
+    }
+}
+
+/// The water change series of a tank in the connected CalDAV calendar, under Settings → Water change (like the web app), with a
+/// button to remove it; nothing while there is none.
+struct CalDAVWaterChangeLine: View {
+    let tank: Int
+    var body: some View { CalDAVEntryLine(uid: "water-change-\(tank)") }
+}
+
+/// One entry of the CalDAV calendar: title, first day in the region format, repetition or days, ✕ to remove it.
+struct CalDAVEntryRow: View {
+    let entry: CalDAVState.Entry
+    let remove: () -> Void
+
+    private func local(_ s: String) -> String {
+        let p = s.split(whereSeparator: { "-T:".contains($0) }).compactMap { Int($0) }
+        guard p.count == 5, let d = Calendar.current.date(from: DateComponents(year: p[0], month: p[1], day: p[2], hour: p[3], minute: p[4]))
+        else { return s }
+        return dateTimeText(d.timeIntervalSince1970)
+    }
+
+    /// Series: the next appointment; correction: the day that is today or ahead („day 2 of 3“), else the first day (like the web app).
+    private var when: String {
+        if let every = entry.every {
+            return tr("caldav.next", ["date": local(entry.next ?? entry.start)]) + " · " + tr("caldav.every", ["days": "\(every)"])
+        }
+        if let next = entry.next {
+            return local(next) + (entry.day.map { " · " + tr("caldav.dayOf", ["day": "\($0)", "days": "\(entry.days ?? 1)"]) } ?? "")
+        }
+        return local(entry.start) + ((entry.days ?? 1) > 1 ? " · " + tr("caldav.days", ["days": "\(entry.days ?? 1)"]) : "")
+    }
+
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(entry.title.replacingOccurrences(of: "{day}", with: "\(entry.day ?? 1)"))
+                Text(when).scaledFont(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button(action: remove) { Image(systemName: "xmark") }
+                .help(tr("caldav.removeEntry"))
+                .accessibilityLabel(tr("caldav.removeEntry"))
+        }
     }
 }

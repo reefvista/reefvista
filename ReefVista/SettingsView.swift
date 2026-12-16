@@ -485,6 +485,7 @@ struct SettingsView: View {
                     .disabled(t <= 0)
                 UnitGap()
             }
+            if let tank = dataStore.tankId { CalDAVWaterChangeLine(tank: tank) }
         } header: {
             tankHeading(tr("common.waterChange"))
         }
