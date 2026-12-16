@@ -43,6 +43,7 @@ Il calcolatore di dosaggio ti dice quanto prodotto ti serve per la tua vasca. Ca
 Per un aumento una tantum: inserisci il valore misurato e il tuo obiettivo. Il calcolatore mostra la quantità totale, la quantità al giorno e gli effetti sugli altri valori.
 - Se la quantità supera la dose massima giornaliera del produttore o il tuo **Aumento massimo al giorno** (Impostazioni), il calcolatore la distribuisce su più giorni e te lo dice.
 - **Registra come dosaggio singolo** salva il dosaggio come nota tra le tue misurazioni.
+- **Promemoria…** (solo app per Mac) crea per ogni giorno della correzione un promemoria con la quantità del giorno – oppure, se lo scegli, un appuntamento in uno dei tuoi calendari.
 - **Aggiungi al calendario…** (app web) crea un file di calendario con un appuntamento per ogni giorno della correzione e la quantità del giorno.
 
 ## Dose giornaliera dal consumo
@@ -223,7 +224,7 @@ Nell'app per Mac queste cose si trovano nella finestra delle impostazioni (⌘,)
 - **Gestione vasche:** creare, mostrare ed eliminare vasche. Eliminando una vasca si eliminano anche le sue misurazioni e analisi ICP. Una vasca che non esiste più puoi invece **dismetterla** (con il giorno della dismissione): resta con tutti i dati, compare in fondo alla scelta con «(dismessa)» ed è solo in lettura. Andamento e grafici finiscono il giorno della dismissione; «3 mesi» sono allora i tre mesi prima. Con «Riattiva» puoi modificarla di nuovo.
 - **Vasca:** nome, tipo di vasca, data di allestimento e il volume dalle sue parti. Per ogni parte inserisci il volume o lo calcoli **dalle misure**: lunghezza, larghezza e livello dell'acqua, misurati all'interno o all'esterno, spessore del vetro, separatori e una **detrazione** per rocce, fondo e tecnica (la ⓘ indica valori orientativi).
 - **Dosaggio in corso:** ciò che dosi regolarmente. **+ Dal catalogo** sceglie un prodotto con forma e componenti, **+ Prodotto proprio** una voce libera. Per ogni componente indichi quantità e ritmo (al giorno o alla settimana); con ↑ ↓ ordini l'elenco. **Salva come nota** scrive il dosaggio e le modifiche dall'ultima volta come nota tra le misurazioni.
-- **Cambio d'acqua:** quantità, intervallo, quantità preparata, salinità obiettivo e sale. L'app mostra la quota settimanale.
+- **Cambio d'acqua:** quantità, intervallo, quantità preparata, salinità obiettivo e sale. L'app mostra la quota settimanale. Nell'app per Mac **Inserisci…** in **Promemoria** inserisce il cambio d'acqua come serie nei tuoi promemoria, da spuntare; a scelta in uno dei tuoi calendari (tutti quelli che il tuo Mac conosce). Se cambi l'intervallo, **Aggiorna…** sostituisce la serie.
 - **Aggiungi al calendario…** (app web, nel cambio d'acqua) crea un file di calendario con il cambio d'acqua come serie. Su iPhone e iPad si apre subito con "Aggiungi tutto", sul computer dai download. Se lo aggiungi di nuovo dopo una modifica, il calendario Apple sostituisce la serie precedente.
 
 ## Per tutte le vasche

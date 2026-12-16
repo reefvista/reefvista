@@ -1,2 +1,6 @@
 /* Text of the privacy prompt for the local network */
 "NSLocalNetworkUsageDescription" = "ReefVista reads and stores the water values on your ReefVista server in the local network.";
+
+/* Texts of the privacy prompts for reminders and calendars (water change and dosing days) */
+"NSCalendarsFullAccessUsageDescription" = "ReefVista adds water changes and dosing days to your calendar and finds its own entries again to update them.";
+"NSRemindersFullAccessUsageDescription" = "ReefVista adds water changes and dosing days to your reminders and finds its own entries again to update them.";

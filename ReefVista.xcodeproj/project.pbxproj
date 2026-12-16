@@ -268,9 +268,12 @@
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = YES;
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "ReefVista-Info.plist";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "ReefVista adds water changes and dosing days to your calendar and finds its own entries again to update them.";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "ReefVista adds water changes and dosing days to your reminders and finds its own entries again to update them.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "ReefVista reads and stores the water values on your ReefVista server in the local network.";
 				INFOPLIST_KEY_CFBundleDisplayName = ReefVista;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -297,9 +300,12 @@
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = YES;
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "ReefVista-Info.plist";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "ReefVista adds water changes and dosing days to your calendar and finds its own entries again to update them.";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "ReefVista adds water changes and dosing days to your reminders and finds its own entries again to update them.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "ReefVista reads and stores the water values on your ReefVista server in the local network.";
 				INFOPLIST_KEY_CFBundleDisplayName = ReefVista;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
