@@ -177,11 +177,13 @@ struct CalDAVEntryLine: View {
     let uid: String
     @State private var calendar: String?
     @State private var entry: CalDAVState.Entry?
+    @State private var error: String?
 
     var body: some View {
         Group {
             if let e = entry, let calendar {
                 VStack(alignment: .leading, spacing: 4) {
+                    if let error { Text(tr("caldav.error." + error)).scaledFont(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true) }
                     Text(tr("caldav.inCalendar", ["calendar": calendar])).scaledFont(.caption).foregroundStyle(.secondary)
                     CalDAVEntryRow(entry: e) { Task { await remove() } }.disabled(dataStore.offline)
                 }
@@ -193,6 +195,7 @@ struct CalDAVEntryLine: View {
     private func load() async {
         guard let s = try? await dataStore.api.get("caldav", as: CalDAVState.self), s.connected else { entry = nil; return }
         calendar = s.calendar
+        error = s.error
         entry = s.entries.first { $0.uid == uid }
     }
 
@@ -238,7 +241,8 @@ struct CalDAVEntryRow: View {
             return tr("caldav.next", ["date": local(entry.next ?? entry.start)]) + " · " + tr("caldav.every", ["days": "\(every)"])
         }
         if let next = entry.next {
-            return local(next) + (entry.day.map { " · " + tr("caldav.dayOf", ["day": "\($0)", "days": "\(entry.days ?? 1)"]) } ?? "")
+            let day = entry.title.contains("{day}") ? nil : entry.day   // the title already names the day
+            return local(next) + (day.map { " · " + tr("caldav.dayOf", ["day": "\($0)", "days": "\(entry.days ?? 1)"]) } ?? "")
         }
         return local(entry.start) + ((entry.days ?? 1) > 1 ? " · " + tr("caldav.days", ["days": "\(entry.days ?? 1)"]) : "")
     }

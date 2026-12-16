@@ -2430,7 +2430,7 @@ function dosingView(main) {
     const uid = doseUid(), st = await api('caldav').catch(() => null), box = $('#d-calendar-state');
     const x = box && st?.connected && st.entries.find(z => z.uid === uid);
     if (!box) return;
-    box.innerHTML = x ? `<p class="muted small">${T('caldav.inCalendar', { calendar: esc(st.calendar) })}</p><ul class="mcp-keys">${calDAVEntryItem(x)}</ul>` : '';
+    box.innerHTML = x ? calDAVEntryBox(st, x) : '';
     if (x) $('[data-remove]', box).onclick = async () => {
       try { await api('caldav/entries/' + encodeURIComponent(uid), { method: 'DELETE' }); doseCalendar(); } catch (err) { hint(err.message); }
     };
@@ -3182,10 +3182,15 @@ function calDAVEntryItem(e) {
   const local = s => { const [d, t] = s.split('T'), [y, m, day] = d.split('-').map(Number), [h, min] = (t || '0:0').split(':').map(Number);
     return dateTime(new Date(y, m - 1, day, h, min).getTime() / 1000); };
   const when = e.every ? `${T('caldav.next', { date: local(e.next || e.start) })} · ${T('caldav.every', { days: e.every })}`
-    : e.next ? local(e.next) + (e.day ? ' · ' + T('caldav.dayOf', { day: e.day, days: e.days }) : '')
+    : e.next ? local(e.next) + (e.day && !e.title.includes('{day}') ? ' · ' + T('caldav.dayOf', { day: e.day, days: e.days }) : '')
     : local(e.start) + (e.days > 1 ? ' · ' + T('caldav.days', { days: e.days }) : '');
   return `<li><span>${esc(e.title.replace('{day}', e.day || '1'))}<br><span class="muted small">${esc(when)}</span></span>
     <button type="button" class="button" data-remove="${esc(e.uid)}" ${iconLabel(T('caldav.removeEntry'))}>✕</button></li>`;
+}
+/** „In the calendar …“ with one entry and, if the last run failed, why (stays visible, unlike the short notice). */
+function calDAVEntryBox(st, e) {
+  return (st.error ? messages([{ level: 'warning', text: T('caldav.error.' + st.error) }]) : '')
+    + `<p class="muted small">${T('caldav.inCalendar', { calendar: esc(st.calendar) })}</p><ul class="mcp-keys">${calDAVEntryItem(e)}</ul>`;
 }
 const CALDAV_SERVICES = { icloud: 'https://caldav.icloud.com', nextcloud: '', fastmail: 'https://caldav.fastmail.com', other: '' };
 async function calDAVCard(editing = false) {
@@ -3970,7 +3975,7 @@ function settingsView(main) {
   const waterChangeCalendar = async () => {
     const box = $('#e-calendar-state'); if (!box) return;
     const st = await api('caldav').catch(() => null), x = st?.connected && st.entries.find(z => z.uid === waterChangeUid());
-    box.innerHTML = x ? `<p class="muted small">${T('caldav.inCalendar', { calendar: esc(st.calendar) })}</p><ul class="mcp-keys">${calDAVEntryItem(x)}</ul>` : '';
+    box.innerHTML = x ? calDAVEntryBox(st, x) : '';
     if (x) $('[data-remove]', box).onclick = async () => {
       try { await api('caldav/entries/' + encodeURIComponent(x.uid), { method: 'DELETE' }); waterChangeCalendar(); } catch (err) { hint(err.message); }
     };
