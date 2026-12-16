@@ -2422,7 +2422,9 @@ function dosingView(main) {
     try { await api('dosing-once', { method: 'POST', body: { entry: note } }); S.measurements = await api('measurements'); hint(T('dosing.onceRecorded')); }
     catch (err) { hint(err.message); }
   };
-  // Days of the correction in the calendar: one entry per day, the last day with the rest (DosingCalculator.spread)
+  // Days of the correction in the calendar: one entry per day, the last day with the rest (DosingCalculator.spread). The same
+  // UID per tank, form and value, so a new correction of the same value replaces the earlier one (since 2026-12-16)
+  const doseUid = () => `dose-${TANK ?? 1}-${form().id}-${lastResult.kind === 'additiveCorrection' ? D.aparam : D.parameter}`.replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 80);
   const addToCalendar = () => {
     const { x, unit } = lastResult, n = Math.max(1, x.days || 1);
     const P = lastResult.kind === 'additiveCorrection' ? { name: lastResult.w.name, st: (lastResult.w.decimals ?? 2) + 1, unit: lastResult.w.unit } : lastResult.P;
@@ -2431,7 +2433,7 @@ function dosingView(main) {
     const title = a => '💧' + T(n === 1 ? 'calendar.doseTitle' : 'calendar.doseTitleDay', { amount: amount(a), product: productText(), days: n });
     calendarDialog(T('calendar.dosingHeading'), T(n === 1 ? 'calendar.dosingSummaryOne' : 'calendar.dosingSummary', { days: n, product: productText() }), {
       title: title(n === 1 ? x.totalAmount : x.perDay), lastTitle: title(x.totalAmount - x.perDay * (n - 1)),
-      notes: `${P.name} ${fmt(x.baseValue, P.st)} → ${fmt(to, P.st)} ${P.unit}`, days: String(n), uid: `dose-${Date.now()}` });
+      notes: `${P.name} ${fmt(x.baseValue, P.st)} → ${fmt(to, P.st)} ${P.unit}`, days: String(n), uid: doseUid() });
   };
   // Daily dose from consumption into the ongoing dosing (after asking), with a note naming the change
   const adoptDaily = async () => {
@@ -2799,7 +2801,9 @@ function showHelp(title, html) {
 
 /** „Add to calendar“ (since 2026-12-16): first day, time and alert, then the server sends a calendar file (api/calendar.ics) that
  *  the device opens with its calendar (iOS: „Add all“). `params` are the texts and the repetition, built in the app's language. */
-function calendarDialog(heading, summary, params) {
+async function calendarDialog(heading, summary, params) {
+  // a connected CalDAV calendar (since 2026-12-16): the server writes the entries there; the file stays as the other way
+  const cal = await api('caldav').catch(() => null), connected = cal?.connected;
   let d = $('#calendar-dialog');
   if (!d) {
     d = document.createElement('dialog'); d.id = 'calendar-dialog'; d.className = 'help'; d.setAttribute('aria-labelledby', 'calendar-title');
@@ -2813,17 +2817,33 @@ function calendarDialog(heading, summary, params) {
     <div class="fields"><div class="field"><label for="cal-day">${T('calendar.firstDay')}</label><input type="date" id="cal-day" value="${today}"></div>
     <div class="field"><label for="cal-time">${T('calendar.time')}</label><input type="time" id="cal-time" value="${esc(loadLocal('calendarTime') || '10:00')}"></div></div>
     <label class="switch"><input type="checkbox" id="cal-alarm" ${loadLocal('calendarAlarm') === false ? '' : 'checked'}> ${T('calendar.alarm')}</label>
-    <p class="muted small">${T('calendar.fileHint')}</p>
-    <div class="actions"><button type="button" class="button" data-close>${T('common.cancel')}</button><button type="button" class="button primary" id="cal-add">${T('calendar.add')}</button></div></div>`;
-  $('#cal-add', d).addEventListener('click', () => {
+    <p class="muted small">${connected ? T('caldav.dialogHint', { calendar: esc(cal.calendar) }) : T('calendar.fileHint')}</p>
+    <div class="actions"><button type="button" class="button" data-close>${T('common.cancel')}</button>${connected ? `<button type="button" class="button" id="cal-file">${T('caldav.asFile')}</button>` : ''}<button type="button" class="button primary" id="cal-add">${connected ? T('caldav.addTo', { calendar: esc(cal.calendar) }) : T('calendar.add')}</button></div></div>`;
+  const chosen = () => {
     const day = $('#cal-day', d).value, time = $('#cal-time', d).value || '10:00', alarm = $('#cal-alarm', d).checked;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) { hint(T('calendar.chooseDay')); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) { hint(T('calendar.chooseDay')); return null; }
     save('calendarTime', time); save('calendarAlarm', alarm);
+    return { day, time, alarm };
+  };
+  const toFile = () => {
+    const c = chosen(); if (!c) return;
+    const { day, time, alarm } = c;
     // encodeURIComponent, not URLSearchParams: the server reads „+“ as a plus, not as a space
     const q = Object.entries({ ...params, start: `${day}T${time}`, alarm: alarm ? '1' : '0' }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
     d.close();
     location.href = 'api/calendar.ics?' + q;   // the session cookie goes along; the page stays (a file, not a new page)
-  });
+  };
+  const toCalDAV = async () => {
+    const c = chosen(); if (!c) return;
+    const body = { ...params, start: `${c.day}T${c.time}`, alarm: c.alarm, days: params.days ? Number(params.days) : undefined, every: params.every ? Number(params.every) : undefined };
+    try {
+      const st = await api('caldav/entries', { method: 'POST', body });
+      d.close();
+      hint(st.error ? T('caldav.error.' + st.error) : T('caldav.written', { calendar: cal.calendar }));
+    } catch (err) { hint(err.message); }
+  };
+  $('#cal-add', d).addEventListener('click', connected ? toCalDAV : toFile);
+  if (connected) $('#cal-file', d).addEventListener('click', toFile);
   d.showModal();
   $('#cal-day', d).focus();
 }
@@ -3143,6 +3163,67 @@ async function mcpKeys() {
   };
 }
 
+/** Calendar over CalDAV (since 2026-12-16): connect an account (address, user, app password) and choose or make a calendar; the
+ *  server then writes „Add to calendar“ there. The password is sent once and never comes back. */
+const CALDAV_SERVICES = { icloud: 'https://caldav.icloud.com', nextcloud: '', fastmail: 'https://caldav.fastmail.com', other: '' };
+async function calDAVCard(editing = false) {
+  const box = $('#caldav-box'); if (!box) return;
+  let st;
+  try { st = await api('caldav'); } catch (err) { box.innerHTML = messages([{ level: 'danger', text: err.message }]); return; }
+  if (st.connected && !editing) {
+    const status = st.error ? messages([{ level: 'warning', text: T('caldav.error.' + st.error) }])
+      : `<p class="muted small">${st.pending ? T('caldav.pending', { n: st.pending }) : st.syncedAt ? T('caldav.syncedAt', { date: date(st.syncedAt) }) : ''}</p>`;
+    box.innerHTML = `<p>${T('caldav.connectedTo', { calendar: esc(st.calendar), user: esc(st.user) })}</p>${status}
+      ${st.entries.length ? `<ul class="mcp-keys">${st.entries.map(e => `<li><span>${esc(e.title.replace('{day}', '1'))}<br><span class="muted small">${esc(e.start.replace('T', ' '))}${e.every ? ' · ' + T('caldav.every', { days: e.every }) : e.days > 1 ? ' · ' + T('caldav.days', { days: e.days }) : ''}</span></span>
+        <button type="button" class="button" data-remove="${esc(e.uid)}" ${iconLabel(T('caldav.removeEntry'))}>✕</button></li>`).join('')}</ul>` : `<p class="muted small">${T('caldav.noEntries')}</p>`}
+      <div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="caldav-change">${T('caldav.change')}</button><button type="button" class="button destructive" id="caldav-disconnect">${T('caldav.disconnect')}</button></div>`;
+    box.onclick = async ev => {
+      const b = ev.target.closest('button'); if (!b) return;
+      try {
+        if (b.dataset.remove) { await api('caldav/entries/' + encodeURIComponent(b.dataset.remove), { method: 'DELETE' }); calDAVCard(); }
+        else if (b.id === 'caldav-change') calDAVCard(true);
+        else if (b.id === 'caldav-disconnect' && confirm(T('caldav.disconnectConfirm'))) {
+          const remove = confirm(T('caldav.removeEventsConfirm'));
+          await api('caldav' + (remove ? '' : '?events=keep'), { method: 'DELETE' }); calDAVCard();
+        }
+      } catch (err) { box.insertAdjacentHTML('beforeend', messages([{ level: 'danger', text: err.message }])); }
+    };
+    return;
+  }
+  const service = Object.entries(CALDAV_SERVICES).find(([, u]) => u && u === st.url)?.[0] || (st.url ? 'other' : 'icloud');
+  box.innerHTML = `<div class="fields">
+      <div class="field"><label for="cd-service">${T('caldav.service')}</label><select id="cd-service">${Object.keys(CALDAV_SERVICES).map(k => `<option value="${k}" ${k === service ? 'selected' : ''}>${T('caldav.service.' + k)}</option>`).join('')}</select></div>
+      <div class="field wide"><label for="cd-url">${T('caldav.address')}</label><div class="input"><input id="cd-url" autocomplete="off" spellcheck="false" value="${esc(st.url || CALDAV_SERVICES[service])}" placeholder="https://cloud.example.com/remote.php/dav"></div></div>
+      <div class="field"><label for="cd-user">${T('caldav.user')}</label><div class="input"><input id="cd-user" autocomplete="off" spellcheck="false" value="${esc(st.user || '')}"></div></div>
+      <div class="field"><label for="cd-password">${T('caldav.password')}</label><div class="input"><input id="cd-password" type="password" autocomplete="new-password" ${st.connected ? `placeholder="${esc(T('caldav.passwordKept'))}"` : ''}></div></div></div>
+    <p class="muted small">${T('caldav.appPasswordHint')}</p>
+    <div class="actions" style="justify-content:flex-start">${st.connected ? `<button type="button" class="button" id="cd-cancel">${T('common.cancel')}</button>` : ''}<button type="button" class="button" id="cd-find">${T('caldav.findCalendars')}</button></div>
+    <div id="cd-calendars"></div>`;
+  const account = () => ({ url: $('#cd-url').value.trim(), user: $('#cd-user').value.trim(), password: $('#cd-password').value });
+  $('#cd-service').onchange = ev => { $('#cd-url').value = CALDAV_SERVICES[ev.target.value]; $('#cd-url').focus(); };
+  if ($('#cd-cancel')) $('#cd-cancel').onclick = () => calDAVCard();
+  $('#cd-find').onclick = async () => {
+    const out = $('#cd-calendars'); out.innerHTML = `<p class="muted small">${T('caldav.searching')}</p>`;
+    try {
+      const list = await api('caldav/calendars', { method: 'POST', body: account() });
+      out.innerHTML = `<div class="fields"><div class="field"><label for="cd-calendar">${T('caldav.calendar')}</label><select id="cd-calendar">
+          <option value="" selected disabled>${T('caldav.chooseCalendar')}</option>${list.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join('')}<option value="new">${T('caldav.newCalendar')}</option></select></div>
+        <div class="field" id="cd-new-field" hidden><label for="cd-new">${T('caldav.newCalendarName')}</label><div class="input"><input id="cd-new" maxlength="${MAXLEN.name}" value="ReefVista"></div></div></div>
+        <div class="actions" style="justify-content:flex-start"><button type="button" class="button primary" id="cd-connect" disabled>${T('caldav.connect')}</button></div>`;
+      $('#cd-calendar').onchange = ev => { $('#cd-new-field').hidden = ev.target.value !== 'new'; $('#cd-connect').disabled = false; };
+      $('#cd-connect').onclick = async () => {
+        const v = $('#cd-calendar').value, body = account();
+        if (v === 'new') body.newCalendar = $('#cd-new').value.trim(); else body.calendar = list[Number(v)];
+        try {
+          const r = await api('caldav', { method: 'PUT', body });
+          await calDAVCard();
+          if (r.error) $('#caldav-box').insertAdjacentHTML('beforeend', messages([{ level: 'warning', text: T('caldav.error.' + r.error) }]));
+        } catch (err) { out.insertAdjacentHTML('beforeend', messages([{ level: 'danger', text: err.message }])); }
+      };
+    } catch (err) { out.innerHTML = messages([{ level: 'danger', text: err.message }]); }
+  };
+}
+
 /** Always-visible jump bar to the cards of the settings (built from the headings, current section highlighted). */
 // Keys are the (translated) card headings, so the short names work in every language
 const SECTION_SHORT = { [T('common.currentDosing')]: T('settings.dosing'), [T('settings.maxRisePerDay')]: T('settings.limits'), [T('settings.saltProfiles')]: T('settings.salts') };
@@ -3452,6 +3533,9 @@ function settingsView(main) {
       <div id="mcp-keys"></div>
       <div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="mcp-new">${T('mcp.newKey')}</button></div>
       <div id="mcp-created"></div></div>
+    <div class="card" id="e-caldav"><h2>${T('caldav.title')}</h2>
+      <p class="muted small">${T('caldav.intro')}</p>
+      <div id="caldav-box"></div></div>
     <div class="card" id="e-backup"><h2>${T('backup.title')}</h2>
       <p class="muted small" id="b-state"></p>
       <div id="b-keep"></div>
@@ -3485,6 +3569,7 @@ function settingsView(main) {
   $('#x-export').onclick = exportData;
   $('#x-file').addEventListener('change', ev => { const f = ev.target.files[0]; ev.target.value = ''; if (f) importFile(f); });
   mcpKeys();
+  calDAVCard();
   backupCard();
   api('setup').then(st => {
     $('#e-home-address').value = st.homeAddress || ''; $('#e-internet-address').value = st.internetAddress || '';
@@ -3854,7 +3939,7 @@ function settingsView(main) {
     calendarDialog(T('calendar.waterChangeHeading'), T('calendar.waterChangeSummary', { days, volume: waterVolume(e.waterChangeLiters) }), {
       title: '💦' + (S.tanks.length > 1 ? T('calendar.waterChangeTitleTank', { tank: e.tankName }) : T('calendar.waterChangeTitle')),
       notes: T('calendar.waterChangeNotes', { volume: waterVolume(e.waterChangeLiters) }) + (salt ? ` · ${salt}` : ''),
-      every: String(days), uid: `water-change-${pageTank ?? 1}` });
+      every: String(days), uid: `water-change-${pageTank ?? S.overview?.tankId ?? 1}` });
   });
   $('#dos-note').addEventListener('click', async () => {
     try {
