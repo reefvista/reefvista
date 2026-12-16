@@ -211,6 +211,8 @@ struct ReefVistaApp: App {
         .commands {
             CommandGroup(replacing: .appInfo) {
                 Button(tr("app.about")) { AboutPanel.show() }
+                Button(tr("app.checkForUpdates")) { dataStore.checkForUpdates() }
+                    .disabled(dataStore.loadState != .ready)
             }
             CommandGroup(replacing: .help) {
                 HelpMenuButton()
