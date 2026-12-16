@@ -20,14 +20,15 @@ enum CalDAVAPI {
         let pending = want.filter { s.events[$0.key]?.hash != CalDAVSync.hash($0.value) }.count + s.events.keys.filter { want[$0] == nil }.count
         return CalDAVState(connected: s.connected, url: s.url, user: s.user, calendar: s.calendar?.name,
                            entries: s.entries.map { e in
-                               let u = upcoming(e)
+                               let u = upcoming(e, deleted: Set(s.deleted ?? []))
                                return .init(uid: e.uid, title: e.title, start: e.start, days: e.days, every: e.every, next: u?.next, day: u?.day)
                            },
                            pending: s.connected ? pending : 0, error: s.connected ? s.failure : nil, syncedAt: s.syncedAt)
     }
 
-    /// The next appointment of a series (first one not before now), or the day of a correction that is today or ahead.
-    static func upcoming(_ e: CalDAVEntry, now: Date = Date()) -> (next: String, day: Int?)? {
+    /// The next appointment of a series (first one not before now), or the day of a correction that is today or ahead and was not
+    /// deleted in the calendar.
+    static func upcoming(_ e: CalDAVEntry, deleted: Set<String> = [], now: Date = Date()) -> (next: String, day: Int?)? {
         let cal = Calendar.current
         guard let start = CalendarFile.localTime(e.start).flatMap(cal.date(from:)) else { return nil }
         func text(_ d: Date) -> String {
@@ -41,8 +42,8 @@ enum CalDAVAPI {
             while next < now { next = cal.date(byAdding: .day, value: every, to: next) ?? now.addingTimeInterval(86_400) }
             return (text(next), nil)
         }
-        let today = cal.startOfDay(for: now)
-        for i in 0..<max(1, e.days ?? 1) {
+        let today = cal.startOfDay(for: now), names = CalDAVSync.names(e)
+        for i in 0..<max(1, e.days ?? 1) where !deleted.contains(names[i]) {
             if let d = cal.date(byAdding: .day, value: i, to: start), d >= today { return (text(d), (e.days ?? 1) > 1 ? i + 1 : nil) }
         }
         return nil

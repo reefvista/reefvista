@@ -211,6 +211,8 @@ struct CalDAVTests {
         #expect(CalDAVAPI.upcoming(series, now: now)?.next == "2030-01-26T10:00")
         let dose = CalDAVEntry(uid: "dose-1", title: "x", start: "2030-01-19T09:00", days: 3)
         #expect(CalDAVAPI.upcoming(dose, now: now).map { [$0.next, "\($0.day ?? 0)"] } == ["2030-01-20T09:00", "2"])
+        // day 2 deleted in the calendar: day 3 is next
+        #expect(CalDAVAPI.upcoming(dose, deleted: ["dose-1-2"], now: now).map { [$0.next, "\($0.day ?? 0)"] } == ["2030-01-21T09:00", "3"])
         #expect(CalDAVAPI.upcoming(CalDAVEntry(uid: "dose-2", title: "x", start: "2030-01-10T09:00", days: 2), now: now)?.next == nil)
     }
 
