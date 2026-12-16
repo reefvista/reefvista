@@ -152,7 +152,8 @@ public enum API {
     public static func router(store: Store, publicDir: String?, access: AccessPolicy = AccessPolicy(),
                               backups: BackupSettings? = nil,
                               updates: UpdateConfig = UpdateConfig(supported: false, installation: "unknown"),
-                              usage: UsageConfig = UsageConfig(installation: "unknown", send: nil)) -> Router<ReefRequestContext> {
+                              usage: UsageConfig = UsageConfig(installation: "unknown", send: nil),
+                              calDAV: CalDAVSync = CalDAVSync()) -> Router<ReefRequestContext> {
         let router = Router(context: ReefRequestContext.self)
         router.add(middleware: LogRequestsMiddleware(.info))
         router.add(middleware: SecurityHeadersMiddleware())
@@ -261,7 +262,11 @@ public enum API {
         }
         api.delete("tanks/:id") { _, ctx -> HTTPResponse.Status in
             let id = try ctx.parameters.require("id", as: Int.self)
-            do { return try await store.deleteTank(id: id) ? .noContent : .notFound }
+            do {
+                guard try await store.deleteTank(id: id) else { return .notFound }
+                Task { await calDAV.run(store) }   // its water change series leaves a CalDAV calendar
+                return .noContent
+            }
             catch Store.TankError.lastTank { throw HTTPError(.conflict, message: T("tank.lastTank")) }
         }
 
@@ -352,6 +357,10 @@ public enum API {
                 throw HTTPError(.badRequest, message: T("settings.recipeAmountInvalid"))
             }
             try await store.setSettings(e, tank: tank)
+            // the water change series in a CalDAV calendar follows the interval (nothing to do when unchanged or not connected)
+            if before.waterChangeIntervalDays != e.waterChangeIntervalDays || before.dissolvedOn != e.dissolvedOn {
+                Task { await calDAV.run(store) }
+            }
             return e
         }
         // Ongoing dosing as a note with the changes since the last such note (button in the settings, since 2026-11-28); the
@@ -564,6 +573,8 @@ public enum API {
         ExchangeAPI.add(to: api, store: store)
         // Water change and dosing days as a calendar file for the web app (see CalendarFile.swift)
         CalendarAPI.add(to: api)
+        // … or written by the server into a CalDAV calendar (see CalendarSync.swift)
+        CalDAVAPI.add(to: api, store: store, sync: calDAV)
         // Backups: list, back up now, download without login data (see Backup.swift)
         UpdateAPI.add(to: api, store: store, config: updates)
         UsageAPI.add(to: api, store: store, config: usage)

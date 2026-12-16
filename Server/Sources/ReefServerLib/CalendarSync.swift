@@ -1,0 +1,244 @@
+#if canImport(CryptoKit)
+import CryptoKit
+#else
+import Crypto
+#endif
+import Foundation
+import Hummingbird
+import ReefCore
+
+// Calendar over CalDAV (since 2026-12-16, decisions of the maintainer): the user connects an account (address, user, app password)
+// and chooses one of their calendars or makes a new one. The web app's „Add to calendar“ then sends its entries here instead of
+// downloading a file: the water change as a series per tank (its interval follows the settings; the tank deleted or dissolved
+// removes it) and the days of a correction (a new correction of the same value replaces the old one). The server keeps the entries
+// and writes the difference: changed events are written again (overwriting changes made in the calendar), events no longer wanted
+// are deleted. Past corrections are dropped from the list but stay in the calendar.
+//
+// The password is stored encrypted (AES-GCM) with a key in its own file next to the database (`caldav.key`, owner only), so copies
+// of the database and backups hold only the cipher; it is never sent back, never logged, and the backup download drops the account.
+
+/// One calendar entry as the app builds it (same fields as `CalendarFile.entries`); `uid` without „@reefvista“.
+public struct CalDAVEntry: Codable, Sendable, Equatable {
+    public var uid: String
+    public var title: String
+    public var lastTitle: String?
+    public var notes: String?
+    /// „2026-12-18T16:00“, local time
+    public var start: String
+    public var days: Int?
+    public var every: Int?
+    public var alarm: Bool?
+
+    /// The tank of a water change series („water-change-2“).
+    var waterChangeTank: Int? { uid.hasPrefix("water-change-") ? Int(uid.dropFirst("water-change-".count)) : nil }
+
+    var query: [String: String] {
+        var q = ["uid": uid, "title": title, "start": start, "alarm": alarm == true ? "1" : "0", "days": String(days ?? 1)]
+        q["lastTitle"] = lastTitle; q["notes"] = notes; q["every"] = every.map(String.init)
+        return q
+    }
+}
+
+/// Stored in `setting` 'caldav'.
+struct CalDAVSettings: Codable, Sendable {
+    struct Event: Codable, Sendable, Equatable { var href: String; var hash: String }
+    var url: String?
+    var user: String?
+    /// The password, AES-GCM sealed (base64) with the key in `caldav.key`.
+    var secret: String?
+    var calendar: CalDAVCalendar?
+    var entries: [CalDAVEntry] = []
+    /// Written events by UID: where they are and a hash of what was written.
+    var events: [String: Event] = [:]
+    /// Last failure (`CalDAVState.error`), nil after a successful run.
+    var failure: String?
+    var syncedAt: Double?
+
+    var connected: Bool { url != nil && user != nil && secret != nil && calendar != nil }
+}
+
+/// Answer of `GET /api/caldav` – never with the password.
+public struct CalDAVState: Codable, Sendable, ResponseEncodable {
+    public struct Entry: Codable, Sendable { public var uid, title, start: String; public var days, every: Int? }
+    public var connected: Bool
+    public var url: String?
+    public var user: String?
+    public var calendar: String?
+    public var entries: [Entry]
+    /// Events still to be written or deleted.
+    public var pending: Int
+    /// unauthorized, badAddress, notCalDAV, password (key file lost: enter it again) or failed
+    public var error: String?
+    public var syncedAt: Double?
+}
+
+/// The password at rest. The key lives outside the database, so a copy of the database alone cannot be decrypted.
+enum CalDAVSecret {
+    static func keyFile(database: String) -> URL { URL(fileURLWithPath: database).deletingLastPathComponent().appending(path: "caldav.key") }
+
+    static func key(database: String, create: Bool) throws -> SymmetricKey? {
+        let file = keyFile(database: database)
+        if let d = try? Data(contentsOf: file), d.count == 32 { return SymmetricKey(data: d) }
+        guard create else { return nil }
+        let k = SymmetricKey(size: .bits256)
+        let raw = k.withUnsafeBytes { Data($0) }
+        guard FileManager.default.createFile(atPath: file.path, contents: raw, attributes: [.posixPermissions: 0o600]) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        return k
+    }
+
+    static func seal(_ password: String, database: String) throws -> String {
+        guard let k = try key(database: database, create: true), let box = try AES.GCM.seal(Data(password.utf8), using: k).combined else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        return box.base64EncodedString()
+    }
+
+    static func open(_ secret: String, database: String) -> String? {
+        guard let k = try? key(database: database, create: false), let d = Data(base64Encoded: secret),
+              let box = try? AES.GCM.SealedBox(combined: d), let plain = try? AES.GCM.open(box, using: k) else { return nil }
+        return String(data: plain, encoding: .utf8)
+    }
+}
+
+extension Store {
+    func calDAVSettings() throws -> CalDAVSettings { try readSetting("caldav", as: CalDAVSettings.self) ?? CalDAVSettings() }
+    func saveCalDAV(_ s: CalDAVSettings) throws { try saveSetting("caldav", s) }
+    func changeCalDAV(_ change: (inout CalDAVSettings) -> Void) throws {
+        var s = try calDAVSettings(); change(&s); try saveCalDAV(s)
+    }
+
+    /// Water change interval of every tank; 0 for a dissolved tank (its series pauses and comes back when it is in use again).
+    func waterChangeIntervals() throws -> [Int: Int] {
+        var r: [Int: Int] = [:]
+        for t in try tanks() {
+            let s = try settings(tank: t.id)
+            r[t.id] = s.dissolvedOn == nil ? max(0, Int(s.waterChangeIntervalDays.rounded())) : 0
+        }
+        return r
+    }
+}
+
+/// Writes the difference between the entries and the calendar; one run at a time, also for connecting and disconnecting.
+public actor CalDAVSync {
+    let transport: CalDAVTransport
+    private var last: Task<Void, Never>?
+
+    public init(transport: @escaping CalDAVTransport = CalDAVClient.urlSession) { self.transport = transport }
+
+    /// Runs `op` after everything queued before it.
+    func serial<T: Sendable>(_ op: @escaping @Sendable () async throws -> T) async throws -> T {
+        let previous = last
+        let task = Task { await previous?.value; return try await op() }
+        last = Task { _ = try? await task.value }
+        return try await task.value
+    }
+
+    func client(_ s: CalDAVSettings, database: String) throws -> CalDAVClient {
+        guard let u = s.url.flatMap(URL.init(string:)), let user = s.user else { throw CalDAVError.badAddress }
+        guard let password = s.secret.flatMap({ CalDAVSecret.open($0, database: database) }) else { throw CalDAVSync.PasswordLost() }
+        return try CalDAVClient(base: u, user: user, password: password, transport: transport)
+    }
+
+    struct PasswordLost: Error {}
+
+    /// The events wanted now, by UID, as single VCALENDARs; brings the water change series up to date with the tanks first.
+    static func wanted(_ s: inout CalDAVSettings, intervals: [Int: Int], today: Date = Date()) -> [String: String] {
+        let cal = Calendar(identifier: .gregorian)
+        s.entries = s.entries.compactMap { e in
+            var e = e
+            if let tank = e.waterChangeTank {
+                guard let every = intervals[tank] else { return nil }   // the tank is deleted: so is its series
+                e.every = every >= 1 ? every : nil   // dissolved or no interval: no events until there is one again
+            } else if let start = CalendarFile.localTime(e.start).flatMap(cal.date(from:)),
+                      let end = cal.date(byAdding: .day, value: (e.days ?? 1) + 1, to: start), end < today {
+                // a correction that is over: dropped from the list, its events stay in the calendar
+                for i in 1...max(1, e.days ?? 1) { s.events[(e.days ?? 1) == 1 ? e.uid : "\(e.uid)-\(i)"] = nil }
+                return nil
+            }
+            return e
+        }
+        var out: [String: String] = [:]
+        for e in s.entries where e.waterChangeTank == nil || e.every != nil {
+            guard let r = CalendarFile.entries(e.query) else { continue }
+            for x in r.entries {
+                let name = String(x.uid.dropLast("@reefvista".count))
+                out[name] = CalendarFile.ics([x], alarm: r.alarm, now: Date(timeIntervalSince1970: 0), publish: false)
+            }
+        }
+        return out
+    }
+
+    static func hash(_ s: String) -> String { SHA256.hash(data: Data(s.utf8)).map { String(format: "%02x", $0) }.joined() }
+
+    /// One run: write new and changed events, delete the ones no longer wanted. Stops at the first failure and keeps it for the state.
+    /// - Parameter hourly: the hourly look leaves a refused password alone (it would only be refused again, and a service may lock
+    ///   the account); the next change in the app tries again.
+    public func run(_ store: Store, hourly: Bool = false) async {
+        _ = try? await serial { [self] in await self.runNow(store, hourly: hourly) }
+    }
+
+    func runNow(_ store: Store, hourly: Bool) async {
+        guard var s = try? await store.calDAVSettings(), s.connected, let calendar = s.calendar,
+              let intervals = try? await store.waterChangeIntervals() else { return }
+        if hourly, ["unauthorized", "password"].contains(s.failure) { return }
+        let want = Self.wanted(&s, intervals: intervals)
+        try? await store.changeCalDAV { $0.entries = s.entries; $0.events = s.events }
+        let changed = want.filter { s.events[$0.key]?.hash != Self.hash($0.value) }
+        let gone = s.events.filter { want[$0.key] == nil }
+        guard !changed.isEmpty || !gone.isEmpty || s.failure != nil else { return }
+        var failure: String?
+        do {
+            let client = try client(s, database: store.pathname)
+            for (uid, ics) in changed.sorted(by: { $0.key < $1.key }) {
+                let stamped = ics.replacingOccurrences(of: "DTSTAMP:19700101T000000Z", with: "DTSTAMP:" + Self.stamp(Date()))
+                let href = try await client.put(calendar: calendar.href, name: uid, ics: stamped)
+                try await store.changeCalDAV { if $0.calendar == calendar { $0.events[uid] = .init(href: href, hash: Self.hash(ics)) } }
+            }
+            for (uid, e) in gone {
+                try await client.delete(e.href)
+                try await store.changeCalDAV { if $0.calendar == calendar { $0.events[uid] = nil } }
+            }
+        } catch { failure = Self.code(error) }
+        try? await store.changeCalDAV {
+            guard $0.calendar == calendar else { return }
+            $0.failure = failure
+            if failure == nil { $0.syncedAt = Date().timeIntervalSince1970 }
+        }
+    }
+
+    static func code(_ e: Error) -> String {
+        switch e {
+        case CalDAVError.unauthorized: "unauthorized"
+        case CalDAVError.readOnly: "readOnly"
+        case CalDAVError.badAddress: "badAddress"
+        case CalDAVError.notCalDAV: "notCalDAV"
+        case is PasswordLost: "password"
+        default: "failed"
+        }
+    }
+
+    static func stamp(_ d: Date) -> String {
+        var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "UTC")!
+        let x = c.dateComponents([.year, .month, .day, .hour, .minute, .second], from: d)
+        return String(format: "%04d%02d%02dT%02d%02d%02dZ", x.year ?? 2000, x.month ?? 1, x.day ?? 1, x.hour ?? 0, x.minute ?? 0, x.second ?? 0)
+    }
+
+    /// Deletes all written events (disconnecting or moving to another calendar); what fails stays in the calendar.
+    func removeAll(_ s: CalDAVSettings, store: Store) async {
+        guard let client = try? client(s, database: store.pathname) else { return }
+        for e in s.events.values { try? await client.delete(e.href) }
+    }
+
+    /// Looks every hour whether something is left to write (a failure, a correction that ended, a server that was away).
+    public func startHourly(store: Store) {
+        Task.detached { [self] in
+            try? await Task.sleep(for: .seconds(60))
+            while true {
+                await self.run(store, hourly: true)
+                try? await Task.sleep(for: .seconds(3600))
+            }
+        }
+    }
+}

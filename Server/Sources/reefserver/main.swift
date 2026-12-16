@@ -130,9 +130,12 @@ case "serve":
     // Voluntary anonymous usage statistics (off until switched on; nothing is sent while no receiver is set up)
     let usage = UsageConfig(installation: updates.installation)
     UsageAPI.startWeekly(store: store, config: usage)
+    // Calendar over CalDAV (only when the user connected an account): what is left to write, every hour
+    let calDAV = CalDAVSync()
+    await calDAV.startHourly(store: store)
     let app = Application(router: API.router(store: store, publicDir: web, access: AccessPolicy(allowedHosts: allowedHosts,
                                                                                          ingressProxy: ingressProxy),
-                                      backups: backups, updates: updates, usage: usage),
+                                      backups: backups, updates: updates, usage: usage, calDAV: calDAV),
                           configuration: .init(address: .hostname(host, port: port), serverName: "reefserver"))
     try await app.runService()
 

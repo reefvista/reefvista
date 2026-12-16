@@ -348,4 +348,45 @@ let serverTexts: [String: (de: String, it: String, en: String)] = [
         "Name, Hersteller, Wert und mindestens ein Schritt mit Text sind nötig.",
         "Servono nome, produttore, valore e almeno un passaggio con testo.",
         "Name, manufacturer, value and at least one step with text are required."),
+    // Calendar over CalDAV (since 2026-12-16)
+    "caldav.unauthorized": (
+        "Der Kalenderdienst lehnt Benutzer oder Passwort ab. Nimm ein App-Passwort (bei iCloud: appleid.apple.com → App-spezifische Passwörter).",
+        "Il servizio di calendario rifiuta utente o password. Usa una password per app (con iCloud: appleid.apple.com → Password specifiche per le app).",
+        "The calendar service refuses the user or password. Use an app password (iCloud: appleid.apple.com → App-Specific Passwords)."),
+    "caldav.readOnly": (
+        "In diesen Kalender darf dein Konto nicht schreiben. Wähle einen anderen.",
+        "Il tuo account non può scrivere in questo calendario. Scegline un altro.",
+        "Your account may not write to this calendar. Choose another one."),
+    "caldav.tooMany": (
+        "Es sind schon 200 Termine eingetragen. Entferne zuerst alte unter Einstellungen → Kalender (CalDAV).",
+        "Ci sono già 200 appuntamenti. Rimuovi prima quelli vecchi in Impostazioni → Calendario (CalDAV).",
+        "There are already 200 entries. Remove old ones first under Settings → Calendar (CalDAV)."),
+    "caldav.badAddress": (
+        "Die Adresse geht nicht: nur https, http nur im Heimnetz.",
+        "L'indirizzo non va bene: solo https, http solo nella rete di casa.",
+        "This address does not work: https only, http only in the home network."),
+    "caldav.notCalDAV": (
+        "Unter dieser Adresse ist kein CalDAV-Kalender zu finden.",
+        "A questo indirizzo non si trova nessun calendario CalDAV.",
+        "No CalDAV calendar was found at this address."),
+    "caldav.failed": (
+        "Der Kalenderdienst ist gerade nicht erreichbar. Versuch es später noch einmal.",
+        "Il servizio di calendario non è raggiungibile in questo momento. Riprova più tardi.",
+        "The calendar service cannot be reached right now. Try again later."),
+    "caldav.missing": (
+        "Gib Benutzer und Passwort an.",
+        "Inserisci utente e password.",
+        "Enter the user and password."),
+    "caldav.chooseCalendar": (
+        "Wähle einen Kalender oder gib einen Namen für einen neuen an.",
+        "Scegli un calendario o inserisci un nome per uno nuovo.",
+        "Choose a calendar or enter a name for a new one."),
+    "caldav.notConnected": (
+        "Es ist kein Kalender verbunden.",
+        "Nessun calendario collegato.",
+        "No calendar is connected."),
+    "caldav.badEntry": (
+        "Dieser Termin lässt sich nicht eintragen.",
+        "Questo appuntamento non si può inserire.",
+        "This entry cannot be added."),
 ]
