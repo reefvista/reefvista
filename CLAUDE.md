@@ -26,6 +26,7 @@ Read this file first, then `README.md`, `CONTRIBUTING.md` (the way from an issue
 | `…/Exchange.swift`, `ExchangeFormats.swift`, `XMLReader.swift` | export/import of measurements and ICP analyses (CSV, XLSX, XML, JSON), own XML reader |
 | `…/ICP.swift`, `ICPIdealRanges.swift` | ICP lab analyses (import by share link or file), ideal ranges |
 | `…/Import.swift`, `AquaCalculator.swift` | optional import from a copy of an AquaCalculator database (read only) |
+| `…/CalDAV.swift`, `CalendarSync.swift`, `CalDAVAPI.swift`, `CalendarFile.swift` | calendar: CalDAV client, entries written into the user's calendar (password sealed with the key file `caldav.key` next to the database), iCalendar file |
 | `…/TestInstruction.swift`, `AdditionalParameters.swift`, `Setup.swift`, `DosingLog.swift`, `SaltLog.swift` | water test instructions, further test values, first-time setup, notes |
 | `…/Texts.swift`, `Translation.swift` | server texts and translated names (`Names`) |
 | `…/LegacyNames.swift` | the only place with old German names (migration of old databases) – do not add new code there |
@@ -115,7 +116,7 @@ Large files: find the place with `grep -n` and read with an offset and limit, ne
 - Passwords only as PBKDF2 hashes, compared outside the `Store` actor; never log secrets or tokens.
 - **Security surface – a pull request that touches it is never merged unchecked:** name it in the description; the maintainer has it
   reviewed before merging (a security review with Claude Code counts) and decides. Files: `Authentication.swift`, `MCP.swift`,
-  `Setup.swift`, `ICP.swift` (network access), `Exchange.swift`, `ExchangeFormats.swift`, `XMLReader.swift`, `Import.swift` (reading
+  `Setup.swift`, `ICP.swift`, `CalDAV.swift`, `CalendarSync.swift`, `CalDAVAPI.swift` (network access; the CalDAV password), `Exchange.swift`, `ExchangeFormats.swift`, `XMLReader.swift`, `Import.swift` (reading
   files), `Backup.swift` (downloads), `Package.swift`/`Package.resolved` (dependencies), `.github/workflows/`, `Ops/` and the `Linux/`
   and `macOS/` scripts.
 - **Proportionate:** ReefVista stores the water values of a hobby tank, no payment or identity data. Protections stay simple and fit
