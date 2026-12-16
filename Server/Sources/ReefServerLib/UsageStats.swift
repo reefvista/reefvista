@@ -35,6 +35,9 @@ struct UsageSettings: Codable, Sendable {
     var language: String?
     var sentAt: Double?
     var failed: Bool?
+    /// Version of the last report sent: after an update the next look reports at once, so the statistics show the version in use
+    /// (since 2026-12-17; before, the new version only appeared up to a week later).
+    var sentVersion: String?
 }
 
 /// Answer of `GET /api/usage-stats`.
@@ -136,7 +139,7 @@ extension Store {
         s.answered = true
         s.language = Language(rawValue: language)?.rawValue ?? s.language
         if enabled, !s.enabled { s.id = UUID().uuidString.lowercased() }
-        if !enabled { s.id = nil; s.sentAt = nil; s.failed = nil }
+        if !enabled { s.id = nil; s.sentAt = nil; s.failed = nil; s.sentVersion = nil }
         s.enabled = enabled
         try saveSetting("usageStats", s)
     }
@@ -151,13 +154,15 @@ extension Store {
         var done = try usageSettings()
         guard done.id == id else { return }   // switched off or on again while sending
         done.failed = sent ? nil : true
-        if sent { done.sentAt = Date().timeIntervalSince1970 }   // a failed report is tried again at the next look (6 hours)
+        if sent { done.sentAt = Date().timeIntervalSince1970; done.sentVersion = UsageStats.version }   // a failed report is tried again at the next look (6 hours)
         try saveSetting("usageStats", done)
     }
 
     public func usageReportDue() throws -> Bool {
         let s = try usageSettings()
-        return s.enabled && (s.sentAt.map { Date().timeIntervalSince1970 - $0 >= UsageStats.interval } ?? true)
+        guard s.enabled else { return false }
+        guard let sentAt = s.sentAt, s.sentVersion == UsageStats.version else { return true }   // never sent, or another version
+        return Date().timeIntervalSince1970 - sentAt >= UsageStats.interval
     }
 }
 
