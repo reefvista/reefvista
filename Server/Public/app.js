@@ -2849,7 +2849,8 @@ async function calendarDialog(heading, summary, params, done) {
     try {
       const st = await api('caldav/entries', { method: 'POST', body });
       d.close();
-      hint(st.error ? T('caldav.error.' + st.error) : T('caldav.written', { calendar: cal.calendar }));
+      // a failure only briefly here; why it failed stays next to the entry (calDAVEntryBox)
+      hint(st.error ? T('caldav.notSent') : T('caldav.written', { calendar: cal.calendar }));
       done?.();
     } catch (err) { hint(err.message); }
   };

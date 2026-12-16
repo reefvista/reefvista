@@ -462,6 +462,7 @@ const TEXTS = {
   'caldav.dialogHint': ["Der Server trägt das in deinen Kalender „{calendar}“ ein und hält es aktuell. Fügst du es erneut hinzu, ersetzt es den früheren Eintrag.", "Il server lo inserisce nel tuo calendario «{calendar}» e lo tiene aggiornato. Se lo aggiungi di nuovo, sostituisce la voce precedente.", "The server adds this to your calendar “{calendar}” and keeps it up to date. Adding it again replaces the earlier entry."],
   'caldav.addTo': ["In „{calendar}“ eintragen", "Inserisci in «{calendar}»", "Add to “{calendar}”"],
   'caldav.asFile': ["Als Datei", "Come file", "As a file"],
+  'caldav.notSent': ["Noch nicht im Kalender.", "Non ancora nel calendario.", "Not in the calendar yet."],
   'caldav.written': ["In den Kalender „{calendar}“ eingetragen.", "Inserito nel calendario «{calendar}».", "Added to the calendar “{calendar}”."],
   'caldav.error.unauthorized': ["Der Kalenderdienst lehnt Benutzer oder Passwort ab. Prüf das App-Passwort unter „Ändern …“.", "Il servizio di calendario rifiuta utente o password. Controlla la password per app in «Modifica…».", "The calendar service refuses the user or password. Check the app password under “Change…”."],
   'caldav.error.readOnly': ["In diesen Kalender darf dein Konto nicht schreiben. Wähle unter „Ändern …“ einen anderen.", "Il tuo account non può scrivere in questo calendario. Scegline un altro in «Modifica…».", "Your account may not write to this calendar. Choose another one under “Change…”."],
