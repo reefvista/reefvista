@@ -358,7 +358,11 @@ public enum API {
             }
             try await store.setSettings(e, tank: tank)
             // the water change series in a CalDAV calendar follows the interval (nothing to do when unchanged or not connected)
-            if before.waterChangeIntervalDays != e.waterChangeIntervalDays || before.dissolvedOn != e.dissolvedOn {
+            if before.tankName != e.tankName {
+                // … and the tank's name in its title (code review 2026-12-17)
+                let (from, to) = (before.tankName, e.tankName)
+                Task { await calDAV.renameTank(store, tank: tank, from: from, to: to) }
+            } else if before.waterChangeIntervalDays != e.waterChangeIntervalDays || before.dissolvedOn != e.dissolvedOn {
                 Task { await calDAV.run(store) }
             }
             return e

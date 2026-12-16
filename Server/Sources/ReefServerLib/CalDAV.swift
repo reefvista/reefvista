@@ -74,8 +74,17 @@ public struct CalDAVClient: Sendable {
         if parent.count == 2, parent.last!.count == 2, ["co", "com", "net", "org", "ac", "gov", "edu", "or", "ne", "go"].contains(String(parent.first!)) {
             return false
         }
-        return h.hasSuffix("." + parent.joined(separator: "."))
+        // nor across a domain whose subdomains belong to different people (dynamic DNS, hosting): „abc.myfritz.net“ opens only itself
+        let domain = parent.joined(separator: ".")
+        if Self.sharedDomains.contains(where: { domain == $0 || domain.hasSuffix("." + $0) }) { return false }
+        return h.hasSuffix("." + domain)
     }
+
+    /// Domains whose subdomains are handed out to many users (dynamic DNS, NAS access, hosting, tunnels; code review 2026-12-17).
+    static let sharedDomains = ["myfritz.net", "duckdns.org", "dyndns.org", "dynv6.net", "ddns.net", "no-ip.org", "no-ip.com", "noip.me",
+                                "hopto.org", "zapto.org", "freeddns.org", "synology.me", "quickconnect.to", "myqnapcloud.com", "ts.net",
+                                "github.io", "gitlab.io", "netlify.app", "vercel.app", "herokuapp.com", "ngrok.io", "ngrok-free.app",
+                                "trycloudflare.com", "nabu.casa", "duckdns.com"]
 
     public static let urlSession: CalDAVTransport = { request in
         let (data, response) = try await URLSession.shared.data(for: request, delegate: NoRedirects())
@@ -98,7 +107,8 @@ public struct CalDAVClient: Sendable {
             if let body { r.httpBody = Data(body.utf8); r.setValue(contentType, forHTTPHeaderField: "Content-Type") }
             let (status, headers, data) = try await transport(r)
             guard data.count <= Self.maxBytes else { throw CalDAVError.tooLarge }
-            if [301, 302, 303, 307, 308].contains(status), let to = headers["location"].flatMap({ URL(string: $0, relativeTo: url)?.absoluteURL }) {
+            // 303 asks for a GET elsewhere, which none of these requests wants: it ends as an HTTP error (code review 2026-12-17)
+            if [301, 302, 307, 308].contains(status), let to = headers["location"].flatMap({ URL(string: $0, relativeTo: url)?.absoluteURL }) {
                 url = to; continue
             }
             if status == 401 { throw CalDAVError.unauthorized }
