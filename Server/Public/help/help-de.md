@@ -46,6 +46,7 @@ Für eine einmalige Anhebung: Trag den gemessenen Wert und dein Ziel ein. Der Re
 - Übersteigt die Menge die Tageshöchstmenge des Herstellers oder deinen **Höchsten Anstieg je Tag** (Einstellungen), verteilt der Rechner sie auf mehrere Tage und sagt dir das.
 - **Als Einmaldosierung festhalten** schreibt die Dosierung als Notiz zu deinen Messungen.
 - **Erinnern …** (nur Mac-App) legt für jeden Tag der Korrektur eine Erinnerung mit der Menge des Tages an – oder, wenn du es wählst, einen Termin in einem deiner Kalender.
+- **Zum Kalender hinzufügen …** (Web-App) erzeugt eine Kalenderdatei mit einem Termin je Tag der Korrektur und der Menge des Tages.
 
 ## Tagesdosis aus Verbrauch
 Für die laufende Dosierung: Trag zwei Messungen, die Tage dazwischen und deine bisherige Tagesmenge ein. Der Rechner zeigt den Verbrauch und die Menge, die den Wert hält.
@@ -226,6 +227,7 @@ In der Mac-App stehen diese Dinge im Einstellungsfenster (⌘,), zusammen mit de
 - **Becken:** Name, Beckenart, Datum der Einrichtung und das Volumen aus seinen Teilen. Je Teil trägst du das Volumen ein oder rechnest es **aus Maßen**: Länge, Breite und Wasserstand, innen oder außen gemessen, Glasstärke, Trennscheiben und ein **Abzug** für Gestein, Bodengrund und Technik (das ⓘ nennt Richtwerte).
 - **Laufende Dosierung:** was du regelmäßig dosierst. **+ Aus Katalog** wählt ein Produkt mit Form und Komponenten, **+ Eigenes Produkt** einen freien Eintrag. Je Komponente gibst du Menge und Rhythmus an (je Tag oder je Woche); mit ↑ ↓ ordnest du die Liste. **Als Notiz festhalten** schreibt die Dosierung und die Änderungen seit dem letzten Mal als Notiz zu den Messungen.
 - **Wasserwechsel:** Menge, Abstand, Ansatzmenge, Ziel-Salinität und Salz. Die App zeigt den Anteil pro Woche. In der Mac-App trägt **Eintragen …** bei **Erinnerung** den Wasserwechsel als Serie in deine Erinnerungen ein, zum Abhaken; wahlweise in einen deiner Kalender (alle, die dein Mac kennt). Änderst du den Abstand, ersetzt **Aktualisieren …** die Serie.
+- **Zum Kalender hinzufügen …** (Web-App, beim Wasserwechsel) erzeugt eine Kalenderdatei mit dem Wasserwechsel als Serie. Auf iPhone und iPad öffnet sie sich gleich mit „Alle hinzufügen“, am Computer über die Downloads. Fügst du sie nach einer Änderung erneut hinzu, ersetzt der Apple-Kalender die alte Serie.
 
 ## Für alle Becken
 - **Testparameter:** Werte ein- und ausschalten, Zielbereich und Skala je Wert, **↺ Vorgabe** für die Vorgaben, und die Bewertung von ICP-Werten.

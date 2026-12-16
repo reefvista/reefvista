@@ -2136,7 +2136,7 @@ function dosingView(main) {
           ${x.maxAmountPerDay != null ? `<dt>${T('dosing.maximumPerDay')}</dt><dd>${amountText(x.maxAmountPerDay)}</dd>` : ''}
           <dt>${esc(w.name)}</dt><dd>${fmt(x.baseValue, st)} → ${fmt(x.baseValue + x.change, st)} ${esc(w.unit)}</dd>
           ${Object.entries(x.sideEffects || {}).map(([k, v]) => valueInfo(k) ? `<dt>${T('dosing.alsoRises', { name: esc(valueInfo(k).name) })}</dt><dd>${v > 0 ? '+' : ''}${fmt(v, (valueInfo(k).decimals ?? 2) + 1)} ${esc(valueInfo(k).unit)}</dd>` : '').join('')}</dl>
-          <div class="actions"><button type="button" class="button" id="d-record-once">${T('dosing.recordOnce')}</button></div>` : '') + messages(x.messages);
+          <div class="actions"><button type="button" class="button" id="d-record-once">${T('dosing.recordOnce')}</button><button type="button" class="button" id="d-calendar">${T('calendar.addToCalendar')}</button></div>` : '') + messages(x.messages);
         if (x.totalAmount > 0) lastResult = { kind: 'additiveCorrection', x, unit: u, w };
       } else {
         const g = r.guideline;
@@ -2186,7 +2186,7 @@ function dosingView(main) {
           ${x.powderGrams != null && e !== 'g' ? `<dt>${T('dosing.powderNeeded')}</dt><dd>${approxGrams(x.powderGrams)}</dd>` : ''}
           ${x.scoops != null ? `<dt>${T('dosing.scoopsNeeded')}</dt><dd>${approxScoops(x.scoops)}</dd>` : ''}
           ${x.sodiumChlorideFreeSaltGrams != null ? `<dt>${T('dosing.naclFreeSalt')}</dt><dd>${T('dosing.approxAmount', { amount: fmt(x.sodiumChlorideFreeSaltGrams, 1) + ' g' })}</dd>` : ''}</dl>
-          <div class="actions"><button type="button" class="button" id="d-record-once">${T('dosing.recordOnce')}</button></div>` : '') + messages(x.messages);
+          <div class="actions"><button type="button" class="button" id="d-record-once">${T('dosing.recordOnce')}</button><button type="button" class="button" id="d-calendar">${T('calendar.addToCalendar')}</button></div>` : '') + messages(x.messages);
         if (x.totalAmount > 0) lastResult = { kind: 'correction', x, unit: e, P };
       } else {
         if ([D.previous, D.w1, D.w2, D.days].some(v => v == null)) { box.innerHTML = `<span class="muted">${T('dosing.fillAllFields')}</span>`; return; }
@@ -2422,6 +2422,17 @@ function dosingView(main) {
     try { await api('dosing-once', { method: 'POST', body: { entry: note } }); S.measurements = await api('measurements'); hint(T('dosing.onceRecorded')); }
     catch (err) { hint(err.message); }
   };
+  // Days of the correction in the calendar: one entry per day, the last day with the rest (DosingCalculator.spread)
+  const addToCalendar = () => {
+    const { x, unit } = lastResult, n = Math.max(1, x.days || 1);
+    const P = lastResult.kind === 'additiveCorrection' ? { name: lastResult.w.name, st: (lastResult.w.decimals ?? 2) + 1, unit: lastResult.w.unit } : lastResult.P;
+    const to = x.baseValue + (x.increase ?? x.change);
+    const amount = a => `${fmt(a, amountDecimals(a, unit))} ${unit}`;
+    const title = a => '💧' + T(n === 1 ? 'calendar.doseTitle' : 'calendar.doseTitleDay', { amount: amount(a), product: productText(), days: n });
+    calendarDialog(T('calendar.dosingHeading'), T(n === 1 ? 'calendar.dosingSummaryOne' : 'calendar.dosingSummary', { days: n, product: productText() }), {
+      title: title(n === 1 ? x.totalAmount : x.perDay), lastTitle: title(x.totalAmount - x.perDay * (n - 1)),
+      notes: `${P.name} ${fmt(x.baseValue, P.st)} → ${fmt(to, P.st)} ${P.unit}`, days: String(n), uid: `dose-${Date.now()}` });
+  };
   // Daily dose from consumption into the ongoing dosing (after asking), with a note naming the change
   const adoptDaily = async () => {
     const { unit } = lastResult, c = component(), raw = lastResult.kind === 'guideline' ? lastResult.amount : lastResult.x.recommendedDailyAmount;
@@ -2455,6 +2466,7 @@ function dosingView(main) {
   main.addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.id === 'd-record-once' && (lastResult?.kind === 'correction' || lastResult?.kind === 'additiveCorrection')) { recordOnce(); return; }
+    if (b.id === 'd-calendar' && (lastResult?.kind === 'correction' || lastResult?.kind === 'additiveCorrection')) { addToCalendar(); return; }
     if (b.closest('#d-rc-preset')) { applyPreset(b.dataset.v); return; }
     if (b.id === 'mix-reset') { const d = mixDefault(form().mix); $('#d-batch').value = d != null ? inputText(Math.round(d * 1000), 0) : ''; saveBatch(null); return; }
     if (b.id === 'd-adopt-daily' && (lastResult?.kind === 'consumption' || lastResult?.kind === 'guideline')) { adoptDaily(); return; }
@@ -2783,6 +2795,37 @@ function showHelp(title, html) {
   d.showModal();
   d.querySelector('.help-content').scrollTop = 0;
   d.querySelector('[data-close]').focus();
+}
+
+/** „Add to calendar“ (since 2026-12-16): first day, time and alert, then the server sends a calendar file (api/calendar.ics) that
+ *  the device opens with its calendar (iOS: „Add all“). `params` are the texts and the repetition, built in the app's language. */
+function calendarDialog(heading, summary, params) {
+  let d = $('#calendar-dialog');
+  if (!d) {
+    d = document.createElement('dialog'); d.id = 'calendar-dialog'; d.className = 'help'; d.setAttribute('aria-labelledby', 'calendar-title');
+    document.body.append(d);
+    d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('[data-close]')) d.close(); });
+  }
+  const pad = n => String(n).padStart(2, '0'), now = new Date();
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  d.innerHTML = `<div class="help-content"><div class="help-head"><h2 id="calendar-title">${esc(heading)}</h2><button type="button" class="button help-close" data-close ${iconLabel(T('common.close'))}>✕</button></div>
+    <p class="muted">${esc(summary)}</p>
+    <div class="fields"><div class="field"><label for="cal-day">${T('calendar.firstDay')}</label><input type="date" id="cal-day" value="${today}"></div>
+    <div class="field"><label for="cal-time">${T('calendar.time')}</label><input type="time" id="cal-time" value="${esc(loadLocal('calendarTime') || '10:00')}"></div></div>
+    <label class="switch"><input type="checkbox" id="cal-alarm" ${loadLocal('calendarAlarm') === false ? '' : 'checked'}> ${T('calendar.alarm')}</label>
+    <p class="muted small">${T('calendar.fileHint')}</p>
+    <div class="actions"><button type="button" class="button" data-close>${T('common.cancel')}</button><button type="button" class="button primary" id="cal-add">${T('calendar.add')}</button></div></div>`;
+  $('#cal-add', d).addEventListener('click', () => {
+    const day = $('#cal-day', d).value, time = $('#cal-time', d).value || '10:00', alarm = $('#cal-alarm', d).checked;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) { hint(T('calendar.chooseDay')); return; }
+    save('calendarTime', time); save('calendarAlarm', alarm);
+    // encodeURIComponent, not URLSearchParams: the server reads „+“ as a plus, not as a space
+    const q = Object.entries({ ...params, start: `${day}T${time}`, alarm: alarm ? '1' : '0' }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+    d.close();
+    location.href = 'api/calendar.ics?' + q;   // the session cookie goes along; the page stays (a file, not a new page)
+  });
+  d.showModal();
+  $('#cal-day', d).focus();
 }
 
 /** Editor of a salt profile as a dialog (since 2026-12-02 in the salt calculator instead of Settings → Salts): an existing salt,
@@ -3332,7 +3375,8 @@ function settingsView(main) {
       ${field('e-waterChangeIntervalDays', T('settings.interval'), e.waterChangeIntervalDays, T('common.days'), { decimals: 0, info: '<span id="wc-week"></span>' })}
       ${field('e-batchLiters', T('settings.mixedBatch'), toShown(e.batchLiters, 'volume'), VOLUME_UNIT, { decimals: volumeDecimals(1) })}
       ${field('e-targetSalinity', T('common.targetSalinity'), e.targetSalinity, '‰', { decimals: 2 })}
-      <div class="field wide"><label for="e-defaultSalt">${T('common.salt')}</label><select id="e-defaultSalt">${S.salts.map(s => `<option value="${esc(s.id)}" ${s.id === e.defaultSalt ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div></div></div>
+      <div class="field wide"><label for="e-defaultSalt">${T('common.salt')}</label><select id="e-defaultSalt">${S.salts.map(s => `<option value="${esc(s.id)}" ${s.id === e.defaultSalt ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div></div>
+      <div class="actions" style="justify-content:flex-start"><button type="button" class="button" id="e-calendar">${T('calendar.addToCalendar')}</button></div></div>
     <div class="card" id="e-params"><h2>${T('settings.testParameters')} <small>${T('settings.testParametersSubtitle')}</small></h2>
       <p class="muted small">${T('settings.testParametersHint')}</p>
       <div class="field wide"><label>${T('settings.icpRangeSource')}</label>${seg('e-icpRangeSource', [['lab', T('settings.icpRangeLab'), T('settings.icpRangeLabShort')], ['target', T('settings.icpRangeTarget'), T('settings.icpRangeTargetShort')]], e.icpRangeSource || 'lab')}</div>
@@ -3802,6 +3846,16 @@ function settingsView(main) {
     setProduct(d, id); e.dosings.push(d); dosRender(); persist();
   }));
   // Ongoing dosing as a note with the changes since the last such note (since 2026-11-28); sends the dosing shown here
+  // Water change as a series in the calendar; the same UID per tank, so adding it again replaces it (Apple Calendar)
+  $('#e-calendar').addEventListener('click', () => {
+    const days = Math.round(e.waterChangeIntervalDays || 0);
+    if (days < 1) { hint(T('calendar.noInterval')); return; }
+    const salt = S.salts.find(x => x.id === e.defaultSalt)?.name;
+    calendarDialog(T('calendar.waterChangeHeading'), T('calendar.waterChangeSummary', { days, volume: waterVolume(e.waterChangeLiters) }), {
+      title: '💦' + (S.tanks.length > 1 ? T('calendar.waterChangeTitleTank', { tank: e.tankName }) : T('calendar.waterChangeTitle')),
+      notes: T('calendar.waterChangeNotes', { volume: waterVolume(e.waterChangeLiters) }) + (salt ? ` · ${salt}` : ''),
+      every: String(days), uid: `water-change-${pageTank ?? 1}` });
+  });
   $('#dos-note').addEventListener('click', async () => {
     try {
       await api('dosing-note', { method: 'POST', body: { dosings: e.dosings.filter(d => (d.agent || '').trim()) } });
