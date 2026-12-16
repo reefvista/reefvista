@@ -106,7 +106,7 @@ struct SettingsView: View {
         .sheet(isPresented: $newTankShown) { NewTank().environment(dataStore) }
         .sheet(isPresented: $passwordShown) { ChangePassword(user: user ?? "").environment(dataStore) }
         .sheet(item: $calendarRequest) { r in
-            CalendarSheet(request: r) { message in calendarMessage = message; refreshCalendarSeries() }
+            CalendarSheet(request: r) { message in calendarMessage = message; refreshCalendarSeries() }.environment(dataStore)
         }
         .onChange(of: loadedTank) { calendarMessage = nil; refreshCalendarSeries() }
     }
@@ -500,7 +500,8 @@ struct SettingsView: View {
         let title = "💦" + (dataStore.tanks.count > 1 ? tr("calendar.waterChangeTitleTank", ["tank": x.tankName]) : tr("calendar.waterChangeTitle"))
         let notes = tr("calendar.waterChangeNotes", ["volume": Units.volumeText(x.waterChangeLiters)]) + (salt.map { " · \($0)" } ?? "")
         return CalendarRequest(heading: tr("calendar.waterChangeHeading"),
-                               summary: tr("calendar.waterChangeSummary", ["days": "\(days)", "volume": Units.volumeText(x.waterChangeLiters)])) { start, calendar, alarm in
+                               summary: tr("calendar.waterChangeSummary", ["days": "\(days)", "volume": Units.volumeText(x.waterChangeLiters)]),
+                               entry: CalDAVDraft(uid: "water-change-\(tank)", title: title, notes: notes, every: days)) { start, calendar, alarm in
             try ReefCalendar.shared.saveWaterChange(tank: tank, title: title, notes: notes, start: start, everyDays: days, list: calendar, alarm: alarm)
         }
     }

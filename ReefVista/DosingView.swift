@@ -356,7 +356,7 @@ struct DosingView: View {
                 Button(tr("dosing.recordOnce")) { Task { await recordOnce(x) } }.disabled(dataStore.offline)
                 Button(tr("calendar.addDosing")) { calendarRequest = dosingDaysRequest(x) }
             }
-            .sheet(item: $calendarRequest) { r in CalendarSheet(request: r) { recordMessage = $0 } }
+            .sheet(item: $calendarRequest) { r in CalendarSheet(request: r) { recordMessage = $0 }.environment(dataStore) }
             if let recordMessage { Text(recordMessage).scaledFont(.callout).foregroundStyle(.green) }
             if let f = form { CalDAVEntryLine(uid: CalDAVEntryLine.doseUid(tank: dataStore.tankId, form: f.id, parameter: parameter.rawValue)) }
         }
@@ -733,8 +733,18 @@ struct DosingView: View {
                            ["amount": "\(fmt(amount, amountDecimals(amount, unit))) \(unit)", "product": productText, "day": "\(i)", "days": "\(n)"])
             return (title, change)
         }
+        // for CalDAV the title keeps „{day}“ (the server numbers the days) and the last day its own amount
+        func davTitle(_ amount: Double) -> String {
+            "💧" + tr(n == 1 ? "calendar.doseTitle" : "calendar.doseTitleDay",
+                     ["amount": "\(fmt(amount, amountDecimals(amount, unit))) \(unit)", "product": productText, "day": "{day}", "days": "\(n)"])
+        }
+        let entry = form.map { f in
+            CalDAVDraft(uid: CalDAVEntryLine.doseUid(tank: dataStore.tankId, form: f.id, parameter: parameter.rawValue),
+                        title: davTitle(n == 1 ? x.totalAmount : x.perDay), lastTitle: n > 1 ? davTitle(last) : nil, notes: change, days: n)
+        }
         return CalendarRequest(heading: tr("calendar.dosingHeading"),
-                               summary: tr(n == 1 ? "calendar.dosingSummaryOne" : "calendar.dosingSummary", ["days": "\(n)", "product": productText])) { start, calendar, alarm in
+                               summary: tr(n == 1 ? "calendar.dosingSummaryOne" : "calendar.dosingSummary", ["days": "\(n)", "product": productText]),
+                               entry: entry) { start, calendar, alarm in
             try ReefCalendar.shared.saveDays(days, start: start, list: calendar, alarm: alarm)
         }
     }

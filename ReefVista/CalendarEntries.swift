@@ -111,8 +111,27 @@ struct CalendarRequest: Identifiable {
     let id = UUID()
     var heading: String
     var summary: String
+    /// The same as an entry for the server's CalDAV calendar (since 2026-12-16), when one is connected.
+    var entry: CalDAVDraft?
     /// Enter with the chosen start (date and time), list or calendar and alarm; throws on failure.
     var enter: (Date, EKCalendar, Bool) throws -> Void
+}
+
+/// An entry for `POST /api/caldav/entries` (like the web app's calendar dialog); start and alarm come from the sheet.
+nonisolated struct CalDAVDraft: Encodable, Sendable {
+    var uid: String
+    var title: String
+    var lastTitle: String?
+    var notes: String?
+    var days: Int?
+    var every: Int?
+    var start = ""
+    var alarm = true
+}
+
+extension Notification.Name {
+    /// An entry was written to the CalDAV calendar: the lines that show entries load again.
+    static let calDAVChanged = Notification.Name("calDAVChanged")
 }
 
 /// Sheet: Reminders or Calendar, the list, first day, time and alarm (last choices remembered per Mac).
@@ -120,6 +139,11 @@ struct CalendarSheet: View {
     let request: CalendarRequest
     var onDone: (String?) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(DataStore.self) private var dataStore
+    /// The connected CalDAV calendar of the server (nil: none, or this request has no entry for it).
+    @State private var davCalendar: String?
+    @AppStorage("calendar.useCalDAV") private var useCalDAV = true
+    private var viaCalDAV: Bool { davCalendar != nil && useCalDAV }
     @AppStorage("calendar.kind") private var kind = ReefCalendar.Kind.reminders
     @AppStorage("calendar.reminderList") private var reminderListId = ""
     @AppStorage("calendar.id") private var calendarId = ""
@@ -137,11 +161,24 @@ struct CalendarSheet: View {
         VStack(alignment: .leading, spacing: 14) {
             Text(request.heading).scaledFont(.headline)
             Text(request.summary).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            Picker(tr("calendar.kind"), selection: $kind) {
-                ForEach(ReefCalendar.Kind.allCases) { Text($0.label).tag($0) }
+            Picker(tr("calendar.kind"), selection: Binding(get: { viaCalDAV ? "caldav" : kind.rawValue }, set: { v in
+                useCalDAV = v == "caldav"
+                if let k = ReefCalendar.Kind(rawValue: v) { kind = k }
+            })) {
+                ForEach(ReefCalendar.Kind.allCases) { Text($0.label).tag($0.rawValue) }
+                if let davCalendar { Text(tr("caldav.kind", ["calendar": davCalendar])).tag("caldav") }
             }
             .pickerStyle(.segmented).labelsHidden()
-            if denied {
+            if viaCalDAV {
+                Form {
+                    DatePicker(tr("calendar.firstDay"), selection: $day, displayedComponents: .date)
+                    DatePicker(tr("calendar.time"), selection: $time, displayedComponents: .hourAndMinute)
+                    Toggle(tr("calendar.alarm"), isOn: $alarm)
+                }
+                .formStyle(.grouped)
+                Text(tr("caldav.dialogHint", ["calendar": davCalendar ?? ""])).scaledFont(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if denied {
                 Text(tr(kind == .reminders ? "calendar.deniedReminders" : "calendar.denied"))
                     .foregroundStyle(Color.bordeaux).fixedSize(horizontal: false, vertical: true)
                 Button(tr("calendar.openPrivacy")) { ReefCalendar.openPrivacySettings(kind) }
@@ -162,13 +199,18 @@ struct CalendarSheet: View {
             HStack {
                 Spacer()
                 Button(tr("common.cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
-                Button(tr("calendar.enter")) { enter() }
-                    .keyboardShortcut(.defaultAction).disabled(denied || lists.isEmpty)
+                Button(tr("calendar.enter")) { if viaCalDAV { Task { await enterCalDAV() } } else { enter() } }
+                    .keyboardShortcut(.defaultAction).disabled(!viaCalDAV && (denied || lists.isEmpty))
             }
         }
         .padding(20)
         .scaledFrame(460, nil)
         .task(id: kind) { await loadLists() }
+        .task {
+            guard request.entry != nil, !dataStore.offline,
+                  let s = try? await dataStore.api.get("caldav", as: CalDAVState.self), s.connected else { return }
+            davCalendar = s.calendar
+        }
         .onAppear { time = Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: Date()) ?? Date() }
     }
 
@@ -182,13 +224,31 @@ struct CalendarSheet: View {
         }
     }
 
-    private func enter() {
-        guard let list = ReefCalendar.shared.list(listId.wrappedValue) else { return }
+    /// Start of the first day with the chosen time; remembers the time.
+    private var chosenStart: Date {
         let t = Calendar.current.dateComponents([.hour, .minute], from: time)
         minutes = (t.hour ?? 10) * 60 + (t.minute ?? 0)
-        let start = Calendar.current.date(bySettingHour: t.hour ?? 10, minute: t.minute ?? 0, second: 0, of: day) ?? day
+        return Calendar.current.date(bySettingHour: t.hour ?? 10, minute: t.minute ?? 0, second: 0, of: day) ?? day
+    }
+
+    /// Into the server's CalDAV calendar: the server writes it and keeps it up to date.
+    private func enterCalDAV() async {
+        guard var e = request.entry else { return }
+        let c = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: chosenStart)
+        e.start = String(format: "%04d-%02d-%02dT%02d:%02d", c.year ?? 2000, c.month ?? 1, c.day ?? 1, c.hour ?? 0, c.minute ?? 0)
+        e.alarm = alarm
         do {
-            try request.enter(start, list, alarm)
+            let s = try await dataStore.api.send("caldav/entries", e, as: CalDAVState.self)
+            NotificationCenter.default.post(name: .calDAVChanged, object: nil)
+            onDone(s.error == nil ? tr("caldav.written", ["calendar": davCalendar ?? ""]) : tr("caldav.notSent"))
+            dismiss()
+        } catch { failure = error.localizedDescription }
+    }
+
+    private func enter() {
+        guard let list = ReefCalendar.shared.list(listId.wrappedValue) else { return }
+        do {
+            try request.enter(chosenStart, list, alarm)
             onDone(tr("calendar.entered", ["list": list.title]))
             dismiss()
         } catch { failure = error.localizedDescription }

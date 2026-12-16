@@ -190,6 +190,7 @@ struct CalDAVEntryLine: View {
             }
         }
         .task(id: uid) { await load() }
+        .onReceive(NotificationCenter.default.publisher(for: .calDAVChanged)) { _ in Task { await load() } }
     }
 
     private func load() async {
