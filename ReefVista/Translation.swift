@@ -148,6 +148,7 @@ nonisolated let texts: [String: [String]] = [
     "help.unavailable": ["Die Hilfe konnte nicht geladen werden. Sie braucht beim ersten Mal eine Verbindung zum Server.", "Impossibile caricare la guida. La prima volta serve una connessione al server.", "The help could not be loaded. The first time it needs a connection to the server."],
     "help.forSection": ["Hilfe zu diesem Bereich", "Guida di questa sezione", "Help for this section"],
     "app.about": ["Über ReefVista", "Informazioni su ReefVista", "About ReefVista"],
+    "app.checkForUpdates": ["Nach Updates suchen …", "Cerca aggiornamenti…", "Check for Updates…"],
     "app.openReleases": ["Release-Seite öffnen", "Apri la pagina delle release", "Open the releases page"],
     "app.serverTooOldHelp": ["Der Server ist älter als diese App; manche Funktionen fehlen oder funktionieren nicht. Bitte den Server aktualisieren.", "Il server è più vecchio di questa app; alcune funzioni mancano o non funzionano. Aggiorna il server.", "The server is older than this app; some features are missing or don't work. Please update the server."],
     "update.enable": ["Nach neuen Versionen suchen", "Cerca nuove versioni", "Look for new versions"],

@@ -192,6 +192,15 @@ final class DataStore {
     }
     /// Settings section to jump to the next time they are opened (e.g. `testParameters`).
     var settingsJump: String?
+
+    /// App menu → Check for Updates… (since 2026-12-16): opens Settings → Data, where the result, the update steps and the install button
+    /// are, and lets the server check right away when its update check is switched on (otherwise the switch is right there).
+    func checkForUpdates() {
+        settingsJump = "data"; area = .settings
+        guard loadState == .ready, !offline, let u = updateState, u.supported, u.enabled else { return }
+        struct Nothing: Encodable {}
+        Task { if let state: UpdateState = try? await api.send("update/check", method: "POST", Nothing()) { updateState = state } }
+    }
     /// Measurement currently being edited in the form (`Measurement(time:)` without ID = new).
     var entryForm: MeasurementRecord?
 
