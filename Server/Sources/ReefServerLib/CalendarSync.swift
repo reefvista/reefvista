@@ -276,6 +276,19 @@ public actor CalDAVSync {
         return String(format: "%04d%02d%02dT%02d%02d%02dZ", x.year ?? 2000, x.month ?? 1, x.day ?? 1, x.hour ?? 0, x.minute ?? 0, x.second ?? 0)
     }
 
+    /// A renamed tank: the title of its water change series ends with the new name („💦Wasserwechsel – Keller“), then a run writes it.
+    /// Only the name at the end of the title, as the apps build it („… – {tank}“), so a name inside other words stays untouched.
+    func renameTank(_ store: Store, tank: Int, from: String, to: String) async {
+        _ = try? await serial {
+            try await store.changeCalDAV { s in
+                for i in s.entries.indices where s.entries[i].waterChangeTank == tank && s.entries[i].title.hasSuffix(" – " + from) {
+                    s.entries[i].title = String(s.entries[i].title.dropLast(from.count)) + to
+                }
+            }
+        }
+        await run(store)
+    }
+
     /// Deletes all written events (disconnecting or moving to another calendar); what fails stays in the calendar.
     func removeAll(_ s: CalDAVSettings, store: Store) async {
         guard let client = try? client(s, database: store.pathname) else { return }

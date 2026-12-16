@@ -84,7 +84,9 @@ enum CalDAVAPI {
 
     static func add(to api: RouterGroup<ReefRequestContext>, store: Store, sync: CalDAVSync) {
         api.get("caldav") { _, _ in
-            await sync.look(store)   // events deleted in the calendar leave the list (at most every 30 seconds)
+            // events deleted in the calendar leave the list (at most every 30 seconds), in the background: a slow or unreachable
+            // calendar service must not hold up the dialog (code review 2026-12-17)
+            Task { await sync.look(store) }
             return try await state(store)
         }
 
@@ -106,8 +108,9 @@ enum CalDAVAPI {
                     calendar = found   // only a calendar the server itself listed
                 } else { throw HTTPError(.badRequest, message: T("caldav.chooseCalendar")) }
             } catch let e as HTTPError { throw e } catch { throw message(error) }
-            let secret = try CalDAVSecret.seal(password, database: store.pathname)
             try await sync.serial {
+                // sealed in the queue: two connections at once cannot each write a key file of their own (code review 2026-12-17)
+                let secret = try CalDAVSecret.seal(password, database: store.pathname)
                 let old = try await store.calDAVSettings()
                 let same = old.calendar?.href == calendar.href && old.url == client.base.absoluteString && old.user == client.user
                 if old.connected, !same { await sync.removeAll(old, store: store) }

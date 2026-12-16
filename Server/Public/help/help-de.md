@@ -394,6 +394,16 @@ Italienisch und Englisch sind teils maschinell übersetzt. Melde den Fehler gern
 
 Was sich von Version zu Version geändert hat, die neueste oben. Nach einem Update weist dich die App einmal auf diese Seite hin.
 
+## 2026.12.0 Beta 9
+
+- **Termine in der Mac-App:** Wasserwechsel (als Serie) und die Tage einer Korrektur aus dem Dosierrechner direkt in die Erinnerungen (zum Abhaken) oder in einen Kalender deiner Wahl; „Aktualisieren …“ ersetzt die Serie.
+- **Termine in der Web-App:** „Zum Kalender hinzufügen …“ liefert eine Kalenderdatei; auf iPhone und iPad gleich mit „Alle hinzufügen“.
+- **Kalender per CalDAV:** Unter Einstellungen verbindest du iCloud, Nextcloud, Fastmail oder einen anderen CalDAV-Dienst. Der Server trägt die Termine dann selbst ein und hält sie aktuell, auch wenn kein Gerät läuft.
+- **Menü nach deinem Geschmack:** Reihenfolge und Sichtbarkeit der Bereiche je Gerät ändern – in der Web-App unter Einstellungen → Menü (am Computer auch per Ziehen), in der Mac-App per Ziehen und Rechtsklick in der Seitenleiste. Auf dem iPhone wählst du die vier Bereiche der unteren Leiste, die übrigen stehen unter „Weitere Bereiche“.
+- **Verlauf** jetzt auch in der Seitenleiste der Web-App.
+- **Nach Updates suchen** im App-Menü der Mac-App.
+- Hinweise und Beckenauswahl der Web-App über die volle Breite; das Update per Knopf startet den Server zuverlässiger neu.
+
 ## 2026.12.0 Beta 8
 
 - **Favoriten im Dosierrechner:** Mit dem Stern neben dem Mittel markierst du Favoriten; sie stehen als Ordner oben in der Auswahl, auf allen Geräten.

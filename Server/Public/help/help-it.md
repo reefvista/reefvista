@@ -392,6 +392,16 @@ Italiano e inglese sono in parte tradotti automaticamente. Segnala pure l'errore
 
 Cosa è cambiato da una versione all'altra, la più recente in alto. Dopo un aggiornamento l'app ti segnala una volta questa pagina.
 
+## 2026.12.0 Beta 9
+
+- **Appuntamenti nell'app per Mac:** il cambio d'acqua (come serie) e i giorni di una correzione del calcolatore di dosaggio direttamente nei promemoria (da spuntare) o in un calendario a tua scelta; «Aggiorna…» sostituisce la serie.
+- **Appuntamenti nell'app web:** «Aggiungi al calendario…» fornisce un file di calendario; su iPhone e iPad subito con «Aggiungi tutto».
+- **Calendario via CalDAV:** in Impostazioni colleghi iCloud, Nextcloud, Fastmail o un altro servizio CalDAV. Il server inserisce poi gli appuntamenti da solo e li tiene aggiornati, anche se nessun dispositivo è acceso.
+- **Menu a tuo piacimento:** ordine e visibilità delle sezioni per dispositivo – nell'app web in Impostazioni → Menu (sul computer anche trascinando), nell'app per Mac trascinando e con il clic destro nella barra laterale. Sull'iPhone scegli le quattro sezioni della barra in basso, le altre sono in «Altre sezioni».
+- **Andamento** ora anche nella barra laterale dell'app web.
+- **Cerca aggiornamenti** nel menu dell'app per Mac.
+- Avvisi e scelta della vasca dell'app web a tutta larghezza; l'aggiornamento con il pulsante riavvia il server in modo più affidabile.
+
 ## 2026.12.0 Beta 8
 
 - **Preferiti nel calcolatore di dosaggio:** con la stella accanto al prodotto segni i preferiti; compaiono come cartella in cima alla scelta, su tutti i dispositivi.

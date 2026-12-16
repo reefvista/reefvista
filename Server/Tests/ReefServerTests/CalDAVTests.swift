@@ -61,6 +61,8 @@ actor FakeCalDAV {
     }
 }
 
+actor Calls { var urls: [String] = []; func add(_ u: String) { urls.append(u) } }
+
 @Suite("Calendar over CalDAV")
 struct CalDAVTests {
     func newStore() throws -> Store {
@@ -96,6 +98,34 @@ struct CalDAVTests {
         // not across a public suffix: „example.co.uk“ opens only itself
         let uk = try CalDAVClient(base: URL(string: "https://example.co.uk/dav")!, user: "u", password: "p")
         #expect(!uk.allowed(URL(string: "https://attacker.co.uk/")!) && uk.allowed(URL(string: "https://example.co.uk/x/")!))
+        // nor to other users of a dynamic DNS domain: „abc123.myfritz.net“ opens only itself (code review 2026-12-17)
+        let fritz = try CalDAVClient(base: URL(string: "https://abc123.myfritz.net/remote.php/dav")!, user: "u", password: "p")
+        #expect(fritz.allowed(URL(string: "https://abc123.myfritz.net/x/")!) && !fritz.allowed(URL(string: "https://evil.myfritz.net/")!))
+        let duck = try CalDAVClient(base: URL(string: "https://cloud.reef.duckdns.org/")!, user: "u", password: "p")
+        #expect(!duck.allowed(URL(string: "https://other.duckdns.org/")!))
+    }
+
+    /// A 303 is not followed with the same method and body: the request ends as an HTTP error.
+    @Test func seeOtherIsNotFollowed() async throws {
+        let calls = Calls()
+        let client = try CalDAVClient(base: URL(string: "https://dav.example.test")!, user: "u", password: "p") { r in
+            await calls.add(r.url!.absoluteString)
+            return (303, ["location": "https://dav.example.test/status"], Data())
+        }
+        await #expect(throws: CalDAVError.http(303)) { _ = try await client.put(calendar: "https://dav.example.test/cal/", name: "x", ics: "BEGIN:VCALENDAR") }
+        #expect(await calls.urls == ["https://dav.example.test/cal/x.ics"])
+    }
+
+    /// A renamed tank: its water change series ends with the new name; a name inside other words is left alone.
+    @Test func renamedTank() async throws {
+        let store = try newStore(), fake = FakeCalDAV()
+        let sync = CalDAVSync { await fake.handle($0) }
+        try await store.changeCalDAV {
+            $0.entries = [CalDAVEntry(uid: "water-change-1", title: "💦Wasserwechsel – Wasser", start: "2030-01-05T10:00"),
+                          CalDAVEntry(uid: "water-change-2", title: "💦Wasserwechsel – Wasser", start: "2030-01-05T10:00")]
+        }
+        await sync.renameTank(store, tank: 1, from: "Wasser", to: "Keller")
+        #expect(try await store.calDAVSettings().entries.map(\.title) == ["💦Wasserwechsel – Keller", "💦Wasserwechsel – Wasser"])
     }
 
     /// Connect, a water change series and a correction, then the interval changes, a shorter correction replaces the longer one,
