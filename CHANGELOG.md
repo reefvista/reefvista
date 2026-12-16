@@ -48,6 +48,12 @@ the tag `beta`). The final 2026.12.0 follows at the end of December.
 - **What's new** in the help: after an update the apps point to it once. A newer version shows at the top of the app, with
   “Install now” where the server installs it itself. Links to reefvista.com and the source code.
 - Values entered on another device appear when you come back to the app; a Mac app left open learns of new versions on its own.
+- **Dates in your calendar:** the water change as a series and the days of a dosing correction – in the Mac app into Reminders
+  or a calendar, in the web app as a calendar file, and written by the server itself into an iCloud, Nextcloud, Fastmail or other
+  CalDAV calendar (the app password is stored encrypted with a key file next to the database).
+- **Menu per device:** order and show or hide the sections (web app: Settings → Menu and dragging in the sidebar; Mac app: dragging
+  and the sidebar's context menu); on the phone you choose the four sections of the bottom bar. History in the web app's sidebar.
+- **Check for Updates** in the Mac app's app menu. The update button waits for launchd before restarting the server.
 - Numbers and dates in the device's region format; imperial units on request (°F, US gallons, inches, pounds).
 - **ICP analyses** from Fauna Marin, Tropic Marin and ATI (share link or the labs' CSV export). Every imported analysis is a row
   of its own in the measurement list; linked to your own measurement of the same sample, it shows your home tests beside the lab

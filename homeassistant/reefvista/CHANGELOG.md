@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.0-beta.9
+
+- **Dates in your calendar:** the water change as a series and the days of a dosing correction – as a calendar file, or written
+  by ReefVista itself into an iCloud, Nextcloud, Fastmail or other CalDAV calendar and kept up to date.
+- **Your own menu:** order and show or hide the sections per device; on the phone you choose the four sections of the bottom bar.
+- **History** in the sidebar.
+
 ## 2026.12.0-beta.8
 
 - **Dosing calculator:** mark products as favourites, search in the product picker, the form last chosen for a product comes back,

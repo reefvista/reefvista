@@ -392,6 +392,16 @@ Italian and English are partly machine-translated. Please report the mistake and
 
 What changed from version to version, the newest first. After an update the app points you to this page once.
 
+## 2026.12.0 Beta 9
+
+- **Dates in the Mac app:** the water change (as a series) and the days of a correction from the dosing calculator straight into Reminders (to tick off) or into a calendar of your choice; “Update…” replaces the series.
+- **Dates in the web app:** “Add to calendar…” gives you a calendar file; on iPhone and iPad it opens right away with “Add All”.
+- **Calendar over CalDAV:** in Settings you connect iCloud, Nextcloud, Fastmail or another CalDAV service. The server then adds the dates itself and keeps them up to date, even when no device is running.
+- **Your own menu:** order and show or hide the sections per device – in the web app under Settings → Menu (on a computer also by dragging), in the Mac app by dragging and right-clicking in the sidebar. On the iPhone you choose the four sections of the bottom bar; the others are under “More sections”.
+- **History** now also in the web app's sidebar.
+- **Check for Updates** in the Mac app's app menu.
+- Notices and tank switcher of the web app across the full width; an update by button restarts the server more reliably.
+
 ## 2026.12.0 Beta 8
 
 - **Favourites in the dosing calculator:** the star next to the product marks favourites; they appear as a folder at the top of the picker, on every device.
