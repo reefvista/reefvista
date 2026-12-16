@@ -33,6 +33,10 @@ struct SettingsView: View {
     @State private var deductionHelp: UUID?
     /// Tank whose settings are loaded (reload when another tank is shown).
     @State private var loadedTank: Int?
+    /// Water change in the calendar (since 2026-12-16): sheet, series found again, last message.
+    @State private var calendarRequest: CalendarRequest?
+    @State private var calendarSeries: String?
+    @State private var calendarMessage: String?
     @State private var newTankShown = false
     @State private var deleteTankAsked = false
     /// Dissolving the tank shown (since 2026-12-11): popover with the day, today by default
@@ -101,6 +105,10 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $newTankShown) { NewTank().environment(dataStore) }
         .sheet(isPresented: $passwordShown) { ChangePassword(user: user ?? "").environment(dataStore) }
+        .sheet(item: $calendarRequest) { r in
+            CalendarSheet(request: r) { message in calendarMessage = message; refreshCalendarSeries() }
+        }
+        .onChange(of: loadedTank) { calendarMessage = nil; refreshCalendarSeries() }
     }
 
     // MARK: Loading and saving
@@ -468,10 +476,41 @@ struct SettingsView: View {
                 .labelsHidden().scaledFrame(max: 320)
                 UnitGap()
             }
+            Row(tr("calendar.title"), hint: calendarMessage ?? calendarSeries.map { tr("calendar.waterChangeIn", ["list": $0]) }) {
+                if calendarSeries != nil {
+                    Button(tr("calendar.remove")) { removeCalendarSeries() }
+                }
+                Button(tr(calendarSeries != nil ? "calendar.update" : "calendar.add")) { calendarRequest = waterChangeRequest(eb.wrappedValue) }
+                    .disabled(t <= 0)
+                UnitGap()
+            }
         } header: {
             tankHeading(tr("common.waterChange"))
         }
         .settingsSection("waterChange")
+    }
+
+    /// The water change as a series in the user's calendar (EventKit): every `waterChangeIntervalDays` days, replaced on update.
+    private func waterChangeRequest(_ x: FullSettings) -> CalendarRequest {
+        let tank = loadedTank ?? dataStore.tankId ?? 1
+        let days = Int(x.waterChangeIntervalDays.rounded())
+        let salt = dataStore.salts.first { $0.id == x.defaultSalt }?.name
+        let title = "💦" + (dataStore.tanks.count > 1 ? tr("calendar.waterChangeTitleTank", ["tank": x.tankName]) : tr("calendar.waterChangeTitle"))
+        let notes = tr("calendar.waterChangeNotes", ["volume": Units.volumeText(x.waterChangeLiters)]) + (salt.map { " · \($0)" } ?? "")
+        return CalendarRequest(heading: tr("calendar.waterChangeHeading"),
+                               summary: tr("calendar.waterChangeSummary", ["days": "\(days)", "volume": Units.volumeText(x.waterChangeLiters)])) { start, calendar, alarm in
+            try ReefCalendar.shared.saveWaterChange(tank: tank, title: title, notes: notes, start: start, everyDays: days, list: calendar, alarm: alarm)
+        }
+    }
+
+    private func refreshCalendarSeries() {
+        calendarSeries = ReefCalendar.shared.waterChangeList(tank: loadedTank ?? dataStore.tankId ?? 1)
+    }
+
+    private func removeCalendarSeries() {
+        do { try ReefCalendar.shared.removeWaterChange(tank: loadedTank ?? dataStore.tankId ?? 1); calendarMessage = tr("calendar.removed") }
+        catch { calendarMessage = error.localizedDescription }
+        refreshCalendarSeries()
     }
 
     // MARK: Test parameters
