@@ -77,6 +77,24 @@ struct UsageStatsTests {
         }
     }
 
+    /// After an update the next look reports at once (the statistics show the version in use), not only a week later.
+    @Test func newVersionIsReportedAtOnce() async throws {
+        let store = try newStore()
+        let ok = UsageConfig(installation: "macos") { _ in }
+        try await store.setUsageStats(enabled: true, language: "de")
+        try await store.sendUsageReport(ok)
+        #expect(try await !store.usageReportDue())
+        // the last report came from an older version (an update since): due right away
+        var s = try await store.usageSettings()
+        s.sentVersion = "2026.12.0-beta.7"
+        try await store.saveSetting("usageStats", s)
+        #expect(try await store.usageReportDue())
+        // a report sent before this field existed also counts as another version
+        s.sentVersion = nil
+        try await store.saveSetting("usageStats", s)
+        #expect(try await store.usageReportDue())
+    }
+
     @Test func failedReportIsTriedAgainAndNoReceiverSendsNothing() async throws {
         let store = try newStore()
         let failing = UsageConfig(installation: "linux") { _ in throw URLError(.notConnectedToInternet) }
