@@ -296,7 +296,7 @@ struct TestRun: View {
                                         let d = Double(Self.tableDecimals(tab, 1))
                                         result = (v * pow(10, d)).rounded() / pow(10, d)
                                     }
-                                }), unit: tab.unit, decimals: Self.tableDecimals(tab, 0) + 1, focusRequest: resultRequest)
+                                }), unit: CurrentDosing.unitDisplay(tab.unit), decimals: Self.tableDecimals(tab, 0) + 1, focusRequest: resultRequest)
                             }
                             SettingField(heading: w?.name ?? tr("common.result"), value: $result, unit: t.inputFactor != nil ? (t.inputUnit ?? "") : (w?.unit ?? ""), decimals: (w?.decimals ?? 2) + 2,
                                          focusRequest: t.readingTable == nil ? resultRequest : 0)
@@ -512,11 +512,11 @@ struct TestRun: View {
         let d0 = Self.tableDecimals(tab, 0), d1 = Self.tableDecimals(tab, 1)
         Group {
             if let x = reading, let v = tab.value(for: x) {
-                Text(tr("tests.readingConverted", ["reading": fmt(x, d0), "unit": tab.unit, "value": withUnit(v, d1, unit)]))
+                Text(tr("tests.readingConverted", ["reading": fmt(x, d0), "unit": CurrentDosing.unitDisplay(tab.unit), "value": withUnit(v, d1, unit)]))
             } else if reading != nil, let first = tab.rows.first, let last = tab.rows.last {
-                Text(tr("tests.readingOutOfRange", ["min": fmt(first[0], d0), "max": fmt(last[0], d0), "unit": tab.unit])).foregroundStyle(Color.orange)
+                Text(tr("tests.readingOutOfRange", ["min": fmt(first[0], d0), "max": fmt(last[0], d0), "unit": CurrentDosing.unitDisplay(tab.unit)])).foregroundStyle(Color.orange)
             } else {
-                Text(tr("tests.readingHint", ["unit": tab.unit]))
+                Text(tr("tests.readingHint", ["unit": CurrentDosing.unitDisplay(tab.unit)]))
             }
         }
         .scaledFont(.callout).foregroundStyle(.secondary)
@@ -527,7 +527,7 @@ struct TestRun: View {
                 ForEach([0..<half, half..<tab.rows.count], id: \.lowerBound) { range in
                     Grid(alignment: .trailing, horizontalSpacing: 16, verticalSpacing: 2) {
                         GridRow {
-                            Text("\(tr("tests.readOff")) (\(tab.unit))").gridColumnAlignment(.leading)
+                            Text("\(tr("tests.readOff")) (\(CurrentDosing.unitDisplay(tab.unit)))").gridColumnAlignment(.leading)
                             Text(unit.isEmpty ? name : "\(name) (\(unit))")
                         }
                         .scaledFont(.caption).foregroundStyle(.secondary)
@@ -572,7 +572,7 @@ struct TestRun: View {
         if let tab = t.readingTable, let x = reading, let tv = tab.value(for: x) {
             let d = pow(10, Double(Self.tableDecimals(tab, 1)))
             if abs(raw - (tv * d).rounded() / d) < 1e-9 {
-                noteLine = tr("tests.readingNote", ["value": label, "test": testText, "reading": fmt(x, Self.tableDecimals(tab, 0)), "unit": tab.unit])
+                noteLine = tr("tests.readingNote", ["value": label, "test": testText, "reading": fmt(x, Self.tableDecimals(tab, 0)), "unit": CurrentDosing.unitDisplay(tab.unit)])
             }
         }
         func withNote(_ n: String?) -> String? {
