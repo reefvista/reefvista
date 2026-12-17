@@ -817,6 +817,8 @@ const unitLabel = u => UNIT_LABEL[u] ? T(UNIT_LABEL[u]) : u || '';
 const UNIT_WORDS = { tropfen: 'drops', gocce: 'drops', goccia: 'drops', drops: 'drops', drop: 'drops', 'messlöffel': 'scoops', misurini: 'scoops',
   misurino: 'scoops', scoops: 'scoops', scoop: 'scoops', kapseln: 'capsules', kapsel: 'capsules', capsule: 'capsules', capsules: 'capsules' };
 const unitId = text => UNIT_WORDS[String(text || '').trim().toLowerCase()] || text;
+/** Unit of a reading table in the app language (catalog tables store German words such as “Tropfen”). */
+const readingUnit = tab => unitLabel(unitId(tab.unit));
 /** Units dosed only whole (since 2026-11-27): no decimals for scoops, capsules, drops. */
 const wholeUnit = u => ['scoops', 'capsules', 'drops'].includes(unitId(u));
 /** “60 ml per day”, “5 ml per week” */
@@ -4234,10 +4236,10 @@ function testRun(main, id) {
   const resultUnit = conversion ? conversion.unit : (w?.unit || '');
   const readingRows = () => {
     const half = Math.ceil(tab.rows.length / 2);
-    const part = rows => `<table class="reading-table"><thead><tr><th>${T('tests.readOff')} (${esc(tab.unit)})</th><th>${esc(w?.short || w?.name || '')}${resultUnit ? ` (${esc(resultUnit)})` : ''}</th></tr></thead>
+    const part = rows => `<table class="reading-table"><thead><tr><th>${T('tests.readOff')} (${esc(readingUnit(tab))})</th><th>${esc(w?.short || w?.name || '')}${resultUnit ? ` (${esc(resultUnit)})` : ''}</th></tr></thead>
       <tbody>${rows.map(([a, b]) => `<tr data-r="${a}"><td>${fmt(a, tableDecimals(tab, 0))}</td><td>${fmt(b, tableDecimals(tab, 1))}</td></tr>`).join('')}</tbody></table>`;
-    return { field: `<div class="vrow result-row"><label for="t-reading">${T('tests.readOff')}</label><div class="input"><input id="t-reading" class="num" inputmode="decimal" autocomplete="off" value=""><span class="unit">${esc(tab.unit)}</span></div></div>`,
-      info: `<p class="muted small" id="t-reading-info">${esc(T('tests.readingHint', { unit: tab.unit }))}</p>
+    return { field: `<div class="vrow result-row"><label for="t-reading">${T('tests.readOff')}</label><div class="input"><input id="t-reading" class="num" inputmode="decimal" autocomplete="off" value=""><span class="unit">${esc(readingUnit(tab))}</span></div></div>`,
+      info: `<p class="muted small" id="t-reading-info">${esc(T('tests.readingHint', { unit: readingUnit(tab) }))}</p>
       <details class="reading-tables"><summary>${T('tests.conversionTable')}</summary><div class="reading-tables-inner">${part(tab.rows.slice(0, half))}${part(tab.rows.slice(half))}</div></details>` };
   };
   const done = new Set(loadLocal('test.' + t.id) || []);
@@ -4335,12 +4337,12 @@ function testRun(main, id) {
   if (tab) $('#t-reading').addEventListener('input', () => {
     const x = read($('#t-reading').value, true), v = tableValue(tab, x), info = $('#t-reading-info');
     document.querySelectorAll('.reading-table tr.on').forEach(r => r.classList.remove('on'));
-    if (x == null) { info.textContent = T('tests.readingHint', { unit: tab.unit }); return; }
-    if (v == null) { info.textContent = T('tests.readingOutOfRange', { min: fmt(tab.rows[0][0], tableDecimals(tab, 0)), max: fmt(tab.rows[tab.rows.length - 1][0], tableDecimals(tab, 0)), unit: tab.unit }); return; }
+    if (x == null) { info.textContent = T('tests.readingHint', { unit: readingUnit(tab) }); return; }
+    if (v == null) { info.textContent = T('tests.readingOutOfRange', { min: fmt(tab.rows[0][0], tableDecimals(tab, 0)), max: fmt(tab.rows[tab.rows.length - 1][0], tableDecimals(tab, 0)), unit: readingUnit(tab) }); return; }
     const d = tableDecimals(tab, 1);
     $('#t-result').value = inputText(Math.round(v * 10 ** d) / 10 ** d, d);
     $('#t-result').dispatchEvent(new Event('input', { bubbles: true }));
-    info.textContent = T('tests.readingConverted', { reading: fmt(x, tableDecimals(tab, 0)), unit: tab.unit, value: withUnit(v, d, resultUnit) });
+    info.textContent = T('tests.readingConverted', { reading: fmt(x, tableDecimals(tab, 0)), unit: readingUnit(tab), value: withUnit(v, d, resultUnit) });
     const near = tab.rows.reduce((m, r) => Math.abs(r[0] - x) < Math.abs(m[0] - x) ? r : m, tab.rows[0]);
     document.querySelectorAll(`.reading-table tr[data-r="${near[0]}"]`).forEach(r => r.classList.add('on'));
   });
@@ -4358,7 +4360,7 @@ function testRun(main, id) {
     const tabValue = tableValue(tab, reading), d = tableDecimals(tab, 1);
     const fromTable = reading != null && tabValue != null && Math.abs(raw - Math.round(tabValue * 10 ** d) / 10 ** d) < 1e-9;
     const label = w?.short || w?.name || t.parameter, testText = `${t.manufacturer} ${testName(t)}`;
-    const noteLine = fromTable ? T('tests.readingNote', { value: label, test: testText, reading: fmt(reading, tableDecimals(tab, 0)), unit: tab.unit })
+    const noteLine = fromTable ? T('tests.readingNote', { value: label, test: testText, reading: fmt(reading, tableDecimals(tab, 0)), unit: readingUnit(tab) })
       : T('tests.testNote', { value: label, test: testText });
     const logTest = $('#t-lognote').checked;   // switch in the result card (since 2026-11-28, remembered for all devices)
     const withNote = note => logTest ? [...(note || '').split('\n').filter(l => l && !l.startsWith(label + ': ' + t.manufacturer + ' ')), noteLine].join('\n') : note;
