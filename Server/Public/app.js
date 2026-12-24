@@ -206,8 +206,12 @@ async function putSettings(body, base = S.settingsBase, tank = TANK) {
   return r;
 }
 
+const NOTICE = $('#notice');
 function hint(text) {
-  const h = $('#notice');
+  const h = NOTICE;
+  // an open dialog covers the page: the message goes into it (code review 2026-12-24: on the phone it stayed hidden behind it)
+  const parent = [...document.querySelectorAll('dialog[open]')].pop() || document.body;
+  if (h.parentElement !== parent) parent.append(h);
   h.textContent = text;
   h.classList.add('visible');
   clearTimeout(hint.t);
@@ -1322,7 +1326,7 @@ function historyPairView(main, pair) {
   let mode = loadLocal('historyPairMode') === 'range' ? 'range' : 'axes';
   // target bands in the axes view, can be switched off (per device, default on)
   let bands = loadLocal('historyPairBands') !== false;
-  const ranges = [wa, wb].every(w => w.min != null && w.max != null);
+  const ranges = [wa, wb].every(w => w.min != null && w.max != null && w.max > w.min);
   const options = x => values.map(v => `<option value="${v}" ${v === x ? 'selected' : ''}>${esc(S.parameters[v].name)}</option>`).join('');
   main.innerHTML = `
     <div class="head"><div><h1>${esc(pairName(a, b))} ${helpLink('history')}</h1><p class="subtitle" id="pair-sub"></p></div>
@@ -1706,7 +1710,7 @@ function saltDataInfo(r) {
   const value = (name, v, d, unit, hint = '') => `<span${hint ? ` title="${esc(hint)}"` : ''}>${name ? `<span class="k">${name}</span> ` : ''}<b>${fmt(v, d)}</b>${v == null ? '' : ' ' + unit}</span>`;
   const head = `<b>${r.set === 'manufacturer' ? T('salt.manufacturerData') : T('salt.measuredData')}</b> · ${T('salt.at35')}
     <div class="salt-main">${value('Ca', r.calcium, 0, 'mg/l')}${value('Mg', r.magnesium, 0, 'mg/l')}${value('KH', r.kh, 1, '°dKH')}${value(T('common.salt'), r.gramsPerLiter, 1, 'g/l', T('salt.perLitreHint', { salinity: fmt(35, 0) }))}</div>`;
-  const origin = [Math.abs(ref - 35) > 0.005 ? T('salt.statedAt', { s: fmt(ref, 1) }) : '', T('salt.sourceDate', { source: linkify(d.source || '–'), date: d.date ? date(Date.parse(d.date) / 1000) : T('salt.dateUnknown') })].filter(Boolean).join(' · ');
+  const origin = [Math.abs(ref - 35) > 0.005 ? T('salt.statedAt', { s: fmt(ref, 1) }) : '', T('salt.sourceDate', { source: linkify(d.source || '–'), date: d.date ? isoDate(d.date) : T('salt.dateUnknown') })].filter(Boolean).join(' · ');
   const borrowed = r.borrowed?.length ? `<br>${T(r.set === 'manufacturer' ? 'salt.borrowedFromMeasured' : 'salt.borrowedFromManufacturer', { values: r.borrowed.map(saltFieldName).join(', ') })}` : '';
   return `${head}${origin}${d.remark ? ' · ' + esc(d.remark) : ''}${r.fallback ? `<br>${r.set === 'measured' ? T('salt.fallbackToMeasured') : T('salt.fallbackToManufacturer')}` : ''}${borrowed}`;
 }
@@ -2082,7 +2086,7 @@ function dosingView(main) {
         ${a.hint ? `<p class="muted small recipe">${esc(a.hint)}</p>` : ''}
         ${f.ownRecipe && recipeFields(f) ? `<div class="fields own-recipe">${recipeFields(f)}</div>${recipeFields(f).includes('scoop-row') ? '' : `<p class="muted small">${T('dosing.ownRecipeHint')}</p>`}` : ''}
         ${a.composition ? `<p class="muted small">${T('additive.composition', { text: esc(a.composition) })}</p>` : ''}
-        ${a.source ? `<p class="muted small">${T('dosing.sourceText', { links: sourceLinks(a.source), date: a.sourceDate ? date(Date.parse(a.sourceDate) / 1000) : '–' })}</p>` : ''}
+        ${a.source ? `<p class="muted small">${T('dosing.sourceText', { links: sourceLinks(a.source), date: a.sourceDate ? isoDate(a.sourceDate) : '–' })}</p>` : ''}
         <div class="row" style="margin-top:12px">${modes.length > 1 ? seg('d-amode', modes, D.amode) : `<span class="muted">${esc(modes[0]?.[1] || '')}</span>`}
           ${D.amode === 'correction' && ps.length > 1 ? seg('d-aparam', ps.map(k => [k, valueInfo(k).name]), D.aparam) : ''}</div>
       </div>
@@ -2232,7 +2236,7 @@ function dosingView(main) {
       if (mi.hint && !box.innerHTML.includes(esc(mi.hint))) box.insertAdjacentHTML('beforeend', messages([{ level: 'info', text: mi.hint }]));
       const solution = mi.solutions?.[D.parameter];
       if (solution) box.insertAdjacentHTML('afterbegin', `<div class="muted small">${T('dosing.solutionText', { text: esc(solution) })}</div>`);
-      if (mi.source) box.insertAdjacentHTML('beforeend', `<div class="muted small">${T('dosing.sourceText', { links: sourceLinks(mi.source), date: mi.sourceDate ? date(Date.parse(mi.sourceDate) / 1000) : '–' })}</div>`);
+      if (mi.source) box.insertAdjacentHTML('beforeend', `<div class="muted small">${T('dosing.sourceText', { links: sourceLinks(mi.source), date: mi.sourceDate ? isoDate(mi.sourceDate) : '–' })}</div>`);
     } catch (err) { box.innerHTML = messages([{ level: 'danger', text: err.message }]); }
   });
 
@@ -2370,7 +2374,7 @@ function dosingView(main) {
     // again, the field being typed in keeps the focus
     const box = $('.own-recipe'), canWeigh = form().components.some(c => c.unit === 'measuringScoop' && c.scoopGrams > 0);
     // drawn again while the save was waiting: the fields show the saved values, unless one is being typed in
-    if (box && !box.contains(document.activeElement) && !recipeTouched.size) box.innerHTML = recipeFields(form());
+    if (box && !box.contains(document.activeElement) && !recipeTouched.size && !mgZeroWaiting) box.innerHTML = recipeFields(form());
     else if (box && $('.scoop-row', box) && canWeigh !== !!$('#d-rc-weighed', box)) {
       const focused = document.activeElement?.id;
       box.innerHTML = recipeFields(form());
@@ -4951,10 +4955,15 @@ function timerTick() {
   if (!TIMER.pause) TIMER.rest = Math.max(0, (TIMER.end - Date.now()) / 1000);
   const r = Math.ceil(TIMER.rest), bar = $('#timerbar');
   if (TIMER.rest <= 0 && TIMER.tick) { clearInterval(TIMER.tick); TIMER.tick = null; timerExpired(); return; }
-  bar.innerHTML = `<div class="timer"><div><div class="timer-title">${esc(TIMER.title)}</div>
-    <div class="timer-time">${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}</div>
-    <div class="timer-bar"><span style="width:${(100 * (1 - TIMER.rest / TIMER.duration)).toFixed(1)}%"></span></div></div>
-    <div class="timer-buttons"><button type="button" class="button" data-t="pause">${TIMER.pause ? T('tests.resume') : T('tests.pause')}</button><button type="button" class="button" data-t="add">+30 s</button><button type="button" class="button" data-t="stop">${T('common.cancel')}</button></div></div>`;
+  // built once, then only the time, the bar and the pause label change: a new button four times a second swallowed clicks and the focus
+  if (!$('.timer-buttons', bar)) bar.innerHTML = `<div class="timer"><div><div class="timer-title">${esc(TIMER.title)}</div>
+    <div class="timer-time"></div>
+    <div class="timer-bar"><span></span></div></div>
+    <div class="timer-buttons"><button type="button" class="button" data-t="pause"></button><button type="button" class="button" data-t="add">+30 s</button><button type="button" class="button" data-t="stop">${T('common.cancel')}</button></div></div>`;
+  $('.timer-time', bar).textContent = `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`;
+  $('.timer-bar span', bar).style.width = `${(100 * (1 - TIMER.rest / TIMER.duration)).toFixed(1)}%`;
+  const label = TIMER.pause ? T('tests.resume') : T('tests.pause'), pause = $('[data-t=pause]', bar);
+  if (pause.textContent !== label) pause.textContent = label;
   timerHeight();
 }
 /** Audio context for the timer sound; created or resumed within a click (iOS only allows sound after a user action).

@@ -87,6 +87,10 @@ fi
 # Version as the apps show it ("2026.12.0 Beta 5"); the old one only when this is an update
 label() { "$1" version 2>/dev/null | sed -e 's/^reefserver //' -e 's/ (API.*//'; }
 NEW_VERSION=$(label "$SRC_BIN")
+# An update that was cut off (power failure, killed) while the program was replaced: the version put aside is the installed one.
+if [[ -x "$OPT/previous/reefserver" && ! -x "$OPT/reefserver" ]]; then
+  for f in reefserver Public Data; do if [[ -e "$OPT/previous/$f" ]]; then rm -rf "${OPT:?}/$f"; mv "$OPT/previous/$f" "$OPT/$f"; fi; done
+fi
 OLD_VERSION=$([[ -x "$OPT/reefserver" ]] && label "$OPT/reefserver" || true)
 stop_service
 
@@ -105,20 +109,6 @@ fi
 
 mkdir -p "$OPT" "$DATA" "$(dirname "$PLIST")"
 chmod 700 "$DATA"
-# Keep the installed version until the new one runs: if it does not start, it comes back (with the database from before).
-rm -rf "$OPT/previous"
-if (( UPDATE )) && [[ -x "$OPT/reefserver" ]]; then
-  mkdir -p "$OPT/previous"
-  for f in reefserver Public Data; do [[ -e "$OPT/$f" ]] && mv "$OPT/$f" "$OPT/previous/$f"; done
-  cp "$PLIST" "$OPT/previous/service" 2>/dev/null || true
-fi
-install -m 755 "$SRC_BIN" "$OPT/reefserver.new" && mv -f "$OPT/reefserver.new" "$OPT/reefserver"
-rm -rf "$OPT/Public" "$OPT/Data"
-cp -R "$SRC_PUBLIC" "$OPT/Public"
-cp -R "$SRC_DATA" "$OPT/Data"
-sed -e "s|@HOST@|$HOST|" -e "s|@PORT@|$PORT|" "$TEMPLATE" > "$PLIST"
-plutil -lint -s "$PLIST" || { echo "The LaunchAgent file is not valid: $PLIST"; exit 1; }
-
 # Address for the checks: the loopback address when the server listens on all addresses, else the one it listens on
 case "$HOST" in 0.0.0.0|::|127.*|::1) CHECK=127.0.0.1 ;; *:*) CHECK="[$HOST]" ;; *) CHECK=$HOST ;; esac
 running() {
@@ -129,25 +119,56 @@ running() {
   return 1
 }
 
+# Until the new version runs, any failure brings the previous one back: when it does not start, but also when copying it stops in the
+# middle (a full disk; code review 2026-12-24). Only what was moved away is replaced.
+STARTED=0
+go_back() {
+  trap - EXIT
+  [[ -d "$OPT/previous" ]] || return 0
+  echo "Going back to ${OLD_VERSION:-the version installed before} …"
+  stop_service
+  for f in reefserver Public Data; do
+    if [[ -e "$OPT/previous/$f" ]]; then rm -rf "${OPT:?}/$f"; mv "$OPT/previous/$f" "$OPT/$f"; fi
+  done
+  if [[ -f "$OPT/previous/service" ]]; then mv -f "$OPT/previous/service" "$PLIST"; fi
+  rm -rf "$OPT/previous" "$OPT/reefserver.new"
+  # the new version may have migrated the database before it failed: back to the copy from before the update. Copied beside it first,
+  # so that a full disk cannot leave half a database
+  if (( STARTED )) && [[ -n "$BACKUP_FILE" && -f "$BACKUP_FILE" ]]; then
+    if cp -p "$BACKUP_FILE" "$DATA/reefvista.sqlite.back"; then
+      rm -f "$DATA/reefvista.sqlite-wal" "$DATA/reefvista.sqlite-shm"
+      mv -f "$DATA/reefvista.sqlite.back" "$DATA/reefvista.sqlite"
+    else
+      rm -f "$DATA/reefvista.sqlite.back"
+      echo "The database could not be copied back: copy $BACKUP_FILE to $DATA/reefvista.sqlite yourself."
+    fi
+  fi
+  if start_service && running; then echo "${OLD_VERSION:-The previous version} runs again; nothing was changed."
+  else echo "The previous version does not start either: see ~/Library/Logs/ReefVista/server.err.log"; fi
+}
+
+# Keep the installed version until the new one runs: if it does not start, it comes back (with the database from before).
+rm -rf "$OPT/previous"
+if (( UPDATE )) && [[ -x "$OPT/reefserver" ]]; then
+  mkdir -p "$OPT/previous"
+  trap go_back EXIT
+  for f in reefserver Public Data; do [[ -e "$OPT/$f" ]] && mv "$OPT/$f" "$OPT/previous/$f"; done
+  cp "$PLIST" "$OPT/previous/service" 2>/dev/null || true
+fi
+install -m 755 "$SRC_BIN" "$OPT/reefserver.new" && mv -f "$OPT/reefserver.new" "$OPT/reefserver"
+rm -rf "$OPT/Public" "$OPT/Data"
+cp -R "$SRC_PUBLIC" "$OPT/Public"
+cp -R "$SRC_DATA" "$OPT/Data"
+sed -e "s|@HOST@|$HOST|" -e "s|@PORT@|$PORT|" "$TEMPLATE" > "$PLIST"
+plutil -lint -s "$PLIST" || { echo "The LaunchAgent file is not valid: $PLIST"; exit 1; }
+
 # a failed bootstrap must not end the script (set -e) before the previous version comes back
+STARTED=1
 if ! start_service || ! running; then
   echo "The server did not start: see ~/Library/Logs/ReefVista/server.err.log"
-  if [[ -x "$OPT/previous/reefserver" ]]; then
-    echo "Going back to ${OLD_VERSION:-the version installed before} …"
-    stop_service
-    rm -rf "$OPT/reefserver" "$OPT/Public" "$OPT/Data"
-    for f in reefserver Public Data; do [[ -e "$OPT/previous/$f" ]] && mv "$OPT/previous/$f" "$OPT/$f"; done
-    if [[ -f "$OPT/previous/service" ]]; then mv -f "$OPT/previous/service" "$PLIST"; fi
-    rm -rf "$OPT/previous"
-    # the new version may have migrated the database before it failed: back to the copy from before the update
-    if [[ -n "$BACKUP_FILE" && -f "$BACKUP_FILE" ]]; then
-      cp -f "$BACKUP_FILE" "$DATA/reefvista.sqlite" && rm -f "$DATA/reefvista.sqlite-wal" "$DATA/reefvista.sqlite-shm"
-    fi
-    if start_service && running; then echo "${OLD_VERSION:-The previous version} runs again; nothing was changed."
-    else echo "The previous version does not start either: see ~/Library/Logs/ReefVista/server.err.log"; fi
-  fi
-  exit 1
+  exit 1   # go_back runs now
 fi
+trap - EXIT
 rm -rf "$OPT/previous"
 
 # the address other devices use (only this Mac when bound to 127.0.0.1)

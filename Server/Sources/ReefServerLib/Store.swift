@@ -56,9 +56,11 @@ public actor Store {
     /// All migration steps in one transaction (since 2026-11-30): if one fails, the database stays at its old version
     /// instead of being left half migrated.
     static func migrate(_ db: SQLiteConnection) throws {
-        let v = try db.query("PRAGMA user_version").first?["user_version"]?.int ?? 0
-        guard v < version else { return }
-        try db.transaction { try migrateSteps(db, from: v) }
+        // the version is read inside the transaction: of two processes starting on one database the second finds it migrated already
+        try db.transaction {
+            let v = try db.query("PRAGMA user_version").first?["user_version"]?.int ?? 0
+            if v < version { try migrateSteps(db, from: v) }
+        }
     }
 
     private static func migrateSteps(_ db: SQLiteConnection, from v: Int) throws {
@@ -591,6 +593,9 @@ public actor Store {
     /// empty or missing catalog file never turns every salt into an own one.
     @discardableResult
     public func supplementSalts(_ catalog: [SaltProfile]) throws -> (new: Int, updated: Int, orphaned: Int) {
+        try db.transaction { try addSalts(catalog) }
+    }
+    private func addSalts(_ catalog: [SaltProfile]) throws -> (new: Int, updated: Int, orphaned: Int) {
         saltCatalog = catalog.filter { !$0.id.isEmpty }
         let removed = try removedSaltIds()
         // Before 2026-12-04 manufacturer statements could be edited: such a salt becomes an own salt once, keeping its values
@@ -899,6 +904,9 @@ public actor Store {
     /// Deleted catalog profiles do not come back. Profiles from an import (AquaCalculator) are never touched: if one already uses the catalog ID (imported before the
     /// catalog existed), the catalog profile goes to „<id>-hersteller“; only if that is taken as well is it skipped.
     public func supplementDosingProfiles(_ catalog: [DosingProfile]) throws -> (new: Int, updated: Int, skipped: Int) {
+        try db.transaction { try addDosingProfiles(catalog) }
+    }
+    private func addDosingProfiles(_ catalog: [DosingProfile]) throws -> (new: Int, updated: Int, skipped: Int) {
         dosingCatalog = catalog.filter { !$0.id.isEmpty && $0.isCatalog }
         var new = 0, updated = 0, skipped = 0
         let enc = JSONEncoder()

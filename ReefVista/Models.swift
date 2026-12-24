@@ -540,7 +540,10 @@ nonisolated struct FullSettings: Codable, Sendable, Equatable {
         guard let s = setupDate, let d = FullSettings.isoDate.date(from: String(s.prefix(10))) else { return nil }
         return max(0, Date().timeIntervalSince(d) / (365.25 * 86400))
     }
-    nonisolated(unsafe) static let isoDate: ISO8601DateFormatter = { let f = ISO8601DateFormatter(); f.formatOptions = [.withFullDate]; return f }()
+    /// Calendar day „2026-12-24“ in local time, like the date picker (in UTC the day was off by one west of it; code review 2026-12-24).
+    nonisolated static let isoDate: DateFormatter = {
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.calendar = Calendar(identifier: .gregorian); f.dateFormat = "yyyy-MM-dd"; return f
+    }()
 
     /// Sum of the counting parts in l (`nil` if no part has a volume); like `volumeFromParts` on the server.
     var volumeFromParts: Double? {

@@ -285,16 +285,21 @@ public struct MixRecipe: Codable, Hashable, Sendable {
                 }
             }
         }
+        // without start water the powder dissolves in the liquids: these come first
+        let liquidsFirst = scaledParts.contains { !$0.powders.isEmpty && !$0.liquids.isEmpty && $0.basis == .solution && $0.start == 0 }
+        func addLiquids() {
+            guard scaledParts.contains(where: { !$0.liquids.isEmpty }) else { return }
+            out.append(Step(picture: "liquid", key: firstAmount(\.liquids),
+                            text: T(anyPowder ? "mix.stepAddLiquids" : "mix.stepPourLiquids", ["list": list(\.liquids)]),
+                            lead: T(anyPowder ? "mix.stepAddLiquidsLead" : "mix.stepPourLiquidsLead"), groups: groups(\.liquids)))
+        }
+        if liquidsFirst { addLiquids() }
         if anyPowder {
             out.append(Step(picture: "powder", key: firstAmount(\.powders), text: T("mix.stepAddPowder", ["list": list(\.powders)]),
                             lead: T("mix.stepAddPowderLead"), groups: groups(\.powders)))
             out.append(Step(picture: "dissolve", key: T("mix.keyDissolve"), text: T("mix.stepDissolve")))
         }
-        if scaledParts.contains(where: { !$0.liquids.isEmpty }) {
-            out.append(Step(picture: "liquid", key: firstAmount(\.liquids),
-                            text: T(anyPowder ? "mix.stepAddLiquids" : "mix.stepPourLiquids", ["list": list(\.liquids)]),
-                            lead: T(anyPowder ? "mix.stepAddLiquidsLead" : "mix.stepPourLiquidsLead"), groups: groups(\.liquids)))
-        }
+        if !liquidsFirst { addLiquids() }
         if same {
             if first.basis == .water {
                 out.append(Step(picture: "dissolve", key: T("mix.keyMix"), text: T("mix.stepMixWater")))

@@ -18,6 +18,16 @@ OPT="$HOME/.local/opt/reefvista"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}/ReefVista"
 UNIT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 UNIT=reefvista-server.service
+# An update keeps the database the installed service uses, whatever XDG_DATA_HOME says in this shell: named in its unit, or (units
+# written before 2026-12-24) where the service itself looks for it.
+if [[ -f "$UNIT_DIR/$UNIT" ]]; then
+  used=$(sed -n 's/.*--db "\([^"]*\)\/reefvista\.sqlite".*/\1/p' "$UNIT_DIR/$UNIT" | head -1)
+  if [[ -z "$used" ]]; then
+    base=$(systemctl --user show-environment 2>/dev/null | sed -n 's/^XDG_DATA_HOME=//p' | head -1 || true)
+    used="${base:-$HOME/.local/share}/ReefVista"
+  fi
+  DATA="$used"
+fi
 PORT=""
 HOST=""
 LINGER=1
@@ -79,6 +89,10 @@ fi
 # Version as the apps show it ("2026.12.0 Beta 5"); the old one only when this is an update
 label() { "$1" version 2>/dev/null | sed -e 's/^reefserver //' -e 's/ (API.*//'; }
 NEW_VERSION=$(label "$SRC_BIN")
+# An update that was cut off (power failure, killed) while the program was replaced: the version put aside is the installed one.
+if [[ -x "$OPT/previous/reefserver" && ! -x "$OPT/reefserver" ]]; then
+  for f in reefserver Public Data; do if [[ -e "$OPT/previous/$f" ]]; then rm -rf "${OPT:?}/$f"; mv "$OPT/previous/$f" "$OPT/$f"; fi; done
+fi
 OLD_VERSION=$([[ -x "$OPT/reefserver" ]] && label "$OPT/reefserver" || true)
 systemctl --user stop "$UNIT" 2>/dev/null || true
 
@@ -96,21 +110,6 @@ if [[ -f "$DATA/reefvista.sqlite" ]]; then
 fi
 
 mkdir -p "$OPT" "$UNIT_DIR"
-# Keep the installed version until the new one runs: if it does not start, it comes back (with the database from before).
-rm -rf "$OPT/previous"
-if (( UPDATE )) && [[ -x "$OPT/reefserver" ]]; then
-  mkdir -p "$OPT/previous"
-  for f in reefserver Public Data; do [[ -e "$OPT/$f" ]] && mv "$OPT/$f" "$OPT/previous/$f"; done
-  cp "$UNIT_DIR/$UNIT" "$OPT/previous/service" 2>/dev/null || true
-fi
-install -m 755 "$SRC_BIN" "$OPT/reefserver.new" && mv -f "$OPT/reefserver.new" "$OPT/reefserver"
-rm -rf "$OPT/Public" "$OPT/Data"
-cp -R "$SRC_PUBLIC" "$OPT/Public"
-cp -R "$SRC_DATA" "$OPT/Data"
-sed -e "s|@OPT@|$OPT|" -e "s|@HOST@|$HOST|" -e "s|@PORT@|$PORT|" -e "s|@BACKUPS@|$DATA/backups|" "$TEMPLATE" > "$UNIT_DIR/$UNIT"
-# Write everything to disk now: a reboot shortly after installing otherwise leaves empty files (seen on ext4 in a VM).
-sync
-
 # Address for the checks: the loopback address when the server listens on all addresses, else the one it listens on
 case "$HOST" in 0.0.0.0|::|127.*|::1) CHECK=127.0.0.1 ;; *:*) CHECK="[$HOST]" ;; *) CHECK=$HOST ;; esac
 HAVE_CURL=0; command -v curl >/dev/null && HAVE_CURL=1
@@ -125,29 +124,60 @@ running() {
   sleep 3; systemctl --user is-active --quiet "$UNIT"
 }
 
+# Until the new version runs, any failure brings the previous one back: when it does not start, but also when copying it stops in the
+# middle (a full disk; code review 2026-12-24). Only what was moved away is replaced.
+STARTED=0
+go_back() {
+  trap - EXIT
+  [[ -d "$OPT/previous" ]] || return 0
+  echo "Going back to ${OLD_VERSION:-the version installed before} …"
+  systemctl --user stop "$UNIT" 2>/dev/null || true
+  for f in reefserver Public Data; do
+    if [[ -e "$OPT/previous/$f" ]]; then rm -rf "${OPT:?}/$f"; mv "$OPT/previous/$f" "$OPT/$f"; fi
+  done
+  if [[ -f "$OPT/previous/service" ]]; then mv -f "$OPT/previous/service" "$UNIT_DIR/$UNIT"; systemctl --user daemon-reload; fi
+  rm -rf "$OPT/previous" "$OPT/reefserver.new"
+  # the new version may have migrated the database before it failed: back to the copy from before the update. Copied beside it first,
+  # so that a full disk cannot leave half a database
+  if (( STARTED )) && [[ -n "$BACKUP_FILE" && -f "$BACKUP_FILE" ]]; then
+    if cp -p "$BACKUP_FILE" "$DATA/reefvista.sqlite.back"; then
+      rm -f "$DATA/reefvista.sqlite-wal" "$DATA/reefvista.sqlite-shm"
+      mv -f "$DATA/reefvista.sqlite.back" "$DATA/reefvista.sqlite"
+    else
+      rm -f "$DATA/reefvista.sqlite.back"
+      echo "The database could not be copied back: copy $BACKUP_FILE to $DATA/reefvista.sqlite yourself."
+    fi
+  fi
+  sync
+  if systemctl --user restart "$UNIT" && running; then echo "${OLD_VERSION:-The previous version} runs again; nothing was changed."
+  else echo "The previous version does not start either: journalctl --user -u $UNIT"; fi
+}
+
+# Keep the installed version until the new one runs: if it does not start, it comes back (with the database from before).
+rm -rf "$OPT/previous"
+if (( UPDATE )) && [[ -x "$OPT/reefserver" ]]; then
+  mkdir -p "$OPT/previous"
+  trap go_back EXIT
+  for f in reefserver Public Data; do [[ -e "$OPT/$f" ]] && mv "$OPT/$f" "$OPT/previous/$f"; done
+  cp "$UNIT_DIR/$UNIT" "$OPT/previous/service" 2>/dev/null || true
+fi
+install -m 755 "$SRC_BIN" "$OPT/reefserver.new" && mv -f "$OPT/reefserver.new" "$OPT/reefserver"
+rm -rf "$OPT/Public" "$OPT/Data"
+cp -R "$SRC_PUBLIC" "$OPT/Public"
+cp -R "$SRC_DATA" "$OPT/Data"
+sed -e "s|@OPT@|$OPT|" -e "s|@HOST@|$HOST|" -e "s|@PORT@|$PORT|" -e "s|@BACKUPS@|$DATA/backups|" -e "s|@DATABASE@|$DATA/reefvista.sqlite|" "$TEMPLATE" > "$UNIT_DIR/$UNIT"
+# Write everything to disk now: a reboot shortly after installing otherwise leaves empty files (seen on ext4 in a VM).
+sync
+
 systemctl --user daemon-reload
 systemctl --user enable "$UNIT"
+STARTED=1
 systemctl --user restart "$UNIT" || true
 if ! running; then
   echo "The service did not start: journalctl --user -u $UNIT"
-  if [[ -x "$OPT/previous/reefserver" ]]; then
-    echo "Going back to ${OLD_VERSION:-the version installed before} …"
-    systemctl --user stop "$UNIT" 2>/dev/null || true
-    rm -rf "$OPT/reefserver" "$OPT/Public" "$OPT/Data"
-    for f in reefserver Public Data; do [[ -e "$OPT/previous/$f" ]] && mv "$OPT/previous/$f" "$OPT/$f"; done
-    if [[ -f "$OPT/previous/service" ]]; then mv -f "$OPT/previous/service" "$UNIT_DIR/$UNIT"; systemctl --user daemon-reload; fi
-    rm -rf "$OPT/previous"
-    # the new version may have migrated the database before it failed: back to the copy from before the update
-    if [[ -n "$BACKUP_FILE" && -f "$BACKUP_FILE" ]]; then
-      cp -f "$BACKUP_FILE" "$DATA/reefvista.sqlite" && rm -f "$DATA/reefvista.sqlite-wal" "$DATA/reefvista.sqlite-shm"
-    fi
-    sync
-    systemctl --user restart "$UNIT" || true
-    if running; then echo "${OLD_VERSION:-The previous version} runs again; nothing was changed."
-    else echo "The previous version does not start either: journalctl --user -u $UNIT"; fi
-  fi
-  exit 1
+  exit 1   # go_back runs now
 fi
+trap - EXIT
 rm -rf "$OPT/previous"
 
 # A user service stops when the user logs out; "linger" keeps it running from boot without a login.

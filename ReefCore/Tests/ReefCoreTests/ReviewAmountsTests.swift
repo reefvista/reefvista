@@ -94,6 +94,12 @@ struct ReviewAmountsTests {
         }
     }
 
+    /// No room for start water: the liquids come first, the powder dissolves in them.
+    @Test func powderIntoTheLiquids() {
+        let m = MixRecipe(parts: [.init(component: "1", name: "X", liters: 1, basis: .solution, items: [.init(name: "NaNO₃", amount: 20), .init(name: "Vodka", amount: 900, unit: "ml")])])
+        #expect(m.steps(liters: nil).map(\.picture).filter { ["water", "liquid", "powder", "dissolve"].contains($0) } == ["liquid", "powder", "dissolve"])
+    }
+
     @Test func saltWarnings() {
         inGerman {
             let salt = SaltData(calcium: 420, magnesium: 1300, kh: 8, gramsPerLiter: 38)

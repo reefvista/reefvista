@@ -547,7 +547,7 @@ struct ConnectionView: View {
                 if languageChoice != LanguageChoice.atStartup {
                     HStack {
                         Text(tr("app.menuBarRestartNote"))
-                            .font(.callout).foregroundStyle(.secondary)
+                            .scaledFont(.callout).foregroundStyle(.secondary)
                         Spacer()
                         Button(tr("app.restartNow")) { LanguageChoice.restart() }
                     }

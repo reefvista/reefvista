@@ -87,8 +87,7 @@ public struct CalDAVClient: Sendable {
                                 "trycloudflare.com", "nabu.casa", "duckdns.com"]
 
     public static let urlSession: CalDAVTransport = { request in
-        let (data, response) = try await URLSession.shared.data(for: request, delegate: NoRedirects())
-        guard let h = response as? HTTPURLResponse else { throw CalDAVError.http(0) }
+        let (data, h) = try await LimitedLoad.run(request, maxBytes: maxBytes)
         var headers: [String: String] = [:]
         for (k, v) in h.allHeaderFields { if let k = k as? String, let v = v as? String { headers[k.lowercased()] = v } }
         return (h.statusCode, headers, data)
@@ -225,10 +224,39 @@ public struct CalDAVClient: Sendable {
     }
 }
 
-/// Redirects come back to the client as they are (URLSession would turn a PROPFIND into a GET and follow them anywhere).
-final class NoRedirects: NSObject, URLSessionTaskDelegate, Sendable {
+/// One request whose answer is stopped as soon as it is larger than `maxBytes` (an endless answer used to fill the memory; code review
+/// 2026-12-24). Redirects come back to the client as they are (URLSession would turn a PROPFIND into a GET and follow them anywhere).
+final class LimitedLoad: NSObject, URLSessionDataDelegate, @unchecked Sendable {   // used only on the session's serial delegate queue
+    private let maxBytes: Int
+    private var data = Data(), tooLarge = false
+    private var continuation: CheckedContinuation<(Data, HTTPURLResponse), Error>?
+    private init(maxBytes: Int) { self.maxBytes = maxBytes }
+
+    static func run(_ request: URLRequest, maxBytes: Int) async throws -> (Data, HTTPURLResponse) {
+        let load = LimitedLoad(maxBytes: maxBytes)
+        let session = URLSession(configuration: .ephemeral, delegate: load, delegateQueue: nil)
+        defer { session.finishTasksAndInvalidate() }
+        return try await withCheckedThrowingContinuation { c in
+            load.continuation = c
+            session.dataTask(with: request).resume()
+        }
+    }
+
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
                     newRequest request: URLRequest, completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
         completionHandler(nil)
+    }
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive part: Data) {
+        guard !tooLarge else { return }
+        data.append(part)
+        if data.count > maxBytes { tooLarge = true; data = Data(); dataTask.cancel() }
+    }
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        guard let c = continuation else { return }
+        continuation = nil
+        if tooLarge { c.resume(throwing: CalDAVError.tooLarge) }
+        else if let error { c.resume(throwing: error) }
+        else if let h = task.response as? HTTPURLResponse { c.resume(returning: (data, h)) }
+        else { c.resume(throwing: CalDAVError.http(0)) }
     }
 }

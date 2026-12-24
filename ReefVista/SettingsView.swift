@@ -186,11 +186,12 @@ struct SettingsView: View {
     private func tpSchedule() {
         guard ready else { return }
         tpSave?.cancel()
-        guard !tpChanges.fixed.isEmpty || !tpChanges.extra.isEmpty else { return }
+        let changes = tpChanges   // taken now: choosing another tank loads the lists anew before the save runs
+        guard !changes.fixed.isEmpty || !changes.extra.isEmpty else { return }
         tpSave = Task {
             try? await Task.sleep(for: .milliseconds(700))
             guard !Task.isCancelled else { return }
-            enqueue { await tpSend() }
+            enqueue { await tpSend(changes.fixed, changes.extra) }
         }
     }
 
@@ -200,9 +201,7 @@ struct SettingsView: View {
          additional.filter { e in tpBase.extra.first { $0.key == e.key } != e })
     }
 
-    private func tpSend() async {
-        let (z, zw) = tpChanges
-        guard !z.isEmpty || !zw.isEmpty else { return }
+    private func tpSend(_ z: [TargetRange], _ zw: [AdditionalParameter]) async {
         do {
             if !z.isEmpty {
                 let _: [TargetRange] = try await dataStore.api.send("target-ranges", method: "PUT", z.map(DataStore.stored))
