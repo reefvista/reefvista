@@ -117,9 +117,13 @@ final class ReefAPI {
         homeMismatch = false
         let r = URLRequest(url: url.appending(path: "api/version"), timeoutInterval: 2)
         guard let (data, httpResponse) = try? await probe.data(for: r), (httpResponse as? HTTPURLResponse)?.statusCode == 200 else { return false }
-        guard let instance = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["instance"] as? String else { return true }   // older server
         let d = UserDefaults.standard, key = url.absoluteString
         var known = d.dictionary(forKey: ConnectionSetting.homeInstances) as? [String: String] ?? [:]
+        guard let instance = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["instance"] as? String else {
+            // an older server, but only where none with an identity was known: any device can answer without one (code review 2026-12-24)
+            homeMismatch = known[key] != nil
+            return !homeMismatch
+        }
         if let stored = known[key] {
             guard stored == instance else { homeMismatch = true; return false }
         } else {

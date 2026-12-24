@@ -149,8 +149,11 @@ struct SetupView: View {
                                                                     "homeAddress": url.absoluteString, "internetAddress": internetAddress ?? "",
                                                                     "updateCheck": updateCheck, "usageStats": usageStats])
             } else if internetAddress != server.internetAddress {
-                try await send(url, "api/server-addresses", method: "PUT", ["homeAddress": server.homeAddress ?? url.absoluteString,
-                                                                              "internetAddress": internetAddress ?? ""])
+                // only with a session, which a new Mac does not have yet: the address then stays on this Mac (code review 2026-12-24)
+                do {
+                    try await send(url, "api/server-addresses", method: "PUT", ["homeAddress": server.homeAddress ?? url.absoluteString,
+                                                                                  "internetAddress": internetAddress ?? ""])
+                } catch APIError.server(401, _) {}
             }
             let d = UserDefaults.standard
             d.set(url.absoluteString, forKey: ConnectionSetting.home)

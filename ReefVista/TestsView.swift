@@ -746,6 +746,8 @@ final class TestTimer {
     @ObservationIgnored private var finished: (() -> Void)?
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private var sound: Task<Void, Never>?
+    /// Keeps the Mac from sleeping and the app from napping until the alarm (code review 2026-12-24).
+    @ObservationIgnored private var activity: NSObjectProtocol?
 
     func begin(secs: Int, heading: String, finished: @escaping () -> Void) {
         stop()
@@ -755,6 +757,7 @@ final class TestTimer {
         endPos = Date().addingTimeInterval(Double(secs))
         self.finished = finished
         running = true
+        activity = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .idleSystemSleepDisabled], reason: "Test timer")
         ticker = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(250))
@@ -780,7 +783,13 @@ final class TestTimer {
         ticker?.cancel(); sound?.cancel()
         ticker = nil; sound = nil
         TimerSound.stop()
+        endActivity()
         running = false; expired = false; pause = false
+    }
+
+    private func endActivity() {
+        if let activity { ProcessInfo.processInfo.endActivity(activity) }
+        activity = nil
     }
 
     private func expire() {
@@ -788,7 +797,7 @@ final class TestTimer {
         expired = true
         finished?()
         NSApp.requestUserAttention(.criticalRequest)
-        guard !TimerSound.current.isEmpty else { return }
+        guard !TimerSound.current.isEmpty else { endActivity(); return }
         // Short sounds every 4 s, longer ringtones again after they end; at most 40 s in all.
         sound = Task {
             let end = Date().addingTimeInterval(40)
@@ -796,7 +805,7 @@ final class TestTimer {
                 let length = TimerSound.play()
                 try? await Task.sleep(for: .seconds(min(max(4, length + 1), end.timeIntervalSinceNow)))
             }
-            if !Task.isCancelled { TimerSound.stop() }
+            if !Task.isCancelled { TimerSound.stop(); self.endActivity() }
         }
     }
 }

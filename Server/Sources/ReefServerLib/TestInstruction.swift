@@ -224,6 +224,9 @@ extension Store {
     /// German text still matches the template's (otherwise the translation no longer fits).
     @discardableResult
     public func supplementTestInstructions(_ templates: [TestInstruction]) throws -> (new: Int, updated: Int) {
+        try db.transaction { try addTestInstructions(templates) }
+    }
+    private func addTestInstructions(_ templates: [TestInstruction]) throws -> (new: Int, updated: Int) {
         var new = 0, updated = 0
         // Until 2026-12-24 saving an edited or verified instruction dropped a factor above 10 with its unit, so results were stored 20 to
         // 1000 times too low: once, such an instruction gets both back from its template

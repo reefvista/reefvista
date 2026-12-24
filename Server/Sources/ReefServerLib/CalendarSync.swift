@@ -127,7 +127,7 @@ extension Store {
         var r: [Int: Int] = [:]
         for t in try tanks() {
             let s = try settings(tank: t.id)
-            r[t.id] = s.dissolvedOn == nil ? max(0, Int(s.waterChangeIntervalDays.rounded())) : 0
+            r[t.id] = s.dissolvedOn == nil ? Int(AppSettings.interval(s.waterChangeIntervalDays).rounded()) : 0
         }
         return r
     }
@@ -147,7 +147,7 @@ public actor CalDAVSync {
     func look(_ store: Store) async {
         if let t = lastLook, Date().timeIntervalSince(t) < 30 { return }
         lastLook = Date()
-        await run(store)
+        await run(store, hourly: true)   // a look, no change: a refused password is not tried again
     }
 
     /// Runs `op` after everything queued before it.
@@ -232,7 +232,7 @@ public actor CalDAVSync {
     static func hash(_ s: String) -> String { SHA256.hash(data: Data(s.utf8)).map { String(format: "%02x", $0) }.joined() }
 
     /// One run: write new and changed events, delete the ones no longer wanted. Stops at the first failure and keeps it for the state.
-    /// - Parameter hourly: the hourly look leaves a refused password alone (it would only be refused again, and a service may lock
+    /// - Parameter hourly: the hourly look and a view that shows the state leave a refused password alone (it would only be refused again, and a service may lock
     ///   the account); the next change in the app tries again.
     public func run(_ store: Store, hourly: Bool = false) async {
         _ = try? await serial { [self] in await self.runNow(store, hourly: hourly) }
@@ -241,17 +241,24 @@ public actor CalDAVSync {
     func runNow(_ store: Store, hourly: Bool) async {
         guard var s = try? await store.calDAVSettings(), s.connected, let calendar = s.calendar,
               let intervals = try? await store.waterChangeIntervals() else { return }
-        if hourly, ["unauthorized", "password"].contains(s.failure) { return }
+        let refused = ["unauthorized", "password"].contains(s.failure)
+        if hourly, refused { return }
         // what the user deleted in the calendar is not written again (one PROPFIND of the calendar)
-        if !s.events.isEmpty, let client = try? client(s, database: store.pathname), let present = try? await client.events(in: calendar.href) {
-            Self.notice(&s, present: present)
+        if !s.events.isEmpty, let client = try? client(s, database: store.pathname) {
+            do { Self.notice(&s, present: try await client.events(in: calendar.href)) }
+            catch CalDAVError.unauthorized {
+                // a password revoked while nothing is left to write: said in the app, and not tried every hour (code review 2026-12-24)
+                try? await store.changeCalDAV { if $0.calendar == calendar { $0.failure = "unauthorized" } }
+                lastLook = Date()
+                return
+            } catch {}
         }
         lastLook = Date()
         let want = Self.wanted(&s, intervals: intervals)
         try? await store.changeCalDAV { $0.entries = s.entries; $0.events = s.events; $0.deleted = s.deleted }
         let changed = want.filter { s.events[$0.key]?.hash != Self.hash($0.value) }
         let gone = s.events.filter { want[$0.key] == nil }
-        guard !changed.isEmpty || !gone.isEmpty || s.failure != nil else { return }
+        guard !changed.isEmpty || !gone.isEmpty || (s.failure != nil && !(refused && s.events.isEmpty)) else { return }
         var failure: String?
         do {
             let client = try client(s, database: store.pathname)
@@ -305,7 +312,11 @@ public actor CalDAVSync {
     /// Deletes all written events (disconnecting or moving to another calendar); what fails stays in the calendar.
     func removeAll(_ s: CalDAVSettings, store: Store) async {
         guard let client = try? client(s, database: store.pathname) else { return }
-        for e in s.events.values { try? await client.delete(e.href) }
+        for e in s.events.values {
+            do { try await client.delete(e.href) }
+            catch CalDAVError.unauthorized { return } catch is CalDAVError { continue }   // this event stays, the others may go
+            catch { return }   // no answer at all: each further one would wait 30 seconds (code review 2026-12-24)
+        }
     }
 
     /// Looks every hour whether something is left to write (a failure, a correction that ended, a server that was away).

@@ -192,7 +192,7 @@ struct TestEditor: View {
         }
         Row(tr("testEditor.readingTable"), hint: tr("testEditor.readingTableHint")) {
             TextEditor(text: Binding(get: { tableText }, set: { tableText = $0; applyTable() }))
-                .font(.body.monospacedDigit())
+                .scaledFont(.body).monospacedDigit()
                 .scaledFrame(260, 120)
                 .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color.secondary.opacity(0.3)))
                 .disabled(translate)

@@ -60,7 +60,7 @@ struct HistoryPairView: View {
             let rows = dataStore.measurements
                 .filter { $0.time >= since && $0.time <= end && $0.source != "icp" && ($0.value(a) != nil || $0.value(b) != nil) }
                 .sorted { $0.time < $1.time }
-            let ranges = [wa, wb].allSatisfy { $0.min != nil && $0.max != nil }
+            let ranges = [wa, wb].allSatisfy { w in w.min.flatMap { a in w.max.map { $0 > a } } ?? false }   // min = max has no position in the range
             let ranged = ranges && mode == "range"
             let series = [(a, wa), (b, wb)].map { id, w in
                 PairChart.Series(name: w.name, unit: w.unit, decimals: w.decimals, min: w.min, max: w.max,

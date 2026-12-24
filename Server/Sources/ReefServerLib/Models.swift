@@ -551,12 +551,16 @@ public struct AppSettings: Codable, Sendable, Equatable {
     /// Keeps derived values in line: the calculated volume and the dosing units. (Until 2026-12-02 also `currentDailyAmount`, the
     /// All-For-Reef solution per day; both calculators take the daily amount from the ongoing dosing themselves.)
     public mutating func reconcile() {
+        waterChangeIntervalDays = Self.interval(waterChangeIntervalDays)
         // Calculated total volume rounded to whole litres (dimensions and deduction are estimates anyway)
         if volumeCalculated { volume = (volumeFromParts ?? 0).rounded() }
         // Drops, scoops, capsules as ID (the web app sends the word in the app language)
         for i in dosings.indices { for k in dosings[i].parts.indices { dosings[i].parts[k].unit = DosingUnitWord.normalized(dosings[i].parts[k].unit) } }
         limitNames()
     }
+
+    /// Days between water changes within a range every calculation and the calendar can handle (a huge number stopped the server).
+    static func interval(_ days: Double) -> Double { days.isFinite ? min(max(days, 0), 3650) : 0 }
 
     /// Cuts the names users type to `TextLimit` (since 2026-12-05): tank, tank parts, ongoing dosing, own additives.
     public mutating func limitNames() {

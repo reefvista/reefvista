@@ -207,6 +207,8 @@ extension Backup {
             if tables.contains("setting") { try c.exec("DELETE FROM setting WHERE key = 'mcpTokens'") }
             // the usage statistics ID belongs to this installation: a server set up from the copy asks again and makes its own
             if tables.contains("setting") { try c.exec("DELETE FROM setting WHERE key = 'usageStats'") }
+            // the identity by which the Mac app knows this server: a server from the copy is another one and gets its own
+            if tables.contains("setting") { try c.exec("DELETE FROM setting WHERE key = 'instanceId'") }
             // the calendar account (its password is sealed with a key that stays here): a server from the copy would write twice
             if tables.contains("setting") { try c.exec("DELETE FROM setting WHERE key = 'caldav'") }
             try c.exec("VACUUM")

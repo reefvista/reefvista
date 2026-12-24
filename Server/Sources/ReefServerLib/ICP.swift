@@ -480,7 +480,7 @@ extension ICPImport {
                 values.append(ICPValue(element: e.key, value: convert(v), status: .measured, idealMin: convert(low), idealMax: convert(high)))
             }
         }
-        guard values.contains(where: { $0.status == .measured }), let id = number(analysis["id"]).map({ String(Int($0)) }) else {
+        guard values.contains(where: { $0.status == .measured }), let id = number(analysis["id"]).flatMap({ Int(exactly: $0) }).map(String.init) else {
             throw ICPError.noValues
         }
         let arrived = (analysis["date_arrived"] as? String).flatMap(atiDate)
