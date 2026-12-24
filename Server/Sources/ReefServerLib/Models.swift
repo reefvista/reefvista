@@ -572,6 +572,12 @@ public struct AppSettings: Codable, Sendable, Equatable {
         for i in agent.ownAdditives.indices {
             agent.ownAdditives[i].name = TextLimit.cut(agent.ownAdditives[i].name, TextLimit.name)
             agent.ownAdditives[i].manufacturer = agent.ownAdditives[i].manufacturer.map { TextLimit.cut($0, TextLimit.manufacturer) }
+            if var x = agent.ownAdditives[i].mix {   // names of the ingredients (since 2026-12-24)
+                for p in x.parts.indices { for k in x.parts[p].items.indices {
+                    x.parts[p].items[k].name.texts = x.parts[p].items[k].name.texts.mapValues { TextLimit.cut($0, TextLimit.name) }
+                } }
+                agent.ownAdditives[i].mix = x
+            }
             if var t = agent.ownAdditives[i].translations {   // the name in other languages (since 2026-12-06)
                 for l in Array(t.keys) { if let n = t[l]?.name { t[l]?.name = TextLimit.cut(n, TextLimit.name) } }
                 agent.ownAdditives[i].translations = t

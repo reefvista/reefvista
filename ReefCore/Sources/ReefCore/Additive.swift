@@ -130,6 +130,10 @@ public struct Additive: Codable, Hashable, Sendable, Identifiable {
     /// Hint, remark, composition and name in other languages (catalog, since 2026-12-02): language code (`it`, `en`) → texts; German
     /// in the fields themselves. Served already resolved by `localized()`, without this field.
     public var translations: [String: Translation]?
+    /// Own additive: language `name` and `hint` were first written in, nil = German (code review 2026-12-24: a name typed in Italian or
+    /// English left only its first letter in the field, the rest went into `translations`).
+    public var nameLanguage: String?
+    public var hintLanguage: String?
     public struct Translation: Codable, Hashable, Sendable {
         public var hint: String?
         public var remark: String?
@@ -158,30 +162,37 @@ public struct Additive: Codable, Hashable, Sendable, Identifiable {
         guard let p = portion, p > 0, let n = portionName?.text, !n.isEmpty else { return nil }
         return "\(NumberFormat.de((amount / p).rounded(), 0)) × \(n)"
     }
-    /// Name and hint as the editor of an own additive shows and changes them (since 2026-12-06): German (or the first language written)
-    /// in the fields themselves, other languages in `translations`; editing in another language adds that language.
+    /// Name and hint as the editor of an own additive shows and changes them (since 2026-12-06): the first language written in the fields
+    /// themselves (`nameLanguage`, `hintLanguage`), other languages in `translations`; editing in another language adds that language.
     public var nameInLanguage: String {
-        get { shownTranslation?.name ?? name }
+        get { shown(\.name, name, nameLanguage) ?? name }
         set {
             guard newValue != nameInLanguage else { return }
-            if Language.current == .de || name.isEmpty { name = newValue } else { changeTranslation { $0.name = newValue } }
+            let language = Language.current.rawValue
+            if name.isEmpty { nameLanguage = language == "de" ? nil : language }
+            if language == nameLanguage ?? "de" { name = newValue } else { changeTranslation { $0.name = newValue } }
         }
     }
     public var hintInLanguage: String? {
-        get { shownTranslation?.hint ?? hint }
+        get { shown(\.hint, hint, hintLanguage) }
         set {
             guard newValue != hintInLanguage else { return }
             // emptied in any language: gone in all of them (code review 2026-12-06)
             guard let newValue, !newValue.isEmpty else {
-                hint = nil
+                hint = nil; hintLanguage = nil
                 translations = translations?.mapValues { var t = $0; t.hint = nil; return t }
                 return
             }
-            if Language.current == .de || (hint ?? "").isEmpty { hint = newValue } else { changeTranslation { $0.hint = newValue } }
+            let language = Language.current.rawValue
+            if (hint ?? "").isEmpty { hintLanguage = language == "de" ? nil : language }
+            if language == hintLanguage ?? "de" { hint = newValue } else { changeTranslation { $0.hint = newValue } }
         }
     }
-    private var shownTranslation: Translation? {
-        Language.current == .de ? nil : translations?[Language.current.rawValue] ?? translations?["en"]
+    /// A text in the current language, else in English, else as written (`base`, in `baseLanguage`, nil = German).
+    private func shown(_ key: KeyPath<Translation, String?>, _ base: String?, _ baseLanguage: String?) -> String? {
+        let language = Language.current.rawValue
+        if language == baseLanguage ?? "de" { return base }
+        return translations?[language]?[keyPath: key] ?? (baseLanguage == "en" ? nil : translations?["en"]?[keyPath: key]) ?? base
     }
     private mutating func changeTranslation(_ change: (inout Translation) -> Void) {
         var all = translations ?? [:]
@@ -192,12 +203,11 @@ public struct Additive: Codable, Hashable, Sendable, Identifiable {
     /// Hint and remark in the current language (missing: English, then German), without the translations.
     public func localized() -> Additive {
         var a = self
-        a.translations = nil
-        guard Language.current != .de, let t = translations?[Language.current.rawValue] ?? translations?["en"] else { return a }
-        a.hint = t.hint ?? hint
-        a.remark = t.remark ?? remark
-        a.composition = t.composition ?? composition
-        a.name = t.name ?? name
+        a.translations = nil; a.nameLanguage = nil; a.hintLanguage = nil
+        a.hint = shown(\.hint, hint, hintLanguage)
+        a.remark = shown(\.remark, remark, nil)
+        a.composition = shown(\.composition, composition, nil)
+        a.name = shown(\.name, name, nameLanguage) ?? name
         return a
     }
     /// A remark about uncertain figures starts with „Unsicher:“ (catalog; Italian „Incerto:“, English „Uncertain:“): shown as a warning.

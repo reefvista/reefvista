@@ -22,7 +22,7 @@ struct CalendarFile {
     static func entries(_ q: [String: String]) -> (entries: [Entry], alarm: Bool)? {
         guard let title = q["title"].map(clean), !title.isEmpty, title.count <= maxText,
               let start = q["start"].flatMap(localTime),
-              let uid = q["uid"], uid.count <= 80, uid.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }) else { return nil }
+              let uid = q["uid"], uid.count <= 100, uid.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }) else { return nil }
         let notes = clean(q["notes"] ?? "")
         let last = q["lastTitle"].map(clean)
         guard notes.count <= maxText, (last?.count ?? 0) <= maxText else { return nil }

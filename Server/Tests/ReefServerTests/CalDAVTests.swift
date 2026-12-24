@@ -163,7 +163,7 @@ struct CalDAVTests {
             #expect(events.count == 4)
             let series = try #require(events["/123/calendars/home/water-change-1.ics"])
             #expect(series.contains("RRULE:FREQ=DAILY;INTERVAL=7") && !series.contains("METHOD:"))
-            #expect(events["/123/calendars/home/dose-1-afr-calcium-3.ics"]?.contains("Tag 3") == true)
+            #expect(events["/123/calendars/home/dose-1-afr-calcium-20300102-3.ics"]?.contains("Tag 3") == true)
 
             // the interval follows the settings
             var settings = try await store.settings(tank: 1)
@@ -177,7 +177,7 @@ struct CalDAVTests {
             try await client.execute(uri: "/api/caldav/entries", method: .post, body: json(
                 #"{"uid":"dose-1-afr-calcium","title":"💧5 ml","start":"2030-01-02T09:00","days":2}"#)) { _ in }
             events = await fake.events
-            #expect(events.count == 3 && events["/123/calendars/home/dose-1-afr-calcium-3.ics"] == nil)
+            #expect(events.count == 3 && events["/123/calendars/home/dose-1-afr-calcium-20300102-3.ics"] == nil)
 
             // nothing changed: only a look at the calendar, nothing is written again
             let before = await fake.requests.count
@@ -266,11 +266,11 @@ struct CalDAVTests {
             #expect(await fake.events.count == 4)
 
             await fake.deleteByUser(home + "water-change-1.ics")
-            await fake.deleteByUser(home + "dose-1-x-calcium-2.ics")
+            await fake.deleteByUser(home + "dose-1-x-calcium-20300102-2.ics")
             await sync.run(store)
             let s = try await store.calDAVSettings()
             #expect(s.entries.map(\.uid) == ["dose-1-x-calcium"])          // the series left, the correction stays
-            #expect(await fake.events.keys.sorted() == [home + "dose-1-x-calcium-1.ics", home + "dose-1-x-calcium-3.ics"])   // day 2 not written again
+            #expect(await fake.events.keys.sorted() == [home + "dose-1-x-calcium-20300102-1.ics", home + "dose-1-x-calcium-20300102-3.ics"])   // day 2 not written again
 
             try await client.execute(uri: "/api/caldav/entries", method: .post, body: json(series)) { _ in }
             #expect(await fake.events[home + "water-change-1.ics"] != nil)

@@ -185,6 +185,7 @@ final class ReefAPI {
         }
         let (d, httpResponse): (Data, URLResponse)
         do { (d, httpResponse) = try await session.data(for: r) }
+        catch let e as URLError where e.code == .cancelled { throw CancellationError() }   // no lost connection (code review 2026-12-24)
         catch { throw APIError.noConnection(tr("connection.serverUnreachable", ["error": error.localizedDescription])) }
         let status = (httpResponse as? HTTPURLResponse)?.statusCode ?? 0
         if status == 401 { throw APIError.notLoggedIn }
@@ -211,6 +212,7 @@ final class ReefAPI {
     /// Changes individual settings fields without touching the others: reads the JSON document raw,
     /// changes only the named keys and writes it back (the Mac app does not know all fields).
     func changeSettings(tank: Int? = nil, _ modify: (inout [String: Any]) -> Void) async throws -> BasicSettings {
+        let tank = tank ?? tankId   // reading and writing the same tank, even if another one is chosen in between (code review 2026-12-24)
         guard var json = try JSONSerialization.jsonObject(with: try await request("settings", tank: tank)) as? [String: Any] else {
             throw APIError.server(0, tr("connection.settingsUnreadable"))
         }
