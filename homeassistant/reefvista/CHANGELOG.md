@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026.12.0-beta.10
+
+A full code review before the release; this version mainly corrects what it found.
+
+- **Water tests, please check:** if you edited or ticked as checked a test for copper (Salifert, Hanna, JBL, Elos), iron (Red Sea, JBL)
+  or JBL calcium or potassium, results since then were stored 20 to 1000 times too low. The conversion comes back by itself;
+  values already stored do not change, please correct them.
+- **Dosing:** additive amounts and corrections beside an ongoing dose stay within the manufacturer's daily limit; small batches get
+  the right water and gram amounts.
+- **Salt calculator:** takes over newer measurements again.
+- **Nothing lost:** two devices no longer overwrite each other's values, a double tap no longer stores twice, export and import keep
+  every entry.
+- The language of the units follows the app (e.g. drops), and the update check and calendar report problems more reliably.
+
 ## 2026.12.0-beta.9
 
 - **Dates in your calendar:** the water change as a series and the days of a dosing correction – as a calendar file, or written

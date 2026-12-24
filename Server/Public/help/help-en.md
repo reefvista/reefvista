@@ -392,6 +392,21 @@ Italian and English are partly machine-translated. Please report the mistake and
 
 What changed from version to version, the newest first. After an update the app points you to this page once.
 
+## 2026.12.0 Beta 10
+
+Before the final version we went through the whole code once more. This beta mainly corrects what we found.
+
+> **Please check:** have you edited one of these test instructions or ticked it as checked: copper (Salifert, Hanna, JBL, Elos), iron (Red Sea, JBL), calcium or potassium by JBL? Then results since that moment were stored 20 to 1000 times too low. The conversion comes back by itself with this update, values already stored do not change: please correct them in the measurements.
+
+- **Dosing calculator:** additives and corrections beside an ongoing dose stay within the manufacturer's daily maximum. “Daily dose from consumption” only uses measurements of the chosen value.
+- **Preparing a solution:** small batches get the right amount of start water and exact grams (0.14 g instead of 0.1 g).
+- **Salt calculator:** it takes over newer measurements again and recalculates right after a change of tank.
+- **Several devices:** a test result no longer overwrites values you just entered on another device. A double tap no longer stores twice.
+- **Export and import:** entries of the same minute are no longer lost, US dates are read consistently, NO₃-N and PO₄-P are converted.
+- **Mac app:** the days of an additive correction can go into the calendar or Reminders too, and the Mac stays awake during a test timer.
+- **Updates:** if a new version does not start or copying it is cut off, the previous one comes back with its database.
+- Units such as drops appear in the app language everywhere; plus many smaller corrections.
+
 ## 2026.12.0 Beta 9
 
 - **Dates in the Mac app:** the water change (as a series) and the days of a correction from the dosing calculator straight into Reminders (to tick off) or into a calendar of your choice; “Update…” replaces the series.

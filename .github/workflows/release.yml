@@ -7,7 +7,7 @@
 #     see ReleaseSignature.swift) and the version's section of CHANGELOG.md.
 # The version before "-" must equal ReefCore/Sources/ReefCore/Version.swift and have a section in CHANGELOG.md; a pre-release tag
 # (v2026.12.0-beta.N) needs `AppVersion.stage = "beta.N"` (or "beta"), a release tag needs `stage = nil`.
-# Image tags: <version>; a release also gets <year>.<month> and latest, a pre-release gets beta.
+# Image tags: <version>; a release also gets <year>.<month>, latest and beta, a pre-release gets beta.
 name: Release
 
 on:
@@ -181,7 +181,8 @@ jobs:
             if [[ "$PRERELEASE" == true ]]; then
               tags+=(-t "$REGISTRY/$image:beta")
             else
-              tags+=(-t "$REGISTRY/$image:${BASE%.*}" -t "$REGISTRY/$image:latest")
+              # beta too: whoever installed a beta with „:beta“ gets the release with the next pull instead of staying on the last beta
+              tags+=(-t "$REGISTRY/$image:${BASE%.*}" -t "$REGISTRY/$image:latest" -t "$REGISTRY/$image:beta")
             fi
             refs=()
             for d in digests/$image/*; do refs+=("$REGISTRY/$image@sha256:$(basename "$d")"); done

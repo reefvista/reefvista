@@ -394,6 +394,21 @@ Italienisch und Englisch sind teils maschinell übersetzt. Melde den Fehler gern
 
 Was sich von Version zu Version geändert hat, die neueste oben. Nach einem Update weist dich die App einmal auf diese Seite hin.
 
+## 2026.12.0 Beta 10
+
+Vor der fertigen Version haben wir den ganzen Code noch einmal durchgesehen. Diese Beta behebt vor allem, was dabei aufgefallen ist.
+
+> **Bitte prüfen:** Hast du eine dieser Testanleitungen bearbeitet oder als geprüft markiert: Kupfer (Salifert, Hanna, JBL, Elos), Eisen (Red Sea, JBL), Calcium oder Kalium von JBL? Dann wurden Ergebnisse seitdem 20- bis 1000-mal zu niedrig gespeichert. Die Umrechnung kommt mit diesem Update von selbst zurück, schon gespeicherte Werte ändern sich nicht: Korrigiere sie bitte in den Messungen.
+
+- **Dosierrechner:** Zusatzmittel und Korrekturen neben einer laufenden Dosierung bleiben innerhalb der Tageshöchstmenge des Herstellers. „Tagesdosis aus Verbrauch“ rechnet nur noch mit Messungen des gewählten Werts.
+- **Lösung ansetzen:** Kleine Mengen bekommen passendes Startwasser und genaue Grammangaben (0,14 g statt 0,1 g).
+- **Salzrechner:** Er übernimmt wieder neuere Messungen und rechnet nach einem Beckenwechsel sofort neu.
+- **Mehrere Geräte:** Ein Testergebnis überschreibt keine Werte mehr, die du gerade auf einem anderen Gerät eingetragen hast. Doppeltes Tippen speichert nicht mehr doppelt.
+- **Export und Import:** Einträge derselben Minute gehen nicht mehr verloren, amerikanische Datumsangaben werden einheitlich gelesen, NO₃-N und PO₄-P umgerechnet.
+- **Mac-App:** Auch die Tage einer Zusatzmittel-Korrektur kommen in Kalender oder Erinnerungen, und der Mac schläft während eines Test-Timers nicht ein.
+- **Updates:** Startet eine neue Version nicht oder bricht das Kopieren ab, kommt die alte samt Datenbank zurück.
+- Einheiten wie Tropfen erscheinen überall in der App-Sprache; dazu viele kleinere Korrekturen.
+
 ## 2026.12.0 Beta 9
 
 - **Termine in der Mac-App:** Wasserwechsel (als Serie) und die Tage einer Korrektur aus dem Dosierrechner direkt in die Erinnerungen (zum Abhaken) oder in einen Kalender deiner Wahl; „Aktualisieren …“ ersetzt die Serie.
