@@ -28,12 +28,16 @@ public struct CalDAVEntry: Codable, Sendable, Equatable {
     public var days: Int?
     public var every: Int?
     public var alarm: Bool?
+    /// Start day („20261218“) in the names of the events of a correction, set by the server: a later correction of the same value gets
+    /// events of its own instead of overwriting the days of a finished one (code review 2026-12-24). nil: entries made before, and series.
+    var stamp: String?
+    var eventBase: String { stamp.map { "\(uid)-\($0)" } ?? uid }
 
     /// The tank of a water change series („water-change-2“).
     var waterChangeTank: Int? { uid.hasPrefix("water-change-") ? Int(uid.dropFirst("water-change-".count)) : nil }
 
     var query: [String: String] {
-        var q = ["uid": uid, "title": title, "start": start, "alarm": alarm == true ? "1" : "0", "days": String(days ?? 1)]
+        var q = ["uid": eventBase, "title": title, "start": start, "alarm": alarm == true ? "1" : "0", "days": String(days ?? 1)]
         q["lastTitle"] = lastTitle; q["notes"] = notes; q["every"] = every.map(String.init)
         return q
     }
@@ -164,16 +168,13 @@ public actor CalDAVSync {
 
     /// The events wanted now, by UID, as single VCALENDARs; brings the water change series up to date with the tanks first.
     static func wanted(_ s: inout CalDAVSettings, intervals: [Int: Int], today: Date = Date()) -> [String: String] {
-        let cal = Calendar(identifier: .gregorian)
         s.entries = s.entries.compactMap { e in
             var e = e
             if let tank = e.waterChangeTank {
                 guard let every = intervals[tank] else { return nil }   // the tank is deleted: so is its series
                 e.every = every >= 1 ? every : nil   // dissolved or no interval: no events until there is one again
-            } else if let start = CalendarFile.localTime(e.start).flatMap(cal.date(from:)),
-                      let end = cal.date(byAdding: .day, value: (e.days ?? 1) + 1, to: start), end < today {
-                // a correction that is over: dropped from the list, its events stay in the calendar
-                for name in Self.names(e) { s.events[name] = nil; s.deleted?.removeAll { $0 == name } }
+            } else if Self.isOver(e, today: today) {
+                Self.forget(e, &s)
                 return nil
             }
             // deleted in the calendar, every event of it: the entry leaves the list too
@@ -197,10 +198,22 @@ public actor CalDAVSync {
         return out
     }
 
+    /// A correction whose last day is past.
+    static func isOver(_ e: CalDAVEntry, today: Date = Date()) -> Bool {
+        let cal = Calendar(identifier: .gregorian)
+        guard e.waterChangeTank == nil, let start = CalendarFile.localTime(e.start).flatMap(cal.date(from:)),
+              let end = cal.date(byAdding: .day, value: (e.days ?? 1) + 1, to: start) else { return false }
+        return end < today
+    }
+    /// A correction that is over: dropped from the list, its events stay in the calendar.
+    static func forget(_ e: CalDAVEntry, _ s: inout CalDAVSettings) {
+        for name in names(e) { s.events[name] = nil; s.deleted?.removeAll { $0 == name } }
+    }
+
     /// Names (UIDs without „@reefvista“) of an entry's events.
     static func names(_ e: CalDAVEntry) -> [String] {
         let n = max(1, e.days ?? 1)
-        return n == 1 ? [e.uid] : (1...n).map { "\(e.uid)-\($0)" }
+        return n == 1 ? [e.eventBase] : (1...n).map { "\(e.eventBase)-\($0)" }
     }
 
     /// Events written earlier that are no longer in the calendar (the user deleted them there): forgotten and marked deleted.

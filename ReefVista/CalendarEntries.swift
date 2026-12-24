@@ -51,30 +51,47 @@ import SwiftUI
 
     /// Enters the series (replaces an earlier one of the same tank, also of the other kind).
     func saveWaterChange(tank: Int, title: String, notes: String, start: Date, everyDays: Int, list: EKCalendar, alarm: Bool) throws {
-        try removeWaterChange(tank: tank)
+        let old = waterChange(tank: tank)
         let rule = EKRecurrenceRule(recurrenceWith: .daily, interval: max(1, everyDays), end: nil)
         let item = try save(title: title, notes: notes, start: start, list: list, alarm: alarm, rule: rule, commit: true)
         UserDefaults.standard.set(item.calendarItemIdentifier, forKey: waterChangeKey(tank))
+        try remove(old)   // only now: a failure above keeps the earlier series (code review 2026-12-24)
     }
 
     func removeWaterChange(tank: Int) throws {
-        switch waterChange(tank: tank) {
-        case let e as EKEvent: try store.remove(e, span: .futureEvents, commit: true)
-        case let r as EKReminder: try store.remove(r, commit: true)
+        try remove(waterChange(tank: tank))
+        UserDefaults.standard.removeObject(forKey: waterChangeKey(tank))
+    }
+
+    private func remove(_ item: EKCalendarItem?, commit: Bool = true) throws {
+        switch item {
+        case let e as EKEvent: try store.remove(e, span: .futureEvents, commit: commit)
+        case let r as EKReminder: try store.remove(r, commit: commit)
         default: break
         }
-        UserDefaults.standard.removeObject(forKey: waterChangeKey(tank))
     }
 
     // MARK: Dosing days
 
-    /// One entry per day from `start` on, at its time of day.
-    func saveDays(_ days: [(title: String, notes: String)], start: Date, list: EKCalendar, alarm: Bool) throws {
-        for (i, d) in days.enumerated() {
-            let day = Calendar.current.date(byAdding: .day, value: i, to: start) ?? start
-            _ = try save(title: d.title, notes: d.notes, start: day, list: list, alarm: alarm, rule: nil, commit: false)
+    /// One entry per day from `start` on, at its time of day. `key` names the correction (tank, form, value): entered again, it replaces
+    /// its days from today on, earlier days stay as they are (code review 2026-12-24: every entry used to double them).
+    func saveDays(_ days: [(title: String, notes: String)], key: String, start: Date, list: EKCalendar, alarm: Bool) throws {
+        let stored = "calendar.dosing.\(key)", today = Calendar.current.startOfDay(for: Date())
+        let old = (UserDefaults.standard.stringArray(forKey: stored) ?? []).compactMap { store.calendarItem(withIdentifier: $0) }
+            .filter { (($0 as? EKEvent)?.startDate ?? ($0 as? EKReminder)?.dueDateComponents.flatMap(Calendar.current.date(from:)) ?? .distantPast) >= today }
+        do {
+            var items: [EKCalendarItem] = []
+            for (i, d) in days.enumerated() {
+                let day = Calendar.current.date(byAdding: .day, value: i, to: start) ?? start
+                items.append(try save(title: d.title, notes: d.notes, start: day, list: list, alarm: alarm, rule: nil, commit: false))
+            }
+            for x in old { try remove(x, commit: false) }
+            try store.commit()
+            UserDefaults.standard.set(items.map(\.calendarItemIdentifier), forKey: stored)
+        } catch {
+            store.reset()   // days not committed must not go in with the next entry
+            throw error
         }
-        try store.commit()
     }
 
     /// A reminder due at `start` or a 30-minute appointment, depending on the kind of the list.

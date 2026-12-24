@@ -238,6 +238,14 @@ enum ColumnNames {
         let (name, unit) = split(header)
         if let c = d[normalized(name)] { return (c, unit) }
         if let c = d[normalized(header)] { return (c, nil) }
+        // „NO3-N“, „PO4-P (mg/l)“: given as nitrogen or phosphorus, converted by `UnitConversion` (code review 2026-12-24: read as NO₃/PO₄)
+        let low = name.trimmingCharacters(in: .whitespaces).lowercased()
+        if let r = low.range(of: #"[\s\-–]+(n|p|nitrogen|stickstoff|azoto|phosphorus|phosphor|fosforo)$"#, options: .regularExpression) {
+            let nitrogen = "nsa".contains(low[r].trimmingCharacters(in: CharacterSet(charactersIn: " -–\t")).first ?? "p")
+            if let c = d[normalized(String(low[..<r.lowerBound]))], UnitConversion.elementFactor(c, nitrogen: nitrogen) != nil {
+                return (c, (unit ?? "mg/l") + (nitrogen ? UnitConversion.asNitrogen : UnitConversion.asPhosphorus))
+            }
+        }
         // „Calcium – Ca“, „Ca (Calcium)“: try the parts
         for part in name.split(whereSeparator: { "–-/()".contains($0) }) {
             if let c = d[normalized(String(part))] { return (c, unit) }
@@ -259,14 +267,17 @@ enum ColumnNames {
         var asICP = headers.map { lookup($0, in: icp) }
         let hasLab = asICP.contains { $0.0 == .lab }
         let onlyICP = asICP.filter { if case .element(let k) = $0.0 { icpOnly.contains(k) } else { false } }.count
-        if hasLab || onlyICP >= 4 {
+        let asMeasurement = headers.map { lookup($0, in: measurement) }
+        // no lab reports a note, an origin or the water temperature: such a table holds measurements with many lab values typed in, e.g.
+        // the own export of them (code review 2026-12-24)
+        let ownColumns = asMeasurement.contains { [.note, .source, .parameter(.temperature)].contains($0.0) }
+        if hasLab || labExport(headers) != nil || (onlyICP >= 4 && !ownColumns) {
             if labExport(headers) != nil, !asICP.contains(where: { $0.0 == .number }),
                let i = headers.firstIndex(where: { normalized($0) == "id" }) {
                 asICP[i] = (.number, nil)
             }
             return Mapping(kind: .icp, columns: unique(asICP.map(\.0)), units: asICP.map(\.1))
         }
-        let asMeasurement = headers.map { lookup($0, in: measurement) }
         return Mapping(kind: .measurements, columns: unique(asMeasurement.map(\.0)), units: asMeasurement.map(\.1))
     }
 
@@ -291,14 +302,34 @@ final class CellReader {
     }()
     private let formatters: [DateFormatter]
 
-    init(decimalComma: Bool) {
+    /// Order of day and month in the dates with slashes of a column (code review 2026-12-24: it used to be decided row by row, so in a US
+    /// file 12/05 became 12 May and 12/13 became 13 December). One date that is only valid in one order decides for all; without
+    /// one the region of the device does, and `ambiguous` says so.
+    static func slashOrder(_ texts: [String]) -> (monthFirst: Bool, ambiguous: Bool) {
+        var day = false, month = false, any = false
+        for t in texts {
+            let p = t.split(separator: "/", maxSplits: 2).map { $0.prefix { $0.isNumber } }
+            guard p.count == 3, p[0].count <= 2, p[1].count <= 2, let a = Int(p[0]), let b = Int(p[1]) else { continue }
+            any = true
+            if a > 12 { day = true }
+            if b > 12 { month = true }
+        }
+        if day != month { return (month, false) }
+        let pattern = DateFormatter.dateFormat(fromTemplate: "dMy", options: 0, locale: NumberFormat.locale) ?? "dMy"
+        let regionMonthFirst = (pattern.firstIndex(of: "M") ?? pattern.endIndex) < (pattern.firstIndex(of: "d") ?? pattern.endIndex) && !pattern.hasPrefix("y")
+        return (regionMonthFirst && !day, any && !day)
+    }
+
+    init(decimalComma: Bool, monthFirst: Bool = false) {
         self.decimalComma = decimalComma
-        formatters = ["yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd'T'HH:mm", "yyyy-MM-dd",
+        let us = ["MM/dd/yyyy h:mm:ss a", "MM/dd/yyyy h:mm a", "MM/dd/yyyy HH:mm:ss", "MM/dd/yyyy HH:mm", "MM/dd/yyyy",
+                  "MM/dd/yy h:mm a", "MM/dd/yy HH:mm", "MM/dd/yy"]
+        formatters = ((monthFirst ? us : []) + ["yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd'T'HH:mm", "yyyy-MM-dd",
                       "dd.MM.yyyy HH:mm:ss", "dd.MM.yyyy HH:mm", "dd.MM.yyyy", "dd.MM.yy HH:mm", "dd.MM.yy", "d.M.yy H:mm", "d.M.yy",
                       "dd/MM/yy HH:mm", "dd/MM/yy",
                       "yyyy/MM/dd HH:mm:ss", "yyyy/MM/dd HH:mm", "yyyy/MM/dd",
-                      "dd/MM/yyyy HH:mm:ss", "dd/MM/yyyy HH:mm", "dd/MM/yyyy", "MM/dd/yyyy h:mm a", "MM/dd/yyyy HH:mm", "MM/dd/yyyy",
-                      "dd-MM-yyyy HH:mm", "dd-MM-yyyy", "d.M.yyyy H:mm", "d.M.yyyy", "d/M/yyyy H:mm", "d/M/yyyy"].map { p in
+                      "dd/MM/yyyy HH:mm:ss", "dd/MM/yyyy HH:mm", "dd/MM/yyyy",
+                      "dd-MM-yyyy HH:mm", "dd-MM-yyyy", "d.M.yyyy H:mm", "d.M.yyyy", "d/M/yyyy H:mm", "d/M/yyyy"] + (monthFirst ? [] : us)).map { p in
             let f = DateFormatter()
             f.locale = Locale(identifier: "en_US_POSIX")
             f.timeZone = .current
@@ -399,13 +430,35 @@ final class CellReader {
 }
 
 enum UnitConversion {
+    static let asNitrogen = " as n", asPhosphorus = " as p"
+    /// Nitrogen or phosphorus → the ion, ratio of the molar masses (N 14.007, P 30.974, O 15.999, H 1.008 g/mol): NO₃ 62.004/14.007,
+    /// NO₂ 46.005/14.007, NH₄ 18.039/14.007, PO₄ 94.970/30.974. Derived. nil: the column cannot be given that way.
+    static func elementFactor(_ c: ExchangeColumn, nitrogen: Bool) -> Double? {
+        switch c {
+        case .parameter(.nitrate), .element("no3"): nitrogen ? 62.004 / 14.007 : nil
+        case .additional("no2"), .element("no2"): nitrogen ? 46.005 / 14.007 : nil
+        case .additional("nh4"), .element("nh4"): nitrogen ? 18.039 / 14.007 : nil
+        case .parameter(.phosphate), .element("po4"): nitrogen ? nil : 94.970 / 30.974
+        default: nil
+        }
+    }
+    /// Unit without „as n“/„as p“ and the factor to the ion.
+    private static func plain(_ unit: String?, _ c: ExchangeColumn) -> (unit: String?, factor: Double) {
+        guard let u = unit else { return (nil, 1) }
+        for (suffix, nitrogen) in [(asNitrogen, true), (asPhosphorus, false)] where u.hasSuffix(suffix) {
+            return (String(u.dropLast(suffix.count)), elementFactor(c, nitrogen: nitrogen) ?? 1)
+        }
+        return (u, 1)
+    }
+
     /// Value from the file in the app's unit. Sources of the factors:
     /// - KH: 1 °dKH = 0.3566 meq/l (1 °dH = 10 mg/l CaO = 0.1783 mmol/l, alkalinity counts twice) → 1 meq/l = 2.8 °dKH;
     ///   as CaCO₃: 1 meq/l = 50.04 mg/l → 1 °dKH = 17.848 mg/l („ppm“). Derived.
     /// - °F → °C: (F − 32) × 5/9. Density/relative density in kg/m³ or g/l (values > 500) → kg/l.
     /// - µg/l (ppb) → mg/l: ÷ 1000 (values kept in µg/l: mg/l × 1000); µS/cm → mS/cm: ÷ 1000.
     static func value(_ v: Double, column: ExchangeColumn, unit: String?) -> Double {
-        let r = converted(v, column: column, unit: unit)
+        let (u, factor) = plain(unit, column)
+        let r = converted(v, column: column, unit: u) * factor
         // Converted values without floating point noise (3.0 meq/l → 8.4, not 8.399999999999999)
         return r == v ? v : (r * 1e6).rounded() / 1e6
     }
@@ -436,7 +489,9 @@ enum UnitConversion {
 
     /// ICP value in the element's unit (mg/l or µg/l).
     static func element(_ v: Double, key: String, unit: String?) -> Double {
-        guard let target = ICPElements.allItems.first(where: { $0.key == key })?.unit, let u = unit else { return v }
+        let (plainUnit, factor) = plain(unit, .element(key))
+        let v = factor == 1 ? v : (v * factor * 1e6).rounded() / 1e6
+        guard let target = ICPElements.allItems.first(where: { $0.key == key })?.unit, let u = plainUnit else { return v }
         let fileMicro = u == "µg/l" || u == "ppb", fileMilli = u == "mg/l" || u == "ppm"
         if target == "mg/l" && fileMicro { return (v / 1000 * 1e9).rounded() / 1e9 }
         if target == "µg/l" && fileMilli { return (v * 1000 * 1e6).rounded() / 1e6 }
@@ -561,7 +616,10 @@ enum ExchangeReader {
 
     static func add(_ table: Table, to file: inout ExchangeFile) {
         let m = ColumnNames.map(table.headers)
-        let reader = CellReader(decimalComma: table.decimalComma)
+        let dateColumns = m.columns.indices.filter { [.time, .date, .analysisDate].contains(m.columns[$0]) }
+        let order = CellReader.slashOrder(table.rows.flatMap { row in dateColumns.compactMap { row.indices.contains($0) ? row[$0].text : nil } })
+        if order.ambiguous { file.warn(T(order.monthFirst ? "exchange.monthFirst" : "exchange.dayFirst", ["table": table.name])) }
+        let reader = CellReader(decimalComma: table.decimalComma, monthFirst: order.monthFirst)
         for (i, h) in table.headers.enumerated() where !h.isEmpty {
             let c = m.columns[i]
             file.columns.append(ExchangeColumnInfo(table: table.name, header: h, target: c?.label,
@@ -1027,13 +1085,7 @@ extension Store {
         try db.query("SELECT time FROM measurement WHERE tankId = ? ORDER BY time", [.integer(Int64(tank))]).compactMap { $0["time"]?.double }
     }
 
-    /// Position for `t` in the sorted list (binary search; the file's measurements arrive sorted, a linear search made big imports slow).
-    static func insertionIndex(_ sorted: [Double], _ t: Double) -> Int {
-        var lo = 0, hi = sorted.count
-        while lo < hi { let mid = (lo + hi) / 2; if sorted[mid] <= t { lo = mid + 1 } else { hi = mid } }
-        return lo
-    }
-
+    /// An entry within a minute of `t` in the sorted list (binary search: a linear one made big imports slow).
     static func contains(_ sorted: [Double], near t: Double, within: Double = 60) -> Bool {
         var lo = 0, hi = sorted.count
         while lo < hi { let mid = (lo + hi) / 2; if sorted[mid] < t - within { lo = mid + 1 } else { hi = mid } }
@@ -1079,7 +1131,12 @@ extension Store {
                                tanks: entries, columns: file.columns, warnings: file.warnings, warningCount: file.warningCount)
     }
 
+    /// Everything or nothing: an error in the middle leaves no half import behind (code review 2026-12-24).
     func exchangeImport(_ file: ExchangeFile, options: ExchangeOptions, current: Int) throws -> ExchangeResult {
+        try db.transaction { try importAll(file, options: options, current: current) }
+    }
+
+    private func importAll(_ file: ExchangeFile, options: ExchangeOptions, current: Int) throws -> ExchangeResult {
         var result = ExchangeResult(warnings: file.warnings, warningCount: file.warningCount)
         // Tanks: the user's choice, otherwise the suggestion; nil = new tank
         var used = Set<Int>()
@@ -1105,7 +1162,9 @@ extension Store {
             }
         }
         if options.measurements ?? true {
-            var times: [Int: [Double]] = [:]
+            // compared with what the tank had before: entries of the same file may be less than a minute apart (a water change and a
+            // measurement recorded one after the other); within the file only an identical entry is a duplicate
+            var times: [Int: [Double]] = [:], seen: [Int: [MeasurementRecord]] = [:]
             for item in file.measurements.sorted(by: { $0.value.time < $1.value.time }) {
                 guard let tank = map[item.tank.lowercased()] else { continue }
                 if times[tank] == nil { times[tank] = try existingTimes(tank: tank) }
@@ -1120,8 +1179,11 @@ extension Store {
                 m.salinityCalculated = nil
                 m.cleanAdditional()
                 if !(m.source.map(ExchangeWriter.ownSources.contains) ?? false) { m.source = "import" }
+                // sorted by time: only the entries of the same second can be the same
+                if seen[tank]?.first?.time != m.time { seen[tank] = [] }
+                if seen[tank]!.contains(m) { result.measurementsSkipped += 1; continue }
+                seen[tank]!.append(m)
                 _ = try createMeasurement(m)
-                times[tank]!.insert(m.time, at: Self.insertionIndex(times[tank]!, m.time))
                 result.measurementsCreated += 1
             }
         }

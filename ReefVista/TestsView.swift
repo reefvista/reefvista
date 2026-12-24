@@ -601,7 +601,9 @@ struct TestRun: View {
         if dataStore.offline { enqueue(); return }
         do {
             let session = dataStore.testSession
-            if var m = session, let id = m.id {
+            if let id = session?.id {
+                // the measurement as it is on the server now: another device may have added values meanwhile (code review 2026-12-24)
+                var m = DataStore.shown(try await dataStore.api.get("measurements/\(id)") as MeasurementRecord)
                 m[field: t.parameter] = v
                 m.note = withNote(m.note)
                 m.salinityCalculated = nil

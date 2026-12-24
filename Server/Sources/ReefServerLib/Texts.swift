@@ -328,6 +328,14 @@ let serverTexts: [String: (de: String, it: String, en: String)] = [
         "Tabelle „{table}“: keine Spalte mit dem Datum gefunden, Tabelle übersprungen.",
         "Tabella «{table}»: nessuna colonna con la data, tabella saltata.",
         "Table “{table}”: no column with the date found, table skipped."),
+    "exchange.monthFirst": (
+        "Tabelle „{table}“: Datum als Monat/Tag/Jahr gelesen, wie auf deinem Gerät üblich. Bitte prüfen.",
+        "Tabella «{table}»: data letta come mese/giorno/anno, come d'uso sul tuo dispositivo. Controlla.",
+        "Table “{table}”: dates read as month/day/year, as usual on your device. Please check."),
+    "exchange.dayFirst": (
+        "Tabelle „{table}“: Datum als Tag/Monat/Jahr gelesen, wie auf deinem Gerät üblich. Bitte prüfen.",
+        "Tabella «{table}»: data letta come giorno/mese/anno, come d'uso sul tuo dispositivo. Controlla.",
+        "Table “{table}”: dates read as day/month/year, as usual on your device. Please check."),
     "exchange.analysisDateAsDate": (
         "Tabelle „{table}“: kein Entnahmedatum in der Datei, als Datum der Analyse gilt das Analysedatum.",
         "Tabella «{table}»: nel file manca la data del prelievo, come data dell'analisi vale la data di analisi.",

@@ -163,7 +163,9 @@ public final class SQLiteConnection {
         for suffix in ["-wal", "-shm"] { try? FileManager.default.removeItem(atPath: target + suffix) }
     }
 
+    /// Inside another transaction the block simply runs along with it (an import calls functions that open their own).
     public func transaction<T>(_ block: () throws -> T) throws -> T {
+        guard sqlite3_get_autocommit(db) != 0 else { return try block() }
         try exec("BEGIN IMMEDIATE")
         do {
             let r = try block()

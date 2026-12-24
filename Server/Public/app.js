@@ -55,6 +55,14 @@ const debounce = (fn, ms = 250) => {
   return f;
 };
 
+/** Runs `fn` unless the same action (`key`) is still under way: a second tap on „Save“ must not store twice (code review 2026-12-24). */
+const UNDER_WAY = new Set();
+async function once(key, fn) {
+  if (UNDER_WAY.has(key)) return;
+  UNDER_WAY.add(key);
+  try { await fn(); } finally { UNDER_WAY.delete(key); }
+}
+
 /** Reads a number in the notation of the device's region (DECIMAL_COMMA): decimal comma „9,3“ and „1.300“, decimal point „9.3“ and „1,300“.
  *  `dotDecimal`: the dot is always the decimal separator (density). */
 function read(text, dotDecimal = false) {
@@ -133,16 +141,18 @@ function setShownText(o, k, text) {
 const remarkShown = o => shownText(o, 'remark');
 const setRemarkShown = (o, text) => setShownText(o, 'remark', text);
 /** Name and hint of an own additive in the app language: German (or the first language written) in the field, others in `translations`. */
-const ownGet = (a, k) => (LANGUAGE !== 'de' && (a.translations?.[LANGUAGE] || a.translations?.en)?.[k]) || a[k] || '';
+const ownLanguage = (a, k) => a[k + 'Language'] || 'de';   // language the field itself was first written in
+const ownGet = (a, k) => (LANGUAGE !== ownLanguage(a, k) && (a.translations?.[LANGUAGE]?.[k] || (ownLanguage(a, k) !== 'en' && a.translations?.en?.[k]))) || a[k] || '';
 function ownSet(a, k, v) {
   if (ownGet(a, k) === v) return;
   // a hint emptied in any language: gone in all of them (code review 2026-12-06); a name is never empty
   if (!v && k === 'hint') {
-    a[k] = null;
+    a[k] = null; delete a.hintLanguage;
     if (a.translations) for (const t of Object.values(a.translations)) if (t) delete t[k];
     return;
   }
-  if (LANGUAGE === 'de' || !a[k]) { a[k] = v || null; return; }
+  if (!a[k]) { if (LANGUAGE === 'de') delete a[k + 'Language']; else a[k + 'Language'] = LANGUAGE; }
+  if (!a[k] || LANGUAGE === ownLanguage(a, k)) { a[k] = v || null; return; }
   a.translations = { ...(a.translations || {}), [LANGUAGE]: { ...(a.translations?.[LANGUAGE] || {}), [k]: v || null } };
 }
 /** Equal in content (objects regardless of key order). */
@@ -257,6 +267,7 @@ function unitsIn(path, data) {
   const p = path.split('?')[0];
   const measurement = m => { if (m?.temperature != null) { CELSIUS.measurements.set(String(m.id), m.temperature); m.temperature = celsiusToShown(m.temperature); } };
   if (p === 'measurements' && Array.isArray(data)) data.forEach(measurement);
+  else if (/^measurements\/\d+$/.test(p)) measurement(data);
   else if (p === 'overview') {
     measurement(data.latest);
     const l = data.latestPerValue?.temperature; if (l) l.value = celsiusToShown(l.value);
@@ -532,7 +543,9 @@ const phoneText = (long, short) => `<span class="text-long">${esc(long)}</span><
 // ---------- Data ----------
 // Test instructions (a third of all data) come only with the views that need them (`TEST_VIEWS`, `loadTests`; since 2026-12-06)
 async function loadAll() {
+  const tank = TANK;
   const [u, m, mi, sa, zi, icp, ie, zk, pr] = await Promise.all([api('overview'), api('measurements'), api('agents'), api('salts'), api('target-ranges'), api('icp'), api('icp/elements'), api('additional-parameters'), api('dosing-products')]);
+  if (tank !== TANK) return;   // another tank was chosen meanwhile: its own load follows
   S.agent = mi; S.salts = sa; S.targetRanges = zi; S.icpElements = ie; S.additionalCatalog = zk; S.products = pr;
   applyReadings(u, m, icp);
   // voluntary update check (since 2026-12-08): only the stored result, the server asks GitHub itself; an older server has no route
@@ -545,7 +558,9 @@ async function loadAll() {
 /** After a measurement, test result or ICP analysis was saved or deleted (since 2026-12-06): only overview, measurements and ICP analyses
  *  again, not the catalogs (agents, products, test instructions …), which a measurement does not change. */
 async function loadReadings() {
+  const tank = TANK;
   const [u, m, icp] = await Promise.all([api('overview'), api('measurements'), api('icp')]);
+  if (tank !== TANK) return;   // an answer for the tank shown before must not bring it back (code review 2026-12-24)
   applyReadings(u, m, icp);
 }
 function applyReadings(u, m, icp) {
@@ -680,7 +695,9 @@ function navDragging() {
 }
 PHONE.addEventListener('change', () => { applyNav(); markTab(); dispatchEvent(new Event('reefvista-nav')); });
 
+let showRun = 0;   // only the newest call draws: a slow load must not put its view over a later one (code review 2026-12-24)
 async function show() {
+  const run = ++showRun;
   closeAgentMenu();
   const [part, arg] = (location.hash.slice(1) || 'overview').split('/');
   markTab();
@@ -693,13 +710,17 @@ async function show() {
   LONG_TEXT_OBSERVER.observe(main, { childList: true, subtree: true });
   try {
     if (!S.setup) S.setup = await api('setup');
+    if (run !== showRun) return;
     if (S.setup.needsSetup) { setupPage(main); return; }
     if (!S.overview) await loadAll();
+    if (run !== showRun) return;
     if (TEST_VIEWS.has(part)) await loadTests();
+    if (run !== showRun) return;
     tankBar(); newsBar();
     main.innerHTML = '';
     await f(main, arg);
   } catch (e) {
+    if (run !== showRun) return;
     if (e.status === 401) { loginPage(main); return; }
     main.innerHTML = `<h1>ReefVista</h1><div class="errorcard">${T('app.serverUnreachable', { error: esc(e.message) })}<br>${T('app.isServiceRunning')} <button class="button" onclick="location.reload()">${T('app.reload')}</button></div>`;
   }
@@ -1632,10 +1653,12 @@ function measurementForm(main, id) {
       if (v == null) delete additional[k]; else additional[k] = v;
     }
     payload.additional = Object.keys(additional).length ? additional : null;
-    try {
-      await api(isNew ? 'measurements' : `measurements/${m.id}`, { method: isNew ? 'POST' : 'PUT', body: payload });
-      await loadReadings(); hint(T('common.saved')); location.hash = '#measurements';
-    } catch (e) { hint(e.message); }
+    await once('measurement', async () => {
+      try {
+        await api(isNew ? 'measurements' : `measurements/${m.id}`, { method: isNew ? 'POST' : 'PUT', body: payload });
+        await loadReadings(); hint(T('common.saved')); location.hash = '#measurements';
+      } catch (e) { hint(e.message); }
+    });
   });
   $('#delete')?.addEventListener('click', async () => {
     if (!confirm(T('measurementForm.deleteConfirm', { time: dateTime(m.time) }))) return;
@@ -2230,19 +2253,19 @@ function dosingView(main) {
         ${r.notes.length ? messages(r.notes.map(text => ({ level: 'info', text }))) : ''}`;
     } catch (err) { box.innerHTML = messages([{ level: 'danger', text: err.message }]); }
   }, 250);
-  const saveBatch = debounce(async (v) => {
-    const f = form(), m = S.settings.agent;
+  const saveBatch = debounce(async (v, formId) => {
+    const f = { id: formId }, m = S.settings.agent;   // the form it was typed for, even if another one is shown by now
     m.batchLiters = { ...(m.batchLiters || {}) };
     if (v != null && v > 0) m.batchLiters[f.id] = v; else delete m.batchLiters[f.id];
-    const reset = $('#mix-reset'); if (reset) reset.hidden = m.batchLiters[f.id] == null;
+    const reset = f.id === form().id && $('#mix-reset'); if (reset) reset.hidden = m.batchLiters[f.id] == null;
     loadMix();
     try { S.settings = await putSettings(S.settings); } catch (err) { hint(err.message); undoUnsaved(); }
   }, 500);
   /** Saves the contents into the own additive (all devices); the products are loaded again, since the mix and its strength change. */
-  const saveContents = debounce(async () => {
-    const f = form(), own = (S.settings.agent.ownAdditives || []).find(x => x.id === f.additive?.id); if (!own?.mix) return;
-    for (const el of main.querySelectorAll('input[id^="d-pct-"]')) {
-      const [pi, ii] = el.id.slice(6).split('-').map(Number), it = own.mix.parts[pi]?.items[ii], v = readValue(el.id);
+  const saveContents = debounce(async (additive, typed) => {
+    const own = (S.settings.agent.ownAdditives || []).find(x => x.id === additive); if (!own?.mix) return;
+    for (const [id, v] of typed) {
+      const [pi, ii] = id.slice(6).split('-').map(Number), it = own.mix.parts[pi]?.items[ii];
       if (it) it.actualPercent = v != null && v > 0 && v !== it.percent ? v : null;
     }
     try { S.settings = await putSettings(S.settings); S.overview.settings = S.settings; await reloadAgents(); calculate(); loadMix(); }
@@ -2250,7 +2273,7 @@ function dosingView(main) {
   }, 600);
   const refresh = () => { entryForm(); calculate.now(); loadMix.now(); };
   // A change that could not be saved does not stay in the browser as if it were saved (code review 50): back to the server's state
-  const undoUnsaved = () => { S.settings = structuredClone(S.settingsBase); refresh(); };
+  const undoUnsaved = () => { S.settings = structuredClone(S.settingsBase); if (main.isConnected) refresh(); };
   /** Form when a product is chosen again (since 2026-12-11): the one last chosen for it, otherwise the one of the ongoing dosing,
    *  otherwise the first. */
   const preferredForm = id => {
@@ -2296,18 +2319,20 @@ function dosingView(main) {
   });
   // Own recipe: saved in the settings (all tanks), then products and agents reloaded (recipe text, effect, limits)
   // only the fields typed in are saved: the others show rounded values (73,51 for 73,507 g/l) that must not overwrite the exact ones
-  const recipeTouched = new Set();
+  // (id → value and form as typed: the fields may show another form or be gone when the save runs, code review 2026-12-24)
+  const recipeTouched = new Map(), typedValue = id => recipeTouched.get(id)?.value ?? null;
   // one save after the other: a quick second switch must not compare against the state before the first save went through
   // a 0 typed in the Mg ratio while the other part is still 0 (1 : 0 → 0 : 1): kept until the other part is above 0
   let recipeQueue = Promise.resolve(), weighedWanted = null, mgZeroWaiting = null;
   const saveRecipe = debounce(() => recipeQueue = recipeQueue.then(saveRecipeNow), 600);
   async function saveRecipeNow() {
     const m = S.settings.agent;
+    if (!recipeTouched.size && !weighedWanted) return;
     // Part D may be 0 (without NaCl-free salt, since 2026-12-03), the others must be above 0
-    for (const k of ['ballingAGramsPerLiter', 'ballingBGramsPerLiter', 'ballingCGramsPerLiter', 'ballingDGramsPerLiter']) { const v = readValue('d-rc-' + k); if (recipeTouched.has('d-rc-' + k) && v != null && (v > 0 || (v === 0 && k === 'ballingDGramsPerLiter'))) m[k] = v; }
+    for (const k of ['ballingAGramsPerLiter', 'ballingBGramsPerLiter', 'ballingCGramsPerLiter', 'ballingDGramsPerLiter']) { const v = typedValue('d-rc-' + k); if (recipeTouched.has('d-rc-' + k) && v != null && (v > 0 || (v === 0 && k === 'ballingDGramsPerLiter'))) m[k] = v; }
     // scoop weight per form and component; an emptied field goes back to the catalog's weight
-    for (const id of recipeTouched) if (id.startsWith('d-rc-scoop-')) {
-      const key = `${form().id}/${id.slice(11)}`, v = readValue(id), w = { ...(m.scoopWeights || {}) };
+    for (const [id, t] of recipeTouched) if (id.startsWith('d-rc-scoop-')) {
+      const key = `${t.form}/${id.slice(11)}`, v = t.value, w = { ...(m.scoopWeights || {}) };
       if (v > 0) w[key] = v; else if (v == null) delete w[key]; else continue;
       m.scoopWeights = w;
     }
@@ -2321,15 +2346,15 @@ function dosingView(main) {
     // so „1 : 0“ → „0 : 1“ works whichever field is typed first (code review 2026-12-06).
     const ratio = {};
     for (const k of ['mgChloride', 'mgSulfate']) {
-      const v = readValue('d-rc-' + k);
+      const v = typedValue('d-rc-' + k);
       ratio[k] = recipeTouched.has('d-rc-' + k) && Number.isInteger(v) && v >= 0 && v <= 99 ? v : mgZeroWaiting === k ? 0 : m[k];
     }
     if (ratio.mgChloride + ratio.mgSulfate > 0) { m.mgChloride = ratio.mgChloride; m.mgSulfate = ratio.mgSulfate; mgZeroWaiting = null; }
     else mgZeroWaiting = recipeTouched.has('d-rc-mgChloride') ? 'mgChloride' : recipeTouched.has('d-rc-mgSulfate') ? 'mgSulfate' : mgZeroWaiting;
+    const salt = recipeTouched.get('d-rc-ballingBSalt'); if (salt) m.ballingBSalt = salt.text;
+    const chem = recipeTouched.get('d-rc-chemical');
     recipeTouched.clear();
-    const salt = $('#d-rc-ballingBSalt'); if (salt) m.ballingBSalt = salt.value;
-    const chem = $('#d-rc-chemical') && readValue('d-rc-chemical');
-    if (chem > 0) m.chemicalSolutions = { ...(m.chemicalSolutions || {}), [form().id.replace(/@solution$/, '')]: chem };
+    if (chem?.value > 0) m.chemicalSolutions = { ...(m.chemicalSolutions || {}), [chem.form.replace(/@solution$/, '')]: chem.value };
     try { S.settings = await putSettings(S.settings); await recipeSaved(); } catch (err) { hint(err.message); undoUnsaved(); }
   }
   /** After the own recipe changed: products and agents reloaded (recipe text, effect, limits, presets), result and batch again.
@@ -2337,13 +2362,16 @@ function dosingView(main) {
   async function recipeSaved() {
     const before = form().components.length, weighedBefore = !!valueComponent()?.weighed;
     await reloadAgents();
+    if (!main.isConnected) return;   // another view is shown by now
     // in grams on or off: the amount of the ongoing dosing in the other unit, fields and result drawn again
     if (!!valueComponent()?.weighed !== weighedBefore) { fromDosing(); refresh(); return; }
     if (form().components.length !== before) { refresh(); return; }
     // the first scoop weight entered (or the last one emptied): „Genau rechnen“ and the note appear or go; only these fields drawn
     // again, the field being typed in keeps the focus
     const box = $('.own-recipe'), canWeigh = form().components.some(c => c.unit === 'measuringScoop' && c.scoopGrams > 0);
-    if (box && $('.scoop-row', box) && canWeigh !== !!$('#d-rc-weighed', box)) {
+    // drawn again while the save was waiting: the fields show the saved values, unless one is being typed in
+    if (box && !box.contains(document.activeElement) && !recipeTouched.size) box.innerHTML = recipeFields(form());
+    else if (box && $('.scoop-row', box) && canWeigh !== !!$('#d-rc-weighed', box)) {
       const focused = document.activeElement?.id;
       box.innerHTML = recipeFields(form());
       const el = focused && $('#' + focused); if (el) { el.focus(); el.setSelectionRange?.(el.value.length, el.value.length); }
@@ -2375,16 +2403,16 @@ function dosingView(main) {
     if (ev.target.id === 'd-rc-ballingBSalt') {
       saltBChanged(ev.target);
       const sel = ev.target, m = S.settings.agent, el = $('#d-rc-ballingBGramsPerLiter');
-      const typed = recipeTouched.has('d-rc-ballingBGramsPerLiter') ? readValue('d-rc-ballingBGramsPerLiter') : null;
+      const typed = typedValue('d-rc-ballingBGramsPerLiter');
       const g = ballingBConverted(form().ballingBEquivalents, typed > 0 ? typed : m.ballingBGramsPerLiter, sel.dataset.prev || m.ballingBSalt, sel.value);
       sel.dataset.prev = sel.value;
       if (g != null) { m.ballingBGramsPerLiter = g; recipeTouched.delete('d-rc-ballingBGramsPerLiter'); if (el) el.value = inputText(g, 2); }
     }
     // switches and select boxes are saved at once, typed values after a pause
     if (ev.target.id === 'd-rc-weighed') weighedWanted = { form: form().id, on: ev.target.checked };
-    if (ev.target.closest('.own-recipe')) { recipeTouched.add(ev.target.id); ev.target.matches('select, [type=checkbox]') ? saveRecipe.now() : saveRecipe(); return; }
-    if (ev.target.id === 'd-batch') { const ml = readValue('d-batch'); saveBatch(ml != null ? ml / 1000 : null); return; }
-    if (ev.target.id.startsWith('d-pct-')) { saveContents(); return; }
+    if (ev.target.closest('.own-recipe')) { recipeTouched.set(ev.target.id, { value: ev.target.matches('select, [type=checkbox]') ? null : readValue(ev.target.id), text: ev.target.value, form: form().id }); ev.target.matches('select, [type=checkbox]') ? saveRecipe.now() : saveRecipe(); return; }
+    if (ev.target.id === 'd-batch') { const ml = readValue('d-batch'); saveBatch(ml != null ? ml / 1000 : null, form().id); return; }
+    if (ev.target.id.startsWith('d-pct-')) { saveContents(form().additive?.id, [...main.querySelectorAll('input[id^="d-pct-"]')].map(el => [el.id, readValue(el.id)])); return; }
     if (ev.target.matches('input.num')) { readAll(); calculate(); }
   });
   /** Form of the product chosen (segments, or the select box on the phone). */
@@ -2480,11 +2508,11 @@ function dosingView(main) {
   const g0 = (b, id) => b.closest('.seg')?.id === id;
   main.addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
-    if (b.id === 'd-record-once' && (lastResult?.kind === 'correction' || lastResult?.kind === 'additiveCorrection')) { recordOnce(); return; }
+    if (b.id === 'd-record-once' && (lastResult?.kind === 'correction' || lastResult?.kind === 'additiveCorrection')) { once('dosing-note', recordOnce); return; }
     if (b.id === 'd-calendar' && (lastResult?.kind === 'correction' || lastResult?.kind === 'additiveCorrection')) { addToCalendar(); return; }
     if (b.closest('#d-rc-preset')) { applyPreset(b.dataset.v); return; }
-    if (b.id === 'mix-reset') { const d = mixDefault(form().mix); $('#d-batch').value = d != null ? inputText(Math.round(d * 1000), 0) : ''; saveBatch(null); return; }
-    if (b.id === 'd-adopt-daily' && (lastResult?.kind === 'consumption' || lastResult?.kind === 'guideline')) { adoptDaily(); return; }
+    if (b.id === 'mix-reset') { const d = mixDefault(form().mix); $('#d-batch').value = d != null ? inputText(Math.round(d * 1000), 0) : ''; saveBatch.now(null, form().id); return; }
+    if (b.id === 'd-adopt-daily' && (lastResult?.kind === 'consumption' || lastResult?.kind === 'guideline')) { once('dosing-note', adoptDaily); return; }
     if (b.dataset.amount != null && b.closest('.quick-amounts')) {
       const v = Number(b.dataset.amount); D.aamount[form().id] = v; const el = $('#d-aamount'); if (el) el.value = inputText(v, 2);
       save(dKey, D); calculate(); return;
@@ -3250,7 +3278,7 @@ async function calDAVCard(editing = false) {
         <div class="field" id="cd-new-field" hidden><label for="cd-new">${T('caldav.newCalendarName')}</label><div class="input"><input id="cd-new" maxlength="${MAXLEN.name}" value="ReefVista"></div></div></div>
         <div class="actions" style="justify-content:flex-start"><button type="button" class="button primary" id="cd-connect" disabled>${T('caldav.connect')}</button></div>`;
       $('#cd-calendar').onchange = ev => { $('#cd-new-field').hidden = ev.target.value !== 'new'; $('#cd-connect').disabled = false; };
-      $('#cd-connect').onclick = async () => {
+      $('#cd-connect').onclick = () => once('caldav-connect', async () => {
         const v = $('#cd-calendar').value, body = account();
         if (v === 'new') body.newCalendar = $('#cd-new').value.trim(); else body.calendar = list[Number(v)];
         try {
@@ -3258,7 +3286,7 @@ async function calDAVCard(editing = false) {
           await calDAVCard();
           if (r.error) $('#caldav-box').insertAdjacentHTML('beforeend', messages([{ level: 'warning', text: T('caldav.error.' + r.error) }]));
         } catch (err) { out.insertAdjacentHTML('beforeend', messages([{ level: 'danger', text: err.message }])); }
-      };
+      });
     } catch (err) { out.innerHTML = messages([{ level: 'danger', text: err.message }]); }
   };
 }
@@ -4053,7 +4081,7 @@ function settingsView(main) {
           <div class="field basis-field"><label for="own-basis-${i}">${T('settings.ownRecipeBasis')}</label><select id="own-basis-${i}" data-k="basis" title="${esc(basisLong(part.basis))}">${['solution', 'water'].map(b => `<option value="${b}" title="${esc(basisLong(b))}" ${part.basis === b ? 'selected' : ''}>${basisText(b)}</option>`).join('')}</select></div>
         </div>
         <h3>${T('settings.ownIngredients')}</h3>
-        ${part.items.map((x, k) => `<div class="own-item" data-k="${k}"><input aria-label="${esc(T('common.name'))}" data-f="name" value="${esc(ltextMix(x.name))}">
+        ${part.items.map((x, k) => `<div class="own-item" data-k="${k}"><input aria-label="${esc(T('common.name'))}" data-f="name" maxlength="${MAXLEN.name}" value="${esc(ltextMix(x.name))}">
           <input class="num" inputmode="decimal" aria-label="${esc(T('settings.amount'))}" data-f="amount" value="${esc(inputText(x.amount, 3))}">
           <select aria-label="${esc(T('settings.unit'))}" data-f="unit">${['g', 'ml'].map(u => `<option ${u === x.unit ? 'selected' : ''}>${u}</option>`).join('')}</select>
           <div class="input"><input class="num" inputmode="decimal" aria-label="${esc(T('settings.ingredientPercent'))}" title="${esc(T('settings.ingredientPercentHint'))}" data-f="percent" value="${esc(inputText(x.percent, 1))}"><span class="unit">%</span></div>
@@ -4097,7 +4125,7 @@ function settingsView(main) {
     if (b.id === 'own-add') { m.ownAdditives.push({ id: 'own-' + Date.now().toString(36), name: '', category: 'own', unit: 'ml', strength: 100 }); ownRender(); persist(); }
     if (fs && b.classList.contains('own-item-add')) { ownRead(i); const a = m.ownAdditives[i]; a.mix = a.mix || { parts: [{ component: '1', name: a.name, liters: 1, basis: 'solution', items: [] }], notes: [] }; a.mix.parts[0].items.push({ name: '', amount: 0, unit: 'ml' }); ownRender(); persist(); }
     if (fs && b.classList.contains('own-item-del')) { b.closest('.own-item').remove(); ownRead(i); ownRender(); persist(); }
-    if (fs && b.classList.contains('own-del') && confirm(T('settings.deleteOwnAdditiveConfirm', { name: m.ownAdditives[i].name || '' }))) { m.ownAdditives.splice(i, 1); ownRender(); persist(); }
+    if (fs && b.classList.contains('own-del') && confirm(T('settings.deleteOwnAdditiveConfirm', { name: ownGet(m.ownAdditives[i], 'name') }))) { m.ownAdditives.splice(i, 1); ownRender(); persist(); }
   });
 
   // Deleted catalog salts (since 2026-12-02): restore with the catalog's manufacturer statements; editing is in the salt calculator
@@ -4378,13 +4406,14 @@ function testRun(main, id) {
       : T('tests.testNote', { value: label, test: testText });
     const logTest = $('#t-lognote').checked;   // switch in the result card (since 2026-11-28, remembered for all devices)
     const withNote = note => logTest ? [...(note || '').split('\n').filter(l => l && !l.startsWith(label + ': ' + t.manufacturer + ' ')), noteLine].join('\n') : note;
-    try {
+    await once('test-result', async () => { try {
       const isAdditional = !!w.additional;
-      if (s) { const m = { ...s }; if (isAdditional) m.additional = { ...(m.additional || {}), [t.parameter]: v }; else m[t.parameter] = v; m.note = withNote(m.note); delete m.salinityCalculated; await api(`measurements/${s.id}`, { method: 'PUT', body: m }); }
+      // the measurement as it is on the server now: another device may have added values meanwhile (code review 2026-12-24)
+      if (s) { const m = await api(`measurements/${s.id}`); if (isAdditional) m.additional = { ...(m.additional || {}), [t.parameter]: v }; else m[t.parameter] = v; m.note = withNote(m.note); delete m.salinityCalculated; await api(`measurements/${s.id}`, { method: 'PUT', body: m }); }
       else { const body = isAdditional ? { time: Date.now() / 1000, source: 'app', additional: { [t.parameter]: v } } : { time: Date.now() / 1000, source: 'app', [t.parameter]: v }; if (logTest) body.note = noteLine; await api('measurements', { method: 'POST', body }); }
       await loadReadings(); done.clear(); remember();
       hint(T('tests.valueSaved', { name: w.name, value: withUnit(v, w.decimals, w.unit) })); location.hash = '#measurements';
-    } catch (e) { hint(e.message); }
+    } catch (e) { hint(e.message); } });
   });
 }
 

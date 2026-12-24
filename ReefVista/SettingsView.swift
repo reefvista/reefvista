@@ -29,6 +29,7 @@ struct SettingsView: View {
     @State private var saved: FullSettings?
     @State private var save: Task<Void, Never>?
     @State private var tpSave: Task<Void, Never>?
+    @State private var running: Task<Void, Never>?
     @State private var passwordShown = false
     @State private var deductionHelp: UUID?
     /// Tank whose settings are loaded (reload when another tank is shown).
@@ -140,59 +141,82 @@ struct SettingsView: View {
         return x
     }
 
+    /// Saves 0,7 s after the last change. Only this pause is cancelled by the next change, never a request under way: a cancelled one
+    /// used to put the app offline and lose the change (code review 2026-12-24). Requests run one after the other.
     private func schedule() {
-        guard ready, let x = total, x != saved else { return }
-        save?.cancel()
+        guard ready, let x = total else { return }
+        save?.cancel()   // also when a value was put back: the save of the value in between must not run any more
+        guard x != saved else { return }
         // tank and base taken now: if another tank is chosen before the save runs, the edits still go to this one (code review 17);
         // `x` is a copy, so edits made while it is sent stay different from `saved` and go with the next save (code review 18)
         let tank = loadedTank, base = saved
         save = Task {
             try? await Task.sleep(for: .milliseconds(700))
             guard !Task.isCancelled else { return }
-            do {
-                let httpResponse = try await dataStore.api.saveSettings(x, base: base, tank: tank)
-                guard loadedTank == tank else { return }   // another tank is shown meanwhile: its state stays untouched
-                saved = x
-                dataStore.fullSettings = x
-                dataStore.overview?.settings = httpResponse
-                // Name and volume also in the list of tanks (switcher)
-                if let i = dataStore.overview?.tanks?.firstIndex(where: { $0.id == dataStore.tankId }) {
-                    dataStore.overview?.tanks?[i].name = httpResponse.tankName
-                    dataStore.overview?.tanks?[i].volume = httpResponse.volume
-                }
-                dataStore.agent = (try? await dataStore.api.get("agents")) ?? dataStore.agent
-                statusMessage = tr("settings.saved")
-            } catch {
-                statusMessage = tr("settings.notSaved", ["error": error.localizedDescription])
+            enqueue { await send(x, base: base, tank: tank) }
+        }
+    }
+
+    /// Runs `job` after the saves before it, independent of the task that started it.
+    private func enqueue(_ job: @escaping @MainActor () async -> Void) {
+        let previous = running
+        running = Task { await previous?.value; await job() }
+    }
+
+    private func send(_ x: FullSettings, base: FullSettings?, tank: Int?) async {
+        do {
+            let httpResponse = try await dataStore.api.saveSettings(x, base: base, tank: tank)
+            guard loadedTank == tank else { return }   // another tank is shown meanwhile: its state stays untouched
+            saved = x
+            dataStore.fullSettings = x
+            dataStore.overview?.settings = httpResponse
+            // Name and volume also in the list of tanks (switcher)
+            if let i = dataStore.overview?.tanks?.firstIndex(where: { $0.id == dataStore.tankId }) {
+                dataStore.overview?.tanks?[i].name = httpResponse.tankName
+                dataStore.overview?.tanks?[i].volume = httpResponse.volume
             }
+            dataStore.agent = (try? await dataStore.api.get("agents")) ?? dataStore.agent
+            statusMessage = tr("settings.saved")
+            if total != saved { schedule() }   // changed or put back while this was sent
+        } catch {
+            statusMessage = tr("settings.notSaved", ["error": error.localizedDescription])
         }
     }
 
     private func tpSchedule() {
         guard ready else { return }
         tpSave?.cancel()
-        // only what changed on this page: the whole lists would undo changes another device made meanwhile (code review 23)
-        let z = targetEntries.filter { e in tpBase.fixed.first { $0.parameter == e.parameter } != e }
-        let zw = additional.filter { e in tpBase.extra.first { $0.key == e.key } != e }
-        guard !z.isEmpty || !zw.isEmpty else { return }
+        guard !tpChanges.fixed.isEmpty || !tpChanges.extra.isEmpty else { return }
         tpSave = Task {
             try? await Task.sleep(for: .milliseconds(700))
             guard !Task.isCancelled else { return }
-            do {
-                if !z.isEmpty {
-                    let saved: [TargetRange] = try await dataStore.api.send("target-ranges", method: "PUT", z.map(DataStore.stored))
-                    for e in z { if let i = tpBase.fixed.firstIndex(where: { $0.parameter == e.parameter }) { tpBase.fixed[i] = e } }
-                    _ = saved
-                }
-                if !zw.isEmpty {
-                    let _: [AdditionalParameter] = try await dataStore.api.send("additional-parameters", method: "PUT", zw)
-                    for e in zw { if let i = tpBase.extra.firstIndex(where: { $0.key == e.key }) { tpBase.extra[i] = e } }
-                }
-                await dataStore.load()
-                statusMessage = tr("settings.testParametersSaved")
-            } catch {
-                statusMessage = tr("settings.notSaved", ["error": error.localizedDescription])
+            enqueue { await tpSend() }
+        }
+    }
+
+    /// Only what changed on this page: the whole lists would undo changes another device made meanwhile (code review 23).
+    private var tpChanges: (fixed: [TargetRange], extra: [AdditionalParameter]) {
+        (targetEntries.filter { e in tpBase.fixed.first { $0.parameter == e.parameter } != e },
+         additional.filter { e in tpBase.extra.first { $0.key == e.key } != e })
+    }
+
+    private func tpSend() async {
+        let (z, zw) = tpChanges
+        guard !z.isEmpty || !zw.isEmpty else { return }
+        do {
+            if !z.isEmpty {
+                let _: [TargetRange] = try await dataStore.api.send("target-ranges", method: "PUT", z.map(DataStore.stored))
+                for e in z { if let i = tpBase.fixed.firstIndex(where: { $0.parameter == e.parameter }) { tpBase.fixed[i] = e } }
             }
+            if !zw.isEmpty {
+                let _: [AdditionalParameter] = try await dataStore.api.send("additional-parameters", method: "PUT", zw)
+                for e in zw { if let i = tpBase.extra.firstIndex(where: { $0.key == e.key }) { tpBase.extra[i] = e } }
+            }
+            await dataStore.load()
+            statusMessage = tr("settings.testParametersSaved")
+            if !tpChanges.fixed.isEmpty || !tpChanges.extra.isEmpty { tpSchedule() }   // changed or put back while this was sent
+        } catch {
+            statusMessage = tr("settings.notSaved", ["error": error.localizedDescription])
         }
     }
 
@@ -1549,7 +1573,7 @@ struct OwnAdditiveEditor: View {
                       axis: .vertical)
                 .labelsHidden().textFieldStyle(.roundedBorder).lineLimit(2...8)
             Button(tr("settings.deleteOwnAdditive"), role: .destructive) { confirmDelete = true }
-                .confirmationDialog(tr("settings.deleteOwnAdditiveConfirm", ["name": additive.name]), isPresented: $confirmDelete) {
+                .confirmationDialog(tr("settings.deleteOwnAdditiveConfirm", ["name": additive.nameInLanguage]), isPresented: $confirmDelete) {
                     Button(tr("settings.deleteOwnAdditive"), role: .destructive, action: onDelete)
                 }
         }

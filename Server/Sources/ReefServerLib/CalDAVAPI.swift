@@ -150,12 +150,16 @@ enum CalDAVAPI {
             guard existing.count < 200 || existing.contains(where: { $0.uid == e.uid }) else {
                 throw HTTPError(.conflict, message: T("caldav.tooMany"))
             }
+            e.stamp = e.waterChangeTank == nil ? String(e.start.prefix(10).filter(\.isNumber)) : nil
             let entry = e
             try await sync.serial {
                 try await store.changeCalDAV { s in
+                    let old = s.entries.filter { $0.uid == entry.uid }
+                    for x in old where CalDAVSync.isOver(x) { CalDAVSync.forget(x, &s) }   // finished: its days stay in the calendar
                     s.entries.removeAll { $0.uid == entry.uid }
                     // added again: written again
-                    s.deleted?.removeAll { $0 == entry.uid || ($0.hasPrefix(entry.uid + "-") && Int($0.dropFirst(entry.uid.count + 1)) != nil) }
+                    let names = Set((old + [entry]).flatMap(CalDAVSync.names))
+                    s.deleted?.removeAll { names.contains($0) }
                     s.entries.append(entry)
                 }
             }

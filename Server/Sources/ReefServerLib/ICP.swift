@@ -554,7 +554,9 @@ extension Store {
         }
     }
 
-    func saveICP(_ a: ICPAnalysis) throws {
+    /// Returns the analysis as stored: its ID differs from the given one when another tank already has it (code review 2026-12-24).
+    @discardableResult
+    func saveICP(_ a: ICPAnalysis) throws -> ICPAnalysis {
         let tank = try a.tankId ?? defaultTankId()
         var a = a
         a.tankId = tank
@@ -569,6 +571,7 @@ extension Store {
         let json = String(decoding: try JSONEncoder().encode(a), as: UTF8.self)
         try db.query("INSERT OR REPLACE INTO icp (id, lab, date, data, tankId) VALUES (?, ?, ?, ?, ?)",
                        [.text(a.id), .text(a.lab), .real(a.date), .text(json), .integer(Int64(tank))])
+        return a
     }
 
     /// Delete an analysis; a measurement linked to it stays (it is an own measurement).
@@ -613,8 +616,7 @@ extension Store {
                 replaced = true
             }
             a.measurementGenerated = nil
-            try saveICP(a)
-            return ICPResult(analysis: a, replaced: replaced)
+            return ICPResult(analysis: try saveICP(a), replaced: replaced)
         }
     }
 

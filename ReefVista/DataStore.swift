@@ -75,6 +75,7 @@ final class DataStore {
     @ObservationIgnored private var agentSaveTask: Task<Void, Never>?
     /// Agent settings before the first change that is not saved yet (only the changes against it are written, see `ReefAPI.saveAgentSettings`).
     @ObservationIgnored private var agentSaveBase: AgentSettings?
+    @ObservationIgnored private var agentSaveRunning: Task<Void, Never>?
     var dosingProfiles: [DosingProfile] = [] { didSet { productsCache = nil } }
     /// Additives catalog of the server (since 2026-11-28), for the dosing calculator.
     var additives: [Additive] = [] { didSet { productsCache = nil } }
@@ -312,6 +313,8 @@ final class DataStore {
             reconnectTask?.cancel()
             Cache.persist(state)
             loadState = .ready
+        } catch is CancellationError {
+            return   // the view that asked is gone: no statement about the connection
         } catch APIError.notLoggedIn {
             loadState = .login
         } catch APIError.noConnection(let text) {
@@ -620,23 +623,29 @@ final class DataStore {
         if agentSaveBase == nil { agentSaveBase = e.agent }
         modify(&e.agent)
         fullSettings = e
-        agentSaveTask?.cancel()
-        let agentData = e.agent
+        agentSaveTask?.cancel()   // only the pause: a request under way runs to its end (code review 2026-12-24)
         agentSaveTask = Task {
             try? await Task.sleep(for: .milliseconds(700))
-            guard !Task.isCancelled, let base = agentSaveBase else { return }
+            guard !Task.isCancelled else { return }
+            let previous = agentSaveRunning
+            agentSaveRunning = Task { await previous?.value; await saveAgentSettings() }
+        }
+    }
+
+    private func saveAgentSettings() async {
+            guard let base = agentSaveBase, let agentData = fullSettings?.agent else { return }
             // the base stays until the save went through: a load meanwhile keeps the local recipe instead of jumping back, and an
             // error is shown and the server's state loaded instead of being swallowed (code review 51)
             do {
                 try await api.saveAgentSettings(agentData, base: base)
-                agentSaveBase = nil
+                // changed again while this was sent: the next save starts from what the server has now
+                agentSaveBase = fullSettings?.agent == agentData ? nil : agentData
                 saveError = nil
             } catch {
                 agentSaveBase = nil
                 saveError = tr("settings.notSaved", ["error": error.localizedDescription])
                 await load()
             }
-        }
     }
 
     /// Tank type or set-up date of the current tank from the dosing calculator (since 2026-11-29; all devices).

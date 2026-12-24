@@ -480,7 +480,11 @@ struct DosingView: View {
                                 ResultRow(tr("dosing.valueAlsoRises", ["value": v.name]), "\(d > 0 ? "+" : "")\(fmt(d, v.decimals + 1)) \(v.unit)")
                             }
                         }
-                        Button(tr("dosing.recordOnce")) { Task { await recordAdditiveOnce(a, x, w) } }.disabled(dataStore.offline)
+                        HStack {
+                            Button(tr("dosing.recordOnce")) { Task { await recordAdditiveOnce(a, x, w) } }.disabled(dataStore.offline)
+                            Button(tr("calendar.addDosing")) { calendarRequest = dosingDaysRequest(x, w, key: key, unit: u) }
+                        }
+                        .sheet(item: $calendarRequest) { r in CalendarSheet(request: r) { recordMessage = $0 }.environment(dataStore) }
                         if let recordMessage { Text(recordMessage).scaledFont(.callout).foregroundStyle(.green) }
                         if let f = form, let k = effectiveKey(a) { CalDAVEntryLine(uid: CalDAVEntryLine.doseUid(tank: dataStore.tankId, form: f.id, parameter: k)) }
                     }
@@ -724,11 +728,19 @@ struct DosingView: View {
 
     /// One appointment per day of the correction, the last day with the rest (`DosingCalculator.spread`).
     private func dosingDaysRequest(_ x: CorrectionResult) -> CalendarRequest {
-        let n = max(1, x.days)
-        let last = x.totalAmount - x.perDay * Double(n - 1)
-        let change = "\(parameter.name) \(fmt(x.baseValue, parameter.decimals)) → \(parameter.text(x.baseValue + x.increase, 0))"
+        daysRequest(total: x.totalAmount, perDay: x.perDay, days: x.days, unit: unit, value: parameter.rawValue,
+                        change: "\(parameter.name) \(fmt(x.baseValue, parameter.decimals)) → \(parameter.text(x.baseValue + x.increase, 0))")
+    }
+    /// The same for an additive (since 2026-12-24, like the web app).
+    private func dosingDaysRequest(_ x: AdditiveCorrection, _ w: ValueInfo, key: String, unit u: String) -> CalendarRequest {
+        daysRequest(total: x.totalAmount, perDay: x.perDay, days: x.days, unit: u, value: key,
+                        change: "\(w.name) \(fmt(x.baseValue, w.decimals + 1)) → \(fmt(x.baseValue + x.change, w.decimals + 1)) \(w.unit)")
+    }
+    private func daysRequest(total: Double, perDay: Double, days count: Int, unit: String, value: String, change: String) -> CalendarRequest {
+        let n = max(1, count)
+        let last = total - perDay * Double(n - 1)
         let days = (1...n).map { i -> (title: String, notes: String) in
-            let amount = n == 1 ? x.totalAmount : i == n ? last : x.perDay
+            let amount = n == 1 ? total : i == n ? last : perDay
             let title = "💧" + tr(n == 1 ? "calendar.doseTitle" : "calendar.doseTitleDay",
                            ["amount": "\(fmt(amount, amountDecimals(amount, unit))) \(unit)", "product": productText, "day": "\(i)", "days": "\(n)"])
             return (title, change)
@@ -738,14 +750,15 @@ struct DosingView: View {
             "💧" + tr(n == 1 ? "calendar.doseTitle" : "calendar.doseTitleDay",
                      ["amount": "\(fmt(amount, amountDecimals(amount, unit))) \(unit)", "product": productText, "day": "{day}", "days": "\(n)"])
         }
+        let key = CalDAVEntryLine.doseUid(tank: dataStore.tankId, form: form?.id ?? "", parameter: value)
         let entry = form.map { f in
-            CalDAVDraft(uid: CalDAVEntryLine.doseUid(tank: dataStore.tankId, form: f.id, parameter: parameter.rawValue),
-                        title: davTitle(n == 1 ? x.totalAmount : x.perDay), lastTitle: n > 1 ? davTitle(last) : nil, notes: change, days: n)
+            CalDAVDraft(uid: CalDAVEntryLine.doseUid(tank: dataStore.tankId, form: f.id, parameter: value),
+                        title: davTitle(n == 1 ? total : perDay), lastTitle: n > 1 ? davTitle(last) : nil, notes: change, days: n)
         }
         return CalendarRequest(heading: tr("calendar.dosingHeading"),
                                summary: tr(n == 1 ? "calendar.dosingSummaryOne" : "calendar.dosingSummary", ["days": "\(n)", "product": productText]),
                                entry: entry) { start, calendar, alarm in
-            try ReefCalendar.shared.saveDays(days, start: start, list: calendar, alarm: alarm)
+            try ReefCalendar.shared.saveDays(days, key: key, start: start, list: calendar, alarm: alarm)
         }
     }
 

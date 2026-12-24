@@ -713,7 +713,9 @@ public actor Store {
     }
 
     func defaultTankId() throws -> Int {
-        try db.query("SELECT id FROM tank ORDER BY sortOrder, id LIMIT 1").first?["id"]?.int ?? 1
+        // the first tank in use: a dissolved one is read-only and only the default when there is no other (code review 2026-12-24)
+        let ids = try db.query("SELECT id FROM tank ORDER BY sortOrder, id").compactMap { $0["id"]?.int }
+        return try ids.first { try !tankDissolved($0) } ?? ids.first ?? 1
     }
 
     public func tanks() throws -> [Tank] {
