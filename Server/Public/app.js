@@ -1698,6 +1698,7 @@ function dosingPrefill(D) {
   const p = D.parameter, st = S.overview.latestPerValue[p];
   D.actual = st?.value ?? null; D.target = targetMid(p);
   const zw = lastTwo(p);
+  D.w1 = D.w2 = D.days = null;   // without two measurements no readings of another value or tank stay (code review 2026-12-24)
   if (zw) { D.w1 = zw[0][p]; D.w2 = zw[1][p]; D.days = Math.max(1, Math.round((zw[1].time - zw[0].time) / DAY * 10) / 10); }
   D.waterChangeLiters = S.settings.waterChangeLiters; D.waterChangeFresh = saltValue(p);
   return D;
@@ -2201,7 +2202,7 @@ function dosingView(main) {
           <dt>${T('dosing.consumption')}</dt><dd>${fmt(x.consumptionPerDay, d2)} ${T('dosing.unitPerDayShort', { unit: P.unit })}</dd>
           <dt>${T('dosing.maintenanceAmount')}</dt><dd>${fmt(Math.max(x.maintenanceAmount, 0), amountDecimals(x.maintenanceAmount, e))} ${T('dosing.unitPerDayShort', { unit: esc(e) })}</dd>
           ${sideEffects.map(([q, v]) => `<dt>${T('dosing.namePerDay', { name: PARAM[q].name })}</dt><dd>+${withUnit(v, PARAM[q].st + 2, PARAM[q].unit)}</dd>`).join('')}
-          ${x.maxAmountPerDay != null ? `<dt>${T('dosing.manufacturerLimit')}</dt><dd>${fmt(x.maxAmountPerDay, 0)} ${T('dosing.unitPerDayShort', { unit: esc(e) })}</dd>` : ''}</dl>
+          ${x.maxAmountPerDay != null ? `<dt>${T('dosing.manufacturerLimit')}</dt><dd>${fmt(x.maxAmountPerDay, amountDecimals(x.maxAmountPerDay, e))} ${T('dosing.unitPerDayShort', { unit: esc(e) })}</dd>` : ''}</dl>
           <div class="actions"><button type="button" class="button" id="d-adopt-daily">${T('dosing.adoptAsDaily')}</button></div>` + messages(x.messages);
         lastResult = { kind: 'consumption', x, unit: e, P };
       }
@@ -2516,12 +2517,18 @@ function saltView(main) {
     ? `${fmt(before, d - 1)} → ${fmt(before + change, d)} ${u} (${signed(change, d)})` : `${signed(change, d)} ${u}`;
   const latestTank = () => Object.fromEntries(TANK_KEYS.map(([k]) => { const m = S.measurements.find(x => x[k] != null); return [k, m ? { value: m[k], time: m.time } : null]; }));
   if (!S.salts.some(s => s.id === Z.salt)) Z.salt = S.salts.some(s => s.id === e.defaultSalt) ? e.defaultSalt : S.salts[0]?.id;   // e.g. after the new salt IDs (2026-11-20)
-  if (Z.measurementKind == null) {
+  // again after a newer measurement (code review 2026-12-24: the first reading stayed for good, shown as the newest measurement)
+  if (Z.measurementKind == null || (Z.prefilledAt ?? 0) < (lastDensity?.time ?? 0)) {
+    Z.prefilledAt = lastDensity?.time ?? 0;
     if (lastDensity?.density != null) Object.assign(Z, { measurementKind: 'density', reading: lastDensity.density, temperature: shownToCelsius(lastDensity.temperature) ?? 25 });   // measurements arrive in the shown unit (°F on imperial)
     else if (lastDensity?.salinity != null) Object.assign(Z, { measurementKind: 'salinity', reading: lastDensity.salinity, temperature: 25 });
+    else if (lastDensity?.relativeDensity != null) Object.assign(Z, { measurementKind: 'relativeDensity', reading: lastDensity.relativeDensity, temperature: shownToCelsius(lastDensity.temperature) ?? 25 });
     else Object.assign(Z, { measurementKind: 'density', reading: 1.0233, temperature: 25 });
+    Z.prefilled = Z.reading;
   }
   if (!S.salts.length) { main.innerHTML = `<h1>${T('salt.saltCalculator')}</h1><div class="errorcard">${T('salt.noSaltProfiles')}</div>`; return; }
+  // unchanged apart from the rounding of the field
+  const asPrefilled = () => Z.reading != null && Z.prefilled != null && Math.abs(Z.reading - Z.prefilled) < (Z.measurementKind === 'salinity' ? 0.0051 : 0.000051);
   const measurementField = () => Z.measurementKind === 'density' ? field('z-reading', T('salt.density'), Z.reading, 'kg/l', { decimals: 4, dotDecimal: true })
     : Z.measurementKind === 'relativeDensity' ? field('z-reading', T('salt.relativeDensity'), Z.reading, '', { decimals: 4, dotDecimal: true })
       : field('z-reading', T('common.salinity'), Z.reading, '‰', { decimals: 2 });
@@ -2554,7 +2561,7 @@ function saltView(main) {
         <div class="card"><h2>${T('salt.correctSalinity')}</h2><div class="inputarea">
           <div class="row">${seg('z-measkind', [['density', T('salt.density')], ['relativeDensity', T('salt.relDensity')], ['salinity', T('common.salinity')]], Z.measurementKind)}</div>
           <div class="fields">${measurementField()}${Z.measurementKind !== 'salinity' ? field('z-temperature', T('salt.temperature'), celsiusToShown(Z.temperature), TEMPERATURE_UNIT, { decimals: 1 }) : ''}</div>
-          ${lastDensity ? `<p class="muted small">${T('salt.prefilledFrom', { date: date(lastDensity.time) })}</p>` : ''}</div>
+          ${lastDensity ? `<p class="muted small" id="z-prefilled" ${asPrefilled() ? '' : 'hidden'}>${T('salt.prefilledFrom', { date: date(lastDensity.time) })}</p>` : ''}</div>
           <div class="result" id="z-corr"></div></div>
       </div>
       <details class="card"><summary>${T('salt.basisCalculation')}</summary><ul>
@@ -2566,6 +2573,7 @@ function saltView(main) {
     for (const k of ['target', 'liters', 'batch', 'reading', 'temperature']) { const el = $('#z-' + k); if (el) Z[k] = k === 'temperature' ? backToCelsius(readValue('z-' + k), Z[k]) : ['liters', 'batch'].includes(k) ? fromShown(readValue('z-' + k), Z[k], 'volume') : readValue('z-' + k); }
     for (const [k] of TANK_KEYS) { const el = $('#z-tank-' + k); if (el) { const v = readValue('z-tank-' + k); if (v != null) Z.tank[k] = v; else delete Z.tank[k]; } }
     const { tank, ...keep } = Z; save(zKey, keep);
+    $('#z-prefilled')?.toggleAttribute('hidden', !asPrefilled());   // typed over: no longer the measurement
   };
   // last results, for recording them as a note (since 2026-11-29)
   // (each with the inputs it was calculated from, so a note never mixes newer inputs with an older result)
@@ -4334,13 +4342,19 @@ function testRun(main, id) {
     try { S.settings = await putSettings({ ...S.settings, logTestResults: ev.target.checked }); }
     catch (err) { hint(err.message); }
   });
+  let converted = null;   // result filled in from the table, taken back when the reading is cleared or outside the table
+  const clearConverted = () => {
+    if (converted != null && $('#t-result').value === converted) { $('#t-result').value = ''; $('#t-result').dispatchEvent(new Event('input', { bubbles: true })); }
+    converted = null;
+  };
   if (tab) $('#t-reading').addEventListener('input', () => {
     const x = read($('#t-reading').value, true), v = tableValue(tab, x), info = $('#t-reading-info');
     document.querySelectorAll('.reading-table tr.on').forEach(r => r.classList.remove('on'));
+    if (v == null) clearConverted();
     if (x == null) { info.textContent = T('tests.readingHint', { unit: readingUnit(tab) }); return; }
     if (v == null) { info.textContent = T('tests.readingOutOfRange', { min: fmt(tab.rows[0][0], tableDecimals(tab, 0)), max: fmt(tab.rows[tab.rows.length - 1][0], tableDecimals(tab, 0)), unit: readingUnit(tab) }); return; }
     const d = tableDecimals(tab, 1);
-    $('#t-result').value = inputText(Math.round(v * 10 ** d) / 10 ** d, d);
+    $('#t-result').value = converted = inputText(Math.round(v * 10 ** d) / 10 ** d, d);
     $('#t-result').dispatchEvent(new Event('input', { bubbles: true }));
     info.textContent = T('tests.readingConverted', { reading: fmt(x, tableDecimals(tab, 0)), unit: readingUnit(tab), value: withUnit(v, d, resultUnit) });
     const near = tab.rows.reduce((m, r) => Math.abs(r[0] - x) < Math.abs(m[0] - x) ? r : m, tab.rows[0]);

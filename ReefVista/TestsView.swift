@@ -163,6 +163,7 @@ struct TestRun: View {
     @State private var result: Double?
     /// Value read off for the conversion table of the instructions (since 2026-11-27).
     @State private var reading: Double?
+    @State private var converted: Double?   // result filled in from the table
     @State private var statusMessage: String?
     @State private var failure: String?
     @State private var edit = false
@@ -295,6 +296,10 @@ struct TestRun: View {
                                     if let x, let v = tab.value(for: x) {
                                         let d = Double(Self.tableDecimals(tab, 1))
                                         result = (v * pow(10, d)).rounded() / pow(10, d)
+                                        converted = result
+                                    } else {   // cleared or outside the table: no result of the reading before (code review 2026-12-24)
+                                        if converted != nil, result == converted { result = nil }
+                                        converted = nil
                                     }
                                 }), unit: CurrentDosing.unitDisplay(tab.unit), decimals: Self.tableDecimals(tab, 0) + 1, focusRequest: resultRequest)
                             }

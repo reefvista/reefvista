@@ -361,7 +361,9 @@ public enum AdditiveCalculator {
         var highest: Double? = nil
         if let m = a.maxPer100lPerDay {
             let remainder = m * volume / 100 - currentDailyAmount
-            guard remainder > 0 else { return done([Message(.danger, T("dosing.limitExhausted"))]) }
+            // also when less than one portion or dosing step is left beside the ongoing dose (code review 2026-12-24)
+            let left = currentDailyAmount > 0 ? a.quantum(doseStep: doseStep).map { $0 * (1 - 1e-9) } ?? 0 : 0
+            guard remainder > 0, remainder >= left else { return done([Message(.danger, T("dosing.limitExhausted"))]) }
             highest = remainder
         } else {
             messages.append(Message(.warning, T("additive.noLimit")))
@@ -383,7 +385,7 @@ public enum AdditiveCalculator {
                                          : T("dosing.belowHalfUnit", ["exact": NumberFormat.de(exact, 2), "unit": a.unitSymbol]))])
             }
         }
-        var days = highest.map { Swift.max(1, Int((total / $0 - 1e-9).rounded(.up))) } ?? 1
+        var days = highest.map { DosingCalculator.wholeDays(total / $0) } ?? 1
         var perDay = total / Double(days)
         if let q, let h = highest {
             // the total stays as rounded (at most half a step above the target); the last day gets the rest (code review 30)
@@ -394,11 +396,11 @@ public enum AdditiveCalculator {
             }
         }
         if days > 1 {
-            messages.append(Message(.warning, T("dosing.spreadOverDays", ["days": "\(days)", "max": DosingCalculator.amountText(highest ?? 0),
+            messages.append(Message(.warning, T("dosing.spreadOverDays", ["days": "\(days)", "max": DosingCalculator.limitText(highest ?? 0),
                                                                            "unit": a.unitSymbol])))
         }
         if currentDailyAmount > 0 {
-            messages.append(Message(.info, T("dosing.inAdditionToDaily", ["amount": NumberFormat.de(currentDailyAmount, 1), "unit": a.unitSymbol])))
+            messages.append(Message(.info, T("dosing.inAdditionToDaily", ["amount": DosingCalculator.plainText(currentDailyAmount), "unit": a.unitSymbol])))
         }
         var side: [String: Double] = [:]
         for (k, e) in a.effects ?? [:] where k != key && e != 0 {
@@ -417,7 +419,10 @@ public enum AdditiveCalculator {
         func round(_ x: Double, _ a: Additive) -> Double { AdditiveCalculator.round(x, a, doseStep) }
         let f = volume / 100
         let current = currentAmount.flatMap { $0 > 0 ? $0 : nil }
-        let maxAmount = a.dose?.max.map { $0 * f }
+        // maximum per interval: the dose's own and the manufacturer's daily limit, whichever is lower (code review 2026-12-24: amounts
+        // from a table were never held to the daily limit)
+        let dailyCap = a.dose?.interval == "once" ? nil : a.maxPer100lPerDay.map { $0 * f * (a.dose?.interval == "week" ? 7 : 1) }
+        let maxAmount = [a.dose?.max.map { $0 * f }, dailyCap].compactMap { $0 }.min()
         // rounding to the dosing step never goes above the maximum
         func capped(_ x: Double?) -> Double? {
             guard let x, let m = maxAmount, x > m + 1e-9, let q = a.quantum(doseStep: doseStep) else { return x }
@@ -435,12 +440,13 @@ public enum AdditiveCalculator {
         }
         let table = a.table ?? []
         let chosen = choice.flatMap { $0 >= 0 && $0 < table.count && table[$0].isChoice ? $0 : nil }
+        /// Amount of a table row before rounding and limits (nil for a step row or without the value it needs).
+        func exact(_ r: Additive.Row) -> Double? {
+            if let p = r.perCalcium, let base = r.per100l { return values[Additive.calciumPerDayKey].flatMap { $0 > 0 ? base * f * $0 / p : nil } }
+            return r.per100l.map { $0 * f } ?? r.factor.flatMap { k in current.map { $0 * k } }
+        }
         let rows = table.enumerated().filter { $0.element.applies(to: tankType) }.map { n, r -> AdditiveGuideline.Row in
-            var amount = r.per100l.map { round($0 * f, a) }
-            if let p = r.perCalcium, let base = r.per100l {
-                amount = values[Additive.calciumPerDayKey].flatMap { $0 > 0 ? round(base * f * $0 / p, a) : nil }
-            }
-            if amount == nil, let k = r.factor { amount = current.map { round($0 * k, a) } }
+            var amount = exact(r).map { round($0, a) }
             if amount == nil, r.step != nil { amount = stepped(r.step) }
             amount = capped(amount)
             return .init(index: n, when: r.when.text, amount: amount, factor: r.factor, matches: r.matches(values, tankType: tankType),
@@ -448,7 +454,7 @@ public enum AdditiveCalculator {
         }
         let q = a.quantum(doseStep: doseStep)
         let start = capped(a.dose?.start.map { round($0 * f, a) })
-        let max = a.dose?.max.map { x in q.map { DosingCalculator.quantize(x * f, $0, down: true) } ?? round(x * f, a) }   // maximum rounded down
+        let max = a.dose?.max == nil ? nil : maxAmount.map { x in q.map { DosingCalculator.quantize(x, $0, down: true) } ?? round(x, a) }   // maximum rounded down
         // the chosen row decides, else the first matching row; a factor or step row without the current amount recommends nothing
         let match = rows.first(where: \.selected) ?? rows.first(where: \.matches)
         let recommended = match.map { $0.amount } ?? start
@@ -456,9 +462,17 @@ public enum AdditiveCalculator {
         if let m = match, m.amount == nil, m.factor != nil || table[m.index].step != nil {
             messages.append(Message(.warning, T("additive.enterCurrentDose", ["when": m.when])))
         }
+        let unrounded = match.map { exact(table[$0.index]) } ?? a.dose?.start.map { $0 * f }
+        if let x = unrounded, let cap = dailyCap, x > cap + 1e-9 {
+            messages.append(Message(.warning, T("additive.cappedAtDailyLimit", ["amount": DosingCalculator.amountText(x), "max": DosingCalculator.limitText(cap),
+                                                                                "unit": a.unitSymbol])))
+        }
+        if let x = unrounded, x > 0, recommended == 0 {
+            messages.append(Message(.warning, T("additive.belowOneStep", ["amount": NumberFormat.de(x, 2), "unit": a.unitSymbol])))
+        }
         if a.inputs.calcium, values[Additive.calciumPerDayKey].map({ $0 <= 0 }) ?? true { messages.append(Message(.info, T("additive.enterCalcium"))) }
         if let m = a.maxPer100lPerDay, a.dose?.max == nil {
-            messages.append(Message(.info, T("additive.dailyLimit", ["amount": NumberFormat.de(round(m * f, a), a.wholeUnits ? 0 : 1), "unit": a.unitSymbol])))
+            messages.append(Message(.info, T("additive.dailyLimit", ["amount": DosingCalculator.limitText(q.map { DosingCalculator.quantize(m * f, $0, down: true) } ?? m * f), "unit": a.unitSymbol])))
         }
         if let r = a.remark { messages.append(Message(Additive.isUncertainRemark(r) ? .warning : .info, r)) }   // uncertain statements as a warning
         return AdditiveGuideline(start: start, max: max, interval: a.dose?.interval, everyDays: a.dose?.everyDays, rows: rows,
@@ -481,9 +495,10 @@ public enum AdditiveCalculator {
         // the daily limit only where it says more than the maximum (a daily maximum equal to it would be the same warning twice)
         let sameAsMax = a.dose?.interval == "day" && a.dose?.max.map { $0 <= (a.maxPer100lPerDay ?? 0) } == true
         if let m = a.maxPer100lPerDay, a.dose?.interval != "once", !sameAsMax {
-            let daily = a.dose?.interval == "week" ? amount / 7 : amount
-            if daily > limit(m * f) + 1e-6 {
-                out.append(Message(.danger, T("additive.aboveDailyLimit", ["amount": n((daily * 100).rounded() / 100), "max": n(limit(m * f)), "unit": u])))
+            // a weekly amount is compared as its daily average, which is no dose of its own: the limit is not rounded to dosing steps
+            let weekly = a.dose?.interval == "week", daily = weekly ? amount / 7 : amount, most = weekly ? m * f : limit(m * f)
+            if daily > most + 1e-6 {
+                out.append(Message(.danger, T("additive.aboveDailyLimit", ["amount": n((daily * 100).rounded() / 100), "max": weekly ? DosingCalculator.limitText(most) : n(most), "unit": u])))
             }
         }
         return out

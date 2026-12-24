@@ -418,7 +418,8 @@ public enum SaltCalculator {
         var topUpWater = 0.0
         if let a = batchLiters, a > liters {
             messages.append(Message(.warning, T("salt.batchLargerThanChange", ["batch": UnitSystem.volumeText(a), "liters": UnitSystem.volumeText(liters)])))
-        } else if let a = batchLiters, a > 0, a < liters {
+        }
+        if let a = batchLiters, a > 0, a < liters {
             sBatch = salinity(grams: g, liters: a, salt: salt)
             topUpWater = liters - a
             if let sa = sBatch {
@@ -468,10 +469,14 @@ public enum SaltCalculator {
                                  salt: SaltData, maxPerDay: Double = maxChangePerDayDefault) -> CorrectionResult {
         let profile = salt.normalized
         let gramsPerLiter = profile.gramsPerLiter ?? 0
-        guard volume > 0, actual > 0, maxPerDay > 0, gramsPerLiter > 0, abs(target - actual) > 0.05 else {
+        // an input that allows no calculation is no „on target“ (code review 2026-12-24)
+        guard volume > 0, actual > 0, maxPerDay > 0, gramsPerLiter > 0 else {
+            return CorrectionResult(correction: .noChange, messages: [Message(.danger, T("salt.checkInputs"))])
+        }
+        guard abs(target - actual) > 0.05 else {
             return CorrectionResult(correction: .noChange, messages: [Message(.ok, T("salt.onTarget"))])
         }
-        let days = max(1, Int((abs(target - actual) / maxPerDay - 1e-9).rounded(.up)))
+        let days = DosingCalculator.wholeDays(abs(target - actual) / maxPerDay)
         var messages: [Message] = []
         if days > 1 {
             messages.append(Message(.warning, T("salt.spreadOverDays", ["days": "\(days)", "max": NumberFormat.de(maxPerDay, 1)])))

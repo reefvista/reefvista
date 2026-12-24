@@ -193,6 +193,10 @@ public struct MixRecipe: Codable, Hashable, Sendable {
         func texts(_ x: [LocalizedText]) -> [String] { x.map(\.text).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty } }
         var n = texts(notes) + (contentsChanged ? [] : texts(recipeNotes))
         if fitFactor < 1 { n.insert(T("mix.weaker", ["percent": NumberFormat.de(fitFactor * 100, 0)]), at: 0) }
+        // a kitchen scale shows 0,1 g at best
+        if parts.contains(where: { p in p.items.contains { $0.unit == "g" && $0.converted > 0 && $0.converted * (l ?? p.liters) / p.liters < 1 } }) {
+            n.append(T("mix.tinyAmount"))
+        }
         return Sheet(liters: l, defaultLiters: defaultLiters, parts: scaled(liters: l), steps: steps(liters: l), notes: n, warnings: texts(warnings), fitFactor: fitFactor)
     }
     /// Factor that makes the liquids of a liquid-only solution part fit into its volume (1 if they fit).
@@ -226,7 +230,8 @@ public struct MixRecipe: Codable, Hashable, Sendable {
             let ml = p.items.filter { $0.unit == "ml" }
             let grams = p.items.filter { $0.unit == "g" }.reduce(0) { $0 + $1.converted * f }
             return (p.name.text, v, p.basis, p.items.filter { $0.unit != "ml" }.map(text), ml.map(text),
-                    ml.reduce(0) { $0 + $1.converted * f } / 1000, Self.waterMl(p, liters: v), Self.startWater(v, grams: grams))
+                    ml.reduce(0) { $0 + $1.converted * f } / 1000, Self.waterMl(p, liters: v),
+                    Self.startWater(v, grams: grams, liquids: ml.reduce(0) { $0 + $1.converted * f } / 1000))
         }
         guard let first = scaledParts.first else { return [] }
         let several = scaledParts.count > 1
@@ -264,17 +269,18 @@ public struct MixRecipe: Codable, Hashable, Sendable {
         // depends on the powder of each container (since 2026-12-03), so containers with different start water get a step each.
         // compared with the first container that has powder: a liquid-only first container needs no start water (code review 2026-12-06)
         let start = scaledParts.first { !$0.powders.isEmpty }?.start ?? first.start
+        // no start water when the liquids of the recipe leave no room for it: the powder dissolves in them
         if same && (first.basis == .water || scaledParts.allSatisfy { $0.start == start || $0.powders.isEmpty }) {
             if first.basis == .water {
                 out.append(Step(picture: "measureWater", key: volume(first.liters), text: T("mix.stepMeasureWater", ["volume": volume(first.liters)])))
-            } else if anyPowder {
+            } else if anyPowder, start > 0 {
                 out.append(Step(picture: "water", key: volume(start), text: T("mix.stepFillSolution", ["water": volume(start)])))
             }
         } else {
             for p in scaledParts {
                 if p.basis == .water {
                     out.append(Step(picture: "measureWater", key: volume(p.liters), text: T("mix.stepPartMeasure", ["name": p.name, "volume": volume(p.liters)])))
-                } else if !p.powders.isEmpty {
+                } else if !p.powders.isEmpty, p.start > 0 {
                     out.append(Step(picture: "water", key: volume(p.start), text: T("mix.stepPartWaterStart", ["name": p.name, "water": volume(p.start)])))
                 }
             }
@@ -311,11 +317,13 @@ public struct MixRecipe: Codable, Hashable, Sendable {
 
     /// Water to start with when filling up later: about three fifths of the volume (room for the powder), rounded to 0.1 l. With much
     /// powder (since 2026-12-03, e.g. Balling preset „Maximal“) less, so that the volume is not passed before filling up: a tenth of the
-    /// volume stays free and the powder takes `powderMlPerGram`; then rounded down to 0.1 l, at least 0.1 l.
-    static func startWater(_ liters: Double, grams: Double = 0) -> Double {
-        let room = liters * 0.9 - grams * powderMlPerGram / 1000
-        let usual = (liters * 0.6 * 10).rounded() / 10
-        return max(0.1, room >= usual ? usual : (room * 10).rounded(.down) / 10)
+    /// volume stays free, the powder takes `powderMlPerGram` and the liquids of the recipe their volume; then rounded down. Batches below
+    /// 1 l in steps of 10 ml, below 100 ml of 1 ml (code review 2026-12-24: 50 ml started with 100 ml of water). 0 = no room for water.
+    static func startWater(_ liters: Double, grams: Double = 0, liquids: Double = 0) -> Double {
+        let steps: Double = liters >= 1 ? 10 : liters >= 0.1 ? 100 : 1000   // per liter
+        let room = liters * 0.9 - grams * powderMlPerGram / 1000 - liquids
+        let usual = (liters * 0.6 * steps).rounded() / steps
+        return max(liquids > 0 ? 0 : 1 / steps, room >= usual ? usual : (room * steps + 1e-9).rounded(.down) / steps)
     }
     /// Space a gram of powder takes in the solution, derived from the densities of the solid salts (Wikipedia infoboxes): MgCl₂·6H₂O
     /// 1.57 g/cm³ → 0.64 ml/g, MgSO₄·7H₂O 1.68 → 0.60, CaCl₂·2H₂O 1.85 → 0.54, NaHCO₃ 2.20 → 0.45 ml/g. Dissolved salts take less than
@@ -327,10 +335,13 @@ public struct MixRecipe: Codable, Hashable, Sendable {
         liters < 1 ? "\(NumberFormat.de((liters * 1000).rounded(), 0)) ml" : "\(NumberFormat.de(liters, liters.rounded() == liters ? 0 : (liters * 10).rounded() == liters * 10 ? 1 : 2)) l"
     }
 
-    /// Whole grams from 100 g, else one decimal (no trailing zero); ml likewise.
+    /// Whole grams from 100 g, one decimal from 10 g, two from 1 g and three below, without trailing zeros; ml likewise. Small amounts need
+    /// them: 0,14 g KH₂PO₄ for 100 ml used to be shown as 0,1 g (code review 2026-12-24).
     static func amountText(_ a: Double, _ unit: String) -> String {
-        let d = a >= 100 || a.rounded() == a ? 0 : 1
-        return "\(NumberFormat.de(d == 0 ? a.rounded() : a, d)) \(unit)"
+        let most = a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3
+        func rounded(_ d: Int) -> Double { let p = pow(10, Double(d)); return (a * p).rounded() / p }
+        let d = (0...most).first { abs(rounded($0) - rounded(most)) < 1e-9 } ?? most
+        return "\(NumberFormat.de(rounded(d), d)) \(unit)"
     }
 }
 
