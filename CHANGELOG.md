@@ -59,6 +59,16 @@ the tag `beta`). The final 2026.12.0 follows at the end of December.
   of its own in the measurement list; linked to your own measurement of the same sample, it shows your home tests beside the lab
   values with their deviation. The ATI report button leads to the analysis in your ATI account, also after the share link is gone.
 
+- **Code review before the release** (beta 10): manufacturer limits are held in more cases, small batches get the right amounts,
+  devices no longer overwrite each other's values, imports keep every entry, and a failed update brings the previous version back
+  with its database.
+
+### Upgrading from 2026.12.0-beta.9 or earlier
+
+Editing one of these test instructions, or only ticking it as checked, dropped its conversion: copper (Salifert, Hanna, JBL, Elos),
+iron (Red Sea, JBL), calcium and potassium (JBL). Results entered since then were stored 20 to 1000 times too low. The conversion
+comes back on the first start; values already stored are not changed, please correct them in the measurements.
+
 ### Upgrading from 2026.12.0-beta.4 or earlier
 
 Earlier versions turned each imported ICP analysis into a measurement holding the lab's calcium, magnesium, potassium and nitrate,

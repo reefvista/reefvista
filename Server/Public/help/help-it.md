@@ -392,6 +392,21 @@ Italiano e inglese sono in parte tradotti automaticamente. Segnala pure l'errore
 
 Cosa è cambiato da una versione all'altra, la più recente in alto. Dopo un aggiornamento l'app ti segnala una volta questa pagina.
 
+## 2026.12.0 Beta 10
+
+Prima della versione definitiva abbiamo ricontrollato tutto il codice. Questa beta corregge soprattutto quello che è emerso.
+
+> **Da controllare:** hai modificato o segnato come verificata una di queste istruzioni di test: rame (Salifert, Hanna, JBL, Elos), ferro (Red Sea, JBL), calcio o potassio di JBL? Da allora i risultati sono stati salvati da 20 a 1000 volte troppo bassi. La conversione torna da sola con questo aggiornamento, i valori già salvati non cambiano: correggili nelle misurazioni.
+
+- **Calcolatore di dosaggio:** gli additivi e le correzioni accanto a un dosaggio in corso restano entro la dose massima giornaliera del produttore. «Dose giornaliera dal consumo» usa solo le misurazioni del valore scelto.
+- **Preparare una soluzione:** le piccole quantità hanno l'acqua iniziale giusta e grammi precisi (0,14 g invece di 0,1 g).
+- **Calcolatore del sale:** riprende di nuovo le misurazioni più recenti e ricalcola subito dopo un cambio di vasca.
+- **Più dispositivi:** il risultato di un test non sovrascrive più i valori appena inseriti su un altro dispositivo. Un doppio tocco non salva più due volte.
+- **Esportazione e importazione:** le voci dello stesso minuto non vanno più perse, le date americane sono lette in modo uniforme, NO₃-N e PO₄-P vengono convertiti.
+- **App per Mac:** anche i giorni di una correzione con un additivo vanno nel calendario o nei promemoria, e il Mac non va in stop durante il timer di un test.
+- **Aggiornamenti:** se una nuova versione non parte o la copia si interrompe, torna quella precedente con il suo database.
+- Unità come le gocce compaiono ovunque nella lingua dell'app; inoltre molte piccole correzioni.
+
 ## 2026.12.0 Beta 9
 
 - **Appuntamenti nell'app per Mac:** il cambio d'acqua (come serie) e i giorni di una correzione del calcolatore di dosaggio direttamente nei promemoria (da spuntare) o in un calendario a tua scelta; «Aggiorna…» sostituisce la serie.
