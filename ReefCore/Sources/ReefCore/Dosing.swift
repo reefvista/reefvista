@@ -98,12 +98,20 @@ public enum DosingCalculator {
         return (n * q * 1e6).rounded() / 1e6
     }
 
+    /// Days for `x` daily portions, rounded up, at least 1. Capped: `Int()` of a huge or non-finite number would stop the whole program
+    /// (code review 2026-12-24).
+    public static func wholeDays(_ x: Double) -> Int {
+        guard x.isFinite else { return maxDays }
+        return Int(min(max((x - 1e-9).rounded(.up), 1), Double(maxDays)))
+    }
+    static let maxDays = 100_000
+
     /// A total in steps of `q`, spread over as few days as `highest` (a multiple of `q`) allows: the same amount each day, the
     /// last day the rest (code review 30: rounding each day used to add up to far more than the target).
     public static func spread(_ total: Double, highest: Double, q: Double) -> (days: Int, perDay: Double, lastDay: Double) {
-        let days = max(1, Int((total / highest - 1e-9).rounded(.up)))
+        let days = wholeDays(total / highest)
         let perDay = min(highest, quantize(total / Double(days), q, up: true))
-        let n = max(1, Int((total / perDay - 1e-9).rounded(.up)))
+        let n = wholeDays(total / perDay)
         return (n, perDay, quantize(total - perDay * Double(n - 1), q))
     }
 
@@ -111,6 +119,17 @@ public enum DosingCalculator {
     /// („0,4 ml“ instead of „0 ml“; code review 35).
     public static func amountText(_ x: Double, whole: Bool = false) -> String {
         NumberFormat.de(x, whole || x >= 10 ? 0 : x >= 1 ? 1 : 2)
+    }
+
+    /// An amount as entered or stored: up to two decimals, only as many as it has („146,2 ml“, „60 ml“).
+    static func plainText(_ x: Double) -> String {
+        let d = (0...2).first { let p = pow(10, Double($0)); return abs((x * p).rounded() / p - x) < 1e-9 } ?? 2
+        return NumberFormat.de(x, d)
+    }
+    /// A limit in a message, rounded down so that the text never names more than allowed („14,6 ml“, not „15 ml“).
+    static func limitText(_ x: Double, whole: Bool = false) -> String {
+        let p = pow(10, Double(whole ? 0 : x >= 1 ? 1 : 2))
+        return plainText((x * p + 1e-6).rounded(.down) / p)
     }
 
     /// One-off correction of a value from `actual` to `target`, spread over as many days
@@ -141,9 +160,11 @@ public enum DosingCalculator {
         if let max = dosingProduct.maxPer100lPerDay {
             let manufacturerRemainder = max * volume / 100 - currentDailyAmount
             guard manufacturerRemainder > 0 else { throw .limitExhausted }
+            // less than one dosing step is left beside the ongoing dose: even one step would be above the limit (code review 2026-12-24)
+            if currentDailyAmount > 0, let q = quantum(dosingProduct.unit, step: doseStep), manufacturerRemainder < q * (1 - 1e-9) { throw .limitExhausted }
             highest = min(highest, manufacturerRemainder)
         }
-        var days = max(1, Int((total / highest - 1e-9).rounded(.up)))
+        var days = wholeDays(total / highest)
         var perDay = total / Double(days)
         var achieved = increase
         let whole = dosingProduct.unit.wholeUnits
@@ -188,11 +209,11 @@ public enum DosingCalculator {
 
         if days > 1 {
             messages.append(Message(.warning,
-                T("dosing.spreadOverDays", ["days": "\(days)", "max": amountText(highest, whole: dosingProduct.unit.wholeUnits),
+                T("dosing.spreadOverDays", ["days": "\(days)", "max": limitText(highest, whole: dosingProduct.unit.wholeUnits),
                                            "unit": dosingProduct.unit.symbol])))
         }
         if currentDailyAmount > 0 {
-            messages.append(Message(.info, T("dosing.inAdditionToDaily", ["amount": NumberFormat.de(currentDailyAmount, 0), "unit": dosingProduct.unit.symbol])))
+            messages.append(Message(.info, T("dosing.inAdditionToDaily", ["amount": plainText(currentDailyAmount), "unit": dosingProduct.unit.symbol])))
         }
         if let h = dosingProduct.hint { messages.append(Message(.info, h)) }
 
@@ -260,7 +281,7 @@ public enum DosingCalculator {
         let maintenance = consumption / e
 
         var messages: [Message] = []
-        var recommended = maintenance
+        var recommended = maintenance, limited = false
         if let target { recommended = (consumption + (target - w2) / adjustmentDays) / e }
         // The daily guideline for the rise also holds here (code review 32): above the consumption the value may rise by at most
         // the limit per day; the way to the target then takes longer.
@@ -268,7 +289,7 @@ public enum DosingCalculator {
             guard limits[p] > 0, limits[p].isFinite else { throw .limitInvalid(p) }
             let most = (max(consumption, 0) + limits[p]) / e
             if recommended > most {
-                recommended = most
+                recommended = most; limited = true
                 messages.append(Message(.warning, T("dosing.riseLimitedPerDay", ["limit": NumberFormat.de(limits[p], p.decimals), "unit": p.unit, "parameter": p.name])))
             }
         }
@@ -277,8 +298,8 @@ public enum DosingCalculator {
         }
         let highest = dosingProduct.maxPer100lPerDay.map { $0 * volume / 100 }
         if let highest, recommended > highest {
-            messages.append(Message(.danger, T("dosing.aboveManufacturerLimit", ["limit": amountText(highest, whole: dosingProduct.unit.wholeUnits), "unit": dosingProduct.unit.symbol])))
-            recommended = highest
+            messages.append(Message(.danger, T("dosing.aboveManufacturerLimit", ["limit": limitText(highest, whole: dosingProduct.unit.wholeUnits), "unit": dosingProduct.unit.symbol])))
+            recommended = highest; limited = true
         }
         recommended = max(recommended, 0)
         var maintenanceAmount = maintenance
@@ -301,12 +322,13 @@ public enum DosingCalculator {
         if let ws = dosingProduct.weeklyStepPer100l {
             let step = ws * volume / 100
             if abs(recommended - previousDailyAmount) > step {
-                messages.insert(Message(.warning, T("dosing.largeChange", ["step": NumberFormat.de(step, 0), "unit": dosingProduct.unit.symbol])), at: 0)
+                messages.insert(Message(.warning, T("dosing.largeChange", ["step": plainText((step * 10).rounded() / 10 > 0 ? (step * 10).rounded() / 10 : step), "unit": dosingProduct.unit.symbol])), at: 0)
             } else {
                 messages.insert(Message(.ok, T("dosing.withinWeeklyStep")), at: 0)
             }
         }
-        if target != nil {
+        // not when a limit holds the dose back: then the target is reached later or not at all
+        if target != nil, !limited, recommended > 0 {
             messages.append(Message(.info, T("dosing.targetReachedIn", ["days": NumberFormat.de(adjustmentDays, 0)])))
         }
 

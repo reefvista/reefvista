@@ -43,6 +43,7 @@ struct SaltView: View {
     @State private var recording: String?
     /// Inputs the shown results were calculated from: the note uses these, not inputs changed since.
     @State private var calculated = PendingRequest()
+    @State private var calculatedKey: RecalcKey?
     /// Salt in the editor sheet (edit, copy or new) and the question before deleting (since 2026-12-02).
     @State private var editing: SaltEditorRequest?
     @State private var confirmDelete = false
@@ -138,7 +139,8 @@ struct SaltView: View {
                 }
             }
             .onAppear { if !prefilled { prefill(); prefilled = true } }
-            .task(id: pendingRequest) { await calculate() }
+            .onChange(of: dataStore.tankId) { tankCalcium = nil; tankMagnesium = nil; tankKH = nil; prefill() }   // another tank: its volume, change and reading
+            .task(id: recalcKey) { await calculate() }
         }
     }
 
@@ -391,6 +393,14 @@ struct SaltView: View {
     }
     private struct PendingRequest: Equatable { var fresh: FreshRequest?; var correction: CorrRequest? }
 
+    /// Everything the result depends on, not only the inputs: also the tank with its volume and the values of the salt (code review
+    /// 2026-12-24: after a change of tank or salt values the amounts of before stayed on screen).
+    private struct RecalcKey: Equatable { var request: PendingRequest; var tank: Int?; var volume: Double?; var maxPerDay: Double?; var salt: SaltProfile?; var dataSet: SaltDataSet }
+    private var recalcKey: RecalcKey {
+        RecalcKey(request: pendingRequest, tank: dataStore.tankId, volume: dataStore.fullSettings?.volume, maxPerDay: dataStore.fullSettings?.maxSalinityPerDay,
+                  salt: salt, dataSet: dataStore.saltDataSet)
+    }
+
     private var pendingRequest: PendingRequest {
         guard let s = salt?.id else { return PendingRequest() }
         var a = PendingRequest()
@@ -409,7 +419,7 @@ struct SaltView: View {
 
     /// Calculates on the Mac (ReefCore, like the server), hence also without a connection.
     private func calculate() async {
-        let a = pendingRequest
+        let a = pendingRequest, key = recalcKey
         if let f = a.fresh {
             if f.adjust, let k = a.correction {
                 fresh = dataStore.freshWaterAdjusting(salt: f.salt, liters: f.liters, targetSalinity: f.targetSalinity, batchLiters: f.batchLiters,
@@ -423,8 +433,8 @@ struct SaltView: View {
             correctionResult = dataStore.saltCorrection(salt: k.salt, salinity: k.salinity, density: k.density, relativeDensity: k.relativeDensity,
                                        temperature: k.temperature, targetSalinity: k.targetSalinity)
         }
-        if a != calculated { recordMessages = [:] }
-        calculated = a
+        if key != calculatedKey { recordMessages = [:] }
+        calculated = a; calculatedKey = key
         failure = nil
     }
 

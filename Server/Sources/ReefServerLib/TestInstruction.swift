@@ -114,9 +114,10 @@ public struct TestInstruction: Codable, Sendable, Equatable {
         if let f = colorFrom, f.range(of: hex, options: .regularExpression) == nil { colorFrom = nil }
         if let f = colorTo, f.range(of: hex, options: .regularExpression) == nil { colorTo = nil }
         for i in steps.indices where steps[i].pictogram.map({ !Self.pictograms.contains($0) }) ?? false { steps[i].pictogram = nil }
-        // Conversion only with a unit and a plausible factor (0.1–10)
-        inputUnit = inputUnit.map { String($0.trimmingCharacters(in: .whitespaces).prefix(10)) }.flatMap { $0.isEmpty ? nil : $0 }
-        if let f = inputFactor, !(0.1...10).contains(f) { inputFactor = nil }
+        // Conversion only with a unit and a plausible factor: the catalog has 20 and 30 (drops, diluted samples) and 1000 (mg/l → µg/l).
+        // 0.1–10 used to drop those when such an instruction was edited or marked as verified (code review 2026-12-24)
+        inputUnit = inputUnit.map { String($0.trimmingCharacters(in: .whitespaces).prefix(20)) }.flatMap { $0.isEmpty ? nil : $0 }
+        if let f = inputFactor, !(0.0001...10_000).contains(f) { inputFactor = nil }
         if inputUnit == nil || inputFactor == nil { inputUnit = nil; inputFactor = nil }
         readingTable = readingTable?.cleanedUp()
         followUpTest = followUpTest.map { $0.trimmingCharacters(in: .whitespaces) }.flatMap { $0.isEmpty || $0 == id ? nil : $0 }
@@ -224,6 +225,9 @@ extension Store {
     @discardableResult
     public func supplementTestInstructions(_ templates: [TestInstruction]) throws -> (new: Int, updated: Int) {
         var new = 0, updated = 0
+        // Until 2026-12-24 saving an edited or verified instruction dropped a factor above 10 with its unit, so results were stored 20 to
+        // 1000 times too low: once, such an instruction gets both back from its template
+        let repairFactors = try !templates.isEmpty && readSetting("testFactorsRepaired", as: Bool.self) != true
         testTemplates = Dictionary(templates.filter(\.valid).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         for v in templates where v.valid {
             if let old = try testInstruction(id: v.id) {
@@ -232,6 +236,9 @@ extension Store {
                     var t = old
                     // edited before 2026-12-04: counts as based on the current template
                     if t.templateBase == nil { t.templateBase = Self.templateHash(v) }
+                    if repairFactors, t.inputFactor == nil, t.parameter == v.parameter, let factor = v.inputFactor, !(0.1...10).contains(factor) {
+                        t.inputFactor = factor; t.inputUnit = v.inputUnit; updated += 1
+                    }
                     if let vu = v.translations, old.steps.map(\.text) == v.steps.map(\.text), old.name == v.name {
                         var u = old.translations ?? [:]
                         for (language, x) in vu where u[language] == nil && x.steps.count == old.steps.count { u[language] = x }
@@ -247,6 +254,7 @@ extension Store {
                 new += 1
             }
         }
+        if repairFactors { try saveSetting("testFactorsRepaired", true) }
         return (new, updated)
     }
 }

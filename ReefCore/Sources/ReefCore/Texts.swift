@@ -296,6 +296,10 @@ let kernelTexts: [String: (de: String, it: String, en: String)] = [
         "{liters} Osmosewasser kommen über die Nachfüllung dazu.",
         "{liters} di acqua osmotica arrivano tramite il rabbocco.",
         "{liters} of RO water are added via the top-up."),
+    "salt.checkInputs": (
+        "Berechnung nicht möglich: Volumen, gemessene Salinität, Salz je Liter und höchste Änderung pro Tag müssen größer als 0 sein.",
+        "Calcolo non possibile: volume, salinità misurata, sale per litro e variazione massima al giorno devono essere maggiori di 0.",
+        "Calculation not possible: volume, measured salinity, salt per liter and maximum change per day must be above 0."),
     "salt.onTarget": (
         "Salinität im Ziel, keine Korrektur nötig.",
         "Salinità nell'obiettivo, nessuna correzione necessaria.",
@@ -354,6 +358,9 @@ let kernelTexts: [String: (de: String, it: String, en: String)] = [
     "additive.noLimit": ("Der Hersteller nennt keine Tageshöchstmenge: die Menge in kleinen Schritten über mehrere Tage geben und nachmessen.", "Il produttore non indica una quantità massima giornaliera: dosare a piccoli passi su più giorni e rimisurare.", "The manufacturer states no daily maximum: add the amount in small steps over several days and test again."),
     "additive.belowHalfUnit": ("Weniger als ein halber Tropfen ({exact}): keine Zugabe.", "Meno di mezza goccia ({exact}): nessuna aggiunta.", "Less than half a drop ({exact}): no addition."),
     "additive.dailyLimit": ("Höchstens {amount} {unit} pro Tag für dein Becken (Herstellerangabe).", "Al massimo {amount} {unit} al giorno per la tua vasca (indicazione del produttore).", "At most {amount} {unit} per day for your tank (manufacturer)."),
+    "additive.cappedAtDailyLimit": ("Rechnerisch wären es {amount} {unit}; begrenzt auf die Höchstmenge des Herstellers von {max} {unit}.", "Dal calcolo risulterebbero {amount} {unit}; limitato alla dose massima del produttore di {max} {unit}.", "The calculation gives {amount} {unit}; limited to the manufacturer's maximum of {max} {unit}."),
+    "additive.belowOneStep": ("Für dein Becken wären es nur {amount} {unit}, weniger als sich mit deinem Dosierschritt oder dieser Portion dosieren lässt.", "Per la tua vasca sarebbero solo {amount} {unit}, meno di quanto si possa dosare con il tuo passo di dosaggio o con questa porzione.", "Your tank would need only {amount} {unit}, less than your dosing step or this portion can dose."),
+    "mix.tinyAmount": ("Mengen unter 1 g wiegt eine Küchenwaage nicht genau: Feinwaage verwenden oder eine größere Menge ansetzen.", "Quantità sotto 1 g non si pesano con precisione su una bilancia da cucina: usa una bilancia di precisione o prepara una quantità maggiore.", "A kitchen scale cannot weigh amounts below 1 g exactly: use a precision scale or prepare a larger batch."),
     "unit.drops": ("Tropfen", "gocce", "drops"),
     "additive.formAdsorber": ("Filtermaterial", "Materiale filtrante", "Filter material"),
     "additive.enterCurrentDose": ("Es gilt „{when}“: bisherige Menge eintragen, dann rechnet der Rechner die neue Menge.", "Vale «{when}»: inserire la dose attuale, poi il calcolatore calcola la nuova quantità.", "“{when}” applies: enter the current amount and the calculator works out the new amount."),

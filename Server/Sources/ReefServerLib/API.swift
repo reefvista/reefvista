@@ -350,6 +350,8 @@ public enum API {
             for p in Parameter.allCases where !(e.limits[p] > 0) || !e.limits[p].isFinite {
                 throw HTTPError(.badRequest, message: ReefCore.T("dosing.limitInvalid", ["parameter": p.name]))
             }
+            // the same for the salinity: 0 per day used to be shown as „on target“ (code review 2026-12-24)
+            guard e.maxSalinityPerDay > 0, e.maxSalinityPerDay.isFinite else { throw HTTPError(.badRequest, message: T("settings.salinityLimitInvalid")) }
             // grams of the own Balling batch above 0, Part D from 0 (0 = without Part D); scoop weights of 0 or below are dropped when read
             let a = e.agent
             for (v, zero) in [(a.ballingAGramsPerLiter, false), (a.ballingBGramsPerLiter, false), (a.ballingCGramsPerLiter, false),

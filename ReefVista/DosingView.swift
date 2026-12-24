@@ -231,7 +231,7 @@ struct DosingView: View {
             additiveAdopt = nil
             if let a = form?.additive, let k = effectiveKey(a) { additiveShow(k) }
         }
-        .task(id: RecalcKey(request: pendingRequest, recipe: recipeVersion)) { await calculate() }
+        .task(id: RecalcKey(request: pendingRequest, recipe: recipeVersion, tank: dataStore.tankId, volume: dataStore.fullSettings?.volume, limits: dataStore.fullSettings?.limits)) { await calculate() }
     }
 
     // MARK: Inputs
@@ -374,7 +374,7 @@ struct DosingView: View {
         ForEach(sideEffects(x.sideEffectPerDay), id: \.0) { q, v in
             ResultRow(tr("dosing.valuePerDay", ["value": q.name]), q.riseText(v, 2))
         }
-        if let h = x.maxAmountPerDay { ResultRow(tr("dosing.manufacturerLimit"), tr("dosing.valuePerDayShort", ["value": "\(fmt(h, 0)) \(unit)"])) }
+        if let h = x.maxAmountPerDay { ResultRow(tr("dosing.manufacturerLimit"), tr("dosing.valuePerDayShort", ["value": "\(fmt(h, amountDecimals(h, unit))) \(unit)"])) }
         // daily dose into the ongoing dosing, after asking (like #d-adopt-daily in the web app)
         Button(tr("dosing.adoptAsDaily")) {
             let d = Double(amountDecimals(x.recommendedDailyAmount, unit))
@@ -797,7 +797,8 @@ struct DosingView: View {
         var previousDailyAmount: Double; var waterChange: WaterChangeBody?; var target: Double?
     }
     private enum PendingRequest: Equatable { case correction(CorrectionRequest), consumption(ConsumptionRequest), noChange }
-    private struct RecalcKey: Equatable { var request: PendingRequest; var recipe: Int }
+    /// Everything the result depends on, not only the inputs: also the tank with its volume and the daily limits (code review 2026-12-24).
+    private struct RecalcKey: Equatable { var request: PendingRequest; var recipe: Int; var tank: Int?; var volume: Double?; var limits: DailyLimits? }
 
     /// Own Balling (since 2026-12-03): the water change of this tank against the advice for Balling without Part D.
     @ViewBuilder private func formAdvice(_ f: DosingFormInfo) -> some View {
@@ -1114,6 +1115,8 @@ struct DosingView: View {
         if withValue.count >= 2 {
             w1 = withValue[1][field: p]; w2 = withValue[0][field: p]
             days = max(1, ((withValue[0].time - withValue[1].time) / 86400 * 10).rounded() / 10)
+        } else {   // no readings of another value or tank stay (code review 2026-12-24)
+            w1 = nil; w2 = nil; days = nil
         }
         if let e = dataStore.basicSettings {
             wcLiters = e.waterChangeLiters

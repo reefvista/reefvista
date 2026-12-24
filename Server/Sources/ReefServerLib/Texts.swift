@@ -166,6 +166,7 @@ let serverTexts: [String: (de: String, it: String, en: String)] = [
         "Gesamtvolumen ist 0: bei mindestens einem mitzählenden Beckenteil Volumen oder Maße eintragen.",
         "Il volume totale è 0: inserire volume o misure in almeno una parte della vasca che conta.",
         "Total volume is 0: enter a volume or dimensions for at least one counted tank section."),
+    "settings.salinityLimitInvalid": ("Die höchste Änderung der Salinität pro Tag muss größer als 0 sein.", "La variazione massima della salinità al giorno deve essere maggiore di 0.", "The maximum change of salinity per day must be above 0."),
     "settings.recipeAmountInvalid": (
         "Die Mengen des eigenen Balling-Ansatzes müssen größer als 0 sein (Part D ab 0).",
         "Le quantità della tua miscela Balling devono essere maggiori di 0 (Part D da 0).",
