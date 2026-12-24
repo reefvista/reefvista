@@ -474,7 +474,7 @@ public enum AdditiveCalculator {
         }
         let unrounded = match.map { exact(table[$0.index]) } ?? a.dose?.start.map { $0 * f }
         if let x = unrounded, let cap = dailyCap, x > cap + 1e-9 {
-            messages.append(Message(.warning, T("additive.cappedAtDailyLimit", ["amount": DosingCalculator.amountText(x), "max": DosingCalculator.limitText(cap),
+            messages.append(Message(.warning, T("additive.cappedAtDailyLimit", ["amount": DosingCalculator.plainText((x * 10).rounded() / 10), "max": DosingCalculator.limitText(cap),
                                                                                 "unit": a.unitSymbol])))
         }
         if let x = unrounded, x > 0, recommended == 0 {

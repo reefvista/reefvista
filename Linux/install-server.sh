@@ -18,6 +18,16 @@ OPT="$HOME/.local/opt/reefvista"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}/ReefVista"
 UNIT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 UNIT=reefvista-server.service
+# An update keeps the database the installed service uses, whatever XDG_DATA_HOME says in this shell: named in its unit, or (units
+# written before 2026-12-24) where the service itself looks for it.
+if [[ -f "$UNIT_DIR/$UNIT" ]]; then
+  used=$(sed -n 's/.*--db "\([^"]*\)\/reefvista\.sqlite".*/\1/p' "$UNIT_DIR/$UNIT" | head -1)
+  if [[ -z "$used" ]]; then
+    base=$(systemctl --user show-environment 2>/dev/null | sed -n 's/^XDG_DATA_HOME=//p' | head -1 || true)
+    used="${base:-$HOME/.local/share}/ReefVista"
+  fi
+  DATA="$used"
+fi
 PORT=""
 HOST=""
 LINGER=1

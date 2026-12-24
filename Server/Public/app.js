@@ -2374,7 +2374,7 @@ function dosingView(main) {
     // again, the field being typed in keeps the focus
     const box = $('.own-recipe'), canWeigh = form().components.some(c => c.unit === 'measuringScoop' && c.scoopGrams > 0);
     // drawn again while the save was waiting: the fields show the saved values, unless one is being typed in
-    if (box && !box.contains(document.activeElement) && !recipeTouched.size) box.innerHTML = recipeFields(form());
+    if (box && !box.contains(document.activeElement) && !recipeTouched.size && !mgZeroWaiting) box.innerHTML = recipeFields(form());
     else if (box && $('.scoop-row', box) && canWeigh !== !!$('#d-rc-weighed', box)) {
       const focused = document.activeElement?.id;
       box.innerHTML = recipeFields(form());

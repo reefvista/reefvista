@@ -121,7 +121,8 @@ final class ReefAPI {
         var known = d.dictionary(forKey: ConnectionSetting.homeInstances) as? [String: String] ?? [:]
         guard let instance = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["instance"] as? String else {
             // an older server, but only where none with an identity was known: any device can answer without one (code review 2026-12-24)
-            homeMismatch = known[key] != nil
+            // (over https the certificate has shown that it is the right one; behind a proxy the server gives no identity)
+            homeMismatch = known[key] != nil && url.scheme?.lowercased() != "https"
             return !homeMismatch
         }
         if let stored = known[key] {

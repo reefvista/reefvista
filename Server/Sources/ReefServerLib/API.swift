@@ -351,7 +351,11 @@ public enum API {
                 throw HTTPError(.badRequest, message: ReefCore.T("dosing.limitInvalid", ["parameter": p.name]))
             }
             // the same for the salinity: 0 per day used to be shown as „on target“ (code review 2026-12-24)
-            guard e.maxSalinityPerDay > 0, e.maxSalinityPerDay.isFinite else { throw HTTPError(.badRequest, message: T("settings.salinityLimitInvalid")) }
+            if !(e.maxSalinityPerDay > 0) || !e.maxSalinityPerDay.isFinite {
+                // stored before this check: put right, so that it does not hold up every other change
+                guard e.maxSalinityPerDay == before.maxSalinityPerDay else { throw HTTPError(.badRequest, message: T("settings.salinityLimitInvalid")) }
+                e.maxSalinityPerDay = SaltCalculator.maxChangePerDayDefault
+            }
             // grams of the own Balling batch above 0, Part D from 0 (0 = without Part D); scoop weights of 0 or below are dropped when read
             let a = e.agent
             for (v, zero) in [(a.ballingAGramsPerLiter, false), (a.ballingBGramsPerLiter, false), (a.ballingCGramsPerLiter, false),

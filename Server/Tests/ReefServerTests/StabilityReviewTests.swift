@@ -65,6 +65,32 @@ struct StabilityReviewTests {
         #expect(try await store.calDAVSettings().syncedAt == nil)
     }
 
+    /// The password works again: the failure goes with the next attempt, also when no event is left.
+    @Test func passwordWorksAgain() async throws {
+        let store = try newStore(), fake = FakeCalDAV()
+        let sync = CalDAVSync { await fake.handle($0) }
+        let secret = try CalDAVSecret.seal("app-pass", database: await store.pathname)
+        try await store.changeCalDAV {
+            $0.url = "https://dav.example.test"; $0.user = "demo@example.test"; $0.secret = secret; $0.failure = "unauthorized"
+            $0.calendar = CalDAVCalendar(href: "https://p01-dav.example.test/123/calendars/home/", name: "Home")
+        }
+        await sync.look(store)
+        #expect(try await store.calDAVSettings().failure == nil)
+    }
+
+    /// A salinity limit of 0 stored earlier is put right with the next change instead of refusing it.
+    @Test func storedSalinityLimitOfZero() async throws {
+        let store = try newStore()
+        var e = try await store.settings(tank: 1)
+        e.maxSalinityPerDay = 0
+        try await store.setSettings(e, tank: 1)
+        let body = ByteBuffer(data: try JSONEncoder().encode(e))
+        try await Application(router: API.router(store: store, publicDir: nil, access: .noLogin)).test(.router) { client in
+            try await client.execute(uri: "/api/settings", method: .put, body: body) { r in #expect(r.status == .ok) }
+        }
+        #expect(try await store.settings(tank: 1).maxSalinityPerDay > 0)
+    }
+
     /// Disconnecting from a calendar that does not answer gives up at the first event instead of waiting for each.
     @Test func unreachableCalendarDoesNotHoldUpDisconnecting() async throws {
         let store = try newStore(), calls = Calls()
