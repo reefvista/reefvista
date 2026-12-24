@@ -86,9 +86,11 @@ systemctl --user stop "$UNIT" 2>/dev/null || true
 UPDATE=0; BACKUP_FILE=""
 if [[ -f "$DATA/reefvista.sqlite" ]]; then
   UPDATE=1
-  if out=$("$SRC_BIN" backup --db "$DATA/reefvista.sqlite" --to "$DATA/backups" --prefix reefvista-before-update- --keep 10); then
+  # reefserver reports the file name on stderr
+  if out=$("$SRC_BIN" backup --db "$DATA/reefvista.sqlite" --to "$DATA/backups" --prefix reefvista-before-update- --keep 10 2>&1); then
     BACKUP_FILE=$(sed -n 's/^Backup: //p' <<<"$out" | tail -1)
   else
+    echo "$out"
     echo "Note: the database could not be copied before the update."
   fi
 fi
@@ -99,6 +101,7 @@ rm -rf "$OPT/previous"
 if (( UPDATE )) && [[ -x "$OPT/reefserver" ]]; then
   mkdir -p "$OPT/previous"
   for f in reefserver Public Data; do [[ -e "$OPT/$f" ]] && mv "$OPT/$f" "$OPT/previous/$f"; done
+  cp "$UNIT_DIR/$UNIT" "$OPT/previous/service" 2>/dev/null || true
 fi
 install -m 755 "$SRC_BIN" "$OPT/reefserver.new" && mv -f "$OPT/reefserver.new" "$OPT/reefserver"
 rm -rf "$OPT/Public" "$OPT/Data"
@@ -132,6 +135,7 @@ if ! running; then
     systemctl --user stop "$UNIT" 2>/dev/null || true
     rm -rf "$OPT/reefserver" "$OPT/Public" "$OPT/Data"
     for f in reefserver Public Data; do [[ -e "$OPT/previous/$f" ]] && mv "$OPT/previous/$f" "$OPT/$f"; done
+    if [[ -f "$OPT/previous/service" ]]; then mv -f "$OPT/previous/service" "$UNIT_DIR/$UNIT"; systemctl --user daemon-reload; fi
     rm -rf "$OPT/previous"
     # the new version may have migrated the database before it failed: back to the copy from before the update
     if [[ -n "$BACKUP_FILE" && -f "$BACKUP_FILE" ]]; then
