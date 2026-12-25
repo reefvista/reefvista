@@ -10,3 +10,6 @@ contact_links:
   - name: Private message (e.g. a test kit leaflet)
     url: https://github.com/reefvista/reefvista/blob/main/CONTRIBUTING.md#a-water-test-instruction
     about: Send photos of a leaflet that should not be public to contact@reefvista.com.
+  - name: Security problem
+    url: https://github.com/reefvista/reefvista/security/advisories/new
+    about: Report a vulnerability privately, not as a public issue (see SECURITY.md).
