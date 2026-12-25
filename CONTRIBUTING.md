@@ -8,6 +8,8 @@ from an idea to a merged pull request.
 and no data from other apps' databases (for example a copy of an AquaCalculator database). Tests and screenshots use invented
 values only.
 
+Found a security problem? Please report it privately, see [SECURITY.md](SECURITY.md).
+
 ## Setup
 
 You need Swift 6.4 (Xcode 27 on macOS, or the Swift toolchain on Linux). The Mac app needs macOS 26.
