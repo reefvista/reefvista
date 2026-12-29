@@ -77,9 +77,11 @@ public struct TestInstruction: Codable, Sendable, Equatable {
 
     /// Translated texts of an instruction (same number of steps as the original).
     public struct Translation: Codable, Sendable, Equatable {
-    enum CodingKeys: String, CodingKey { case name, measuringRange, uncertain, safety, care, steps }
+    enum CodingKeys: String, CodingKey { case name, measuringRange, source, uncertain, safety, care, steps }
         public var name: String?
         public var measuringRange: String?
+        /// Only for a source in words („Beipackzettel …“); a web address needs none (since 2026-12-29).
+        public var source: String?
         public var uncertain: String?
         public var safety: String?
         public var care: String?
@@ -242,10 +244,19 @@ extension Store {
                     if repairFactors, t.inputFactor == nil, t.parameter == v.parameter, let factor = v.inputFactor, !(0.1...10).contains(factor) {
                         t.inputFactor = factor; t.inputUnit = v.inputUnit; updated += 1
                     }
+                    // the source has translations since 2026-12-29: added to existing ones as long as the source is the template's; an
+                    // instruction based on the template without them stays up to date with it
+                    if let vu = v.translations, old.source == v.source, var u = t.translations {
+                        for (language, x) in vu where u[language] != nil && u[language]?.source == nil { u[language]?.source = x.source }
+                        if u != t.translations { t.translations = u; updated += 1 }
+                        var before = v
+                        before.translations = vu.mapValues { var x = $0; x.source = nil; return x }
+                        if t.templateBase == Self.templateHash(before) { t.templateBase = Self.templateHash(v) }
+                    }
                     if let vu = v.translations, old.steps.map(\.text) == v.steps.map(\.text), old.name == v.name {
-                        var u = old.translations ?? [:]
+                        var u = t.translations ?? [:]
                         for (language, x) in vu where u[language] == nil && x.steps.count == old.steps.count { u[language] = x }
-                        if u != (old.translations ?? [:]) { t.translations = u; updated += 1 }
+                        if u != (t.translations ?? [:]) { t.translations = u; updated += 1 }
                     }
                     if t != old { try saveTestInstruction(t) }
                     continue

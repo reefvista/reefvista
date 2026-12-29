@@ -47,6 +47,7 @@ function testTranslation(t) {
 }
 const testName = t => testTranslation(t)?.name || t.name;
 const testRange = t => { const u = testTranslation(t); return u ? (u.measuringRange ?? t.measuringRange) : t.measuringRange; };
+const testSource = t => testTranslation(t)?.source || t.source;
 const testUncertain = t => { const u = testTranslation(t); return u ? (u.uncertain ?? t.uncertain) : t.uncertain; };
 const testCare = t => { const u = testTranslation(t); return u ? (u.care ?? t.care) : t.care; };
 const testSafety = t => { const u = testTranslation(t); return u ? (u.safety ?? t.safety) : t.safety; };
@@ -1041,7 +1042,7 @@ const TEXTS = {
   'testEditor.measuringRange': ["Messbereich", "Campo di misura", "Measuring range"],
   'testEditor.colourBefore': ["Farbe vorher", "Colore prima", "Colour before"],
   'testEditor.colourAfter': ["Farbe nachher", "Colore dopo", "Colour after"],
-  'testEditor.sourceLink': ["Quelle (Link)", "Fonte (link)", "Source (link)"],
+  'testEditor.sourceLink': ["Quelle (Link oder Beipackzettel)", "Fonte (link o foglietto)", "Source (link or leaflet)"],
   'testEditor.sampleColoursHint': ["Farben der Probe vor und nach der Reaktion für die Piktogramme (Annäherung, nicht maßgeblich).", "Colori del campione prima e dopo la reazione per i pittogrammi (approssimativi, non vincolanti).", "Sample colours before and after the reaction for the pictograms (approximate, not authoritative)."],
   'testEditor.steps': ["Schritte", "Passaggi", "Steps"],
   'testEditor.stepsGermanOnly': ["Schritte hinzufügen, löschen oder umsortieren geht nur auf Deutsch (Einstellungen → Sprache).", "Aggiungere, eliminare o riordinare i passaggi è possibile solo in tedesco (Impostazioni → Lingua).", "Steps can only be added, deleted or reordered in German (Settings → Language)."],

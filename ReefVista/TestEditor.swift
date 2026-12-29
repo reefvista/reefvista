@@ -58,6 +58,8 @@ struct TestEditor: View {
     }
 
     private var new: Bool { original == nil }
+    /// The source is given in words (package leaflet) and therefore translated; a web address applies to all languages.
+    private var translatedSource: Bool { t.source.map { !$0.isEmpty && !$0.contains("://") } ?? false }
     /// The translation is being edited (not for new tests: there is no German original yet).
     private var translate: Bool { Language.current != .de && !new }
 
@@ -158,7 +160,14 @@ struct TestEditor: View {
             }
         }
         Row(tr("testEditor.sourceLink")) {
-            TextField("https://…", text: Binding(get: { t.source ?? "" }, set: { t.source = $0.isEmpty ? nil : $0 })).labelsHidden().scaledFrame(420, nil).disabled(translate)
+            if translate, translatedSource {
+                VStack(alignment: .trailing, spacing: 2) {
+                    TextField(tr("testEditor.sourceLink"), text: textBinding(\.source, \.source)).labelsHidden().scaledFrame(420, nil)
+                    original(t.source)
+                }
+            } else {
+                TextField("https://…", text: Binding(get: { t.source ?? "" }, set: { t.source = $0.isEmpty ? nil : $0 })).labelsHidden().scaledFrame(420, nil).disabled(translate)
+            }
         }
         // Combi test: follow-up test selectable (own manufacturer first); the previous test is in its own field (like app.js)
         Row(tr("testEditor.followUpTest"), hint: tr("testEditor.followUpTestHelp")) {

@@ -354,11 +354,14 @@ struct TestRun: View {
                             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.orange.opacity(0.6), lineWidth: 1))
                         }
 
-                        if let q = t.source, let u = webURL(q) {
+                        if let q = t.displaySource, !q.isEmpty {
+                            // A web address or the printed leaflet in words
                             VStack(alignment: .leading, spacing: 4) {
-                                Link(tr("tests.source", ["url": q]), destination: u).scaledFont(.caption)
-                                Text(tr("tests.leafletAuthoritative")).scaledFont(.caption).foregroundStyle(.secondary)
+                                Text(linkedText(tr("tests.source", ["source": q])))
+                                Text(tr("tests.leafletAuthoritative"))
                             }
+                            .scaledFont(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     .padding(20)

@@ -350,9 +350,11 @@ nonisolated struct TestInstruction: Codable, Sendable, Identifiable, Hashable {
     var templateUpdated: Bool?
 
     nonisolated struct Translation: Codable, Sendable, Hashable {
-    enum CodingKeys: String, CodingKey { case name, measuringRange, uncertain, safety, care, steps }
+    enum CodingKeys: String, CodingKey { case name, measuringRange, source, uncertain, safety, care, steps }
         var name: String?
         var measuringRange: String?
+        /// Only for a source in words (package leaflet); a web address needs none.
+        var source: String?
         var uncertain: String?
         var safety: String?
         var care: String?
@@ -367,6 +369,7 @@ nonisolated struct TestInstruction: Codable, Sendable, Identifiable, Hashable {
     /// Texts in the app language, otherwise German.
     var displayName: String { translation?.name ?? name }
     var displayMeasuringRange: String? { translation.map { $0.measuringRange ?? measuringRange } ?? measuringRange }
+    var displaySource: String? { translation?.source ?? source }
     var displayUncertain: String? { translation.map { $0.uncertain ?? uncertain } ?? uncertain }
     var displayCare: String? { translation.map { $0.care ?? care } ?? care }
     var displaySafety: String? { translation.map { $0.safety ?? safety } ?? safety }
