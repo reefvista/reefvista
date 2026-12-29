@@ -1087,6 +1087,7 @@ nonisolated let texts: [String: [String]] = [
     "tests.startTimer": ["⏱ Timer {duration} starten", "⏱ Avvia timer {duration}", "⏱ Start {duration} timer"],
     "tests.resultQueued": ["{value} vorgemerkt; wird gesendet, sobald der Server erreichbar ist.", "{value} in attesa; verrà inviato appena il server sarà raggiungibile.", "{value} queued; will be sent as soon as the server is reachable."],
     "tests.resultSaved": ["{value} gespeichert.", "{value} salvato.", "{value} saved."],
+    "tests.openTest": ["Test öffnen", "Apri il test", "Open the test"],
     "tests.timeUp": ["Zeit abgelaufen", "Tempo scaduto", "Time’s up"],
     "tests.resume": ["Weiter", "Riprendi", "Resume"],
     "tests.pause": ["Pause", "Pausa", "Pause"],

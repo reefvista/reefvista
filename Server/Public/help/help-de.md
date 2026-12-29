@@ -196,6 +196,7 @@ Unter **Tests** führt dich ReefVista Schritt für Schritt durch die Wassertests
 - Oben steht ein Kartenstreifen wie auf dem Beipackzettel: je Schritt ein Bild mit der wichtigsten Angabe. Tippe auf eine Kachel, um den Schritt abzuhaken; hat er eine Wartezeit, startet der **Timer**.
 - Darunter stehen die Schritte ausführlich. Reagenzien sind hervorgehoben wie auf der Flasche.
 - Der Timer meldet sich mit einem Ton. Den Ton wählst du unter **Einstellungen → Timer**, in der Mac-App im Einstellungsfenster (⌘,). Solange ein Test offen ist, bleibt der Bildschirm an.
+- Während ein Timer läuft, kannst du einen anderen Test beginnen, zum Beispiel Phosphat, solange Nitrat wartet: **Jeder Test hat seinen eigenen Timer**, und jede Zeile der Timer-Leiste nennt Wert, Test und Schritt. Tippe auf den Namen, um zu diesem Test zu wechseln. Innerhalb eines Tests läuft immer nur ein Timer; ein neuer ersetzt ihn.
 - Ist der letzte Schritt erledigt, springt die App zum **Ergebnis**.
 
 ## Ergebnis übernehmen

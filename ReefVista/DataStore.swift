@@ -205,7 +205,7 @@ final class DataStore {
     /// Measurement currently being edited in the form (`Measurement(time:)` without ID = new).
     var entryForm: MeasurementRecord?
 
-    let timer = TestTimer()
+    let timers = TestTimers()
 
     /// Start view, e.g. `open ReefVista.app --args -start history -startParameter kh` (for checking the views).
     init() {

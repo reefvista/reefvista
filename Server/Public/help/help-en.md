@@ -194,6 +194,7 @@ Under **Tests** ReefVista guides you step by step through the water tests of man
 - At the top is a strip of cards like on the leaflet: one picture per step with its key detail. Tap a card to tick off the step; if it has a waiting time, the **timer** starts.
 - Below are the steps in full. Reagents are highlighted like on the bottle.
 - The timer sounds an alarm. You choose the sound under **Settings → Timer**, in the Mac app in the settings window (⌘,). While a test is open the screen stays on.
+- While a timer runs you can start another test, for example phosphate while nitrate is waiting: **each test has its own timer**, and every row of the timer bar names the value, the test and the step. Tap the name to switch to that test. Within one test there is only ever one timer; a new one replaces it.
 - When the last step is done, the app jumps to the **Result**.
 
 ## Saving the result
