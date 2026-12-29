@@ -14,8 +14,7 @@ a web app for any browser (iPhone and iPad via “Add to Home Screen”), a nati
 runs on Linux, as a Docker container (NAS, Raspberry Pi) and as a [Home Assistant app](https://github.com/reefvista/home-assistant-addon). The user interface is available in German,
 Italian and English.
 
-> **Public beta:** ReefVista 2026.12.0 is a public beta (pre-release). It is in daily use, but details may still change before the
-> release at the end of December. Please report problems or wishes as an [issue](https://github.com/reefvista/reefvista/issues).
+Problems and wishes are welcome as an [issue](https://github.com/reefvista/reefvista/issues).
 
 <p align="center">
   <picture>

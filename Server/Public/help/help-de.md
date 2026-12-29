@@ -395,68 +395,28 @@ Italienisch und Englisch sind teils maschinell übersetzt. Melde den Fehler gern
 
 Was sich von Version zu Version geändert hat, die neueste oben. Nach einem Update weist dich die App einmal auf diese Seite hin.
 
-## 2026.12.0 Beta 10
+## 2026.12.0
 
-Vor der fertigen Version haben wir den ganzen Code noch einmal durchgesehen. Diese Beta behebt vor allem, was dabei aufgefallen ist.
+Die erste fertige Version nach der öffentlichen Beta.
 
-> **Bitte prüfen:** Hast du eine dieser Testanleitungen bearbeitet oder als geprüft markiert: Kupfer (Salifert, Hanna, JBL, Elos), Eisen (Red Sea, JBL), Calcium oder Kalium von JBL? Dann wurden Ergebnisse seitdem 20- bis 1000-mal zu niedrig gespeichert. Die Umrechnung kommt mit diesem Update von selbst zurück, schon gespeicherte Werte ändern sich nicht: Korrigiere sie bitte in den Messungen.
+### Seit der letzten Beta
+- **Mehrere Timer gleichzeitig:** Während Nitrat wartet, kannst du schon Phosphat messen. Jeder Test hat seinen eigenen Timer, und jede Zeile nennt Wert, Test und Schritt.
+- **Timer schon ab 20 Sekunden**, zum Beispiel für das Schwenken beim Kalium-Test von Salifert.
+- **Quelle der Wassertests** jetzt auch in der Mac-App und in allen drei Sprachen.
 
-- **Dosierrechner:** Zusatzmittel und Korrekturen neben einer laufenden Dosierung bleiben innerhalb der Tageshöchstmenge des Herstellers. „Tagesdosis aus Verbrauch“ rechnet nur noch mit Messungen des gewählten Werts.
-- **Lösung ansetzen:** Kleine Mengen bekommen passendes Startwasser und genaue Grammangaben (0,14 g statt 0,1 g).
-- **Salzrechner:** Er übernimmt wieder neuere Messungen und rechnet nach einem Beckenwechsel sofort neu.
-- **Mehrere Geräte:** Ein Testergebnis überschreibt keine Werte mehr, die du gerade auf einem anderen Gerät eingetragen hast. Doppeltes Tippen speichert nicht mehr doppelt.
-- **Export und Import:** Einträge derselben Minute gehen nicht mehr verloren, amerikanische Datumsangaben werden einheitlich gelesen, NO₃-N und PO₄-P umgerechnet.
-- **Mac-App:** Auch die Tage einer Zusatzmittel-Korrektur kommen in Kalender oder Erinnerungen, und der Mac schläft während eines Test-Timers nicht ein.
-- **Updates:** Startet eine neue Version nicht oder bricht das Kopieren ab, kommt die alte samt Datenbank zurück.
-- Einheiten wie Tropfen erscheinen überall in der App-Sprache; dazu viele kleinere Korrekturen.
+> **Kommst du von Beta 9 oder älter?** Hast du dort eine dieser Testanleitungen bearbeitet oder als geprüft markiert: Kupfer (Salifert, Hanna, JBL, Elos), Eisen (Red Sea, JBL), Calcium oder Kalium von JBL? Dann wurden Ergebnisse 20- bis 1000-mal zu niedrig gespeichert. Die Umrechnung kommt von selbst zurück, schon gespeicherte Werte ändern sich nicht: Korrigiere sie bitte in den Messungen.
 
-## 2026.12.0 Beta 9
-
-- **Termine in der Mac-App:** Wasserwechsel (als Serie) und die Tage einer Korrektur aus dem Dosierrechner direkt in die Erinnerungen (zum Abhaken) oder in einen Kalender deiner Wahl; „Aktualisieren …“ ersetzt die Serie.
-- **Termine in der Web-App:** „Zum Kalender hinzufügen …“ liefert eine Kalenderdatei; auf iPhone und iPad gleich mit „Alle hinzufügen“.
-- **Kalender per CalDAV:** Unter Einstellungen verbindest du iCloud, Nextcloud, Fastmail oder einen anderen CalDAV-Dienst. Der Server trägt die Termine dann selbst ein und hält sie aktuell, auch wenn kein Gerät läuft.
-- **Menü nach deinem Geschmack:** Reihenfolge und Sichtbarkeit der Bereiche je Gerät ändern – in der Web-App unter Einstellungen → Menü (am Computer auch per Ziehen), in der Mac-App per Ziehen und Rechtsklick in der Seitenleiste. Auf dem iPhone wählst du die vier Bereiche der unteren Leiste, die übrigen stehen unter „Weitere Bereiche“.
-- **Verlauf** jetzt auch in der Seitenleiste der Web-App.
-- **Nach Updates suchen** im App-Menü der Mac-App.
-- Hinweise und Beckenauswahl der Web-App über die volle Breite; das Update per Knopf startet den Server zuverlässiger neu.
-
-## 2026.12.0 Beta 8
-
-- **Favoriten im Dosierrechner:** Mit dem Stern neben dem Mittel markierst du Favoriten; sie stehen als Ordner oben in der Auswahl, auf allen Geräten.
-- **Suche in der Mittelauswahl:** In der Web-App ein Suchfeld im Menü, in der Mac-App „Suchen …“ oder ⌘F.
-- Der Dosierrechner merkt sich die **Form je Mittel**, und die Werte im **Frischwasser** folgen dem Wasserwechsel-Salz (eine Nachkommastelle). Die Mittelnamen kommen ohne Form aus.
-- **Becken auflösen:** Ein Becken, das es nicht mehr gibt, markierst du mit dem Tag der Auflösung. Es bleibt lesbar, steht in der Auswahl hinten und lässt sich nicht mehr ändern; Verlauf und Diagramme enden an diesem Tag.
-- **Zwei Werte im Verlauf vergleichen:** feste Paare oder freie Auswahl, jeder Wert mit eigener Achse und Zielbereich, oder beide als Lage im Zielbereich.
-- **Neuigkeiten** wie diese Seite, mit einem Hinweis nach jedem Update, und Links zu reefvista.com und zum Quellcode.
-- **Neue Version oben in der App:** Findet die Update-Prüfung eine neuere Version, steht sie oben über dem Inhalt – mit „Jetzt installieren“, wenn dein Server sich selbst aktualisieren kann.
-- Werte, die du auf einem anderen Gerät einträgst, erscheinen, sobald du zur App zurückkehrst.
-
-## 2026.12.0 Beta 7
-
-- **Einstellungen übersichtlicher:** Jeder Abschnitt lässt sich auf- und zuklappen.
-- **Laufende Dosierung:** Die Mittel sind in der Übersicht hervorgehoben; ein Klick darauf öffnet die Dosierung in den Einstellungen.
-- **Sicherungen:** Wie viele tägliche und manuelle Sicherungen bleiben, stellst du jetzt in der App ein (mindestens 7).
-- **Wassertests:** Elf Testkits von Elos sind dazugekommen; sechs Salifert-Anleitungen sind mit den gedruckten Beipackzetteln abgeglichen.
-- **Freiwillige anonyme Nutzungsstatistik:** ab Werk aus; eingeschaltet meldet der Server etwa einmal pro Woche nur, welche Bereiche genutzt werden – nie Messwerte, Namen oder Adressen.
-- **Home Assistant:** Das Add-on heißt dort jetzt „App“ und lässt sich mit einem Klick installieren.
-
-## 2026.12.0 Beta 6
-
-- **Neue Versionen:** Eine freiwillige Update-Prüfung (ab Werk aus) sagt dir, wenn eine neuere Version erschienen ist.
-- **Jetzt installieren:** Ein mit `install.sh` installierter Server lässt sich direkt aus der App aktualisieren; er sichert vorher die Datenbank und kehrt zurück, wenn die neue Version nicht startet.
-- **Signierte Releases:** Jede Datei eines Releases ist signiert; der Server prüft die Signatur vor dem Update.
-- Die Version steht mit ihrer Beta-Stufe in Web- und Mac-App.
-- ATI-Analysen verweisen auf die Seite deines Kontos statt auf den Freigabelink.
-
-## 2026.12.0 Beta 5
-
-- **ICP-Analysen in der Messungsliste:** Analysen erscheinen zwischen den Messungen und lassen sich mit den eigenen Heimtests vergleichen.
-- ICP-Analysen lassen sich von Hand mit einer eigenen Messung verknüpfen.
-- **ATI-Labor:** Analysen von ATI lassen sich importieren.
-- Die Home-Assistant-App liegt in einem eigenen Repository und meldet sich bei der ReefVista-Integration.
-
-## 2026.12.0 Beta 4
-
-Die erste öffentliche Beta: Wasserwerte mit Verlauf und Zielbereichen, ICP-Analysen, Dosierrechner für Calcium, Magnesium und KH, Zusatzmittel, Salzrechner, Wassertests Schritt für Schritt, Export und Import, Hilfe und ein MCP-Zugang für KI-Agenten – als Web-App, Mac-App, Docker-Image und Home-Assistant-App.
+### Während der Beta dazugekommen
+- **ICP-Analysen:** Import von ATI zusätzlich zu Fauna Marin und Tropic Marin. Analysen stehen in der Messungsliste und lassen sich mit den eigenen Heimtests vergleichen.
+- **Dosierrechner:** Favoriten, Suche in der Mittelauswahl, und die Form je Mittel bleibt gemerkt. Die Höchstmengen der Hersteller werden in mehr Fällen eingehalten, kleine Ansätze sind genauer.
+- **Verlauf:** zwei Werte miteinander vergleichen.
+- **Becken auflösen:** Ein Becken, das es nicht mehr gibt, bleibt lesbar, ändert sich aber nicht mehr.
+- **Termine:** Wasserwechsel und die Tage einer Korrektur in Kalender oder Erinnerungen – in der Mac-App direkt, in der Web-App als Kalenderdatei oder vom Server selbst per CalDAV.
+- **Eigenes Menü:** Reihenfolge und Sichtbarkeit der Bereiche je Gerät. In den Einstellungen lässt sich jeder Abschnitt zuklappen.
+- **Updates:** freiwillige Update-Prüfung, signierte Releases und „Jetzt installieren“ aus der App. Startet eine neue Version nicht, kommt die alte samt Datenbank zurück.
+- **Mehrere Geräte:** Werte von einem anderen Gerät erscheinen, sobald du zur App zurückkehrst, und Geräte überschreiben sich nicht mehr gegenseitig.
+- **Wassertests:** elf Testkits von Elos.
+- **Home Assistant:** Das Add-on heißt jetzt „App“, lässt sich mit einem Klick installieren und meldet sich bei der ReefVista-Integration.
+- **Freiwillige anonyme Nutzungsstatistik**, ab Werk aus: nie Messwerte, Namen oder Adressen.
 
 Ältere Versionen und alle technischen Änderungen findest du in der [Liste der Releases auf GitHub](https://github.com/reefvista/reefvista/releases).

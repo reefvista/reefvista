@@ -4,7 +4,7 @@
 # Access from the internet with HTTPS: docker/compose.caddy.yaml. More: docs/installation.md, section 9.
 services:
   reefvista:
-    image: ghcr.io/reefvista/reefvista:beta   # the published image (public beta; „latest“ from the release)
+    image: ghcr.io/reefvista/reefvista:latest   # the published image; „2026.12“ stays on this month's version, „beta“ also gets pre-releases
     # build: .                       # or build the image from this repository instead
     container_name: reefvista
     restart: unless-stopped          # starts again after a reboot

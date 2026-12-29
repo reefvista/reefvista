@@ -23,7 +23,7 @@ server adds new ones at start; instructions a user edited or marked as checked a
 6. **Translations:** `translations.it` and `translations.en` with `name`, `measuringRange`, `uncertain`, `safety`, `care`, `source`
    (only when it is a leaflet in words, not a link) and `steps` (same count and order as the German steps; machine translation is fine). Italian addresses the user with “tu”.
 7. **Check it:** start a test server with invented data
-   (`cd Server && swift run reefserver serve --host 127.0.0.1 --port 8586 --db /tmp/test.sqlite --web Public --templates Data/test-instructions.json`)
+   (`cd Server && swift run reefserver serve --host 127.0.0.1 --port 8586 --db /tmp/test.sqlite --web Public --data Data`)
    and open `http://127.0.0.1:8586/#test/<id>` in German, Italian and English. Pictogram, key detail above it and reagent label
    below it are derived from the German text; if one is wrong, rephrase the step or set `pictogram`, `short` (≤ 14 characters) or
    `reagent` (`-` = none) on the step. `sample` sets the sample color after a step (`start`, `end`, `colorless`, `same`, `#rrggbb`).

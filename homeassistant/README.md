@@ -24,9 +24,9 @@ address already filled in.
 
 More in the app's documentation: [reefvista/DOCS.md](reefvista/DOCS.md) (also shown in Home Assistant).
 
-## Public beta
+## Problems and wishes
 
-ReefVista 2026.12.0 is a public beta. Please report problems or wishes in the
+Please report them in the
 [ReefVista repository](https://github.com/reefvista/reefvista/issues).
 
 ## About this repository

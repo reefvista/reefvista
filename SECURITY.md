@@ -19,7 +19,7 @@ corrected in a new version and then published, with your name if you like. Pleas
 
 ## Supported versions
 
-Only the newest version gets corrections. During the beta that is the newest beta. Older versions are not corrected; please update.
+Only the newest version gets corrections. Older versions are not corrected; please update.
 
 ## What belongs here
 

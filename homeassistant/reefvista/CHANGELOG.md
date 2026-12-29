@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.0
+
+The first final version after the public beta.
+
+- **Several test timers at once:** while nitrate is waiting you can already measure phosphate. Each test has its own timer, and every
+  row names the value, the test and the step. Timers start from 20 seconds of waiting time.
+- **Source of the water tests** in all three languages.
+- **Coming from beta 9 or earlier:** please read the note on water tests under 2026.12.0-beta.10.
+- The app is no longer marked as experimental.
+
 ## 2026.12.0-beta.10
 
 A full code review before the release; this version mainly corrects what it found.

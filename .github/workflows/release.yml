@@ -195,8 +195,7 @@ jobs:
     needs: [version, tests]
     runs-on: macos-26
     timeout-minutes: 60
-    # the runner may lack the Xcode the project needs: then the release goes out without the ZIP (build it locally and upload it)
-    continue-on-error: true
+    # no release without the Mac files: the update button of macOS servers needs the archive. After a failure run the failed jobs again
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build the ZIP
@@ -261,7 +260,7 @@ jobs:
           awk -v h="## $BASE" '$0 == h {on=1; next} /^## / && on {exit} on' CHANGELOG.md > notes.md
           {
             echo
-            echo "**Docker:** \`ghcr.io/$OWNER/reefvista:$VERSION\` · **Home Assistant add-on:** \`ghcr.io/$OWNER/reefvista-addon:$VERSION\`"
+            echo "**Docker:** \`ghcr.io/$OWNER/reefvista:$VERSION\` · **Home Assistant app:** \`ghcr.io/$OWNER/reefvista-addon:$VERSION\`"
           } >> notes.md
           flags=(); [[ "$PRERELEASE" == true ]] && flags+=(--prerelease)
           gh release create "$TAG" --title "ReefVista $VERSION" --notes-file notes.md --verify-tag "${flags[@]}" dist/*

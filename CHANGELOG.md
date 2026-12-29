@@ -5,14 +5,22 @@ the text of its GitHub release.
 
 ## 2026.12.0
 
-First release with ready-made packages, published first as the public beta `2026.12.0-beta.4` (pre-release; Docker images under
-the tag `beta`). The final 2026.12.0 follows at the end of December.
+First release, after the public beta from 6 December 2026.
+
+New since 2026.12.0-beta.10:
+
+- **Several test timers at once:** each water test has its own timer, so phosphate can be measured while nitrate develops. Every row
+  names the value, the test and the step and opens the test. Timers start from 20 seconds of waiting time (before: 30).
+- **Source of the water tests** in the Mac app too, and in German, Italian and English.
+- `ghcr.io/reefvista/reefvista:latest` is the image of the newest release.
+
+All of 2026.12.0:
 
 - **Server for Linux** as an archive without Swift (amd64 and arm64), with `install.sh` for a systemd user service.
 - **Server for macOS** as an archive without Xcode (Apple chips and Intel), with `install.sh` for a LaunchAgent.
 - **Mac app** as a ZIP (Apple chips and Intel); not notarized, macOS opens it after “Open Anyway”.
 - **Docker image** `ghcr.io/reefvista/reefvista` (amd64 and arm64), data in `/data`, daily backups, health check.
-- **Home Assistant add-on** in the sidebar through ingress, without a second login.
+- **Home Assistant app** in the sidebar through ingress, without a second login.
 - Water values with history against target ranges, ICP lab analyses, dosing calculator for calcium, magnesium and KH, additives,
   salt calculator, water tests step by step, export and import (CSV, Excel, XML, JSON), read-only MCP server for AI agents.
 - Every default target range names its source; values just outside their range appear in gold.
@@ -58,10 +66,14 @@ the tag `beta`). The final 2026.12.0 follows at the end of December.
 - **ICP analyses** from Fauna Marin, Tropic Marin and ATI (share link or the labs' CSV export). Every imported analysis is a row
   of its own in the measurement list; linked to your own measurement of the same sample, it shows your home tests beside the lab
   values with their deviation. The ATI report button leads to the analysis in your ATI account, also after the share link is gone.
-
-- **Code review before the release** (beta 10): manufacturer limits are held in more cases, small batches get the right amounts,
+- **Code review before the release:** manufacturer limits are held in more cases, small batches get the right amounts,
   devices no longer overwrite each other's values, imports keep every entry, and a failed update brings the previous version back
   with its database.
+
+### Upgrading from a beta with Docker
+
+A `compose.yaml` from the beta names the image `ghcr.io/reefvista/reefvista:beta`. It gets this release too, and later every
+pre-release. For releases only, change it to `ghcr.io/reefvista/reefvista:latest`, then `docker compose pull && docker compose up -d`.
 
 ### Upgrading from 2026.12.0-beta.9 or earlier
 

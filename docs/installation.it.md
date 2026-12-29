@@ -33,7 +33,7 @@ Mac di sviluppo e copiato sul server via SSH. Facoltativamente un reverse proxy 
 ### 3.1 Provarlo in locale
 
 ```bash
-cd Server && swift run reefserver serve --host 127.0.0.1 --port 8586 --db /tmp/test.sqlite --web Public --templates Data/test-instructions.json --salts Data/salts.json --dosing-profiles Data/dosing-profiles.json
+cd Server && swift run reefserver serve --host 127.0.0.1 --port 8586 --db /tmp/test.sqlite --web Public --data Data
 ```
 
 Poi apri `http://127.0.0.1:8586` nel browser. Un nuovo database parte con una vasca («La mia vasca», 100 l), un catalogo di sali,
@@ -43,10 +43,12 @@ Riga di comando di `reefserver`:
 
 | Comando | Scopo |
 |---|---|
-| `reefserver serve [--host 0.0.0.0] [--port 8585] [--db PERCORSO] [--web CARTELLA] [--templates FILE] [--salts FILE] [--dosing-profiles FILE]` | Avvia il server. Valori predefiniti: database `~/Library/Application Support/ReefVista/reefvista.sqlite`, web app e cataloghi da `Public/` e `Data/` accanto al programma. |
+| `reefserver serve [--host 0.0.0.0] [--port 8585] [--db PERCORSO] [--web CARTELLA] [--data CARTELLA] [--backup-dir CARTELLA]` | Avvia il server. Valori predefiniti: database `~/Library/Application Support/ReefVista/reefvista.sqlite`, web app e cataloghi da `Public/` e `Data/` accanto al programma. Tutte le opzioni: 3.5. |
 | `reefserver user NOME [--db PERCORSO]` | Crea un utente o imposta una nuova password per l'accesso (chiude tutte le sessioni dell'utente). Il primo account nasce di solito nella prima configurazione (3.3), su un server in Internet con questo comando. |
 | `reefserver import [--output seed.json] [--copy CARTELLA] [--tank NOME]` | Converte un database di AquaCalculator (copia) in un file seed (metodo più vecchio, vedi 3.6). |
 | `reefserver load seed.json [--db PERCORSO]` | Carica un file seed. |
+| `reefserver backup [--db PERCORSO] [--to CARTELLA] [--keep 30]` | Esegue subito un backup del database (3.5). |
+| `reefserver verify FILE` | Verifica la firma di un file di release scaricato (3.9). |
 | `reefserver version` | Mostra la versione del server e la sua versione dell'API. |
 
 ### 3.2 Distribuire sul server
@@ -282,7 +284,7 @@ tar -xzf reefvista-server-*-macos.tar.gz
 cd reefvista-server-*-macos && ./install.sh
 ```
 
-**Firma:** ogni file di una release ha anche una firma `.sig` (da 2026.12.0 Beta 6). Se ReefVista è già installato, verifica un nuovo archivio prima di estrarlo; il programma installato conosce la chiave del progetto:
+**Firma:** ogni file di una release ha anche una firma `.sig`. Se ReefVista è già installato, verifica un nuovo archivio prima di estrarlo; il programma installato conosce la chiave del progetto:
 
 ```bash
 ~/.local/opt/reefvista/reefserver verify reefvista-server-*-macos.tar.gz
@@ -495,7 +497,7 @@ Il server risponde sempre in JSON (nessun flusso di eventi); `GET /mcp` restitui
 Un secondo checkout del repository può girare con un proprio database senza toccare i dati veri:
 
 ```bash
-cd Server && swift run reefserver serve --host 127.0.0.1 --port 8586 --db /tmp/reefvista-test.sqlite --web Public --templates Data/test-instructions.json --salts Data/salts.json --dosing-profiles Data/dosing-profiles.json
+cd Server && swift run reefserver serve --host 127.0.0.1 --port 8586 --db /tmp/reefvista-test.sqlite --web Public --data Data
 ```
 
 Web app: `http://127.0.0.1:8586` (solo su questo Mac). Una build di debug dell'app per Mac si collega con il parametro di avvio
@@ -547,7 +549,7 @@ cd reefvista-server-<versione>-linux-<arch>
 ./install.sh --port 8585
 ```
 
-**Firma:** ogni file di una release ha anche una firma `.sig` (da 2026.12.0 Beta 6). Se ReefVista è già installato, verifica un nuovo archivio prima di estrarlo; il programma installato conosce la chiave del progetto:
+**Firma:** ogni file di una release ha anche una firma `.sig`. Se ReefVista è già installato, verifica un nuovo archivio prima di estrarlo; il programma installato conosce la chiave del progetto:
 
 ```bash
 ~/.local/opt/reefvista/reefserver verify reefvista-server-*-linux-*.tar.gz
@@ -589,8 +591,8 @@ sulla distribuzione più vecchia su cui deve funzionare (usa le librerie di quel
 ## 9. Docker (NAS, Raspberry Pi, qualsiasi server; Windows e Mac con Docker Desktop)
 
 Il server funziona anche come container (`linux/amd64` e `linux/arm64`). L'immagine contiene il programma, la web app e i cataloghi; il
-database e i backup stanno nel volume `/data`. L'immagine è pubblicata come `ghcr.io/reefvista/reefvista` (`:beta` durante la beta
-pubblica, `:latest` dal rilascio). Ti basta `compose.yaml` in una cartella vuota (Docker o uno strumento compatibile, ad es.
+database e i backup stanno nel volume `/data`. L'immagine è pubblicata come `ghcr.io/reefvista/reefvista` (`:latest`: la release
+più recente, `:2026.12`: la più recente di quel mese, `:beta`: anche le versioni preliminari). Ti basta `compose.yaml` in una cartella vuota (Docker o uno strumento compatibile, ad es.
 Docker Desktop, OrbStack, Podman):
 
 ```bash
@@ -615,7 +617,8 @@ container: `docker compose exec reefvista /opt/reefvista/reefserver user NOME`. 
 - **Impostazioni:** le variabili d'ambiente del 3.5 (ad es. `REEFVISTA_BACKUP_KEEP`, `REEFVISTA_ALLOWED_HOSTS`). Cambia la porta a
   sinistra in `ports`, non `REEFVISTA_PORT` (il controllo di stato usa 8585 nel container).
 - **Aggiornare:** prima fai un backup (`docker compose exec reefvista /opt/reefvista/reefserver backup`, vedi sopra), poi `docker compose pull && docker compose up -d` (con un'immagine creata da te: `docker compose up -d --build` con una copia più recente).
-- **Aggiornare senza Compose** (avviato con `docker run`): fai un backup (`docker exec <container> /opt/reefvista/reefserver backup`), `docker pull ghcr.io/reefvista/reefvista:beta` (dalla release `:latest`), `docker stop <container> && docker rm <container>`, poi lo stesso comando `docker run` dell'installazione, con lo stesso volume per `/data`. Su un NAS (Synology Container Manager, QNAP, Unraid): scarica la nuova immagine, poi ricrea il progetto o il container; i dati restano nel volume. Con Podman scrivi `podman` invece di `docker` (`podman compose` per Compose).
+- **Passare dalla beta pubblica:** nel tuo `compose.yaml` c'è ancora l'immagine `…/reefvista:beta`. Riceve anche questa release e in seguito ogni versione preliminare. Se vuoi solo le release, cambiala in `…/reefvista:latest` e aggiorna come sopra.
+- **Aggiornare senza Compose** (avviato con `docker run`): fai un backup (`docker exec <container> /opt/reefvista/reefserver backup`), `docker pull ghcr.io/reefvista/reefvista:latest`, `docker stop <container> && docker rm <container>`, poi lo stesso comando `docker run` dell'installazione, con lo stesso volume per `/data`. Su un NAS (Synology Container Manager, QNAP, Unraid): scarica la nuova immagine, poi ricrea il progetto o il container; i dati restano nel volume. Con Podman scrivi `podman` invece di `docker` (`podman compose` per Compose).
 - **Dall'esterno con HTTPS:** `docker/compose.caddy.yaml` aggiunge Caddy con un certificato di Let's Encrypt (un dominio che punta a
   questo computer, porte 80 e 443 inoltrate): `cd docker && REEFVISTA_DOMAIN=reef.example.com docker compose -f compose.caddy.yaml up -d`.
   Lì la porta 8585 è aperta solo su questo computer (`127.0.0.1:8585:8585`), perché Docker mostra ogni visitatore come indirizzo
