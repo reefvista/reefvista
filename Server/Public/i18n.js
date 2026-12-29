@@ -930,6 +930,7 @@ const TEXTS = {
   'tests.markStepDone': ["Schritt {n} erledigt markieren", "Segna il passaggio {n} come fatto", "Mark step {n} as done"],
   'tests.startTimer': ["⏱ Timer {duration} starten", "⏱ Avvia timer {duration}", "⏱ Start {duration} timer"],
   'tests.result': ["Ergebnis", "Risultato", "Result"],
+  'tests.openTest': ["Test öffnen", "Apri il test", "Open the test"],
   'tests.startOver': ["Von vorn", "Ricomincia", "Start over"],
   'tests.readOff': ["Abgelesen", "Letto", "Read off"],
   'tests.readingHint': ["Ablesewert in {unit} eintragen: Die App rechnet ihn mit der Tabelle der Anleitung um.", "Inserire il valore letto in {unit}: l'app lo converte con la tabella delle istruzioni.", "Enter the reading in {unit}: the app converts it with the table of the instructions."],

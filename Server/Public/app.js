@@ -4260,8 +4260,9 @@ function comboTest(t) {
   return { before: S.testInstructions.find(x => x.followUpTest === t.id) || null, after: (t.followUpTest && S.testInstructions.find(x => x.id === t.followUpTest)) || null };
 }
 
+/** The test on screen, so that a timer that runs out ticks its step off there; `main` is out of the document once the view changed. */
+let OPEN_TEST = null;
 function testRun(main, id) {
-  const view = main.dataset.view = String(Date.now() + Math.random());   // this view, for a timer that ends after the view changed
   const t = S.testInstructions.find(x => x.id === decodeURIComponent(id || ''));
   if (!t) { main.innerHTML = `<h1>${T('common.test')}</h1><p class="muted">${T('common.notFound')}</p>`; return; }
   const w = valueInfo(t.parameter);
@@ -4331,22 +4332,21 @@ function testRun(main, id) {
     window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - topY, behavior: 'smooth' });
     ($('#t-reading') || $('#t-result')).focus({ preventScroll: true });   // with a conversion table the reading comes first
   };
+  OPEN_TEST = { id: t.id, main, complete };
   main.addEventListener('click', async ev => {
     const st = ev.target.closest('[data-star]');
     if (st) { await toggleFavorite(t.id); st.outerHTML = starButton(t.id); return; }
     const n = ev.target.closest('.number');
     if (n) { const i = +n.dataset.i; done.has(i) ? (done.delete(i), remember(), render()) : complete(i); return; }
-    // only this view completes the step; another view (also of the same test, opened again) only gets it remembered (code review 40)
-    const startStepTimer = i => timerStart(t.steps[i].durationSeconds, `${testName(t)} · ${T('common.stepNumber', { n: i + 1 })}`, () => { if (main.dataset.view === view && location.hash.includes(encodeURIComponent(t.id))) complete(i); else { done.add(i); remember(); } });
     const z = ev.target.closest('.timer-start');
-    if (z) { startStepTimer(+z.dataset.i); return; }
+    if (z) { timerStart(t, +z.dataset.i); return; }
     // Tile of the card strip: completes the step, or starts its timer (the step counts as done when it runs out);
     // a completed step is opened again (decision 2026-11-25, before the tile jumped to the step)
     const tile = ev.target.closest('.ts-tile');
     if (tile) {
       const i = +tile.dataset.target;
       if (done.has(i)) { done.delete(i); remember(); render(); }
-      else if ((t.steps[i].durationSeconds || 0) >= TIMER_MIN) startStepTimer(i);
+      else if ((t.steps[i].durationSeconds || 0) >= TIMER_MIN) timerStart(t, i);
       else complete(i);
       return;
     }
@@ -4938,32 +4938,50 @@ function awakeRelease() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && AWAKE.reasons.size) awakeAcquire(); });
 document.addEventListener('pointerdown', () => { if (AWAKE.reasons.size && AWAKE.video?.paused) awakeAcquire(); }, true);
 
-// Timer: keeps running across view changes in the bar at the top; end determined by timestamp (also with a throttled background).
-// The state is called UHR because T is the translation function (i18n.js).
-const TIMER = { end: 0, rest: 0, duration: 0, title: '', finished: null, tick: null, sound: null, audio: null, pause: false };
-function timerStart(secs, title, finished) {
-  timerStop();
+// Timers: keep running across view changes in the bar at the top; end determined by timestamp (also with a throttled background).
+// One per test (since 2026-12-29), so that e.g. phosphate can be measured while nitrate develops: another timer of the same test
+// replaces its own, timers of other tests keep running. Each row names its test. `list`: test ID → timer, in the order of starting.
+const TIMER = { list: new Map(), tick: null, sound: null, audio: null };
+function timerStart(t, step) {
+  timerStop(t.id);
   timerAudio();   // unlock sound within the click (iOS)
-  Object.assign(TIMER, { duration: secs, rest: secs, end: Date.now() + secs * 1000, title, finished, pause: false });
-  keepAwake('timer', true);
-  TIMER.tick = setInterval(timerTick, 250);
+  const secs = t.steps[step].durationSeconds, row = document.createElement('div');
+  const x = { test: t.id, step, row, duration: secs, rest: secs, end: Date.now() + secs * 1000, pause: false, expired: false };
+  const title = `${t.manufacturer} ${testName(t)} · ${T('common.stepNumber', { n: step + 1 })}`;
+  row.className = 'timer'; row.dataset.test = t.id;
+  row.setAttribute('role', 'timer'); row.setAttribute('aria-label', title);
+  // built once, then only the time, the bar and the pause label change: a new button four times a second swallowed clicks and the focus
+  row.innerHTML = `<a class="timer-title" href="#test/${encodeURIComponent(t.id)}" title="${T('tests.openTest')}"><span class="timer-value" style="background:${valueColor(t.parameter)}">${esc(valueInfo(t.parameter)?.short || t.parameter)}</span><span>${esc(title)}</span></a>
+    <div class="timer-clock"><div class="timer-time"></div><div class="timer-bar"><span></span></div></div>
+    <div class="timer-buttons"><button type="button" class="button" data-t="pause"></button><button type="button" class="button" data-t="add">+30 s</button><button type="button" class="button" data-t="stop">${T('common.cancel')}</button></div>`;
+  TIMER.list.set(t.id, x);
+  $('#timerbar').append(row);
   timerTick();
 }
-/** Height of the timer bar as a CSS variable, so the test bar stays below it. */
-const timerHeight = () => document.documentElement.style.setProperty('--timerheight', ($('#timerbar')?.offsetHeight || 0) + 'px');
+/** Several timers are shown smaller; the height goes into a CSS variable, so the test bar stays below them. */
+const timerHeight = () => {
+  $('#timerbar').classList.toggle('several', TIMER.list.size > 1);
+  document.documentElement.style.setProperty('--timerheight', $('#timerbar').offsetHeight + 'px');
+};
 function timerTick() {
-  if (!TIMER.pause) TIMER.rest = Math.max(0, (TIMER.end - Date.now()) / 1000);
-  const r = Math.ceil(TIMER.rest), bar = $('#timerbar');
-  if (TIMER.rest <= 0 && TIMER.tick) { clearInterval(TIMER.tick); TIMER.tick = null; timerExpired(); return; }
-  // built once, then only the time, the bar and the pause label change: a new button four times a second swallowed clicks and the focus
-  if (!$('.timer-buttons', bar)) bar.innerHTML = `<div class="timer"><div><div class="timer-title">${esc(TIMER.title)}</div>
-    <div class="timer-time"></div>
-    <div class="timer-bar"><span></span></div></div>
-    <div class="timer-buttons"><button type="button" class="button" data-t="pause"></button><button type="button" class="button" data-t="add">+30 s</button><button type="button" class="button" data-t="stop">${T('common.cancel')}</button></div></div>`;
-  $('.timer-time', bar).textContent = `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`;
-  $('.timer-bar span', bar).style.width = `${(100 * (1 - TIMER.rest / TIMER.duration)).toFixed(1)}%`;
-  const label = TIMER.pause ? T('tests.resume') : T('tests.pause'), pause = $('[data-t=pause]', bar);
-  if (pause.textContent !== label) pause.textContent = label;
+  for (const x of [...TIMER.list.values()]) {
+    if (x.expired) continue;
+    if (!x.pause) x.rest = Math.max(0, (x.end - Date.now()) / 1000);
+    if (x.rest <= 0) { timerExpired(x); continue; }
+    const r = Math.ceil(x.rest), label = x.pause ? T('tests.resume') : T('tests.pause'), pause = $('[data-t=pause]', x.row);
+    $('.timer-time', x.row).textContent = `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`;
+    $('.timer-bar span', x.row).style.width = `${(100 * (1 - x.rest / x.duration)).toFixed(1)}%`;
+    if (pause.textContent !== label) pause.textContent = label;
+  }
+  timerUpdate();
+}
+/** Clock and screen lock only as long as a timer runs or the alarm sounds. */
+function timerUpdate() {
+  const running = [...TIMER.list.values()].some(x => !x.expired);
+  if (running && !TIMER.tick) TIMER.tick = setInterval(timerTick, 250);
+  if (!running) { clearInterval(TIMER.tick); TIMER.tick = null; }
+  const awake = running || !!TIMER.sound;
+  if (awake !== AWAKE.reasons.has('timer')) keepAwake('timer', awake);
   timerHeight();
 }
 /** Audio context for the timer sound; created or resumed within a click (iOS only allows sound after a user action).
@@ -5009,30 +5027,38 @@ function beep() {
   playTimerSound();
   try { navigator.vibrate?.([300, 150, 300, 150, 300]); } catch { }
 }
-function timerExpired() {
-  // the alarm first: an error in the callback of a view that is gone must not keep it silent (code review 40)
+function timerExpired(x) {
+  x.expired = true;
+  // the alarm first: an error in the view must not keep it silent (code review 40). One alarm for all timers, it starts anew with each
   beep(); let n = 0;
+  clearInterval(TIMER.sound);
   TIMER.sound = setInterval(() => {
     // repeat at most 40 s; then the screen may turn off again (code review 48)
-    if (++n >= 10) { clearInterval(TIMER.sound); TIMER.sound = null; keepAwake('timer', false); }
+    if (++n >= 10) timerSilent();
     beep();
   }, 4000);
-  try { TIMER.finished?.(); } catch { }
-  $('#timerbar').innerHTML = `<div class="timer expired"><div><div class="timer-title">${esc(TIMER.title)}</div><div class="timer-time">${T('tests.timeUp')}</div></div>
-    <div class="timer-buttons"><button type="button" class="button primary" data-t="stop">OK</button></div></div>`;
-  timerHeight();
+  x.row.classList.add('expired');
+  $('.timer-clock', x.row).innerHTML = `<div class="timer-time">${T('tests.timeUp')}</div>`;
+  $('.timer-buttons', x.row).innerHTML = '<button type="button" class="button primary" data-t="stop">OK</button>';
+  // the step counts as done: on screen if its test is open, otherwise in the remembered steps of the test
+  try {
+    if (OPEN_TEST?.id === x.test && OPEN_TEST.main.isConnected) OPEN_TEST.complete(x.step);
+    else save('test.' + x.test, [...new Set([...(loadLocal('test.' + x.test) || []), x.step])]);
+  } catch { }
 }
-function timerStop() {
-  clearInterval(TIMER.tick); clearInterval(TIMER.sound); TIMER.tick = TIMER.sound = null;
-  keepAwake('timer', false);
-  $('#timerbar').innerHTML = '';
-  timerHeight();
+function timerSilent() { clearInterval(TIMER.sound); TIMER.sound = null; timerUpdate(); }
+/** Ends the timer of a test; the alarm stops with the last expired one. */
+function timerStop(test) {
+  const x = TIMER.list.get(test); if (!x) return;
+  TIMER.list.delete(test); x.row.remove();
+  if (![...TIMER.list.values()].some(y => y.expired)) timerSilent(); else timerUpdate();
 }
 document.addEventListener('click', ev => {
-  const b = ev.target.closest('#timerbar [data-t]'); if (!b) return;
-  if (b.dataset.t === 'stop') timerStop();
-  if (b.dataset.t === 'add') { TIMER.end += 30000; TIMER.duration += 30; if (TIMER.pause) TIMER.rest += 30; timerTick(); }
-  if (b.dataset.t === 'pause') { if (TIMER.pause) { TIMER.pause = false; TIMER.end = Date.now() + TIMER.rest * 1000; } else { TIMER.pause = true; } timerTick(); }
+  const b = ev.target.closest('#timerbar [data-t]'), x = b && TIMER.list.get(b.closest('.timer').dataset.test); if (!x) return;
+  if (b.dataset.t === 'stop') { timerStop(x.test); return; }
+  if (b.dataset.t === 'add') { x.end += 30000; x.duration += 30; if (x.pause) x.rest += 30; }
+  if (b.dataset.t === 'pause') { x.pause = !x.pause; if (!x.pause) x.end = Date.now() + x.rest * 1000; }
+  timerTick();
 });
 
 function testEditor(main, id) {

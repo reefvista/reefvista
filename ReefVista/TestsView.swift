@@ -15,7 +15,7 @@ struct TestsArea: View {
         NavigationStack(path: $dataStore.testPages) {
             TestList()
                 .navigationDestination(for: Page.self) { page in
-                    if case .test(let id) = page { TestRun(testId: id).back { if !dataStore.testPath.isEmpty { dataStore.testPath.removeLast() } } }
+                    if case .test(let id) = page { TestRun(testId: id).id(id).back { if !dataStore.testPath.isEmpty { dataStore.testPath.removeLast() } } }
                 }
         }
     }
@@ -212,7 +212,9 @@ struct TestRun: View {
     private func switchTo(testId id: String) {
         if dataStore.testPath.isEmpty { dataStore.testPath = [id] } else { dataStore.testPath[dataStore.testPath.count - 1] = id }
     }
-    private var storageKey: String { "reefvista.test.\(testId)" }
+    private var storageKey: String { Self.storageKey(testId) }
+    /// Completed steps of a test in UserDefaults; a timer that runs out adds its step there (`TestTimers`).
+    static func storageKey(_ testId: String) -> String { "reefvista.test.\(testId)" }
 
     var body: some View {
         if let t = test {
@@ -390,6 +392,10 @@ struct TestRun: View {
             }
             .sheet(isPresented: $edit) { TestEditor(original: t).environment(dataStore) }
             .onAppear { done = Set(UserDefaults.standard.array(forKey: storageKey) as? [Int] ?? []) }
+            // A timer of this test ran out, also one started before the view was opened again
+            .onChange(of: dataStore.timers.completed) { _, c in
+                if let c, c.test == testId { complete(t, c.step) }
+            }
         } else {
             ContentUnavailableView(tr("tests.testNotFound"), systemImage: "questionmark")
         }
@@ -496,15 +502,7 @@ struct TestRun: View {
     }
 
     private func startTimer(_ t: TestInstruction, _ i: Int) {
-        let key = storageKey, last = t.steps.count - 1
-        dataStore.timer.begin(secs: t.steps[i].durationSeconds ?? 0, heading: "\(t.displayName) · \(tr("common.stepNumber", ["n": "\(i + 1)"]))") {
-            // the step goes into the stored steps of its test, not into a view that may show something else by now (code review 54:
-            // the stale set of a closed view overwrote the stored steps)
-            var saved = Set((UserDefaults.standard.array(forKey: key) as? [Int]) ?? [])
-            saved.insert(i)
-            UserDefaults.standard.set(Array(saved), forKey: key)
-            if testId == t.id { done.insert(i); if i == last { resultRequest += 1 } }
-        }
+        dataStore.timers.begin(t, step: i)
     }
 
     /// Decimal places of one column of a conversion table (display, like `tableDecimals` in app.js).
@@ -735,114 +733,178 @@ enum TimerSound {
     }
 }
 
-/// Timer for waiting times; runs across view changes (bar at the bottom of the window). At the end sound and
-/// bouncing Dock icon, sound repeated for at most 40 s (like in app.js); closing the timer stops the sound.
+/// Timer of a step of a test (`TestTimers`).
 @Observable
-final class TestTimer {
-    var heading = ""
-    var duration = 0
-    var rest: Double = 0
-    var running = false
+final class TestTimer: Identifiable {
+    let testId: String
+    let step: Int
+    /// Manufacturer, test and step, so that several timers can be told apart.
+    let heading: String
+    /// Value of the test (name tag like in the measurement list).
+    let parameter: String
+    var duration: Int
+    var rest: Double
     var pause = false
     var expired = false
-    @ObservationIgnored private var endPos = Date()
-    @ObservationIgnored private var finished: (() -> Void)?
+    @ObservationIgnored private var end: Date
+    var id: String { testId }
+
+    init(_ t: TestInstruction, step: Int) {
+        let secs = t.steps[step].durationSeconds ?? 0
+        testId = t.id; self.step = step; parameter = t.parameter
+        heading = "\(t.manufacturer) \(t.displayName) · \(tr("common.stepNumber", ["n": "\(step + 1)"]))"
+        duration = secs; rest = Double(secs)
+        end = Date().addingTimeInterval(Double(secs))
+    }
+
+    func update() { if !pause { rest = max(0, end.timeIntervalSinceNow) } }
+
+    func togglePause() {
+        if pause { end = Date().addingTimeInterval(rest) }
+        pause.toggle()
+    }
+
+    func plus30() {
+        end = end.addingTimeInterval(30)
+        duration += 30
+        if pause { rest += 30 }
+    }
+}
+
+/// Timers for waiting times; run across view changes (bar at the bottom of the window). One per test (since 2026-12-29, like
+/// app.js), so that e.g. phosphate can be measured while nitrate develops: another timer of the same test replaces its own. At the
+/// end sound and bouncing Dock icon, sound repeated for at most 40 s; closing the last expired timer stops the sound.
+@Observable
+final class TestTimers {
+    /// A step whose timer ran out; `id` makes two in a row different.
+    struct Completed: Equatable { let test: String, step: Int; let id = UUID() }
+
+    /// In the order of starting.
+    private(set) var list: [TestTimer] = []
+    private(set) var completed: Completed?
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private var sound: Task<Void, Never>?
     /// Keeps the Mac from sleeping and the app from napping until the alarm (code review 2026-12-24).
     @ObservationIgnored private var activity: NSObjectProtocol?
 
-    func begin(secs: Int, heading: String, finished: @escaping () -> Void) {
-        stop()
-        self.heading = heading
-        duration = secs
-        rest = Double(secs)
-        endPos = Date().addingTimeInterval(Double(secs))
-        self.finished = finished
-        running = true
-        activity = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .idleSystemSleepDisabled], reason: "Test timer")
+    func begin(_ t: TestInstruction, step: Int) {
+        stop(t.id)
+        list.append(TestTimer(t, step: step))
+        updateActivity()
+        guard ticker == nil else { return }
         ticker = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(250))
-                guard let self else { return }
-                if !self.pause { self.rest = max(0, self.endPos.timeIntervalSinceNow) }
-                if self.rest <= 0 { self.expire(); return }
+                guard let self, !Task.isCancelled else { return }
+                for x in self.list where !x.expired {
+                    x.update()
+                    if x.rest <= 0 { self.expire(x) }
+                }
+                if self.list.allSatisfy(\.expired) { self.ticker = nil; return }
             }
         }
     }
 
-    func togglePause() {
-        if pause { endPos = Date().addingTimeInterval(rest) }
-        pause.toggle()
+    /// Ends the timer of a test; the alarm goes on as long as another expired one is open.
+    func stop(_ testId: String) {
+        list.removeAll { $0.testId == testId }
+        if !list.contains(where: \.expired) {
+            sound?.cancel(); sound = nil
+            TimerSound.stop()
+        }
+        updateActivity()
     }
 
-    func plus30() {
-        endPos = endPos.addingTimeInterval(30)
-        duration += 30
-        if pause { rest += 30 }
+    private func updateActivity() {
+        let needed = list.contains { !$0.expired } || sound != nil
+        if needed, activity == nil {
+            activity = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .idleSystemSleepDisabled], reason: "Test timer")
+        } else if !needed, let a = activity {
+            ProcessInfo.processInfo.endActivity(a)
+            activity = nil
+        }
     }
 
-    func stop() {
-        ticker?.cancel(); sound?.cancel()
-        ticker = nil; sound = nil
-        TimerSound.stop()
-        endActivity()
-        running = false; expired = false; pause = false
-    }
-
-    private func endActivity() {
-        if let activity { ProcessInfo.processInfo.endActivity(activity) }
-        activity = nil
-    }
-
-    private func expire() {
-        running = false
-        expired = true
-        finished?()
+    private func expire(_ x: TestTimer) {
+        x.expired = true
+        // the step goes into the stored steps of its test, not into a view that may show something else by now (code review 54);
+        // a view of the test on screen follows `completed`
+        let key = TestRun.storageKey(x.testId)
+        let saved = Set((UserDefaults.standard.array(forKey: key) as? [Int]) ?? []).union([x.step])
+        UserDefaults.standard.set(Array(saved), forKey: key)
+        completed = Completed(test: x.testId, step: x.step)
         NSApp.requestUserAttention(.criticalRequest)
-        guard !TimerSound.current.isEmpty else { endActivity(); return }
-        // Short sounds every 4 s, longer ringtones again after they end; at most 40 s in all.
-        sound = Task {
-            let end = Date().addingTimeInterval(40)
-            while !Task.isCancelled, end.timeIntervalSinceNow > 0 {
-                let length = TimerSound.play()
-                try? await Task.sleep(for: .seconds(min(max(4, length + 1), end.timeIntervalSinceNow)))
+        // One alarm for all timers, it starts anew with each. Short sounds every 4 s, longer ringtones again after they end; at most
+        // 40 s in all.
+        sound?.cancel(); sound = nil
+        if !TimerSound.current.isEmpty {
+            sound = Task {
+                let end = Date().addingTimeInterval(40)
+                while !Task.isCancelled, end.timeIntervalSinceNow > 0 {
+                    let length = TimerSound.play()
+                    try? await Task.sleep(for: .seconds(min(max(4, length + 1), end.timeIntervalSinceNow)))
+                }
+                if !Task.isCancelled { TimerSound.stop(); self.sound = nil; self.updateActivity() }
             }
-            if !Task.isCancelled { TimerSound.stop(); self.endActivity() }
         }
+        updateActivity()
     }
 }
 
-/// Bar at the bottom of the window while a timer is running or has expired.
+/// Bar at the bottom of the window while timers are running or have expired: one row per test, several ones smaller.
 struct TimerBar: View {
     @Environment(DataStore.self) private var dataStore
     var body: some View {
-        let t = dataStore.timer
-        if t.running || t.expired {
-            HStack(spacing: 16) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(t.heading).scaledFont(.caption).foregroundStyle(.secondary)
+        let list = dataStore.timers.list
+        if !list.isEmpty {
+            VStack(spacing: 0) {
+                ForEach(list) { t in
+                    Divider()
+                    row(t, several: list.count > 1, first: t.id == list.first(where: \.expired)?.id)
+                }
+            }
+            .background(.bar)
+        }
+    }
+
+    /// `first`: the first expired one, closed with the Return key.
+    private func row(_ t: TestTimer, several: Bool, first: Bool) -> some View {
+        HStack(spacing: 16) {
+            VStack(alignment: .leading, spacing: several ? 2 : 4) {
+                Button { dataStore.testPath = [t.testId]; dataStore.area = .tests } label: {
+                    HStack(spacing: 8) {
+                        Text(dataStore.valueShort(t.parameter))
+                            .scaledFont(.caption, .bold).foregroundStyle(.white).lineLimit(1).fixedSize()
+                            .padding(.horizontal, 8).padding(.vertical, 1)
+                            .scaledFrame(min: 34)
+                            .background(valueColor(t.parameter), in: RoundedRectangle(cornerRadius: 6))
+                        Text(t.heading).scaledFont(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).help(tr("tests.openTest"))
+                HStack(spacing: 12) {
                     if t.expired {
-                        Text(tr("tests.timeUp")).scaledFont(.title2, .bold)
+                        Text(tr("tests.timeUp")).scaledFont(several ? .headline : .title2, .bold)
                     } else {
                         let r = Int(t.rest.rounded(.up))
-                        Text("\(r / 60):\(String(format: "%02d", r % 60))").scaledFont(.title2, .bold).monospacedDigit()
+                        Text("\(r / 60):\(String(format: "%02d", r % 60))").scaledFont(several ? .headline : .title2, .bold).monospacedDigit()
                         ProgressView(value: t.duration > 0 ? 1 - t.rest / Double(t.duration) : 0).scaledFrame(max: 260)
                     }
                 }
-                Spacer()
-                if t.expired {
-                    Button("OK") { t.stop() }.keyboardShortcut(.defaultAction).buttonStyle(.borderedProminent)
-                } else {
-                    Button(t.pause ? tr("tests.resume") : tr("tests.pause")) { t.togglePause() }
-                    Button("+30 s") { t.plus30() }
-                    Button(tr("common.cancel")) { t.stop() }
-                }
             }
-            .padding(.horizontal, 18).padding(.vertical, 10)
-            .background(t.expired ? AnyShapeStyle(Color.orange.opacity(0.2)) : AnyShapeStyle(.bar))
-            .overlay(alignment: .top) { Divider() }
+            Spacer()
+            if t.expired {
+                Button("OK") { dataStore.timers.stop(t.testId) }.keyboardShortcut(first ? .defaultAction : nil).buttonStyle(.borderedProminent)
+            } else {
+                Button(t.pause ? tr("tests.resume") : tr("tests.pause")) { t.togglePause() }
+                Button("+30 s") { t.plus30() }
+                Button(tr("common.cancel")) { dataStore.timers.stop(t.testId) }
+            }
         }
+        .padding(.horizontal, 18).padding(.vertical, several ? 7 : 10)
+        .background(t.expired ? Color.orange.opacity(0.2) : .clear)
+        .accessibilityElement(children: .contain).accessibilityLabel(t.heading)
     }
 }
 

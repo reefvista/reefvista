@@ -456,11 +456,25 @@ details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size
 .badge { font-size: .78rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 9px; }
 .timer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--ink); color: var(--bg);
   padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); }
-.timer-title { font-size: .8rem; opacity: .8; }
+.timer + .timer { padding-top: 10px; border-top: 1px solid rgba(127, 127, 127, .45); }
+.timer-title { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; font-size: .85rem; color: inherit; text-decoration: none; }
+.timer-title:hover span:last-child { text-decoration: underline; }
+.timer-value { flex: none; min-width: 34px; padding: 1px 8px; border-radius: 6px; color: #fff; font-weight: 700; text-align: center; }   /* like the name tags of the small gauges */
 .timer-time { font: 700 2.4rem/1.1 var(--round); font-variant-numeric: tabular-nums; }
 .timer-bar { height: 4px; background: rgba(127, 127, 127, .35); border-radius: 2px; margin-top: 4px; width: 200px; max-width: 60vw; }
 .timer-bar span { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
 .timer-buttons { display: flex; gap: 8px; }
+/* several timers at once: smaller, so the bar leaves room for the test */
+#timerbar.several .timer { gap: 4px 12px; padding-bottom: 8px; }
+#timerbar.several .timer + .timer { padding-top: 8px; }
+#timerbar.several .timer-time { font-size: 1.5rem; }
+#timerbar.several .timer-bar { width: 90px; }
+#timerbar.several .button { min-height: 36px; padding: 4px 10px; }
+@media (max-width: 599px) {   /* clock and buttons in one row also in German */
+  #timerbar.several .timer-bar { width: 56px; }
+  #timerbar.several .timer-buttons { gap: 6px; }
+  #timerbar.several .button { padding: 4px 8px; font-size: .85rem; }
+}
 .timer .button { background: transparent; color: var(--bg); border-color: rgba(127, 127, 127, .6); }
 .timer.expired { background: var(--warn); color: #fff; animation: blink 1s ease-in-out infinite alternate; }
 .timer.expired .button.primary { background: #fff; color: var(--warn); border-color: #fff; }
