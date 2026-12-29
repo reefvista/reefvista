@@ -15,7 +15,7 @@ Le immagini mostrano dati di esempio inventati. Torna al [README](../README.it.m
     <td align="center"><img src="images/dosing-it.png" alt="Calcolatore di dosaggio: dose giornaliera dal consumo" width="400"><br>Calcolatore di dosaggio: dose giornaliera dal consumo</td>
   </tr>
   <tr>
-    <td align="center"><img src="images/test-it.png" alt="Test dell'acqua passo dopo passo con pittogrammi" width="400"><br>Test dell'acqua passo dopo passo con pittogrammi</td>
+    <td align="center"><img src="images/test-it.png" alt="Test dell'acqua passo dopo passo con pittogrammi e timer" width="400"><br>Test dell'acqua passo dopo passo con pittogrammi e timer</td>
     <td align="center"><img src="images/mac-overview-it.png" alt="App per Mac" width="400"><br>App per Mac</td>
   </tr>
 </table>

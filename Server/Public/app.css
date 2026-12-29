@@ -41,7 +41,9 @@ a { color: var(--accent); }
 .tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: .68rem; color: var(--muted); text-decoration: none; border-radius: 10px; min-width: 0; }
 .tabs a span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 /* narrow phones (iPhone mini/SE, 375 px): slightly smaller labels, so „Messungen“, „Misurazioni“, „Measurements“ fit (since 2026-12-03) */
-@media (max-width: 389px) { .tabs a { font-size: .62rem; padding-left: 0; padding-right: 0; } }
+/* up to 401 px (iPhone 390 and 393 px) no side padding: „Panoramica“ was one pixel too wide (since 2026-12-29) */
+@media (max-width: 401px) { .tabs a { padding-left: 0; padding-right: 0; } }
+@media (max-width: 389px) { .tabs a { font-size: .62rem; } }
 /* ICP analyses: short label in the bottom bar (phone, iPad below 900 px), full name in the sidebar */
 .tabs a .tab-short { display: none; }
 /* `.phone`: short label only below 600 px (the phone's bottom bar), not on the iPad */

@@ -15,7 +15,7 @@ The pictures show invented demo data. Back to the [README](../README.md).
     <td align="center"><img src="images/dosing-en.png" alt="Dosing calculator: daily dose from consumption" width="400"><br>Dosing calculator: daily dose from consumption</td>
   </tr>
   <tr>
-    <td align="center"><img src="images/test-en.png" alt="Water test step by step with pictograms" width="400"><br>Water test step by step with pictograms</td>
+    <td align="center"><img src="images/test-en.png" alt="Water test step by step with pictograms and timers" width="400"><br>Water test step by step with pictograms and timers</td>
     <td align="center"><img src="images/mac-overview-en.png" alt="Mac app" width="400"><br>Mac app</td>
   </tr>
 </table>

@@ -15,7 +15,7 @@ Die Bilder zeigen erfundene Beispieldaten. Zurück zur [README](../README.de.md)
     <td align="center"><img src="images/dosing-de.png" alt="Dosierrechner: Tagesdosis aus dem Verbrauch" width="400"><br>Dosierrechner: Tagesdosis aus dem Verbrauch</td>
   </tr>
   <tr>
-    <td align="center"><img src="images/test-de.png" alt="Wassertest Schritt für Schritt mit Piktogrammen" width="400"><br>Wassertest Schritt für Schritt mit Piktogrammen</td>
+    <td align="center"><img src="images/test-de.png" alt="Wassertest Schritt für Schritt mit Piktogrammen und Timern" width="400"><br>Wassertest Schritt für Schritt mit Piktogrammen und Timern</td>
     <td align="center"><img src="images/mac-overview-de.png" alt="Mac-App" width="400"><br>Mac-App</td>
   </tr>
 </table>
