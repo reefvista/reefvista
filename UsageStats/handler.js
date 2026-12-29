@@ -23,6 +23,13 @@ function defaultStorage() {
 const answer = (statusCode, body) => ({ statusCode, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
                                          body: body === undefined ? '' : JSON.stringify(body) });
 
+/** „/v1/report/“ → „/v1/report“. A loop, not /\/+$/: that takes quadratic time on a long row of slashes (CodeQL, 2026-12-29). */
+function withoutEndSlashes(path) {
+  let end = path.length;
+  while (end > 1 && path[end - 1] === '/') end--;
+  return path.slice(0, end);
+}
+
 function authorized(headers, token) {
   if (!token) return false;
   const given = Object.entries(headers || {}).find(([k]) => k.toLowerCase() === 'authorization')?.[1] || '';
@@ -44,7 +51,7 @@ async function handle(event, context, deps = {}) {
   const store = deps.storage || defaultStorage();
   const now = deps.now || new Date();
   const method = (event.httpMethod || '').toUpperCase();
-  const path = (event.path || '/').replace(/\/+$/, '') || '/';
+  const path = withoutEndSlashes(event.path || '/');
   try {
     if (path === '/v1/report') {
       if (method !== 'POST') return answer(405, { error: 'method' });
