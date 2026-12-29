@@ -70,6 +70,16 @@ test('POST stores, GET summary counts the last 30 days and needs the key', async
   assert.equal((await handle({ httpMethod: 'GET', path: '/' }, {}, deps)).statusCode, 404);
 });
 
+test('slashes at the end of the path do not matter, also a very long row of them', async () => {
+  const deps = { storage: new Memory(), token: 'invented-token' };
+  const code = async path => (await handle({ httpMethod: 'GET', path }, {}, deps)).statusCode;
+  assert.equal(await code('/v1/report///'), 405);
+  assert.equal(await code('///'), 404);
+  const start = performance.now();
+  assert.equal(await code('/'.repeat(200_000) + 'x'), 404);
+  assert.ok(performance.now() - start < 1000);   // took 15 s and more with the pattern /\/+$/
+});
+
 test('without a key set the summary stays closed', async () => {
   const r = await handle({ httpMethod: 'GET', path: '/v1/summary', headers: { authorization: 'Bearer ' } }, {}, { storage: new Memory(), token: '' });
   assert.equal(r.statusCode, 401);
