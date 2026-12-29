@@ -24,9 +24,9 @@ l'indirizzo già inserito.
 
 Altro nella documentazione dell'app: [reefvista/DOCS.md](reefvista/DOCS.md) (in inglese, visibile anche in Home Assistant).
 
-## Beta pubblica
+## Problemi e desideri
 
-ReefVista 2026.12.0 è una beta pubblica. Segnala problemi o desideri nel
+Segnalali nel
 [repository di ReefVista](https://github.com/reefvista/reefvista/issues).
 
 ## Questo repository

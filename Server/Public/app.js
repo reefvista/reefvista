@@ -467,7 +467,7 @@ async function helpView(main, id) {
   const body = p => p.blocks.map(b => b.kind === 'h2' ? `<h2>${helpInline(b.text)}</h2>` : b.kind === 'h3' ? `<h3>${helpInline(b.text)}</h3>`
     : b.kind === 'ul' ? `<ul>${b.items.map(x => `<li>${helpInline(x)}</li>`).join('')}</ul>`
     : b.kind === 'ol' ? `<ol>${b.items.map(x => `<li>${helpInline(x)}</li>`).join('')}</ol>`
-    : b.kind === 'note' ? `<div class="message info">${helpInline(b.text)}</div>`
+    : b.kind === 'note' ? `<div class="message info"><span>${helpInline(b.text)}</span></div>`
     : b.kind === 'code' ? `<pre class="help-code"><code>${esc(b.text)}</code></pre>`
     : `<p>${helpInline(b.text)}</p>`).join('');
   main.innerHTML = `<h1>${T('help.title')}</h1>

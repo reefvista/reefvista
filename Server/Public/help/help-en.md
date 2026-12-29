@@ -393,68 +393,28 @@ Italian and English are partly machine-translated. Please report the mistake and
 
 What changed from version to version, the newest first. After an update the app points you to this page once.
 
-## 2026.12.0 Beta 10
+## 2026.12.0
 
-Before the final version we went through the whole code once more. This beta mainly corrects what we found.
+The first final version after the public beta.
 
-> **Please check:** have you edited one of these test instructions or ticked it as checked: copper (Salifert, Hanna, JBL, Elos), iron (Red Sea, JBL), calcium or potassium by JBL? Then results since that moment were stored 20 to 1000 times too low. The conversion comes back by itself with this update, values already stored do not change: please correct them in the measurements.
+### Since the last beta
+- **Several timers at once:** while nitrate is waiting you can already measure phosphate. Each test has its own timer, and every row names the value, the test and the step.
+- **Timers from 20 seconds**, for example for swirling in the Salifert potassium test.
+- **Source of the water tests** now in the Mac app too and in all three languages.
 
-- **Dosing calculator:** additives and corrections beside an ongoing dose stay within the manufacturer's daily maximum. “Daily dose from consumption” only uses measurements of the chosen value.
-- **Preparing a solution:** small batches get the right amount of start water and exact grams (0.14 g instead of 0.1 g).
-- **Salt calculator:** it takes over newer measurements again and recalculates right after a change of tank.
-- **Several devices:** a test result no longer overwrites values you just entered on another device. A double tap no longer stores twice.
-- **Export and import:** entries of the same minute are no longer lost, US dates are read consistently, NO₃-N and PO₄-P are converted.
-- **Mac app:** the days of an additive correction can go into the calendar or Reminders too, and the Mac stays awake during a test timer.
-- **Updates:** if a new version does not start or copying it is cut off, the previous one comes back with its database.
-- Units such as drops appear in the app language everywhere; plus many smaller corrections.
+> **Coming from beta 9 or earlier?** Did you edit one of these test instructions there or tick it as checked: copper (Salifert, Hanna, JBL, Elos), iron (Red Sea, JBL), calcium or potassium by JBL? Then results were stored 20 to 1000 times too low. The conversion comes back by itself, values already stored do not change: please correct them in the measurements.
 
-## 2026.12.0 Beta 9
-
-- **Dates in the Mac app:** the water change (as a series) and the days of a correction from the dosing calculator straight into Reminders (to tick off) or into a calendar of your choice; “Update…” replaces the series.
-- **Dates in the web app:** “Add to calendar…” gives you a calendar file; on iPhone and iPad it opens right away with “Add All”.
-- **Calendar over CalDAV:** in Settings you connect iCloud, Nextcloud, Fastmail or another CalDAV service. The server then adds the dates itself and keeps them up to date, even when no device is running.
-- **Your own menu:** order and show or hide the sections per device – in the web app under Settings → Menu (on a computer also by dragging), in the Mac app by dragging and right-clicking in the sidebar. On the iPhone you choose the four sections of the bottom bar; the others are under “More sections”.
-- **History** now also in the web app's sidebar.
-- **Check for Updates** in the Mac app's app menu.
-- Notices and tank switcher of the web app across the full width; an update by button restarts the server more reliably.
-
-## 2026.12.0 Beta 8
-
-- **Favourites in the dosing calculator:** the star next to the product marks favourites; they appear as a folder at the top of the picker, on every device.
-- **Search in the product picker:** a search field in the web app's menu, “Search …” or ⌘F in the Mac app.
-- The calculator remembers the **form per product**, and the **fresh water** values follow the water-change salt (one decimal). Product names come without the form.
-- **Dissolve a tank:** a tank that no longer exists is marked with the day it was dissolved. It stays readable, comes last in the picker and no longer changes; history and charts end on that day.
-- **Compare two values in the history:** fixed pairs or free choice, each value on its own axis with its target range, or both as position in their target range.
-- **What's new** like this page, with a notice after every update, and links to reefvista.com and the source code.
-- **New version at the top of the app:** when the update check finds a newer version, it shows above the content – with “Install now” where your server can update itself.
-- Values you enter on another device appear as soon as you come back to the app.
-
-## 2026.12.0 Beta 7
-
-- **Tidier settings:** every section can be opened and closed.
-- **Ongoing dosing:** the products stand out in the overview; a click opens the dosing in the settings.
-- **Backups:** how many daily and manual backups are kept is now set in the app (at least 7).
-- **Water tests:** eleven Elos test kits added; six Salifert instructions checked against the printed leaflets.
-- **Voluntary anonymous usage statistics:** off by default; when switched on, the server reports about once a week only which areas are used – never measured values, names or addresses.
-- **Home Assistant:** the add-on is now called an “app” there and installs with one click.
-
-## 2026.12.0 Beta 6
-
-- **New versions:** a voluntary update check (off by default) tells you when a newer version is out.
-- **Install now:** a server installed with `install.sh` updates right from the app; it backs up the database first and goes back when the new version does not start.
-- **Signed releases:** every file of a release is signed; the server checks the signature before an update.
-- The version shows its beta stage in the web app and the Mac app.
-- ATI analyses link to your account page instead of the share link.
-
-## 2026.12.0 Beta 5
-
-- **ICP analyses in the measurement list:** analyses appear between the measurements and can be compared with your home tests.
-- ICP analyses can be linked to one of your measurements by hand.
-- **ATI lab:** analyses from ATI can be imported.
-- The Home Assistant app has its own repository and announces itself to the ReefVista integration.
-
-## 2026.12.0 Beta 4
-
-The first public beta: water values with history and target ranges, ICP analyses, dosing calculator for calcium, magnesium and KH, additives, salt calculator, water tests step by step, export and import, help and MCP access for AI agents – as a web app, Mac app, Docker image and Home Assistant app.
+### Added during the beta
+- **ICP analyses:** import from ATI besides Fauna Marin and Tropic Marin. Analyses appear in the measurement list and can be compared with your home tests.
+- **Dosing calculator:** favourites, search in the product picker, and the form of each product is remembered. The manufacturers' maximum doses are kept in more cases, small batches are more exact.
+- **History:** compare two values.
+- **Dissolve a tank:** a tank that no longer exists stays readable but no longer changes.
+- **Dates:** water changes and the days of a correction in your calendar or Reminders – directly in the Mac app, as a calendar file in the web app, or by the server itself over CalDAV.
+- **Your own menu:** order and show or hide the sections per device. In the settings every section can be closed.
+- **Updates:** voluntary update check, signed releases and “Install now” from the app. If a new version does not start, the previous one comes back with its database.
+- **Several devices:** values from another device appear as soon as you come back to the app, and devices no longer overwrite each other.
+- **Water tests:** eleven Elos test kits.
+- **Home Assistant:** the add-on is now called an “app”, installs with one click and announces itself to the ReefVista integration.
+- **Voluntary anonymous usage statistics**, off by default: never measured values, names or addresses.
 
 Older versions and all technical changes are in the [list of releases on GitHub](https://github.com/reefvista/reefvista/releases).

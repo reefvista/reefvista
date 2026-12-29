@@ -28,7 +28,7 @@ from gi.repository import Adw, Gio, GLib, Gtk, WebKit  # noqa: E402
 
 APP_ID = "com.reefvista.linux"
 VERSION = "2026.12.0"  # same version as server, web app and Mac app (ReefCore/Sources/ReefCore/Version.swift)
-STAGE = "Beta"  # pre-release stage like AppVersion.stage; "" for a release
+STAGE = ""  # pre-release stage like AppVersion.stage (e.g. "Beta 2"); "" for a release
 
 # MARK: - Texts (de/it/en, English when a language is missing; same rule as T() in the web app)
 

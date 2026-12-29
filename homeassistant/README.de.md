@@ -24,9 +24,9 @@ schon eingetragen.
 
 Mehr in der Doku der App: [reefvista/DOCS.md](reefvista/DOCS.md) (auf Englisch, auch in Home Assistant zu sehen).
 
-## Öffentliche Beta
+## Probleme und Wünsche
 
-ReefVista 2026.12.0 ist eine öffentliche Beta. Probleme oder Wünsche meldest du bitte im
+Melde sie bitte im
 [ReefVista-Repository](https://github.com/reefvista/reefvista/issues).
 
 ## Über dieses Repository

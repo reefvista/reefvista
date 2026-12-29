@@ -13,8 +13,7 @@ intervalli obiettivo e calcolare quanto prodotto per calcio, magnesio e KH o qua
 un Mac nella rete di casa, da una web app per qualsiasi browser (iPhone e iPad tramite «Aggiungi alla schermata Home») da un'app
 nativa per Mac e da un'app desktop per Linux; il server funziona anche su Linux, come container Docker (NAS, Raspberry Pi) e come [app di Home Assistant](https://github.com/reefvista/home-assistant-addon). L'interfaccia è disponibile in tedesco, italiano e inglese.
 
-> **Beta pubblica:** ReefVista 2026.12.0 è una beta pubblica (versione preliminare). È in uso ogni giorno, ma fino al rilascio di
-> fine dicembre alcuni dettagli possono ancora cambiare. Segnala problemi o desideri come [issue](https://github.com/reefvista/reefvista/issues).
+Segnala problemi e desideri come [issue](https://github.com/reefvista/reefvista/issues).
 
 <p align="center">
   <picture>

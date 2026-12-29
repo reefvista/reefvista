@@ -49,7 +49,7 @@ Read this file first, then `README.md`, `CONTRIBUTING.md` (the way from an issue
 ```bash
 cd ReefCore && swift test                       # calculation logic
 cd Server && swift test                         # server, API, import/export, security
-cd Server && swift run reefserver serve --host 127.0.0.1 --port 8586 --db /tmp/test.sqlite --web Public   # try it locally
+cd Server && swift run reefserver serve --host 127.0.0.1 --port 8586 --db /tmp/test.sqlite --web Public --data Data   # try it locally
 xcodebuild -project ReefVista.xcodeproj -scheme ReefVista -derivedDataPath build/DerivedData.noindex build  # Mac app
 Linux/package-server.sh                         # Linux server archive (run on Linux)
 macOS/package-app.sh                            # Mac app ZIP for a release (dist/)
