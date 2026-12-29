@@ -4197,7 +4197,7 @@ function testForKit(value, kit) {
 const TEST_FIXED_VALUES = ['calcium', 'magnesium', 'kh', 'potassium', 'nitrate', 'phosphate', 'ph'];
 /** Values for which test instructions exist: fixed plus active additional values. */
 const testValues = () => TEST_FIXED_VALUES.filter(isEnabled).concat(additionalActive());
-const TIMER_MIN = 30;   // Seconds: shorter waiting times get no timer
+const TIMER_MIN = 20;   // Seconds: shorter waiting times get no timer (30 until 2026-12-29; `timerThreshold` in the Mac app)
 const durationText = s => s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} min` : `${s} s`;
 
 const isFavorite = id => (S.settings.favoriteTests || []).includes(id);

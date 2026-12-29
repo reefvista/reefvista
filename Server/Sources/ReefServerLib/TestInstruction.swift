@@ -16,7 +16,7 @@ public struct TestInstruction: Codable, Sendable, Equatable {
     public struct Step: Codable, Sendable, Equatable {
     enum CodingKeys: String, CodingKey { case text, durationSeconds, pictogram, short, reagent, sample }
         public var text: String
-        /// Waiting time in seconds; from 30 s the app offers a timer.
+        /// Waiting time in seconds; from 20 s the app offers a timer.
         public var durationSeconds: Int?
         /// Pictogram: `nil` = automatic from the text, "none" = no picture, otherwise the type (e.g. "swirl").
         public var pictogram: String?

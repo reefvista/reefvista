@@ -2,8 +2,8 @@ import SwiftUI
 import AppKit
 import ReefCore
 
-/// Waiting times from 30 s get a timer (like TIMER_AB in app.js).
-nonisolated let timerThreshold = 30
+/// Waiting times from 20 s get a timer (30 s until 2026-12-29; like `TIMER_MIN` in app.js).
+nonisolated let timerThreshold = 20
 
 func durationText(_ s: Int) -> String { s >= 60 ? "\(s / 60):\(String(format: "%02d", s % 60)) min" : "\(s) s" }
 
