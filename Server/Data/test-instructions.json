@@ -42,7 +42,8 @@
      "Attendere 3 minuti finché il colore si è sviluppato.",
      "Leggere la scala colorimetrica dall'alto: posare la provetta aperta sul campo bianco e cercare la tonalità corrispondente (mg/l di nitrati); se si trova tra due campi, vale il valore intermedio. Variante con meno di 10 mg/l (più preciso): sollevare la provetta all'altezza degli occhi, guardarci attraverso lateralmente con la zona bianca della scala dietro e dividere il risultato per 10."
     ],
-    "care": "Dopo l'uso risciacquare provetta e misurino sotto acqua di rubinetto o osmotica."
+    "care": "Dopo l'uso risciacquare provetta e misurino sotto acqua di rubinetto o osmotica.",
+    "source": "Foglietto illustrativo «Nitrate» (confezione), confrontato il 2026-12-09"
    },
    "en": {
     "name": "Nitrate Profi Test",
@@ -56,7 +57,8 @@
      "Wait 3 minutes for the colour to develop.",
      "Read the colour chart from above: set the open test vial on the white area and find the matching shade (mg/l nitrate); if it lies between two fields, take the intermediate value. Variant below 10 mg/l (more accurate): raise the vial to eye level, look through it from the side with the white part of the chart behind it and divide the result by 10."
     ],
-    "care": "After use, rinse the test vial and spoon under tap or RO water."
+    "care": "After use, rinse the test vial and spoon under tap or RO water.",
+    "source": "Instruction leaflet “Nitrate” (package), checked 2026-12-09"
    }
   },
   "care": "Testgefäß und Löffel nach Gebrauch unter Leitungs- oder Osmosewasser abspülen."
@@ -104,7 +106,8 @@
      "Far roteare di nuovo con delicatezza, questa volta per 30 secondi.",
      "Leggere la scala colorimetrica dall'alto: posare la provetta aperta sul campo bianco e leggere il valore dei fosfati (mg/l PO4) in corrispondenza della tonalità uguale; colore intermedio = valore intermedio. Variante con quantità doppia: dimezzare il valore letto."
     ],
-    "safety": "PO4-1 contiene acido cloridrico (sotto il 10 %) e provoca grave irritazione oculare. Indossa guanti e protezione per gli occhi. In caso di contatto con gli occhi sciacqua con cautela con acqua per alcuni minuti, togli le lenti a contatto se possibile; se l'irritazione persiste consulta un medico. Conserva i reagenti fuori dalla portata dei bambini."
+    "safety": "PO4-1 contiene acido cloridrico (sotto il 10 %) e provoca grave irritazione oculare. Indossa guanti e protezione per gli occhi. In caso di contatto con gli occhi sciacqua con cautela con acqua per alcuni minuti, togli le lenti a contatto se possibile; se l'irritazione persiste consulta un medico. Conserva i reagenti fuori dalla portata dei bambini.",
+    "source": "Foglietto illustrativo «Phosphate» (confezione), confrontato il 2026-12-09"
    },
    "en": {
     "name": "Phosphate Profi Test",
@@ -118,7 +121,8 @@
      "Swirl gently again, this time for 30 seconds.",
      "Read the colour chart from above: set the open test vial on the white area and read the phosphate value (mg/l PO4) at the matching shade; intermediate colour = intermediate value. Variant with double the amount: halve the value read."
     ],
-    "safety": "PO4-1 contains hydrochloric acid (below 10 %) and causes serious eye irritation. Wear protective gloves and eye protection. If in the eyes, rinse cautiously with water for several minutes and remove contact lenses if possible; if irritation persists, get medical advice. Keep the reagents out of the reach of children."
+    "safety": "PO4-1 contains hydrochloric acid (below 10 %) and causes serious eye irritation. Wear protective gloves and eye protection. If in the eyes, rinse cautiously with water for several minutes and remove contact lenses if possible; if irritation persists, get medical advice. Keep the reagents out of the reach of children.",
+    "source": "Instruction leaflet “Phosphate” (package), checked 2026-12-09"
    }
   },
   "safety": "PO4-1 enthält Salzsäure (unter 10 %) und verursacht schwere Augenreizung. Schutzhandschuhe und Augenschutz tragen. Bei Kontakt mit den Augen einige Minuten behutsam mit Wasser spülen, Kontaktlinsen nach Möglichkeit entfernen; bei anhaltender Reizung ärztlichen Rat einholen. Reagenzien außer Reichweite von Kindern aufbewahren."
@@ -170,7 +174,8 @@
     ],
     "name": "Test calcio Profi",
     "measuringRange": "10–500 ppm Ca (≈ 10–512 mg/l) a passi di 10 ppm (campione da 2 ml)\ncon campione da 1 ml valore della tabella × 2",
-    "safety": "Ca-2 contiene idrossido di sodio (sotto il 2 %) – evitare il contatto con pelle e occhi. Indossare guanti e occhiali protettivi, conservare i reagenti fuori dalla portata dei bambini."
+    "safety": "Ca-2 contiene idrossido di sodio (sotto il 2 %) – evitare il contatto con pelle e occhi. Indossare guanti e occhiali protettivi, conservare i reagenti fuori dalla portata dei bambini.",
+    "source": "Foglietto illustrativo «Calcium NEW» (confezione), confrontato il 2026-12-09"
    },
    "en": {
     "uncertain": "These instructions apply to the version from January 2021. The table in the leaflet (version 2021) is in ppm; according to the leaflet 1 ppm = 1.023 mg/l (the app works in mg/l). The formula (1.00 − reading) × 500 ppm is derived from the table. The older version (before 2021) works differently: 1 level spoon of Ca-1, 8 drops of Ca-2 (swirl for 20 seconds), titration with Ca-3, table in mg/l; these steps apply only to the new version.",
@@ -185,7 +190,8 @@
     ],
     "name": "Calcium Profi Test",
     "measuringRange": "10–500 ppm Ca (≈ 10–512 mg/l) in steps of 10 ppm (2 ml sample)\nwith 1 ml sample, table value × 2",
-    "safety": "Ca-2 contains sodium hydroxide (below 2 %) – avoid contact with skin and eyes. Wear gloves and safety glasses, keep the reagents out of the reach of children."
+    "safety": "Ca-2 contains sodium hydroxide (below 2 %) – avoid contact with skin and eyes. Wear gloves and safety glasses, keep the reagents out of the reach of children.",
+    "source": "Instruction leaflet “Calcium NEW” (package), checked 2026-12-09"
    }
   },
   "inputUnit": "ppm",
@@ -438,7 +444,8 @@
     ],
     "uncertain": "Confrontato con il foglietto illustrativo „Magnesium NEW“ (13/11/2026). Il calcio non disturba il test se è compreso tra 300 e 500 ppm. L'aria subito sotto lo stantuffo delle siringhe da 2 ml e da 1 ml riempite è normale: non cercare di eliminarla risciacquando ripetutamente. L'acqua di mare naturale contiene circa 1.280 ppm di magnesio (a seconda della salinità). Le versioni precedenti del kit usavano 3 ml d'acqua e quantità diverse. Tabella del foglietto: lettura 0,00 ml = 1.500 ppm fino a 0,98 ml = 30 ppm, 30 ppm ogni 0,02 ml; 1 ppm = 1,023 mg/l secondo il foglietto. Contraddizione nel foglietto: la striscia illustrata indica «10 sec» di rotazione dopo Mg-1, il testo 5 secondi; l'app segue il testo.",
     "name": "Test magnesio Profi",
-    "measuringRange": "0–1.500 ppm (≈ 0–1.535 mg/l) a passi di 30 ppm (0,02 ml)"
+    "measuringRange": "0–1.500 ppm (≈ 0–1.535 mg/l) a passi di 30 ppm (0,02 ml)",
+    "source": "Foglietto illustrativo «Magnesium NEW» (confezione), confrontato il 2026-12-09"
    },
    "en": {
     "steps": [
@@ -451,7 +458,8 @@
     ],
     "uncertain": "Checked against the instruction leaflet “Magnesium NEW” (13 Nov 2026). Calcium will not interfere when its concentration is between 300 and 500 ppm. Some air just below the piston of the filled 2 ml and 1 ml syringes is normal – do not try to remove it by repeatedly purging the syringe. Natural sea water has a magnesium concentration of approx. 1,280 ppm (varies with salinity). Older versions of the kit used 3 ml of water and different amounts. Leaflet table: reading 0.00 ml = 1,500 ppm down to 0.98 ml = 30 ppm, 30 ppm per 0.02 ml; 1 ppm = 1.023 mg/l according to the leaflet. Contradiction in the leaflet: the picture strip shows “10 sec” of swirling after Mg-1, the text says 5 seconds; the app follows the text.",
     "name": "Magnesium Profi Test",
-    "measuringRange": "0–1,500 ppm (≈ 0–1,535 mg/l) in steps of 30 ppm (0.02 ml)"
+    "measuringRange": "0–1,500 ppm (≈ 0–1,535 mg/l) in steps of 30 ppm (0.02 ml)",
+    "source": "Instruction leaflet “Magnesium NEW” (package), checked 2026-12-09"
    }
   },
   "startColor": "#ed93b1",
@@ -708,7 +716,8 @@
     ],
     "uncertain": "Confrontato con il foglietto illustrativo «KH/Alkalinity» (confezione) il 2026-12-09: procedura e tabella coincidono (0,00 ml = 15,7 dKH fino a 0,98 ml = 0, circa 0,3 dKH ogni 0,02 ml; 1 dKH = 0,357 meq/l). Ricavato: KH ≈ (0,98 − lettura) × 16 dKH (scarto massimo 0,1 dKH rispetto alla tabella). Il passaggio «far roteare per 5 secondi» dopo l'indicatore compare solo nel pittogramma, non nel testo.",
     "measuringRange": "0–15,7 dKH (0–5,59 meq/l) a passi di 0,3 dKH\nvariante economica con 2 ml: valore × 2",
-    "safety": "KH-Ind contiene un colorante: non versarlo, macchia tessuti e altri materiali. Conserva i reagenti fuori dalla portata dei bambini, non ingerire."
+    "safety": "KH-Ind contiene un colorante: non versarlo, macchia tessuti e altri materiali. Conserva i reagenti fuori dalla portata dei bambini, non ingerire.",
+    "source": "Foglietto illustrativo «KH/Alkalinity» (confezione), confrontato il 2026-12-09"
    },
    "en": {
     "name": "KH/Alkalinity Profi Test",
@@ -722,7 +731,8 @@
     ],
     "uncertain": "Checked against the leaflet “KH/Alkalinity” (package) on 2026-12-09: procedure and table match (0.00 ml = 15.7 dKH down to 0.98 ml = 0, about 0.3 dKH per 0.02 ml; 1 dKH = 0.357 meq/l). Derived: KH ≈ (0.98 − reading) × 16 dKH (at most 0.1 dKH off the table). The step “swirl for 5 seconds” after the indicator appears only in the pictogram, not in the text.",
     "measuringRange": "0–15.7 dKH (0–5.59 meq/l) in steps of 0.3 dKH\neconomical variant with 2 ml: value × 2",
-    "safety": "KH-Ind contains a dye: do not spill it, it stains fabric and other materials. Keep the reagents out of the reach of children, not for consumption."
+    "safety": "KH-Ind contains a dye: do not spill it, it stains fabric and other materials. Keep the reagents out of the reach of children, not for consumption.",
+    "source": "Instruction leaflet “KH/Alkalinity” (package), checked 2026-12-09"
    }
   },
   "startColor": "#378add",
@@ -981,7 +991,8 @@
      "Aggiungere K-3 goccia a goccia dal flacone tenuto in verticale, far roteare 2 secondi dopo ogni goccia e contare, finché il bianco/giallognolo vira all'azzurro chiaro. Poi chiudere il flacone K-3.",
      "Inserire il numero di gocce di K-3 più sotto in «Letto»: l'app cerca il valore nella tabella delle istruzioni (4 gocce = 460 ppm, ogni goccia 10 ppm in meno fino a 25 gocce = 250 ppm) e lo converte in mg/l con × 1,023. 1–3 gocce significano oltre 470 ppm, per cui la tabella non ha un valore."
     ],
-    "care": "Dopo il test chiudere bene tutti i flaconi e conservare il test a temperatura ambiente nella scatola chiusa. Gettare il campione e sciacquare più volte la provetta con acqua del rubinetto. Se resta un sottile deposito, lasciare la provetta piena di aceto da cucina o meglio di una soluzione di acido citrico al 5–10 % per 12–24 ore, poi sciacquarla con acqua del rubinetto e, se disponibile, una volta con acqua osmotica e lasciarla asciugare."
+    "care": "Dopo il test chiudere bene tutti i flaconi e conservare il test a temperatura ambiente nella scatola chiusa. Gettare il campione e sciacquare più volte la provetta con acqua del rubinetto. Se resta un sottile deposito, lasciare la provetta piena di aceto da cucina o meglio di una soluzione di acido citrico al 5–10 % per 12–24 ore, poi sciacquarla con acqua del rubinetto e, se disponibile, una volta con acqua osmotica e lasciarla asciugare.",
+    "source": "Foglietto illustrativo «Potassium Reef Test» (confezione), confrontato il 2026-12-09"
    },
    "en": {
     "name": "Potassium Profi Test",
@@ -996,7 +1007,8 @@
      "Add K-3 drop by drop from the bottle held upright, swirling 2 seconds after each drop and counting, until white/yellowish turns light blue. Then close the K-3 bottle.",
      "Enter the number of K-3 drops below under “Read off”: the app looks up the value in the table of the instructions (4 drops = 460 ppm, 10 ppm less per drop down to 25 drops = 250 ppm) and converts it to mg/l with × 1.023. 1–3 drops mean more than 470 ppm, for which the table has no value."
     ],
-    "care": "After the test close all bottles tightly and store the kit at room temperature in the closed box. Discard the sample and rinse the vial several times with tap water. If a thin film remains, leave the vial filled with household vinegar or, better, a 5–10 % citric acid solution for 12–24 hours, then rinse it with tap water and, if available, once with RO water and let it dry."
+    "care": "After the test close all bottles tightly and store the kit at room temperature in the closed box. Discard the sample and rinse the vial several times with tap water. If a thin film remains, leave the vial filled with household vinegar or, better, a 5–10 % citric acid solution for 12–24 hours, then rinse it with tap water and, if available, once with RO water and let it dry.",
+    "source": "Instruction leaflet “Potassium Reef Test” (package), checked 2026-12-09"
    }
   },
   "startColor": "#f4efd9",

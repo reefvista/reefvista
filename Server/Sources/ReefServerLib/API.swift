@@ -537,6 +537,16 @@ public enum API {
             if old.steps.map(\.text) != t.steps.map(\.text) || old.name != t.name {
                 t.translations = t.translations == old.translations ? nil : t.translations
             }
+            // Likewise the source: a translation that was not changed with it still names the old one
+            if old.source != t.source {
+                t.translations = t.translations.map { all in
+                    Dictionary(uniqueKeysWithValues: all.map { language, x in
+                        var x = x
+                        if x.source == old.translations?[language]?.source { x.source = nil }
+                        return (language, x)
+                    })
+                }
+            }
             t.id = id
             t.own = true
             // based on the template it was edited from: an older edit keeps its base, an edit of the template the current one

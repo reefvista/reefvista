@@ -4197,7 +4197,7 @@ function testForKit(value, kit) {
 const TEST_FIXED_VALUES = ['calcium', 'magnesium', 'kh', 'potassium', 'nitrate', 'phosphate', 'ph'];
 /** Values for which test instructions exist: fixed plus active additional values. */
 const testValues = () => TEST_FIXED_VALUES.filter(isEnabled).concat(additionalActive());
-const TIMER_MIN = 30;   // Seconds: shorter waiting times get no timer
+const TIMER_MIN = 20;   // Seconds: shorter waiting times get no timer (30 until 2026-12-29; `timerThreshold` in the Mac app)
 const durationText = s => s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} min` : `${s} s`;
 
 const isFavorite = id => (S.settings.favoriteTests || []).includes(id);
@@ -4318,7 +4318,7 @@ function testRun(main, id) {
       ${combo.after ? `<p class="combo-next"><a class="button" href="${testLink(combo.after)}">${esc(T('tests.continueWithTitle', { value: wName(combo.after) }))} →</a></p>` : ''}</div>
     ${testCare(t) ? `<div class="card care" role="note"><h2>${T('common.cleaningShelfLife')}</h2><p>${esc(testCare(t))}</p></div>` : ''}
     ${testSafety(t) ? `<div class="card safety" role="note"><h2>⚠︎ ${T('tests.safety')}</h2><p>${esc(testSafety(t))}</p></div>` : ''}
-    ${t.source ? `<p class="muted small">${T('tests.source')} ${webUrl(t.source) ? `<a href="${esc(webUrl(t.source))}" target="_blank" rel="noopener">${esc(t.source)}</a>` : esc(t.source)}. ${T('tests.leafletAuthoritative')}</p>` : ''}`;
+    ${t.source ? `<p class="muted small">${T('tests.source')} ${linkify(testSource(t))}. ${T('tests.leafletAuthoritative')}</p>` : ''}`;
   const recentSession = () => S.measurements.find(m => m.source === 'app' && m.time >= Date.now() / 1000 - 3 * 3600);
   $('#t-target').textContent = recentSession() ? T('tests.addedToMeasurementFrom', { time: dateTime(recentSession().time) }) : T('tests.createsNewMeasurement');
   render();
@@ -5051,6 +5051,8 @@ function testEditor(main, id) {
     u = old && old.steps?.length === t.steps.length ? structuredClone(old)
       : { name: old?.name ?? t.name, measuringRange: old?.measuringRange ?? t.measuringRange ?? null, uncertain: old?.uncertain ?? t.uncertain ?? null, safety: old?.safety ?? t.safety ?? null, care: old?.care ?? t.care ?? null, steps: t.steps.map(s => s.text) };
   }
+  // A source in words (package leaflet) is translated; a web address applies to all languages
+  const sourceInWords = translate && !!t.source && !t.source.includes('://');
   const original = german => translate && german ? `<div class="info">${T('testEditor.germanLabel')} ${esc(german)}</div>` : '';
   const text = (fid, title, value, wide = false, german = '', max = 0) => `<div class="field${wide ? ' wide' : ''}"><label for="${fid}">${title}</label><div class="input"><input id="${fid}" value="${esc(value || '')}"${max ? ` maxlength="${max}"` : ''}></div>${original(german)}</div>`;
   const stepsHTML = () => t.steps.map((s, i) => `<div class="step-edit" data-i="${i}">
@@ -5069,7 +5071,7 @@ function testEditor(main, id) {
       ${(v => `<div class="field wide"><label for="e-range">${T('testEditor.measuringRange')}</label><div class="input"><textarea id="e-range" rows="${Math.max(2, (v || '').split('\n').length)}">${esc(v || '')}</textarea></div>${original(t.measuringRange)}</div>`)(translate ? u.measuringRange : t.measuringRange)}
       <div class="field"><label for="e-colorFrom">${T('testEditor.colourBefore')}</label><div class="input"><input id="e-colorFrom" type="color" value="${esc(t.startColor || (SAMPLE_COLOR[t.parameter] || [])[0] || '#eef4fa')}"></div></div>
       <div class="field"><label for="e-colorTo">${T('testEditor.colourAfter')}</label><div class="input"><input id="e-colorTo" type="color" value="${esc(t.endColor || (SAMPLE_COLOR[t.parameter] || [])[1] || '#378add')}"></div></div>
-      ${text('e-source', T('testEditor.sourceLink'), t.source, true)}
+      ${sourceInWords ? text('e-source', T('testEditor.sourceLink'), u.source, true, t.source) : text('e-source', T('testEditor.sourceLink'), t.source, true)}
       ${(() => {
         // Combined test: follow-up test selectable (own manufacturer first); the previous test is in its own field
         const others = S.testInstructions.filter(x => x.id !== t.id)
@@ -5125,13 +5127,13 @@ function testEditor(main, id) {
   };
   $('#t-form').addEventListener('submit', async ev => {
     ev.preventDefault(); readSteps();
-    const payload = { ...t, manufacturer: $('#e-manufacturer').value.trim(), parameter: $('#e-value').value, source: $('#e-source').value.trim() || null,
+    const payload = { ...t, manufacturer: $('#e-manufacturer').value.trim(), parameter: $('#e-value').value, source: sourceInWords ? t.source : $('#e-source').value.trim() || null,
       verified: $('#e-verified').checked, startColor: $('#e-colorFrom').value, endColor: $('#e-colorTo').value,
       inputUnit: $('#e-eunit').value.trim() || null, inputFactor: readValue('e-efactor'), followUpTest: $('#e-followup').value || null,
       readingTable: readingTableInput() };
     if (translate) {
       // Empty fields fall back to the German text; the number of steps stays the same (otherwise the server discards the translation)
-      const translation = { name: $('#e-name').value.trim() || null, measuringRange: $('#e-range').value.trim() || null,
+      const translation = { name: $('#e-name').value.trim() || null, measuringRange: $('#e-range').value.trim() || null, source: sourceInWords ? $('#e-source').value.trim() || null : u.source ?? null,
         uncertain: $('#e-uncertain').value.trim() || null, safety: $('#e-safety').value.trim() || null, care: $('#e-care').value.trim() || null, steps: u.steps.map((x, i) => x || t.steps[i].text) };
       payload.translations = { ...(t.translations || {}), [LANGUAGE]: translation };
     } else {

@@ -20,8 +20,8 @@ server adds new ones at start; instructions a user edited or marked as checked a
    mg/l → µg/l × 1000) or a `readingTable` `{unit, rows: [[reading, result], …]}` (at least 2, at most 500 rows).
 5. **Safety and care:** hazard statements of the reagents into `safety`, rinsing, cuvette care and shelf life into `care`. No
    cleaning steps in the procedure.
-6. **Translations:** `translations.it` and `translations.en` with `name`, `measuringRange`, `uncertain`, `safety`, `care` and
-   `steps` (same count and order as the German steps; machine translation is fine). Italian addresses the user with “tu”.
+6. **Translations:** `translations.it` and `translations.en` with `name`, `measuringRange`, `uncertain`, `safety`, `care`, `source`
+   (only when it is a leaflet in words, not a link) and `steps` (same count and order as the German steps; machine translation is fine). Italian addresses the user with “tu”.
 7. **Check it:** start a test server with invented data
    (`cd Server && swift run reefserver serve --host 127.0.0.1 --port 8586 --db /tmp/test.sqlite --web Public --templates Data/test-instructions.json`)
    and open `http://127.0.0.1:8586/#test/<id>` in German, Italian and English. Pictogram, key detail above it and reagent label
